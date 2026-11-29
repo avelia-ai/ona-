@@ -43,6 +43,8 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
+**29/11/2026 (2)** : Crème Visage Anti-âge & Hydratante alternative au Rétinol — nouvelle photo principale fournie par Guillaume (étui + flacon, mangue, fleurs, texture, fond jaune o·hydraline, carré 1531 px) → `creme-alternative-retinol-principale-v2.jpg` (1400×1400, q86), `image` + `gallery[0]`, ancien packshot `creme-retinol-1.jpg` en 2e. `gen-page-bg.py --write`, `gen-card.py --card --cart --mf --bar --barhd`, `gen-checkout.py` (Duo/Routine Rétinol). Versions : **products.json?v=262, card ?v=7, cart-${id} ?v=8, bar-v2 ?v=8, bar-hd ?v=9** ; `cart-creme-alternative-retinol.jpg?v=11` dans le Journal.
+
 **29/11/2026** : Crème onctueuse — 4e photo remplacée par la nouvelle infographie détails fournie par Guillaume (original 6029×8000 → `creme-onctueuse-nourrissante-details-v2.jpg` 2100×2800 ; 93 % conforme à `efficacy`, COSMOS Natural), 9e photo (`-4.jpg`) retirée → galerie 8 photos. products.json?v=261.
 
 **Point de reprise 28/11/2026, 21 h 10** — dernier commit déployé : `ed97ea5` (2 infographies HD Crème onctueuse). Versions en cours : **products.json?v=260, onae-menu.js?v=42, bar.js?v=6, card-<id>.jpg?v=6, cart-${id}.jpg?v=7, bar-<id>-v2.jpg?v=7, bar-<id>-hd.jpg?v=8** (les `cart-*.jpg?v=10` écrits en dur dans le Journal restent à 10, sauf `cart-serum-niacinamide.jpg?v=11` et `cart-serum-hydratant-reparateur.jpg?v=11`).
