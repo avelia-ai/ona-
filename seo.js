@@ -71,7 +71,7 @@ module.exports = function (ROOT) {
   const purl = p => `${SITE}/produits/${encodeURIComponent(p.slug || p.id)}`;
   const img = s => s ? (/^https?:/.test(s) ? s : `${SITE}/${String(s).replace(/^\//, '')}`) : `${SITE}/og/onae.jpg`;
   const ogImg = p => fs.existsSync(path.join(ROOT, 'og', p.id + '.jpg')) ? `${SITE}/og/${p.id}.jpg` : img(p.image);
-  const SHIP_FREE = 49, SHIP_COST = 4.9, RETURN_DAYS = 14;
+  const SHIP_FREE = 0, SHIP_COST = 4.9, RETURN_DAYS = 14;
   /* zones de livraison (mêmes valeurs que stripe.js) */
   const EU_OTHER = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','CH','MC'];
   const INTL = ['GB','US','HK','NO'], INTL_FREE = 89, INTL_COST = 9.9;
@@ -377,7 +377,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
         (Array.isArray(p.ingredients) && p.ingredients.length ? `\n### Ingrédients clés\n${p.ingredients.join(', ')}\n` : '') + (p.ingredients_full ? `\n### Composition (INCI)\n${p.ingredients_full}\n` : '') +
         (Array.isArray(p.faq) && p.faq.length ? `\n### Questions fréquentes\n${p.faq.map(f => `- **${f.q}** ${f.a}`).join('\n')}\n` : ''));
     }
-    lines.push(`\n---\n\nLivraison : expédition sous 24 h ouvrées, livraison en 2 à 3 jours ouvrés en France, 5 à 10 jours ouvrés dans le reste de l'Union européenne, en Suisse et à Monaco (offerte dès ${SHIP_FREE} €, sinon ${SHIP_COST.toFixed(2).replace('.', ',')} €), 7 à 15 jours ouvrés au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège (offerte dès ${INTL_FREE} €, sinon ${INTL_COST.toFixed(2).replace('.', ',')} € ; droits de douane éventuels à la charge du destinataire). Retours : ${RETURN_DAYS} jours pour changer d'avis sur les produits non ouverts. Paiement : Visa, Mastercard, Apple Pay, Google Pay, Bancontact. Programme fidélité Onaé Privilège : 1 € = 1 éclat, 50 éclats offerts à l'inscription. Contact : contact@onaecosmetics.fr\n`);
+    lines.push(`\n---\n\nLivraison : expédition sous 24 h ouvrées, livraison en 2 à 3 jours ouvrés en France, 5 à 10 jours ouvrés dans le reste de l'Union européenne, en Suisse et à Monaco (offerte sans minimum d'achat), 7 à 15 jours ouvrés au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège (offerte dès ${INTL_FREE} €, sinon ${INTL_COST.toFixed(2).replace('.', ',')} € ; droits de douane éventuels à la charge du destinataire). Retours : ${RETURN_DAYS} jours pour changer d'avis sur les produits non ouverts. Paiement : Visa, Mastercard, Apple Pay, Google Pay, Bancontact. Programme fidélité Onaé Privilège : 1 € = 1 éclat, 50 éclats offerts à l'inscription. Contact : contact@onaecosmetics.fr\n`);
     return lines.join('');
   }
 

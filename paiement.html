@@ -295,7 +295,7 @@ em{font-style:italic}
   </aside>
 </main>
 
-<script src="/cart.js?v=12"></script>
+<script src="/cart.js?v=13"></script>
 <script>
 (function(){
   const $ = id => document.getElementById(id);
@@ -351,7 +351,7 @@ em{font-style:italic}
   const isShip = li => /^Livraison/.test(li.name || '');
   /* zone de livraison choisie au panier (mêmes règles que stripe.js) */
   const CTRY = (P.body && P.body.country) || 'FR';
-  const ZONE = (C && C.zoneOf) ? C.zoneOf(CTRY) : { id: 'eu', free: 49 };
+  const ZONE = (C && C.zoneOf) ? C.zoneOf(CTRY) : { id: 'eu', free: 0 };
   if (ZONE.id === 'intl') { $('zoneTag').textContent = 'International'; $('zoneNote').textContent = 'Préparée avec soin et expédiée sous 24 h ouvrées. Livraison en 7 à 15 jours ouvrés. Droits de douane et taxes locales éventuels à la charge du destinataire.'; }
   function render(s){
     lastS = s; if (!s || !s.total) return;

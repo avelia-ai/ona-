@@ -51,7 +51,7 @@
 
   /* Charge products.json et peuple CATALOG */
   function loadCatalog(){
-    return fetch('/products.json?v=264')
+    return fetch('/products.json?v=265')
       .then(r => r.json())
       .then(data => {
         (data.products || []).forEach(p => { PRODS[p.id] = p; });
@@ -97,8 +97,8 @@
         pendingAdds.splice(0).forEach(({ id, snap }) => Cart.addWithFeedback(id, snap));
       });
   }
-  const FREE_SHIPPING = 49;
-  /* Pays livrés (mêmes zones que stripe.js, qui fait foi) : UE + Suisse + Monaco = 4,90 € / offerte dès 49 € ;
+  const FREE_SHIPPING = 0; // livraison offerte sans minimum en France et en Europe (30/11/2026 ; avant : 49)
+  /* Pays livrés (mêmes zones que stripe.js, qui fait foi) : UE + Suisse + Monaco = livraison offerte sans minimum (30/11/2026) ;
      Royaume-Uni, États-Unis, Hong Kong, Norvège = 9,90 € / offerte dès 89 € */
   const COUNTRIES = [
     ['FR','France'],['DE','Allemagne'],['AT','Autriche'],['BE','Belgique'],['BG','Bulgarie'],['CY','Chypre'],['HR','Croatie'],['DK','Danemark'],

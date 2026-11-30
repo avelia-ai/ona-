@@ -11,7 +11,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
-const FREE_SHIPPING_THRESHOLD = 4900; // centimes (49 €)
+const FREE_SHIPPING_THRESHOLD = 0;    // centimes — livraison offerte sans minimum en France et en Europe (30/11/2026 ; avant : 4900 = 49 €)
 const SHIPPING_COST = 490;            // centimes (4,90 €)
 /* Zones de livraison (mêmes valeurs que cart.js). La cliente choisit son pays au panier ;
    Stripe n'accepte ensuite que les adresses de la zone payée. */

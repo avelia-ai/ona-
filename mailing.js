@@ -118,7 +118,7 @@ module.exports = function (DATA_DIR, ROOT) {
     const tot = lines.reduce((t, l) => t + l.price * l.qty, 0);
     return `<tr><td class="px" style="padding:6px 44px 22px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #ecdcd8">${lines.map(l => `<tr><td width="76" style="padding:16px 0;border-bottom:1px solid #ecdcd8;vertical-align:middle"><img src="${SITE}/${esc(l.img)}" width="64" alt="" style="display:block;width:64px;height:auto;border:0"></td><td style="padding:16px 14px;border-bottom:1px solid #ecdcd8;vertical-align:middle;font:15px/1.35 Georgia,'Times New Roman',serif;color:${C.ink}">${esc(l.name)}${l.qty > 1 ? `<br><span style="font:12px Arial,Helvetica,sans-serif;color:${C.mid}">Quantité : ${l.qty}</span>` : ''}</td><td align="right" style="padding:16px 0;border-bottom:1px solid #ecdcd8;vertical-align:middle;white-space:nowrap;font:15px Georgia,'Times New Roman',serif;color:${C.ink}">${euro(l.price * l.qty)}</td></tr>`).join('')}<tr><td colspan="2" style="padding:14px 0 0;font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:${C.mid}">Votre panier</td><td align="right" style="padding:14px 0 0;font:18px Georgia,'Times New Roman',serif;color:${C.ink}">${euro(tot)}</td></tr></table></td></tr>`;
   }
-  const GIFTS = `<tr><td style="padding:18px 30px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #ecdcd8;border-bottom:1px solid #ecdcd8"><tr>${[['Bombe de bain', 'offerte avec votre commande'], ['Livraison offerte', 'dès 49 € d\'achat'], ['Éclats Privilège', 'à chaque commande']].map(g => `<td width="33%" align="center" valign="top" style="padding:18px 6px"><p style="margin:0 0 4px;font:18px Georgia,serif;color:${C.gold}">✦</p><p style="margin:0;font:15px/1.3 Georgia,'Times New Roman',serif;color:${C.ink}">${g[0]}</p><p style="margin:3px 0 0;font:12px/1.4 Arial,Helvetica,sans-serif;color:${C.mid}">${g[1]}</p></td>`).join('')}</tr></table></td></tr>`;
+  const GIFTS = `<tr><td style="padding:18px 30px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #ecdcd8;border-bottom:1px solid #ecdcd8"><tr>${[['Bombe de bain', 'offerte avec votre commande'], ['Livraison offerte', 'en France et en Europe'], ['Éclats Privilège', 'à chaque commande']].map(g => `<td width="33%" align="center" valign="top" style="padding:18px 6px"><p style="margin:0 0 4px;font:18px Georgia,serif;color:${C.gold}">✦</p><p style="margin:0;font:15px/1.3 Georgia,'Times New Roman',serif;color:${C.ink}">${g[0]}</p><p style="margin:3px 0 0;font:12px/1.4 Arial,Helvetica,sans-serif;color:${C.mid}">${g[1]}</p></td>`).join('')}</tr></table></td></tr>`;
 
   const WHY = {
     newsletter: 'vous avez rejoint la lettre Onaé', concours: 'vous avez demandé à recevoir l\'annonce de l\'ouverture lors du jeu-concours',
@@ -201,7 +201,7 @@ ${f.gifts ? GIFTS : ''}
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(w.preheader || '')}${'&#8199;&#847; '.repeat(40)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#efe4e0"><tr><td align="center" style="padding:22px 8px">
 <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:${W.cream}">
-<tr><td class="wtop" align="center" style="background:${W.berry};padding:10px 16px;font:700 10px/1.5 ${SANS};letter-spacing:.2em;text-transform:uppercase;color:${W.gold2}">Livraison offerte dès 49 € &nbsp;✦&nbsp; Bombe de bain offerte</td></tr>
+<tr><td class="wtop" align="center" style="background:${W.berry};padding:10px 16px;font:700 10px/1.5 ${SANS};letter-spacing:.2em;text-transform:uppercase;color:${W.gold2}">Livraison offerte en France et en Europe &nbsp;✦&nbsp; Bombe de bain offerte</td></tr>
 <tr><td align="center" style="background:${W.ink};padding:28px 20px 24px"><a href="${utm('/', c)}"><img src="${SITE}/email-logo-clair.png" width="140" alt="Onaé Paris" style="display:block;width:140px;height:auto;border:0"></a></td></tr>
 
 <tr><td style="background:${W.blush};padding:38px 30px 34px" class="wpx">
@@ -220,7 +220,7 @@ ${wCard(w.card.label, w.card.html)}
 
 <tr><td class="wpx" align="center" style="padding:44px 30px 18px"><p class="wh2" style="margin:0 0 30px;font:400 34px/1.15 ${SERIF};color:${W.ink}">Chez Onaé, vous profitez<br><i style="color:${W.rose}">toujours</i> de :</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-${perk('email-w-ico-ship.png', 'Livraison offerte', 'dès 49 € d\'achat,<br>partout en Europe')}
+${perk('email-w-ico-ship.png', 'Livraison offerte', 'en France et<br>partout en Europe')}
 ${perk('email-w-ico-gift.png', 'Bombe de bain', 'offerte dans<br>chaque commande')}
 ${perk('email-w-ico-guide.png', 'Guide Beauté', '30 pages offertes<br>dès la 1re commande')}
 </tr></table></td></tr>
@@ -275,7 +275,7 @@ ${wTiles(['serum-gelee-prebiotiques', 'creme-anti-age-peptides', 'patchs-yeux-hy
       t1: 'Vous êtes', t2: 'des nôtres.',
       intro: `Bonjour{prenom}, bienvenue dans la Maison Onaé. Ici, pas de routine en douze étapes : ${hl('juste ce qui fait du bien à votre peau')}, et des soins pensés contre les marques du stress.${v.code ? ` Pour fêter votre arrivée, voici <b style="color:${W.ink}">−${v.percent || 10} % sur votre première commande</b>, en plus des prix déjà remisés.` : ' Vous recevrez nos conseils, nos nouveautés en avant-première et des offres réservées au cercle.'}`,
       card: v.code ? codeCard(v, 'bienvenue') : { label: 'Votre premier rituel', text: 'Composez votre routine de 3 soins au Bar à routines : −20 % sur la routine complète.', html: `<p style="margin:0 0 6px;font:400 26px/1.2 ${SERIF};color:${W.ink}">Composez votre routine,<br><i style="color:${W.rose}">−20 % sur les 3 soins.</i></p>
-<p style="margin:12px 0 22px;font:15px/1.65 ${SERIF};color:${W.text}">Au Bar à routines, choisissez 3 soins qui vous ressemblent : nous les rangeons dans le bon ordre et votre routine complète est à −20 %. Bombe de bain offerte, livraison offerte dès 49 €.</p>
+<p style="margin:12px 0 22px;font:15px/1.65 ${SERIF};color:${W.text}">Au Bar à routines, choisissez 3 soins qui vous ressemblent : nous les rangeons dans le bon ordre et votre routine complète est à −20 %. Bombe de bain offerte, livraison offerte en France et en Europe.</p>
 ${wBtn('Je compose ma routine', utm('/bar-a-routines.html', 'bienvenue'))}` } }),
     code: (v, n) => {
       const until = untilOf(v);
@@ -304,7 +304,7 @@ ${wBtn('Confirmer mon adresse', v.link)}` } }),
     ouverture: {
       label: 'Ouverture de la boutique',
       subject: 'La boutique Onaé est ouverte ✦',
-      preheader: 'Votre rituel commence maintenant · −10 % sur votre 1re commande · bombe de bain offerte · livraison offerte dès 49 €',
+      preheader: 'Votre rituel commence maintenant · −10 % sur votre 1re commande · bombe de bain offerte · livraison offerte en France et en Europe',
       kicker: 'L\'ouverture · Ce soir',
       title: 'La Maison Onaé vous ouvre ses portes.',
       body: `Bonjour {prenom},
@@ -320,7 +320,7 @@ Le moment que nous préparions depuis des mois est arrivé : **la boutique Onaé
 - **Onaé Privilège** : des éclats à chaque commande, à transformer en réductions.
 - **Première commande ? −10 % en plus** sur votre première commande, qui s'ajoutent aux prix déjà remisés : votre code personnel vous attend dès votre arrivée sur le site (hors routine sur mesure du Bar, déjà à −20 %).
 
-Pour fêter l'ouverture, chaque commande est accompagnée d'une bombe de bain offerte, et la livraison est offerte dès 49 €.`,
+Pour fêter l'ouverture, chaque commande est accompagnée d'une bombe de bain offerte, et la livraison est offerte en France et en Europe.`,
       cta: 'Découvrir la boutique', url: '/?utm_source=email&utm_medium=email&utm_campaign=ouverture', hero: 'ouverture',
       products: ['serum-anti-age-peptides', 'creme-anti-age-peptides', 'patchs-yeux-hydrogel-anti-fatigue'], gifts: true,
       segments: ['newsletter', 'concours', 'privilege', 'comptes'],
@@ -421,7 +421,7 @@ Bonne chance !`,
     const url = `${SITE}/panier.html?panier=${encodeURIComponent(code)}&utm_source=email&utm_medium=email&utm_campaign=relance-panier`;
     const f = {
       subject: 'Votre rituel vous attend ✦',
-      preheader: 'Vos soins sont toujours dans votre panier · livraison offerte dès 49 € · bombe de bain offerte',
+      preheader: 'Vos soins sont toujours dans votre panier · livraison offerte en France et en Europe · bombe de bain offerte',
       kicker: 'Votre panier Onaé',
       title: 'Votre rituel vous attend.',
       body: `Bonjour {prenom},\n\nVous avez laissé quelques soins dans votre panier. Nous les avons gardés de côté : il ne reste plus qu'à finaliser votre commande, en un clic.`,
@@ -589,7 +589,7 @@ ${L.open ? '' : `<div class="row"><input type="datetime-local" id="lAt" value="$
 <label class="f">Bouton</label><div class="row" style="margin:0"><input type="text" id="cta" style="flex:1" placeholder="Texte du bouton"><input type="text" id="url" style="flex:2" placeholder="/page ou https://…"></div>
 <label class="f">Image d'en-tête</label><select id="hero"><option value="ouverture">Mannequin, arche (ouverture)</option><option value="">Sans image</option><option value="serum-anti-age-peptides-5.jpg">Sérum Peptides · lifestyle</option><option value="creme-anti-age-peptides-6.jpg">Crème Peptides · lifestyle</option></select>
 <label class="f">Soins mis en avant (3 max)</label><select id="products" multiple size="6">${products().filter(p => !/^carte|box/.test(p.id) && p.category !== 'box').map(p => `<option value="${p.id}">${esc(p.name + ' ' + (p.name_line2 || ''))}</option>`).join('')}</select>
-<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" id="gifts"> Bandeau cadeaux (bombe de bain · livraison dès 49 € · éclats)</label>
+<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" id="gifts"> Bandeau cadeaux (bombe de bain · livraison offerte · éclats)</label>
 </div>
 <div class="card"><h2>Audience</h2><p>Seules les personnes qui ont accepté de recevoir nos e-mails. Doublons et désinscrites retirés automatiquement.</p>
 ${SEGMENTS.map(s => `<label class="seg"><input type="checkbox" name="seg" value="${s.id}"><span>${esc(s.label)}<small>${esc(s.hint)}</small></span><b>${st.counts[s.id]}</b></label>`).join('')}
