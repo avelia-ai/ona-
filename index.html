@@ -2095,7 +2095,10 @@ html body :is(#products,#nouveautes) .pg-arr{display:none!important}
 
       const bestsellers = document.getElementById('js-bestsellers-grid');
       if(bestsellers){
-        const cards = all.filter(p => p.badge === 'Bestseller' || p.bestseller === true).sort((a, b) => (a.bestseller_rank || 99) - (b.bestseller_rank || 99));
+        /* Bestsellers de l'accueil : sélection fixe de 8 soins choisie par Guillaume (02/12), dans cet ordre.
+           Pour en changer, modifier cette liste (les badges « Bestseller » des fiches ne décident plus de l'accueil). */
+        const BEST_HOME = ['serum-anti-age-peptides','serum-gelee-prebiotiques','brume-visage-prebiotiques-acide-hyaluronique','creme-contour-yeux-lissante','creme-alternative-retinol','creme-contour-yeux-peptides','huile-fortifiante-romarin','creme-contour-cannabidiol'];
+        const cards = BEST_HOME.map(id => all.find(p => p.id === id)).filter(Boolean);
         bestsellers.innerHTML = cards.map(buildCard).join('\n');
       }
     })
