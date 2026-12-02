@@ -178,6 +178,58 @@
  .ox-sp{z-index:2}
  .ox-x{z-index:6}
 }
+/* mobile : fenêtre compacte, jamais plein écran (02/12) — bandeau court, textes resserrés,
+   cadeaux en lignes, marge autour de la carte pour qu'on voie la page derrière */
+@media(max-width:760px){
+ .ox{align-items:flex-end;padding:0 10px 10px}
+ /* carte arrondie : onae-round.css la garde droite car elle était plein écran, elle ne l'est plus */
+ .ox-box,.ox--w .ox-box{max-height:min(82svh,660px);border-radius:var(--r-block,22px)!important}
+ .ox-vis,.ox--w .ox-vis{height:104px}
+ .ox-vis::before{inset:6px}
+ .ox-hero{right:-8px;width:52%}
+ .ox-hero img{bottom:-26px;height:162px}
+ .ox-arch{right:12px;width:104px;height:112px;border-radius:52px 52px 0 0}
+ .ox-arch::after{inset:5px 5px 0;border-radius:48px 48px 0 0}
+ .ox-vcap{left:16px;max-width:52%}
+ .ox-vcap small{font-size:8.5px;letter-spacing:.24em;margin-bottom:4px}
+ .ox-vcap p{font-size:14px;line-height:1.18}
+ .ox-main,.ox--w .ox-main{padding:16px 16px 12px}
+ .ox-main::before{inset:6px}
+ .ox-eb,.ox--w .ox-eb{font-size:9.5px;margin-bottom:7px}
+ .ox-h,.ox--w .ox-h{font-size:20px}
+ .ox-big,.ox--w .ox-big{font-size:46px;margin:2px 0 0}
+ .ox-sub,.ox--w .ox-sub{font-size:12.5px;margin-bottom:10px}
+ .ox-gifts{grid-template-columns:1fr;gap:5px;margin:0 0 10px}
+ .ox-gift{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 11px}
+ .ox-gift b{flex:none;min-width:40px;font-size:15px;margin:0}
+ .ox-gift svg{flex:none;min-width:40px;width:16px;height:16px;margin:0}
+ .ox-gift span{font-size:10.5px;line-height:1.25}
+ .ox-perks{margin-bottom:10px;gap:5px}.ox-perks li{font-size:11.5px;gap:8px}
+ .ox-in,.ox--w .ox-in{height:44px;font-size:14px}
+ .ox-go,.ox--w .ox-go{height:46px;font-size:12px;letter-spacing:.16em}
+ .ox-no{margin-top:0;font-size:11.5px}
+ .ox-legal{margin-top:6px;font-size:9px;line-height:1.35}
+ .ox-x{top:6px;right:6px;width:32px;height:32px}
+ .ox-code{font-size:24px;padding:13px 10px}
+}
+/* petits écrans (iPhone SE…) : encore plus resserré pour que tout tienne sans défilement */
+@media(max-width:760px) and (max-height:700px){
+ .ox-vis,.ox--w .ox-vis{height:88px}
+ .ox-hero{right:14px}
+ .ox-hero img{bottom:-20px;height:138px}
+ .ox-arch{right:26px;width:88px;height:95px;border-radius:44px 44px 0 0}
+ .ox-arch::after{border-radius:40px 40px 0 0}
+ .ox-vcap p{font-size:12.5px}
+ .ox-main,.ox--w .ox-main{padding:13px 14px 10px}
+ .ox-h,.ox--w .ox-h{font-size:18px}
+ .ox-big,.ox--w .ox-big{font-size:38px}
+ .ox-sub,.ox--w .ox-sub{font-size:11.5px;margin-bottom:8px}
+ .ox-gift{padding:5px 10px}.ox-gift span{font-size:10px}
+ .ox-perks li{font-size:11px}
+ .ox-in,.ox--w .ox-in{height:42px}
+ .ox-go,.ox--w .ox-go{height:44px}
+ .ox-legal{font-size:8.5px}
+}
 @media(prefers-reduced-motion:reduce){.ox *,.oxt{animation:none!important;transition:none!important}}`;
   document.head.appendChild(st);
 
@@ -372,18 +424,14 @@
   if (SS.get('onae_exit_teaser') === '1') setTimeout(() => oxt.classList.add('on'), 1200);
 
   /* ---------- BIENVENUE : à l'arrivée ---------- */
-  /* 02/12 — sur téléphone, plus de fenêtre plein écran à l'arrivée (elle couvrait l'accueil au bout de 6 s,
-     pour une visite moyenne de 23 s) : seulement la pastille « −10 % Votre cadeau vous attend », qui ouvre l'offre au toucher. */
+  /* 02/12 — sur téléphone la fenêtre est de retour, mais en version compacte (voir le CSS mobile ci-dessus,
+     ~55 % de l'écran au lieu du plein écran), un peu plus tard, et jamais tant que le bandeau cookies est ouvert. */
   const MOBILE = matchMedia('(max-width:760px), (pointer:coarse)').matches;
-  if (wlOk && M.welcome && MOBILE && SS.get('onae_exit_teaser') !== '0') {
-    lastClosed = 'welcome';
-    /* attend 8 s, puis que le bandeau cookies (#oc) soit fermé, pour ne jamais masquer son bouton */
-    setTimeout(function show(){ const ck = document.querySelector('#oc.on'); if (ck || anyOpen) return setTimeout(show, 1000); oxt.classList.add('on'); }, 8000);
-  }
-  if (wlOk && M.welcome && !MOBILE) {
-    const WL_SITE = 6000, WL_PAGE = 3000;
+  if (wlOk && M.welcome) {
+    const WL_SITE = MOBILE ? 9000 : 6000, WL_PAGE = MOBILE ? 4000 : 3000;
     const tick = setInterval(() => {
       if (document.visibilityState !== 'visible' || anyOpen) return;
+      if (MOBILE && document.querySelector('#oc.on')) return;   /* bandeau cookies encore à l'écran */
       if (Date.now() - t0 >= WL_SITE && Date.now() - start >= WL_PAGE) { clearInterval(tick); M.welcome.open(); }
     }, 500);
   }
