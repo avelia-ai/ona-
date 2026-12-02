@@ -1133,7 +1133,10 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   function bindMedia(m){
     const set = e => { const r = m.getBoundingClientRect(); const x = Math.max(4, Math.min(96, (e.clientX - r.left) / r.width * 100)); m.style.setProperty('--x', x + '%'); };
     m.addEventListener('pointermove', e => { if(e.pointerType === 'mouse' || m.classList.contains('drag')){ m.dataset.hold = 1; set(e); } });
-    m.addEventListener('pointerdown', e => { if(e.pointerType !== 'mouse'){ m.classList.add('drag'); m.dataset.hold = 1; set(e); } });
+    /* Sur smartphone la grille est un carrousel : le doigt doit le faire défiler,
+       pas déplacer le curseur avant/après (le balayage automatique joue quand même). */
+    const swipeRail = matchMedia('(max-width:700px)');
+    m.addEventListener('pointerdown', e => { if(e.pointerType !== 'mouse' && !swipeRail.matches){ m.classList.add('drag'); m.dataset.hold = 1; set(e); } });
     ['pointerup','pointercancel'].forEach(t => m.addEventListener(t, () => m.classList.remove('drag')));
     m.addEventListener('pointerleave', () => { m.classList.remove('drag'); m.style.transition = ''; m.style.setProperty('--x', '50%'); });
   }
@@ -1811,6 +1814,18 @@ html body :is(#products,#nouveautes) .pg-arr{display:none!important}
   html body .testi-section{padding-top:calc(var(--G) + 18px)!important}
   html body .testi-section::after{height:150px}
 }
+/* Routines phares : carrousel sur smartphone (grille 2 colonnes conservée sur tablette et ordinateur) */
+@media(max-width:700px){
+  html body #routines .rtc-grid{display:flex;grid-template-columns:none;align-items:stretch;gap:12px;max-width:none;margin:0 -16px;padding:0 16px 4px;
+    overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;scroll-padding-left:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;perspective:none}
+  html body #routines .rtc-grid::-webkit-scrollbar{display:none}
+  html body #routines .rtc-card{flex:0 0 calc((100vw - 44px)/1.5);scroll-snap-align:start;transform-style:flat}
+  html body #routines .rtc-media{cursor:default;touch-action:auto}
+  html body #routines .rnav{margin-top:18px}
+}
+/* Au-dessus du smartphone la grille ne défile pas : pas de commande de carrousel
+   (l'ombre des cartes déborde de quelques pixels, le masquage auto ne suffit pas). */
+@media(min-width:701px){html body #routines .rnav{display:none!important}}
 /* Commande commune des carrousels : progression + flèches + « Faites glisser » */
 .rnav{display:flex;align-items:center;gap:14px;margin:16px 0 0}
 .rnav[hidden]{display:none}
@@ -1886,7 +1901,7 @@ html body :is(#products,#nouveautes) .pg-arr{display:none!important}
   function init(){
     railify(document.getElementById('js-bestsellers-grid'));
     railify(document.getElementById('js-nouveautes-grid'));
-    railify(document.querySelector('#manifeste .mf-grid'));
+    railify(document.querySelector('#routines .rtc-grid'));
     railify(document.querySelector('#gammes .gam-rail'));
     railify(document.getElementById('tcarousel'), {after: document.getElementById('tcarousel')});
   }
