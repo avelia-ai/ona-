@@ -444,7 +444,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   .filters-bar{top:56px;padding:12px 16px;gap:8px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
   .filters-bar::-webkit-scrollbar{display:none}
   .filter-btn{flex-shrink:0;white-space:nowrap}
-  .catalog-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .products-wrap{padding:24px 16px 60px}
   .page-hero{padding:36px 20px 32px}
   .promise-band{padding:20px 16px;gap:20px}
@@ -452,7 +452,8 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   .cat-name{font-size:14px}
 }
 @media(max-width:380px){
-  .catalog-grid{grid-template-columns:1fr}
+  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .products-wrap{padding-left:12px;padding-right:12px}
 }
 
 /* cartes générées depuis products.json */
