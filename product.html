@@ -514,6 +514,30 @@ body{font-family:var(--font-b);background:var(--bg);color:var(--ink);font-size:1
   .psa-feel{grid-column:2;margin-top:34px}
 }
 @media(prefers-reduced-motion:reduce){.psa-acts li{opacity:1;transform:none;transition:none}.psa-mol circle{animation:none}}
+/* ═══ Bienfaits à coches (02/12) ═══ */
+.benefits.bl{display:block;margin:6px 0 24px}
+.benefits.bl.b-desk{display:none}
+@media(min-width:1024px){.benefits.bl.b-mob{display:none}.benefits.bl.b-desk{display:block}}
+.bl-h{margin:0 0 14px;font-family:var(--font-d,'DM Serif Display',serif);font-weight:400;font-size:23px;line-height:1.15;color:#1c0a11}
+.bl-h em{font-style:italic;color:#c9556e}
+.bl-ey{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-family:var(--font-b,sans-serif);font-size:9.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#b04566}
+.bl-ey::after{content:"";flex:0 0 34px;height:1px;background:linear-gradient(90deg,#c9a46a,rgba(201,164,106,0))}
+.bl-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(42,15,24,.12)}
+.bl-list li{display:grid;grid-template-columns:26px 1fr;column-gap:14px;align-items:start;padding:13px 0;border-bottom:1px solid rgba(42,15,24,.08);
+  opacity:0;transform:translateY(8px);animation:blIn .7s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(.15s + var(--d))}
+.bl-list li:last-child{border-bottom:0}
+.bl-ok{width:26px;height:26px;margin-top:1px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#f3a9bb,#d26683 55%,#a83f60);
+  box-shadow:0 6px 14px -6px rgba(168,63,96,.75),inset 0 1px 0 rgba(255,255,255,.55),0 0 0 3px rgba(255,255,255,.55);
+  transform:scale(.4);animation:blPop .6s cubic-bezier(.34,1.56,.64,1) forwards;animation-delay:calc(.3s + var(--d))}
+.bl-ok svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bl-t{min-width:0}
+.bl-t strong{display:block;font-family:var(--font-d,'DM Serif Display',serif);font-weight:400;font-size:17px;line-height:1.25;color:#1c0a11}
+.bl-t span{display:block;margin-top:3px;font-size:13px;line-height:1.5;color:#6b5a62}
+@keyframes blIn{to{opacity:1;transform:none}}
+@keyframes blPop{to{transform:scale(1)}}
+@media(min-width:1024px){.bl-h{font-size:26px}.bl-list li{padding:15px 0}.bl-t strong{font-size:18px}.bl-t span{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.bl-list li{animation:none;opacity:1;transform:none}.bl-ok{animation:none;transform:none}}
 .benefits.bx{position:relative;isolation:isolate;display:block;margin:4px 0 22px;padding:0;color:#fff;overflow:hidden;
   border-radius:50% 50% 0 0/26px 26px 0 0;
   background:radial-gradient(120% 70% at 50% 0%,#6a2840 0%,#3d1424 50%,#1c0a11 100%);
@@ -669,20 +693,14 @@ function render(p) {
     </div>`;
   }).join('');
 
-  // Benefits — accepte string simple OU objet {title, desc}
-  // Fusion avec le bloc "Face au stress" : un seul écrin, plus compact
-  const bxNeed = p.category === 'cheveux' ? 'Pourquoi vos cheveux <em>en ont besoin.</em>' : p.category === 'yeux' ? 'Pourquoi vos yeux <em>en ont besoin.</em>' : 'Pourquoi votre peau <em>en a besoin.</em>';
-  const bxStressHTML = p.stress ? `<div class="bx-stress"><div class="bx-stress-row"><span class="bx-stress-k">Le stress laisse</span><ul class="bx-signs">${p.stress.signs.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><p class="bx-stress-t">${esc(p.stress.text)}</p></div>` : '';
-  const benefitsHTML = `<div class="bx-in">
-      <div class="bx-col" aria-hidden="true"></div>
-      <p class="bx-h"><span class="bx-ey">Face au stress</span>${bxNeed}</p>
-      <div class="bx-head"><span>Bienfait</span><b>ONA<span class="bx-emac">E</span><small>Paris</small></b></div>
-      ${bxStressHTML}
-      <ul class="bx-list">${p.benefits.map((b, i) => {
+  // Bienfaits (02/12) : liste à coches, claire et premium — remplace l'écrin sombre à colonne.
+  // Le volet « stress » (marques barrées) reste porté par la section « Face au stress · L'actif star ».
+  const blNeed = p.category === 'cheveux' ? 'Ce que vos cheveux <em>vont ressentir.</em>' : p.category === 'yeux' ? 'Ce que votre regard <em>va ressentir.</em>' : 'Ce que votre peau <em>va ressentir.</em>';
+  const benefitsHTML = `<p class="bl-h"><span class="bl-ey">Ses bienfaits</span>${blNeed}</p>
+      <ul class="bl-list">${p.benefits.map((b, i) => {
         const t = typeof b === 'string' ? b : (b.title || b.desc || ''), d = typeof b === 'string' ? '' : (b.title && b.desc ? b.desc : '');
-        return `<li style="--d:${i * .1}s"><div class="bx-t"><strong>${esc(t)}</strong>${d ? `<span>${esc(d)}</span>` : ''}</div><i class="bx-ok"><svg viewBox="0 0 12 12"><polyline points="2,6.2 5,9 10,3"/></svg></i></li>`;
-      }).join('')}</ul>
-    </div>`;
+        return `<li style="--d:${i * .09}s"><i class="bl-ok" aria-hidden="true"><svg viewBox="0 0 12 12"><polyline points="2,6.3 5,9 10,3"/></svg></i><div class="bl-t"><strong>${esc(t)}</strong>${d ? `<span>${esc(d)}</span>` : ''}</div></li>`;
+      }).join('')}</ul>`;
 
   // Proof band
   const proofHTML = p.proof.map(item => `
@@ -804,8 +822,8 @@ function render(p) {
         <span class="stars-count" onclick="document.getElementById('reviews').scrollIntoView({behavior:'smooth'})">${p.review_count ? `${p.rating} / 5 · ${p.review_count} avis` : 'Nouveauté · Donnez le premier avis'}</span>
       </div>
 
-      <div class="benefits bx b-mob">${benefitsHTML}</div>
-      <div class="benefits bx b-desk">${benefitsHTML}</div>
+      <div class="benefits bl b-mob">${benefitsHTML}</div>
+      <div class="benefits bl b-desk">${benefitsHTML}</div>
 
       <p class="bundle-label">Choisissez votre formule</p>
       <div class="bundle-options" role="radiogroup" aria-label="Choisissez votre formule">${bundleCards}</div>
