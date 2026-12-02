@@ -194,7 +194,7 @@ const reviewMail = require('./reviewmail')(DATA_DIR, __dirname);   // demande d'
 function readReviews(){ try { return JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'reviews.json'), 'utf8')); } catch(_) { return []; } }
 function productNames(){ try { return Object.fromEntries(JSON.parse(fs.readFileSync(path.join(__dirname, 'products.json'), 'utf8')).products.map(p => [p.id, (p.name + ' ' + (p.name_line2 || '')).trim()])); } catch(_) { return {}; } }
 function reviewStats(){ try { return { reviewsPending: JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'reviews.json'), 'utf8')).filter(r => r.status === 'en_attente').length }; } catch(_) { return {}; } }
-const { handleCheckout, handleWebhook, handleSessionGet } = require('./stripe');
+const { handleCheckout, handleWebhook, handleSessionGet, handlePhone } = require('./stripe');
 const seoRoute = require('./seo')(__dirname);
 function handleLoyalty(req, res){
   let body = '';
@@ -465,6 +465,7 @@ http.createServer((req, res) => {
   if (urlPath === '/api/checkout' && req.method === 'POST') { if (checkoutHits.take(clientIp(req))) { res.writeHead(429, { 'Content-Type': 'application/json' }); return res.end('{"error":"too_many"}'); }
     return handleCheckout(req, res, __dirname, { user: accountsRoute.currentUser(req), loyalty, welcome, giftcards, whatsapp, ownPoints: accountsRoute.ownPoints, hasOrdered }); }
   if (urlPath === '/api/checkout/session' && req.method === 'GET') return handleSessionGet(req, res);
+  if (urlPath === '/api/checkout/phone' && req.method === 'POST') { if (checkoutHits.take(clientIp(req))) { res.writeHead(429, { 'Content-Type': 'application/json' }); return res.end('{"error":"too_many"}'); } return handlePhone(req, res, DATA_DIR); }
   if (urlPath === '/api/stripe/webhook' && req.method === 'POST') return handleWebhook(req, res, DATA_DIR, loyalty, welcome, whatsapp, giftcards);
   if (urlPath === '/api/track' && req.method === 'POST') return handleTrack(req, res);
   if (urlPath === '/api/reviews' || urlPath.startsWith('/api/reviews/')) { if (!reviewsRoute(req, res, urlPath)) { res.writeHead(404); res.end('Not found'); } return; }

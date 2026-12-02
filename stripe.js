@@ -321,7 +321,7 @@ async function handleCheckout(req, res, rootDir, ctx) {
       billing_address_collection: 'required',
       shipping_address_collection: { allowed_countries: zone.countries },
       customer_email: custEmail,
-      phone_number_collection: { enabled: true },
+      phone_number_collection: { enabled: false },   /* 02/12 : téléphone facultatif (frein au paiement) ; s'il est saisi sur paiement.html il est rattaché via /api/checkout/phone */
       locale: 'fr',
       ...(coupon ? { discounts: [{ coupon: coupon.id }] } : { allow_promotion_codes: true }),
       success_url: origin + '/checkout.html?success=1&session_id={CHECKOUT_SESSION_ID}',
@@ -493,6 +493,29 @@ function giftcardMail(card) {
   return { subject: `Votre carte cadeau Onaé de ${amount} € ✦`, html: `<div style="max-width:560px;margin:auto;font:15px/1.7 Georgia,serif;color:#1a1216;padding:30px"><p style="font:600 11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b88a5a">Onaé Paris</p><h1 style="font-weight:400;font-size:28px;margin:6px 0 16px">Votre carte cadeau est prête.</h1><p>Merci pour votre commande. Voici votre carte cadeau Onaé d'une valeur de <b>${amount} €</b>, à utiliser vous-même ou à offrir.</p><p style="margin:26px 0;text-align:center"><span style="display:inline-block;padding:18px 32px;background:#2a0f18;color:#fff;letter-spacing:.14em;font:600 20px Arial,sans-serif;border-radius:2px">${card.code}</span></p><p>À saisir dans le champ « Carte cadeau » au moment du paiement, sur <a href="https://www.onaecosmetics.fr/panier.html" style="color:#b88a5a">onaecosmetics.fr</a>. Utilisable en plusieurs fois jusqu'à épuisement du solde, valable jusqu'au <b>${expires}</b>.</p><p style="color:#6f5e66">À très vite,<br>L'équipe Onaé</p></div>` };
 }
 
+/* Téléphone facultatif saisi sur paiement.html (Stripe ne le collecte plus) : gardé 3 jours, relu à l'enregistrement de la commande */
+function phonesFile(dataDir){ return path.join(dataDir, 'checkout-phones.json'); }
+function phoneFor(sid, dataDir){
+  try { const m = JSON.parse(fs.readFileSync(phonesFile(dataDir), 'utf8')); return (m[sid] && m[sid].phone) || ''; } catch(_) { return ''; }
+}
+function handlePhone(req, res, dataDir){
+  const send = (code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(obj)); };
+  let body = '';
+  req.on('data', c => { body += c; if (body.length > 2000) req.destroy(); });
+  req.on('end', () => {
+    let d; try { d = JSON.parse(body || '{}'); } catch(_) { return send(400, { error: 'invalid_json' }); }
+    const sid = String(d.session_id || ''), phone = String(d.phone || '').replace(/\s+/g, '');
+    if (!/^cs_(live|test)_[A-Za-z0-9]{10,120}$/.test(sid) || !/^\+[1-9]\d{6,14}$/.test(phone)) return send(400, { error: 'invalid' });
+    let m = {}; try { m = JSON.parse(fs.readFileSync(phonesFile(dataDir), 'utf8')); } catch(_) {}
+    const now = Date.now();
+    for (const k of Object.keys(m)) if (!m[k] || now - (m[k].at || 0) > 3 * 864e5) delete m[k];
+    if (Object.keys(m).length > 5000) return send(429, { error: 'too_many' });
+    m[sid] = { phone, at: now };
+    try { fs.writeFileSync(phonesFile(dataDir), JSON.stringify(m)); } catch(e) { return send(500, { error: 'write' }); }
+    send(200, { ok: true });
+  });
+}
+
 function saveOrder(session, dataDir) {
   try {
     const ordersFile = path.join(dataDir, 'orders.json');
@@ -531,7 +554,7 @@ function saveOrder(session, dataDir) {
       promo_code: (session.metadata && session.metadata.welcome_code) || '',
       expected_total: session.metadata && session.metadata.expected_total ? Number(session.metadata.expected_total) / 100 : null,
       name:  session.customer_details?.name  || '',
-      phone: session.customer_details?.phone || '',
+      phone: session.customer_details?.phone || phoneFor(session.id, dataDir),
       city:  session.shipping_details?.address?.city || '',
       address: session.shipping_details?.address || null,
       items,
@@ -587,4 +610,4 @@ async function stripeDiagnostic() {
 }
 setTimeout(() => { stripeDiagnostic().catch(e => console.error('[stripe-diag] echec', e && e.message)); }, 4000);
 
-module.exports = { handleCheckout, handleWebhook, handleSessionGet, buildLineItems, verifyWebhookSignature };
+module.exports = { handleCheckout, handleWebhook, handleSessionGet, handlePhone, buildLineItems, verifyWebhookSignature };

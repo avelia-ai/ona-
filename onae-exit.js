@@ -126,6 +126,7 @@
  .ox.done .ox-vis{display:none}
  .ox-code{font-size:28px;min-width:0;width:100%;padding:16px 10px}
  .oxt{left:12px;bottom:12px}
+ html:has(.sticky-cta.visible) .oxt,html.bar-mob-on .oxt{bottom:84px}
 }
 /* variante BIENVENUE : visuel à droite, cartes cadeaux */
 .ox--w .ox-box{grid-template-columns:1.12fr 1fr;width:min(980px,100%);min-height:600px}
@@ -371,7 +372,15 @@
   if (SS.get('onae_exit_teaser') === '1') setTimeout(() => oxt.classList.add('on'), 1200);
 
   /* ---------- BIENVENUE : à l'arrivée ---------- */
-  if (wlOk && M.welcome) {
+  /* 02/12 — sur téléphone, plus de fenêtre plein écran à l'arrivée (elle couvrait l'accueil au bout de 6 s,
+     pour une visite moyenne de 23 s) : seulement la pastille « −10 % Votre cadeau vous attend », qui ouvre l'offre au toucher. */
+  const MOBILE = matchMedia('(max-width:760px), (pointer:coarse)').matches;
+  if (wlOk && M.welcome && MOBILE && SS.get('onae_exit_teaser') !== '0') {
+    lastClosed = 'welcome';
+    /* attend 8 s, puis que le bandeau cookies (#oc) soit fermé, pour ne jamais masquer son bouton */
+    setTimeout(function show(){ const ck = document.querySelector('#oc.on'); if (ck || anyOpen) return setTimeout(show, 1000); oxt.classList.add('on'); }, 8000);
+  }
+  if (wlOk && M.welcome && !MOBILE) {
     const WL_SITE = 6000, WL_PAGE = 3000;
     const tick = setInterval(() => {
       if (document.visibilityState !== 'visible' || anyOpen) return;

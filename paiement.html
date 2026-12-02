@@ -251,7 +251,7 @@ em{font-style:italic}
             <option value="46" data-c="SE" data-f="🇸🇪">Suède (+46)</option>
             <option value="41" data-c="CH" data-f="🇨🇭">Suisse (+41)</option>
           </select></div>
-        <div class="fld"><input id="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder=" "><label for="phone">Numéro de téléphone</label></div>
+        <div class="fld"><input id="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder=" "><label for="phone">Téléphone (facultatif)</label></div>
       </div>
       <p class="hint">Votre confirmation et le suivi de votre colis vous sont envoyés par e-mail. Le téléphone sert uniquement au transporteur. Si votre commande n'aboutit pas, nous pourrons vous envoyer un seul rappel de votre panier ; vous pourrez vous y opposer à tout moment.</p>
     </section>
@@ -427,18 +427,19 @@ em{font-style:italic}
   const okMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   const okPhone = v => /^\+33/.test(v) ? /^\+33[1-9]\d{8}$/.test(v) : /^\+[1-9]\d{6,14}$/.test(v);
   $('email') && $('email').addEventListener('change', () => { const v = $('email').value.trim(); if (actions && okMail(v) && actions.updateEmail) actions.updateEmail(v).catch(() => {}); if (okMail(v) && window.OnaeStats) window.OnaeStats.identify(v); });
-  $('phone').addEventListener('change', () => { const v = normPhone($('phone').value); if (actions && okPhone(v) && actions.updatePhoneNumber) Promise.resolve(actions.updatePhoneNumber(v)).catch(() => {}); });
+  /* téléphone facultatif : Stripe ne le collecte plus, il est rattaché à la commande par /api/checkout/phone */
   $('pay').addEventListener('click', async () => {
     $('err').classList.remove('on');
     const email = P.email ? '' : ($('email') ? $('email').value.trim() : ''), phone = normPhone($('phone').value);
     let bad = false;
     if (!P.email) { const f = !okMail(email); $('fEmail').classList.toggle('bad', f); bad = bad || f; }
-    { const f = !okPhone(phone); $('fPhone').classList.toggle('bad', f); bad = bad || f; }
+    { const f = !!phone && !okPhone(phone); $('fPhone').classList.toggle('bad', f); bad = bad || f; }
     if (bad) { showErr(P.email ? 'Merci de vérifier votre numéro de téléphone et son indicatif pays.' : 'Merci de vérifier votre adresse e-mail, votre numéro de téléphone et son indicatif pays.'); (P.email ? $('phone') : $('email')).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (!actions) return showErr('Le paiement se prépare, réessayez dans un instant.');
     const b = $('pay'); b.disabled = true; b.classList.add('load');
     try {
-      const opts = { phoneNumber: phone }; if (!P.email) opts.email = email;
+      if (phone && okPhone(phone)) { try { await fetch('/api/checkout/phone', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: P.session_id, phone }) }); } catch(_) {} }
+      const opts = {}; if (!P.email) opts.email = email;
       const res = await actions.confirm(opts);
       if (res && res.type === 'error') { showErr(res.error.message || 'Le paiement n\'a pas abouti.'); if (!/^(card_error|validation_error)$/.test(res.error.type || '')) offerHosted(); }
     } catch(e) { showErr('Le paiement n\'a pas abouti. Merci de réessayer.'); offerHosted(); }
