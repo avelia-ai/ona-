@@ -119,6 +119,12 @@ h1 em.on{animation:rise 1.15s var(--ease) forwards,shine 4.5s linear 3s infinite
 .tag.t1{left:-5%;top:48%;animation-delay:2.6s,2.6s}
 .tag.t2{right:-5%;top:66%;animation-delay:2.9s,-3s}
 .g1{left:22%;top:63%;animation-delay:3.4s}.g2{left:58%;top:58%;animation-delay:5s}.g3{left:80%;top:62%;animation-delay:6.4s}
+/* bannière moins haute sur l'accueil mobile (02/12) : on libère la place de la vitrine */
+@media (max-aspect-ratio:7/5) and (max-height:660px){
+  .sub,.perk{display:none}
+  .cta{padding:15px 24px;margin-bottom:10px}
+  .stage{top:calc(var(--topH,300px) + 12px);bottom:calc(var(--botH,150px) + 8px)}
+}
 
 /* ── ordinateur (panoramique) ── */
 @media (min-aspect-ratio:7/5){

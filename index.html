@@ -629,9 +629,9 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 @media(prefers-reduced-motion:reduce){.hb-slide.go,.hb-slide::after{transition:none}.hb-dots button.on i{animation:none;transform:none}}
 </style>
 <div class="hb-track" id="hbTrack">
-<div class="hb-slide hb-mob hb-3d on" role="group" aria-label="1 sur 3" data-dur="13000"><iframe src="banniere-stress.html?v=2" data-state="play" title="Onaé a créé la Stress Skincare : le stress marque votre peau, les peptides l'apaisent" fetchpriority="high" style="display:block;width:100%;height:212vw;border:0"></iframe></div>
-<div class="hb-slide hb-mob hb-3d" role="group" aria-label="2 sur 3" data-dur="13000"><iframe data-src="banniere-bar.html?v=2" data-state="paused" title="Le Bar à routines Onaé, édition de Noël : composez votre routine de 3 soins à −20 %" style="display:block;width:100%;height:212vw;border:0"></iframe></div>
-<div class="hb-slide hb-mob hb-3d" role="group" aria-label="3 sur 3" data-dur="13000"><iframe data-src="banniere-peptides.html?v=3" data-state="paused" title="Sérum Visage Anti-âge aux Peptides Onaé" style="display:block;width:100%;height:212vw;border:0"></iframe></div>
+<div class="hb-slide hb-mob hb-3d on" role="group" aria-label="1 sur 3" data-dur="13000"><iframe src="banniere-stress.html?v=3" data-state="play" title="Onaé a créé la Stress Skincare : le stress marque votre peau, les peptides l'apaisent" fetchpriority="high" style="display:block;width:100%;height:212vw;border:0"></iframe></div>
+<div class="hb-slide hb-mob hb-3d" role="group" aria-label="2 sur 3" data-dur="13000"><iframe data-src="banniere-bar.html?v=3" data-state="paused" title="Le Bar à routines Onaé, édition de Noël : composez votre routine de 3 soins à −20 %" style="display:block;width:100%;height:212vw;border:0"></iframe></div>
+<div class="hb-slide hb-mob hb-3d" role="group" aria-label="3 sur 3" data-dur="13000"><iframe data-src="banniere-peptides.html?v=4" data-state="paused" title="Sérum Visage Anti-âge aux Peptides Onaé" style="display:block;width:100%;height:212vw;border:0"></iframe></div>
 </div>
 <button class="hb-arr p" type="button" aria-label="Bannière précédente">←</button><button class="hb-arr n" type="button" aria-label="Bannière suivante">→</button>
 <div class="hb-dots" id="hbDots"></div>
@@ -680,6 +680,22 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   mark();arm();
 })();
 </script>
+</section>
+
+<!-- PRODUCTS / BESTSELLERS -->
+<section class="section products-section" style="padding-top:0;margin-top:0" id="products">
+  <div class="sec-inner">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:44px;">
+      <div>
+        <p class="sec-label">Bestsellers</p>
+        <h2 class="sec-title">Nos soins <em>phares,</em><br>à l'unité ou à composer</h2>
+      </div>
+      <a href="/soins-visage.html" class="btn-ghost">Voir tous les soins</a>
+    </div>
+      <div class="products-grid" id="js-bestsellers-grid">
+        <!-- chargé depuis products.json -->
+      </div>
+  </div>
 </section>
 
 <!-- MANIFESTE STRESS -->
@@ -760,22 +776,6 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){s.classList.add('on');io.disconnect()}},{threshold:.2});io.observe(s);
 })();
 </script>
-</section>
-
-<!-- PRODUCTS / BESTSELLERS -->
-<section class="section products-section" style="padding-top:0;margin-top:0" id="products">
-  <div class="sec-inner">
-    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:44px;">
-      <div>
-        <p class="sec-label">Bestsellers</p>
-        <h2 class="sec-title">Nos soins <em>phares,</em><br>à l'unité ou à composer</h2>
-      </div>
-      <a href="/soins-visage.html" class="btn-ghost">Voir tous les soins</a>
-    </div>
-      <div class="products-grid" id="js-bestsellers-grid">
-        <!-- chargé depuis products.json -->
-      </div>
-  </div>
 </section>
 
 <!-- TESTIMONIALS -->
@@ -1423,19 +1423,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .gam-card:active{transform:translateY(-2px) scale(.99)}
 @media(min-width:900px){.gam-head{width:min(1320px,calc(100% - 80px));margin-left:auto;margin-right:auto;padding:0!important}.gam-rail{width:min(1320px,calc(100% - 80px));margin-left:auto;margin-right:auto;padding:14px 0 56px;gap:22px;overflow:visible;scroll-padding-left:0}.gam-card{min-width:0;max-width:none;flex:1 1 0}#gammes{padding-bottom:72px!important}.gam-rail{margin-bottom:0;padding-bottom:24px}.motion-section{background:linear-gradient(to bottom,#ffffff 0%,#ffffff 6%,#f7ecea 20%,#f0dede 42%,#f0dede 58%,#f7ecea 78%,#ffffff 94%,#ffffff 100%)}}
 </style>
-<section class="section gammes-section" id="gammes" style="padding:36px 0 28px;background:#fff">
-<div class="gam-head" style="text-align:left;margin-bottom:24px;padding:0 20px">
-<p style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#999;margin:0 0 12px">NOS GAMMES</p>
-<h2 style="font-family:var(--font-d);font-size:28px;font-weight:400;margin:0 0 12px;color:var(--ink)">4 gammes,<br><em style="font-style:normal;color:#c9556e">contre les marques du stress</em></h2>
-<p style="color:#666;font-size:15px;max-width:380px;margin:0">Énergie, équilibre, hydratation, réparation : chaque gamme répond à une façon dont le stress marque la peau et les cheveux.</p>
-</div>
-<div class="gam-rail">
-<a class="gam-card" href="gamme-boost.html" aria-label="Découvrir la gamme o·boost"><img decoding="async" src="O.boost.png" alt="Gamme o·boost Onaé" loading="lazy"><span class="gam-cta">Découvrir <i>→</i></span></a>
-<a class="gam-card" href="gamme-care.html" aria-label="Découvrir la gamme o·care"><img decoding="async" src="O.care.png?v=2" alt="Gamme o·care Onaé" loading="lazy"><span class="gam-cta">Découvrir <i>→</i></span></a>
-<a class="gam-card" href="gamme-hydraline.html" aria-label="Découvrir la gamme o·hydraline"><img decoding="async" src="O.hydraline.png" alt="Gamme o·hydraline Onaé" loading="lazy"><span class="gam-cta">Découvrir <i>→</i></span></a>
-<a class="gam-card" href="gamme-repare.html" aria-label="Découvrir la gamme o·répare"><img decoding="async" src="O.repare.png" alt="Gamme o·répare Onaé" loading="lazy"><span class="gam-cta">Découvrir <i>→</i></span></a>
-</div>
-</section>
+
 
 
 
@@ -1581,21 +1569,6 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
   const io = new IntersectionObserver(e => { if(e[0].isIntersecting){ s.classList.add('on'); io.disconnect(); } }, {threshold:.25}); io.observe(s); })();
 </script>
 </section>
-<div class="press-head" style="padding:28px 20px 16px;background:#fff"><p style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#999;font-weight:500;margin:0">ON PARLE DE NOUS</p></div>
-<div style="overflow:hidden;background:linear-gradient(135deg,#e8a0b0 0%,#d4637a 40%,#c9556e 60%,#e8a0b0 100%);padding:28px 0">
-<div style="display:flex;gap:52px;align-items:center;white-space:nowrap;animation:marquee 14s linear infinite">
-<span style="font-family:Georgia,serif;font-size:18px;font-weight:700;color:#fff;letter-spacing:-.01em;font-style:italic;flex-shrink:0">marie claire</span>
-<span style="font-family:Arial,sans-serif;font-size:13px;font-weight:900;color:#fff;letter-spacing:.18em;text-transform:uppercase;flex-shrink:0">COSMOPOLITAN</span>
-<span style="font-family:Georgia,serif;font-size:26px;font-weight:700;color:#fff;letter-spacing:.06em;flex-shrink:0">ELLE</span>
-<span style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#fff;letter-spacing:.1em;text-transform:uppercase;flex-shrink:0">FEMME ACTUELLE</span>
-<span style="color:rgba(255,255,255,0.4);font-size:18px;flex-shrink:0">✦</span>
-<span style="font-family:Georgia,serif;font-size:18px;font-weight:700;color:#fff;letter-spacing:-.01em;font-style:italic;flex-shrink:0">marie claire</span>
-<span style="font-family:Arial,sans-serif;font-size:13px;font-weight:900;color:#fff;letter-spacing:.18em;text-transform:uppercase;flex-shrink:0">COSMOPOLITAN</span>
-<span style="font-family:Georgia,serif;font-size:26px;font-weight:700;color:#fff;letter-spacing:.06em;flex-shrink:0">ELLE</span>
-<span style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#fff;letter-spacing:.1em;text-transform:uppercase;flex-shrink:0">FEMME ACTUELLE</span>
-<span style="color:rgba(255,255,255,0.4);font-size:18px;flex-shrink:0">✦</span>
-</div>
-</div>
 
 <script>
 /* Carrousels produits : flèches précédent / suivant sur ordinateur */
@@ -1756,8 +1729,24 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 <style>
 /* écart réduit sous la bannière */
 html body #hbCar.hb-car{margin-bottom:0!important}
-html body #manifeste{padding-top:36px}
-@media(max-width:760px){html body #manifeste{padding-top:26px}}
+html body #manifeste{padding-top:56px}
+@media(max-width:760px){html body #manifeste{padding-top:38px}}
+/* 02/12 — Accueil orienté achat : sur mobile la bannière laisse voir le début des produits dès l'arrivée
+   (avant : 212vw = tout l'écran, premier produit à 1,6 écran). Les bannières se recomposent seules à cette hauteur. */
+@media(max-width:899px){
+  html body #hbCar .hb-mob iframe{height:clamp(540px,calc(100svh - 300px),160vw)!important}
+  html body #products{padding-top:22px!important}
+  html body #products .sec-inner>div:first-child{margin-bottom:16px!important;gap:10px!important;align-items:center!important}
+  html body #products .sec-label{margin-bottom:4px}
+  html body #products .sec-title{font-size:25px;line-height:1.12}
+  html body #products .sec-title br{display:none}
+  html body #products .sec-title em::after{content:" "}
+}
+/* « Nos 4 gammes » retirée : la section Routines porte maintenant la marge sous laquelle remonte l'arc de « Pourquoi Onaé » */
+@media(min-width:700px){
+  html body #routines.rtc{padding-bottom:calc(var(--arc,92px) + 96px)!important}
+  html body #products .btn-ghost{display:none}
+}
 html body :is(#products,#nouveautes) .pname em::before{content:" "}
 /* Cartes produits de l'accueil, plus compactes */
 html body :is(#products,#nouveautes) .pdesc,
