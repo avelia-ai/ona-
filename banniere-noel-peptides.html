@@ -56,13 +56,13 @@ canvas#sp{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-eve
 .seal .ring{position:absolute;inset:0;animation:spin 26s linear infinite}
 .seal .ring text{font:600 7.8px/1 var(--font-b);letter-spacing:.24em;fill:var(--gold);text-transform:uppercase}
 @keyframes spin{to{transform:rotate(360deg)}}
-.seal b{font:400 31px/1 var(--font-d);color:var(--gold-hi);text-align:center;display:block}
-.seal span{display:block;text-align:center;font-size:7.6px;letter-spacing:.18em;text-transform:uppercase;color:rgba(248,233,203,.85);margin-top:3px}
+.seal b{font:400 26px/1 var(--font-d);color:var(--gold-hi);text-align:center;display:block}
+.seal span{display:block;text-align:center;font-size:9px;line-height:1.25;letter-spacing:.2em;text-transform:uppercase;color:rgba(248,233,203,.85);margin-top:3px}
 .seal::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:var(--lk,34px);
   background:linear-gradient(var(--gold),rgba(232,203,160,0))}
 
 /* ── TEXTE ── */
-.copy{position:absolute;left:5.5%;top:50%;transform:translateY(-50%);width:44%;max-width:600px;z-index:7}
+.copy{position:absolute;left:5.5%;top:calc(50% - 19px);transform:translateY(-50%);width:44%;max-width:600px;z-index:7}
 .kick{display:flex;align-items:center;gap:12px;font-size:10px;font-weight:600;letter-spacing:.36em;text-transform:uppercase;
   color:var(--berry);margin-bottom:20px;opacity:0;animation:fade 1s .4s var(--ease) forwards}
 .kick::before,.kick::after{content:"✦";font-size:9px;color:#c79a5c}
@@ -79,20 +79,23 @@ h1 .l1{display:block}
   opacity:0;animation:fade 1.2s .75s var(--ease) forwards}
 
 /* ── ÉCRIN VELOURS ── */
-.card{position:relative;margin-top:26px;max-width:450px;padding:19px 21px 18px;border-radius:22px;color:var(--cream);
+.card{position:relative;margin-top:22px;max-width:450px;padding:19px 21px 18px;border-radius:22px;color:var(--cream);
   background:
     radial-gradient(120% 90% at 0% 0%,rgba(232,203,160,.16),transparent 55%),
     linear-gradient(150deg,#5a1630 0%,#330b1b 58%,#22060f 100%);
   box-shadow:0 30px 70px rgba(90,15,45,.38),0 0 0 1px rgba(232,203,160,.55),inset 0 1px 0 rgba(255,235,210,.22);
   opacity:0;animation:fade 1.2s .9s var(--ease) forwards}
 .card::before{content:"";position:absolute;inset:6px;border-radius:17px;border:1px solid rgba(232,203,160,.2);pointer-events:none}
-.card .ct{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.card .nm{font-family:var(--font-d);font-size:19px;line-height:1.15}
-.card .pct{flex:none;padding:5px 11px;border-radius:999px;background:var(--gold);color:#2a0c1a;font:600 11px/1 var(--font-b);letter-spacing:.09em}
-.card .zn{font-size:11.5px;color:rgba(251,246,243,.68);margin:5px 0 13px}
-.card .pr{display:flex;align-items:flex-end;gap:10px;margin-bottom:14px}
-.card .pr .v{font-family:var(--font-d);font-size:33px;line-height:1;color:#fff}
-.card .pr s{font-size:14.5px;color:rgba(251,246,243,.5);padding-bottom:5px}
+.card .tg{font-size:9.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.card .nm{font-family:var(--font-d);font-size:21px;line-height:1.15;margin:6px 0 14px}
+.bn{list-style:none;display:grid;gap:9px;margin-bottom:15px}
+.bn li{display:flex;gap:11px;align-items:flex-start}
+.bn i{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fbe6c4,#d9b27c 70%);box-shadow:0 0 0 3px rgba(232,203,160,.14);position:relative}
+.bn i::after{content:"";position:absolute;left:6px;top:3.5px;width:4px;height:8px;border:solid #3a0a1d;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.bn span{font-size:12.5px;line-height:1.42;color:rgba(251,246,243,.72)}
+.bn em{font-style:normal}.bn .sh{display:none}
+.bn b{display:block;font-weight:600;font-size:14px;color:#fff;margin-bottom:1px}
 .cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:17px 22px;border-radius:999px;
   background:linear-gradient(100deg,#f3dcb5,#e8cba0 50%,#d9b27c);color:#2a0814;font:700 12.5px/1 var(--font-b);letter-spacing:.15em;text-transform:uppercase;
   text-decoration:none;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(232,203,160,.25);transition:transform .35s var(--ease),filter .35s}
@@ -101,10 +104,6 @@ h1 .l1{display:block}
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:gl 3.8s ease-in-out infinite}
 @keyframes gl{0%{left:-55%}55%,100%{left:130%}}
 .cta svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none}
-.rit{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:11.5px;color:rgba(251,246,243,.78);text-decoration:none}
-.rit b{font-weight:600;color:var(--gold-hi)}
-.rit s{color:rgba(251,246,243,.45)}
-.rit:hover b{text-decoration:underline}
 
 .band{position:absolute;left:0;right:0;bottom:0;z-index:8;padding:11px 0;overflow:hidden;line-height:1;
   background:rgba(58,10,29,.82);border-top:1px solid rgba(232,203,160,.35)}
@@ -129,28 +128,30 @@ h1 .l1{display:block}
   h1{font-size:clamp(26px,7.6vw,37px);line-height:1.05}
   .sub{display:none}
   .seal{width:66px;height:66px}
-  .seal b{font-size:19px}.seal span{font-size:5.8px;letter-spacing:.14em}
+  .seal b{font-size:17px}.seal span{font-size:6.6px;letter-spacing:.14em}
   .seal .ring text{font-size:6.3px;letter-spacing:.2em}
   .card{pointer-events:auto;position:absolute;left:14px;right:14px;bottom:44px;margin:0;max-width:none;padding:13px 15px 13px;border-radius:18px}
   .card::before{inset:5px;border-radius:14px}
-  .card .nm{font-size:16px}
-  .card .zn{display:none}
-  .card .ct{margin-bottom:8px}
-  .card .ml{margin-bottom:2px!important}
-  .card .pr{margin:0 0 10px;gap:8px}
-  .card .pr .v{font-size:25px}
-  .card .pr s{font-size:12.5px;padding-bottom:3px}
-  .card .ct + .pr + .cta{margin-top:0}
-  .card .pct{font-size:10px;padding:4px 9px}
-  .card .ml{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;min-height:28px}
+  .card .tg{font-size:8px}
+  .card .nm{font-size:16.5px;margin:3px 0 9px}
+  .bn{gap:6px;margin-bottom:11px}
+  .bn i{width:15px;height:15px}
+  .bn i::after{left:5px;top:2.6px;width:3.5px;height:7px}
+  .card{text-align:left}
+  .card .tg,.card .nm{text-align:center}
+  .bn{width:max-content;max-width:100%;margin:0 auto 11px}
+  .bn li{align-items:center;gap:9px}
+  .bn .lg{display:none}.bn .sh{display:inline}
+  .bn span{font-size:11px;line-height:1.3}
+  .bn b{font-size:12.5px;display:inline;margin-right:6px}
   .cta{padding:15px 16px;font-size:11.5px;letter-spacing:.11em}
-  .rit{font-size:10.5px;margin-top:9px}
   .band{padding:9px 0}.run span{font-size:9px}
 }
 @media (max-aspect-ratio:1/1) and (max-height:580px){
   h1{font-size:clamp(23px,6.8vw,30px)}
   .card{bottom:38px;padding:11px 13px 11px}
-  .rit{display:none}
+  .bn .sh{display:none}
+  .bn{gap:6px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
   .ph img,.kick,h1,.sub,.card,.seal{opacity:1!important}}
@@ -173,30 +174,28 @@ h1 .l1{display:block}
   <div class="seal" id="seal">
     <svg class="ring" viewBox="0 0 116 116" aria-hidden="true">
       <defs><path id="cir" d="M58,58 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-      <text><textPath href="#cir" startOffset="0">Édition de Noël ✦ Le sérum signature ✦</textPath></text>
+      <text><textPath href="#cir" startOffset="0">Le sérum signature ✦ Édition de Noël ✦</textPath></text>
     </svg>
-    <div><b>−22%</b><span>le sérum</span></div>
+    <div><b>✦</b><span>aux<br>peptides</span></div>
   </div>
 
   <div class="copy">
     <p class="kick">Édition de Noël</p>
     <h1><span class="l1">La fatigue marque</span> votre peau.<em>Les peptides l'apaisent.</em></h1>
-    <p class="sub">Fin d'année, nuits courtes : ça se lit sur le visage. Notre sérum signature aux peptides, à s'offrir ou à offrir.</p>
+    <p class="sub">Fin d'année, nuits courtes : ça se lit sur le visage. Retrouvez un visage reposé, et la confiance qui va avec.</p>
 
     <div class="card">
-      <div class="ml">
-        <div class="ct">
-          <span class="nm">Sérum Visage aux Peptides</span>
-          <span class="pct">−22 %</span>
-        </div>
-      </div>
-      <p class="zn">Rides, fermeté, éclat · le geste signature d'Onaé</p>
-      <div class="pr"><span class="v">34,99 €</span><s>44,99 €</s></div>
+      <p class="tg">Le sérum signature</p>
+      <p class="nm">Sérum Visage aux Peptides</p>
+      <ul class="bn">
+        <li><i></i><span><b>Des traits visiblement reposés</b><em class="lg">l'air d'avoir bien dormi, même quand ce n'est pas le cas</em><em class="sh">l'air d'avoir bien dormi</em></span></li>
+        <li><i></i><span><b>Rides lissées, peau repulpée</b><em class="lg">un reflet qui vous sourit de nouveau</em><em class="sh">un reflet qui vous sourit</em></span></li>
+        <li><i></i><span><b>Un éclat retrouvé</b><em class="lg">et cette question : « c'est quoi ton secret ? »</em><em class="sh">« c'est quoi ton secret ? »</em></span></li>
+      </ul>
       <a class="cta" href="/produits/serum-anti-age-peptides" target="_top">
         Je découvre le sérum
         <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="rit" href="/produits/serum-anti-age-peptides?formule=routine" target="_top">ou le rituel des 3 soins <b>74,99 €</b><s>126,97 €</s></a>
     </div>
   </div>
 
