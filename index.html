@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="/onae-tiers.css?v=1">
 <meta name="color-scheme" content="light">
 <title>Onaé Cosmetics Paris | Soins aux peptides, peau &amp; cheveux</title>
-<meta name="description" content="Le stress marque peau et cheveux, Onaé l’apaise : soins aux peptides pour visage, regard et cheveux. Rituels en 3 gestes, livraison offerte en France et en Europe.">
+<meta name="description" content="La fatigue marque peau et cheveux, Onaé l’apaise : soins aux peptides pour le visage, le regard et les cheveux. Rituels en 3 gestes, livraison offerte.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap">
 
@@ -697,7 +697,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   </div>
 </section>
 
-<!-- MANIFESTE STRESS -->
+<!-- MANIFESTE FATIGUE -->
 <section class="mf" id="manifeste" aria-labelledby="mfT">
 <style>
 .mf{position:relative;padding:58px 0 64px;background:linear-gradient(180deg,#fff 0%,#fbe9e7 50%,#fff 100%);overflow:hidden}
@@ -763,7 +763,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 <div class="mf-in">
   <div class="mf-head">
     <p class="mf-eye fd" style="--d:-6">Notre conviction</p>
-    <h2 class="mf-lead" id="mfT" data-split>Le stress se voit. Sur votre peau, dans vos cheveux. <em>Nous l'apaisons.</em></h2>
+    <h2 class="mf-lead" id="mfT" data-split>La fatigue se voit. Sur votre peau, dans vos cheveux. <em>Nous l'apaisons.</em></h2>
   </div>
 </div>
 <script>
@@ -905,7 +905,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 
     <div class="rtc-head rtc-head-ph">
       <p class="rtc-eyebrow">Ou laissez-vous guider par</p>
-      <h2>Nos routines<br><span class="l2"><em>Stress Skincare</em> phares</span></h2>
+      <h2>Nos routines<br><span class="l2"><em>anti-fatigue</em> phares</span></h2>
       <p>Choisissez l'objectif de votre peau : nous avons composé pour vous le trio de soins qui l'atteint.</p>
     </div>
     <div class="rtc-grid">
@@ -1394,7 +1394,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   }
   function start(){ clearInterval(loop); if(reduce) return; loop = setInterval(() => { if(visible) show((cur + 1) % R.length); }, DUR); }
 
-  fetch('/products.json?v=265').then(r => r.json()).then(d => {
+  fetch('/products.json?v=266').then(r => r.json()).then(d => {
     (d.products || []).forEach(p => { const b = (p.bundles || [])[0]; if(b && b.price_raw > 0) by[p.id] = {id:p.id, name:p.name, l2:p.name_line2 || '', price:b.price_raw, orig:b.original_price_raw || 0, c:GC[p.gamme] || '#f0ece8', cat:p.category, gamme:p.gamme}; });
     R.splice(0, R.length, ...R.filter(r => r.ids.every(id => by[id])));
     if(!R.length) return;
@@ -1548,13 +1548,13 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 </style>
 <div class="cmp-in">
   <div class="cmp-head">
-    <div><p class="cmp-eye">Pourquoi Onaē</p><h2 class="cmp-t" id="cmpT">Face au stress,<br><em>la différence Onaé.</em></h2></div>
-    <p class="cmp-sub">Ce qui fait d'Onaé un allié face au stress, en un coup d'œil. Des soins qui apaisent la peau, les cheveux, et l'esprit qui va avec.</p>
+    <div><p class="cmp-eye">Pourquoi Onaē</p><h2 class="cmp-t" id="cmpT">Face à la fatigue,<br><em>la différence Onaé.</em></h2></div>
+    <p class="cmp-sub">Ce qui fait d'Onaé un allié face à la fatigue, en un coup d'œil. Des soins qui apaisent la peau, les cheveux, et l'esprit qui va avec.</p>
   </div>
   <div class="cmp-grid" role="table" aria-label="Comparatif Onaē">
     <div class="cmp-pillar" aria-hidden="true"></div>
     <div class="cmp-hd" role="row"><div class="cmp-c cmp-k" role="columnheader" style="--i:0;font-size:11px;font-weight:400;color:#999">Avantage</div><div class="cmp-c cmp-o" role="columnheader"><span class="cmp-logo" aria-label="Onaé">ONA<span class="cmp-mac">E</span><small>PARIS</small></span></div><div class="cmp-c cmp-x" role="columnheader" style="--i:0">Soins classiques</div></div>
-    <div class="cmp-row" role="row" style="--i:0"><div class="cmp-c cmp-k" role="cell"><span class="cmp-n">01</span>Des soins pensés contre les marques du stress</div><div class="cmp-c cmp-o" role="cell"><span class="cmp-ok" aria-label="Oui"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg></span></div><div class="cmp-c cmp-x" role="cell"><span class="cmp-no" aria-label="Non"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></div></div>
+    <div class="cmp-row" role="row" style="--i:0"><div class="cmp-c cmp-k" role="cell"><span class="cmp-n">01</span>Des soins pensés contre les marques de la fatigue</div><div class="cmp-c cmp-o" role="cell"><span class="cmp-ok" aria-label="Oui"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg></span></div><div class="cmp-c cmp-x" role="cell"><span class="cmp-no" aria-label="Non"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></div></div>
     <div class="cmp-row" role="row" style="--i:1"><div class="cmp-c cmp-k" role="cell"><span class="cmp-n">02</span>Les peptides, actif signature de nos routines visage</div><div class="cmp-c cmp-o" role="cell"><span class="cmp-ok" aria-label="Oui"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg></span></div><div class="cmp-c cmp-x" role="cell"><span class="cmp-no" aria-label="Non"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></div></div>
     <div class="cmp-row" role="row" style="--i:2"><div class="cmp-c cmp-k" role="cell"><span class="cmp-n">03</span>Des rituels courts : 3 gestes, 3 minutes</div><div class="cmp-c cmp-o" role="cell"><span class="cmp-ok" aria-label="Oui"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg></span></div><div class="cmp-c cmp-x" role="cell"><span class="cmp-no" aria-label="Non"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></div></div>
     <div class="cmp-row" role="row" style="--i:3"><div class="cmp-c cmp-k" role="cell"><span class="cmp-n">04</span>Visage, regard et cheveux réunis dans une même marque</div><div class="cmp-c cmp-o" role="cell"><span class="cmp-ok" aria-label="Oui"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg></span></div><div class="cmp-c cmp-x" role="cell"><span class="cmp-no" aria-label="Non"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></div></div>
@@ -2078,7 +2078,7 @@ html body :is(#products,#nouveautes) .pg-arr{display:none!important}
     </div>`;
   }
 
-  fetch('/products.json?v=265')
+  fetch('/products.json?v=266')
     .then(r => r.json())
     .then(data => {
       const DEMO = new Set(['serum-eclat-peptides','creme-reparatrice-intense','essence-hydratante-pro','huile-nuit-reparatrice']);

@@ -158,7 +158,8 @@
         }
       ],
       "price_before": 126.97,
-      "stress": {
+      "page_bg": "#d9abb5",
+      "fatigue": {
         "signs": [
           "Traits tirés",
           "Regard fatigué",
@@ -166,10 +167,10 @@
         ],
         "text": "Le rituel complet aux peptides : un visage et un regard visiblement reposés, et le sentiment de reprendre enfin soin de vous."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Hexapeptide-11",
         "tag": "Le rituel aux peptides",
-        "intro": "Le même peptide signature dans les 3 soins du rituel anti-stress : sérum, crème et contour des yeux, pour un effet cumulé.",
+        "intro": "Le même peptide signature dans les 3 soins du rituel anti-fatigue : sérum, crème et contour des yeux, pour un effet cumulé.",
         "actions": [
           {
             "damage": "Traits tirés",
@@ -177,9 +178,9 @@
             "text": "Trois gestes, un même actif : la peau paraît plus ferme et les traits plus détendus dès 3 semaines."
           },
           {
-            "damage": "Regard fatigué",
+            "damage": "Regard éteint",
             "title": "Un regard qui s'ouvre",
-            "text": "Le contour des yeux aux peptides cible la zone la plus fine, celle qui trahit le stress en premier."
+            "text": "Le contour des yeux aux peptides cible la zone la plus fine, celle qui trahit la fatigue en premier."
           },
           {
             "damage": "Teint terne",
@@ -188,8 +189,7 @@
           }
         ],
         "feel": "Trois minutes par jour rien que pour vous : le rituel qui efface la semaine."
-      },
-      "page_bg": "#d9abb5"
+      }
     },
     {
       "id": "serum-anti-age-peptides",
@@ -400,7 +400,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#d2e6ff",
+      "fatigue": {
         "signs": [
           "Traits tirés",
           "Ridules marquées",
@@ -408,7 +409,7 @@
         ],
         "text": "Les peptides lissent et repulpent visiblement : un visage qui a l'air reposé, même après une semaine chargée."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Hexapeptide-11",
         "tag": "Peptide signature",
         "intro": "Une courte chaîne d'acides aminés, l'actif signature d'Onaé, associée à deux acides hyaluroniques et aux vitamines C et E.",
@@ -419,7 +420,7 @@
             "text": "Le peptide aide la peau à retrouver son ressort : les traits creusés par les nuits courtes paraissent visiblement lissés."
           },
           {
-            "damage": "Teint fatigué",
+            "damage": "Teint éteint",
             "title": "L'éclat d'un visage reposé",
             "text": "Les vitamines C et E protègent la peau des agressions du quotidien et ravivent un teint terni par la pression."
           },
@@ -430,8 +431,7 @@
           }
         ],
         "feel": "Le matin, dans le miroir, on ne lit plus la semaine sur votre visage."
-      },
-      "page_bg": "#d2e6ff"
+      }
     },
     {
       "id": "huile-fortifiante-romarin",
@@ -632,7 +632,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#d2e6ff",
+      "fatigue": {
         "signs": [
           "Cheveux affaiblis",
           "Pointes sèches",
@@ -640,7 +641,7 @@
         ],
         "text": "Le romarin nourrit le cuir chevelu et fortifie la fibre : des cheveux plus forts, et un massage du soir qui détend."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Huile essentielle de romarin",
         "tag": "Actif fortifiant",
         "intro": "Le romarin, associé à l'ortie, au ricin et à sept huiles végétales bio.",
@@ -648,7 +649,7 @@
           {
             "damage": "Cheveux fragilisés",
             "title": "Une chevelure plus forte",
-            "text": "Le romarin et l'ortie aident à fortifier les cheveux que le stress fragilise."
+            "text": "Le romarin et l'ortie aident à fortifier les cheveux que la fatigue fragilise."
           },
           {
             "damage": "Cuir chevelu tendu",
@@ -662,8 +663,7 @@
           }
         ],
         "feel": "Un massage du soir qui détend la tête autant que les cheveux."
-      },
-      "page_bg": "#d2e6ff"
+      }
     },
     {
       "id": "masque-cheveux-keratine",
@@ -861,7 +861,8 @@
         ],
         "source": "Résultats d auto-évaluation. Les résultats peuvent varier d une personne à l autre."
       },
-      "stress": {
+      "page_bg": "#ffefff",
+      "fatigue": {
         "signs": [
           "Fibre abîmée",
           "Casse",
@@ -869,7 +870,7 @@
         ],
         "text": "La kératine répare visiblement la fibre : des cheveux doux et brillants, qui retrouvent leur tenue."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Kératine hydrolysée",
         "tag": "Protéine réparatrice",
         "intro": "La protéine naturelle du cheveu, associée aux protéines de blé, au karité et à l'avocat.",
@@ -891,8 +892,7 @@
           }
         ],
         "feel": "Une chevelure qui reprend vie, et l'envie de la porter fièrement."
-      },
-      "page_bg": "#ffefff"
+      }
     },
     {
       "id": "shampoing-keratine",
@@ -1084,7 +1084,8 @@
         ],
         "source": "Résultats d auto-évaluation. Les résultats peuvent varier d une personne à l autre."
       },
-      "stress": {
+      "page_bg": "#d2e6ff",
+      "fatigue": {
         "signs": [
           "Cheveux plats",
           "Fibre fragilisée",
@@ -1092,7 +1093,7 @@
         ],
         "text": "Il nourrit et donne du volume : des cheveux pleins de vie, même les jours où vous êtes à plat."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Kératine hydrolysée",
         "tag": "Protéine réparatrice",
         "intro": "La kératine, associée au romarin, à la menthe poivrée et à un complexe hydratant.",
@@ -1108,14 +1109,13 @@
             "text": "Les cheveux paraissent plus épais et plus pleins."
           },
           {
-            "damage": "Cuir chevelu fatigué",
+            "damage": "Cuir chevelu lourd",
             "title": "Un réveil frais",
             "text": "Le romarin et la menthe apportent une sensation de fraîcheur tonique."
           }
         ],
         "feel": "Une douche qui vous redonne de l'élan, des racines aux pointes."
-      },
-      "page_bg": "#d2e6ff"
+      }
     },
     {
       "id": "shampoing-boucles",
@@ -1311,7 +1311,8 @@
         ],
         "source": "Résultats d auto-évaluation. Les résultats peuvent varier d une personne à l autre."
       },
-      "stress": {
+      "page_bg": "#f7db87",
+      "fatigue": {
         "signs": [
           "Boucles déshydratées",
           "Frisottis",
@@ -1319,7 +1320,7 @@
         ],
         "text": "Il lave en douceur et hydrate : des boucles souples et définies, sans la bataille du matin."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Graines de lin",
         "tag": "Définition des boucles",
         "intro": "L'extrait de graines de lin, associé à l'aloe vera, à l'argan et à l'inuline.",
@@ -1341,8 +1342,7 @@
           }
         ],
         "feel": "Des boucles qui reprennent leur ressort, et vous qui reprenez confiance."
-      },
-      "page_bg": "#f7db87"
+      }
     },
     {
       "id": "apres-shampoing-hydratant",
@@ -1541,7 +1541,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#f7db87",
+      "fatigue": {
         "signs": [
           "Cheveux secs",
           "Nœuds",
@@ -1549,7 +1550,7 @@
         ],
         "text": "Il démêle et hydrate : des cheveux soyeux qui glissent entre les doigts, un vrai moment de douceur."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Huile d'argan",
         "tag": "Actif nourrissant",
         "intro": "L'huile d'argan, associée à l'aloe vera, aux protéines de blé, au ginkgo et à la bardane.",
@@ -1571,8 +1572,7 @@
           }
         ],
         "feel": "Des cheveux doux comme on aime les toucher, du bout des doigts."
-      },
-      "page_bg": "#f7db87"
+      }
     },
     {
       "id": "shampoing-sec-quick-refresh",
@@ -1765,7 +1765,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#e3c7ef",
+      "fatigue": {
         "signs": [
           "Racines grasses",
           "Cheveux plats",
@@ -1773,7 +1774,7 @@
         ],
         "text": "Un geste, et vos cheveux retrouvent fraîcheur et volume : un souci de moins les matins où tout s'accélère."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Rhodiola",
         "tag": "Actif tonifiant",
         "intro": "La rhodiola, plante des environnements extrêmes, associée à l'amidon de riz, au panthénol et à l'échinacée.",
@@ -1789,14 +1790,13 @@
             "text": "Les cheveux retrouvent du corps et de la légèreté."
           },
           {
-            "damage": "Cuir chevelu fatigué",
+            "damage": "Cuir chevelu lourd",
             "title": "Un regain de vitalité",
             "text": "La rhodiola et l'échinacée tonifient le cuir chevelu."
           }
         ],
         "feel": "Pas le temps de laver ? Une chevelure fraîche quand même, et une charge mentale en moins."
-      },
-      "page_bg": "#e3c7ef"
+      }
     },
     {
       "id": "apres-shampoing-agrumes",
@@ -1989,7 +1989,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#e3c7ef",
+      "fatigue": {
         "signs": [
           "Cheveux ternes",
           "Manque de vitalité",
@@ -1997,7 +1998,7 @@
         ],
         "text": "Les agrumes ravivent la brillance : des cheveux pleins d'énergie et un parfum frais qui réveille."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Agrumes (citron et orange douce)",
         "tag": "Actif rafraîchissant",
         "intro": "Les huiles essentielles de citron et d'orange douce, associées aux protéines de blé et au panthénol.",
@@ -2019,8 +2020,7 @@
           }
         ],
         "feel": "Une bouffée de fraîcheur qui fait du bien au moral."
-      },
-      "page_bg": "#e3c7ef"
+      }
     },
     {
       "id": "shampoing-doux-hydratant",
@@ -2206,7 +2206,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#f7db87",
+      "fatigue": {
         "signs": [
           "Cheveux secs",
           "Cuir chevelu sensible",
@@ -2214,7 +2215,7 @@
         ],
         "text": "Il lave tout en douceur et hydrate : des cheveux souples et un cuir chevelu qui respire."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Jus d'aloès",
         "tag": "Actif hydratant",
         "intro": "Le jus d'aloès, associé au ginkgo, à la bardane et au chou marin.",
@@ -2236,8 +2237,7 @@
           }
         ],
         "feel": "Un geste quotidien doux, qui commence bien la journée."
-      },
-      "page_bg": "#f7db87"
+      }
     },
     {
       "id": "gommage-cuir-chevelu-romarin-menthe",
@@ -2434,7 +2434,8 @@
         ],
         "source": "Résultats d auto-évaluation. Les résultats peuvent varier d une personne à l autre."
       },
-      "stress": {
+      "page_bg": "#ffefff",
+      "fatigue": {
         "signs": [
           "Cuir chevelu qui gratte",
           "Pellicules",
@@ -2442,7 +2443,7 @@
         ],
         "text": "Romarin et menthe purifient et rafraîchissent : un cuir chevelu apaisé et une sensation de légèreté immédiate."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Romarin & menthe poivrée",
         "tag": "Duo purifiant",
         "intro": "Le romarin et la menthe poivrée, associés à la poudre de noyau de cerise et au kaolin.",
@@ -2458,14 +2459,13 @@
             "text": "La menthe poivrée apporte une fraîcheur immédiate qui soulage."
           },
           {
-            "damage": "Racines fatiguées",
+            "damage": "Racines alourdies",
             "title": "Des racines tonifiées",
             "text": "Le romarin et la kératine aident à fortifier les cheveux."
           }
         ],
         "feel": "Une sensation de légèreté, comme une tête enfin libérée."
-      },
-      "page_bg": "#ffefff"
+      }
     },
     {
       "id": "brume-capillaire-keratine",
@@ -2663,7 +2663,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#f7db87",
+      "fatigue": {
         "signs": [
           "Frisottis",
           "Cheveux rêches",
@@ -2671,7 +2672,7 @@
         ],
         "text": "Elle lisse et fait briller : des cheveux disciplinés en un geste, même les jours sans temps."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Kératine hydrolysée",
         "tag": "Protéine réparatrice",
         "intro": "La kératine en brume légère, associée à l'algue Furcellaria et aux agrumes.",
@@ -2693,8 +2694,7 @@
           }
         ],
         "feel": "Une chevelure disciplinée en un geste, même les matins pressés."
-      },
-      "page_bg": "#f7db87"
+      }
     },
     {
       "id": "serum-cuir-chevelu-revitalisant",
@@ -2896,7 +2896,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#f9db85",
+      "fatigue": {
         "signs": [
           "Cuir chevelu tendu",
           "Cheveux affaiblis",
@@ -2904,7 +2905,7 @@
         ],
         "text": "Il revitalise le cuir chevelu et fortifie les racines : des cheveux qui paraissent plus forts et pleins de vie."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Ortie bio",
         "tag": "Actif revitalisant",
         "intro": "L'ortie, associée à l'acide lactique et à l'acide hyaluronique, pour le cuir chevelu.",
@@ -2926,8 +2927,7 @@
           }
         ],
         "feel": "Prendre soin des racines, c'est prendre soin de soi."
-      },
-      "page_bg": "#f9db85"
+      }
     },
     {
       "id": "creme-anti-age-peptides",
@@ -3127,7 +3127,8 @@
         ],
         "source": "Résultats d'auto-évaluation (satisfaction). Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#d2e6ff",
+      "fatigue": {
         "signs": [
           "Peau relâchée",
           "Traits tirés",
@@ -3135,7 +3136,7 @@
         ],
         "text": "Les peptides raffermissent et nourrissent : une peau rebondie, confortable, qui retrouve sa tenue."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Hexapeptide-11",
         "tag": "Peptide signature",
         "intro": "Le peptide signature d'Onaé, enveloppé dans une texture riche au beurre de mangue et à l'huile de jojoba.",
@@ -3157,8 +3158,7 @@
           }
         ],
         "feel": "Une peau qui se sent tenue, enveloppée, comme après une vraie nuit de sommeil."
-      },
-      "page_bg": "#d2e6ff"
+      }
     },
     {
       "id": "serum-gelee-prebiotiques",
@@ -3363,7 +3363,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#e5c6ef",
+      "fatigue": {
         "signs": [
           "Peau qui réagit",
           "Teint irrégulier",
@@ -3371,7 +3372,7 @@
         ],
         "text": "Les prébiotiques rééquilibrent le microbiome : une peau apaisée, plus nette, qui ne vous trahit plus."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Lysat de Lactobacillus",
         "tag": "Postbiotique",
         "intro": "Un ferment issu de bonnes bactéries, associé à deux acides hyaluroniques, pour prendre soin de l'équilibre naturel de la peau.",
@@ -3379,7 +3380,7 @@
           {
             "damage": "Peau réactive",
             "title": "Une peau qui se calme",
-            "text": "Le ferment aide à préserver l'équilibre de la peau, souvent bousculé par le stress : elle paraît visiblement plus apaisée."
+            "text": "Le ferment aide à préserver l'équilibre de la peau, souvent bousculé par la fatigue et le rythme du quotidien : elle paraît visiblement plus apaisée."
           },
           {
             "damage": "Imperfections",
@@ -3393,8 +3394,7 @@
           }
         ],
         "feel": "Une peau en paix, qui ne réagit plus à chaque coup de pression."
-      },
-      "page_bg": "#e5c6ef"
+      }
     },
     {
       "id": "serum-booster-cafeine",
@@ -3599,7 +3599,8 @@
           "a": "Expédition sous 24h (jours ouvrés). Livraison en France métropolitaine en 2–3 jours ouvrés. Livraison offerte en France et en Europe."
         }
       ],
-      "stress": {
+      "page_bg": "#d2e6ff",
+      "fatigue": {
         "signs": [
           "Teint fatigué",
           "Poches",
@@ -3607,7 +3608,7 @@
         ],
         "text": "La caféine réveille le teint et dégonfle visiblement : le visage frais d'une bonne nuit, même sans l'avoir eue."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Caféine",
         "tag": "Actif énergisant",
         "intro": "La caféine, star des soins anti-fatigue, dans un gel léger qui pénètre en un instant.",
@@ -3629,8 +3630,7 @@
           }
         ],
         "feel": "Le visage suit enfin le rythme : réveillé, frais, prêt."
-      },
-      "page_bg": "#d2e6ff"
+      }
     },
     {
       "id": "serum-vitamine-c-boost",
@@ -3834,7 +3834,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#d2e6ff",
+      "fatigue": {
         "signs": [
           "Teint terne",
           "Éclat perdu",
@@ -3842,7 +3843,7 @@
         ],
         "text": "La vitamine C ravive l'éclat : un teint lumineux qui fait dire « tu as bonne mine »."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Vitamine C",
         "tag": "Antioxydant",
         "intro": "Une vitamine C associée à l'acide férulique, qui renforce son action, et aux huiles d'argousier et d'églantier.",
@@ -3853,9 +3854,9 @@
             "text": "La vitamine C ravive l'éclat d'un teint éteint par la fatigue et la pression."
           },
           {
-            "damage": "Stress oxydatif",
+            "damage": "Peau qui s'use",
             "title": "Une peau protégée",
-            "text": "Avec l'acide férulique, elle aide la peau à se défendre contre les radicaux libres, que le stress multiplie."
+            "text": "Avec l'acide férulique, elle aide la peau à se défendre contre les radicaux libres, que la fatigue et la pollution multiplient."
           },
           {
             "damage": "Teint irrégulier",
@@ -3864,8 +3865,7 @@
           }
         ],
         "feel": "Ce teint lumineux qu'on remarque, et qui fait du bien à soi avant tout."
-      },
-      "page_bg": "#d2e6ff"
+      }
     },
     {
       "id": "serum-correcteur-pigmentation",
@@ -4068,7 +4068,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#d2e6ff",
+      "fatigue": {
         "signs": [
           "Taches",
           "Teint irrégulier",
@@ -4076,7 +4077,7 @@
         ],
         "text": "Il atténue visiblement les taches : un teint plus uniforme, et moins besoin de tout camoufler."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Alpha-arbutine",
         "tag": "Actif unifiant",
         "intro": "Un actif de référence pour unifier le teint, associé aux vitamines C et E et à l'extrait de Bidens pilosa.",
@@ -4087,7 +4088,7 @@
             "text": "L'alpha-arbutine aide à atténuer visiblement l'aspect des taches pigmentaires."
           },
           {
-            "damage": "Teint fatigué",
+            "damage": "Teint éteint",
             "title": "Une peau qui s'illumine",
             "text": "Les vitamines C et E ravivent l'éclat et protègent la peau des agressions du quotidien."
           },
@@ -4098,8 +4099,7 @@
           }
         ],
         "feel": "Un teint plus uniforme, et l'envie de sortir sans rien cacher."
-      },
-      "page_bg": "#d2e6ff"
+      }
     },
     {
       "id": "serum-alternatif-retinol",
@@ -4297,7 +4297,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#f9db85",
+      "fatigue": {
         "signs": [
           "Ridules",
           "Grain irrégulier",
@@ -4305,7 +4306,7 @@
         ],
         "text": "Une alternative au rétinol tout en douceur : une peau visiblement lissée et un grain affiné."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Bidens Pilosa",
         "tag": "Alternative végétale au rétinol",
         "intro": "Une plante tropicale connue comme alternative douce au rétinol, associée aux vitamines C et E.",
@@ -4318,7 +4319,7 @@
           {
             "damage": "Peau sensibilisée",
             "title": "Une douceur respectée",
-            "text": "Une approche délicate, pensée pour les peaux que le stress rend plus réactives."
+            "text": "Une approche délicate, pensée pour les peaux que la fatigue rend plus réactives."
           },
           {
             "damage": "Éclat terni",
@@ -4327,8 +4328,7 @@
           }
         ],
         "feel": "L'efficacité d'un soin anti-âge, la douceur d'un geste qui ne vous brusque pas."
-      },
-      "page_bg": "#f9db85"
+      }
     },
     {
       "id": "creme-contour-yeux-lissante",
@@ -4529,7 +4529,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#ffefff",
+      "fatigue": {
         "signs": [
           "Ridules du regard",
           "Cernes",
@@ -4537,7 +4538,7 @@
         ],
         "text": "Elle lisse et hydrate le contour de l'œil : un regard plus frais, plus ouvert."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Acide hyaluronique",
         "tag": "Hydratant",
         "intro": "Une molécule capable de retenir l'eau, associée au marron d'Inde, au thé noir et au karité.",
@@ -4559,8 +4560,7 @@
           }
         ],
         "feel": "Un regard reposé qui raconte enfin la personne que vous êtes."
-      },
-      "page_bg": "#ffefff"
+      }
     },
     {
       "id": "gel-contour-yeux-hydratation-booster",
@@ -4761,7 +4761,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#d2e6ff",
+      "fatigue": {
         "signs": [
           "Cernes",
           "Poches",
@@ -4769,7 +4770,7 @@
         ],
         "text": "Une texture gel fraîche qui défatigue : un regard réveillé dès le matin."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Acide hyaluronique",
         "tag": "Hydratant",
         "intro": "L'acide hyaluronique dans une texture gel fraîche, avec du thé blanc et de la sauge.",
@@ -4791,8 +4792,7 @@
           }
         ],
         "feel": "Une sensation de fraîcheur qui vous réveille vraiment."
-      },
-      "page_bg": "#d2e6ff"
+      }
     },
     {
       "id": "creme-contour-yeux-peptides",
@@ -4996,7 +4996,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#d2e6ff",
+      "fatigue": {
         "signs": [
           "Ridules",
           "Paupières fatiguées",
@@ -5004,7 +5005,7 @@
         ],
         "text": "Les peptides lissent et raffermissent : un regard reposé qui ne trahit plus vos nuits."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Hexapeptide-11",
         "tag": "Peptide signature",
         "intro": "Le peptide signature d'Onaé, associé aux vitamines C et E et à l'huile de bourrache, pour la peau la plus fine du visage.",
@@ -5026,8 +5027,7 @@
           }
         ],
         "feel": "Le regard ne dit plus « je suis épuisé », il dit « je suis là »."
-      },
-      "page_bg": "#d2e6ff"
+      }
     },
     {
       "id": "serum-contour-yeux-retinol",
@@ -5229,7 +5229,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#f8dd86",
+      "fatigue": {
         "signs": [
           "Ridules",
           "Cernes",
@@ -5237,7 +5238,7 @@
         ],
         "text": "Une alternative au rétinol pour le contour de l'œil : un regard visiblement lissé et défatigué, en douceur."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Bidens Pilosa",
         "tag": "Alternative végétale au rétinol",
         "intro": "L'alternative végétale au rétinol, adaptée au contour des yeux, associée au marron d'Inde et aux vitamines C et E.",
@@ -5259,8 +5260,7 @@
           }
         ],
         "feel": "Un regard qui retrouve sa douceur, même après les semaines les plus longues."
-      },
-      "page_bg": "#f8dd86"
+      }
     },
     {
       "id": "creme-contour-cannabidiol",
@@ -5460,7 +5460,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#ffefff",
+      "fatigue": {
         "signs": [
           "Contour sensible",
           "Cernes",
@@ -5468,7 +5469,7 @@
         ],
         "text": "Elle apaise et réconforte : un contour de l'œil confortable et un regard qui retrouve sa douceur."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Cannabidiol",
         "tag": "Actif apaisant",
         "intro": "Le cannabidiol (CBD), associé à l'huile de chanvre, au ginkgo biloba et au marron d'Inde.",
@@ -5490,8 +5491,7 @@
           }
         ],
         "feel": "Un instant de calme posé du bout des doigts, matin et soir."
-      },
-      "page_bg": "#ffefff"
+      }
     },
     {
       "id": "patchs-yeux-hydrogel-anti-fatigue",
@@ -5657,7 +5657,8 @@
         ],
         "source": "Résultats d'auto-évaluation après une utilisation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#ffefff",
+      "fatigue": {
         "signs": [
           "Cernes",
           "Poches",
@@ -5665,13 +5666,13 @@
         ],
         "text": "Quelques minutes de pose et le regard paraît défatigué : le rattrapage express des lendemains difficiles."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Rooibos",
         "tag": "Antioxydant",
         "intro": "Le thé rouge d'Afrique du Sud, riche en antioxydants, associé à l'Annona Cherimola et à l'acide hyaluronique.",
         "actions": [
           {
-            "damage": "Regard fatigué",
+            "damage": "Regard éteint",
             "title": "15 minutes pour se réveiller",
             "text": "Le rooibos et la fraîcheur de l'hydrogel défroissent visiblement le regard dès la première pose."
           },
@@ -5687,8 +5688,7 @@
           }
         ],
         "feel": "Quinze minutes les yeux fermés : une vraie pause dans une journée qui n'en laisse pas."
-      },
-      "page_bg": "#ffefff"
+      }
     },
     {
       "id": "patchs-yeux-cafeine-vitamine-c",
@@ -5857,7 +5857,8 @@
         ],
         "source": "Résultats d'auto-évaluation après une utilisation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#d2e6ff",
+      "fatigue": {
         "signs": [
           "Poches",
           "Regard terne",
@@ -5865,7 +5866,7 @@
         ],
         "text": "La caféine dégonfle, la vitamine C illumine : un regard éveillé avant même votre café."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Caféine",
         "tag": "Actif énergisant",
         "intro": "La caféine et la vitamine C, dans des patchs en hydrogel frais, avec de la rose et de la fleur de grenade.",
@@ -5887,8 +5888,7 @@
           }
         ],
         "feel": "Le réveil que votre regard attendait, avant même votre café."
-      },
-      "page_bg": "#d2e6ff"
+      }
     },
     {
       "id": "patchs-yeux-niacinamide-acide-hyaluronique",
@@ -6057,7 +6057,8 @@
         ],
         "source": "Résultats d'auto-évaluation après une utilisation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#e5c6ef",
+      "fatigue": {
         "signs": [
           "Ridules",
           "Contour déshydraté",
@@ -6065,7 +6066,7 @@
         ],
         "text": "Niacinamide et acide hyaluronique repulpent : un regard lissé et lumineux, le temps d'une pause."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Niacinamide",
         "tag": "Vitamine B3",
         "intro": "La vitamine B3, associée à l'acide hyaluronique et au panthénol, dans des patchs en hydrogel.",
@@ -6087,8 +6088,7 @@
           }
         ],
         "feel": "Un rituel doux qui vous rend un regard net, lisse et lumineux."
-      },
-      "page_bg": "#e5c6ef"
+      }
     },
     {
       "id": "peeling-visage-aha",
@@ -6290,7 +6290,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#ffefff",
+      "fatigue": {
         "signs": [
           "Teint terne",
           "Grain irrégulier",
@@ -6298,7 +6299,7 @@
         ],
         "text": "Les AHA exfolient en douceur pendant la nuit : une peau neuve et lumineuse au réveil."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Acide lactique",
         "tag": "AHA doux",
         "intro": "Un acide de fruits doux qui exfolie la surface, associé à l'acide hyaluronique, au thé blanc et à la sauge.",
@@ -6320,8 +6321,7 @@
           }
         ],
         "feel": "Le plaisir de se réveiller avec une peau qui semble repartir de zéro."
-      },
-      "page_bg": "#ffefff"
+      }
     },
     {
       "id": "serum-niacinamide",
@@ -6514,7 +6514,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#ffefff",
+      "fatigue": {
         "signs": [
           "Pores visibles",
           "Brillances",
@@ -6522,7 +6523,7 @@
         ],
         "text": "La niacinamide resserre visiblement les pores et unifie le teint : une peau nette, plus sereine."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Niacinamide",
         "tag": "Vitamine B3",
         "intro": "5 % de niacinamide, la vitamine B3, associée au ginkgo biloba dans une texture gel.",
@@ -6544,8 +6545,7 @@
           }
         ],
         "feel": "Un teint net, sur lequel on n'a plus besoin de se concentrer."
-      },
-      "page_bg": "#ffefff"
+      }
     },
     {
       "id": "serum-hydratant-reparateur",
@@ -6743,7 +6743,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#ffefff",
+      "fatigue": {
         "signs": [
           "Peau qui tiraille",
           "Sécheresse",
@@ -6751,7 +6752,7 @@
         ],
         "text": "Il hydrate et aide à renforcer la barrière de la peau : une peau souple et confortable du matin au soir."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Bisabolol",
         "tag": "Actif apaisant",
         "intro": "Un actif apaisant issu de la camomille, associé à la mûre arctique, à la pivoine et à l'acide hyaluronique.",
@@ -6773,8 +6774,7 @@
           }
         ],
         "feel": "Une peau qui se détend, et vous avec elle."
-      },
-      "page_bg": "#ffefff"
+      }
     },
     {
       "id": "creme-onctueuse-nourrissante",
@@ -6967,7 +6967,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#ffefff",
+      "fatigue": {
         "signs": [
           "Peau sèche",
           "Tiraillements",
@@ -6975,13 +6976,13 @@
         ],
         "text": "Une texture cocon qui nourrit : une peau douce et réconfortée, et un vrai moment pour vous."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Mûre arctique",
         "tag": "Antioxydant",
         "intro": "Une baie du Grand Nord riche en antioxydants, dans une crème au karité, au cacao et à l'argan.",
         "actions": [
           {
-            "damage": "Stress oxydatif",
+            "damage": "Peau qui s'use",
             "title": "Une peau protégée",
             "text": "La mûre arctique aide la peau à se défendre contre les agressions du quotidien."
           },
@@ -6991,14 +6992,13 @@
             "text": "Karité, cacao et argan nourrissent intensément et laissent la peau douce."
           },
           {
-            "damage": "Traits fatigués",
+            "damage": "Traits tirés",
             "title": "Une peau plus souple",
             "text": "Bien nourrie, la peau paraît plus repulpée et plus reposée."
           }
         ],
         "feel": "Le réconfort d'une crème dans laquelle on aimerait se blottir."
-      },
-      "page_bg": "#ffefff"
+      }
     },
     {
       "id": "creme-alternative-retinol",
@@ -7200,7 +7200,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#f8dd86",
+      "fatigue": {
         "signs": [
           "Rides",
           "Perte de fermeté",
@@ -7208,13 +7209,13 @@
         ],
         "text": "Une alternative au rétinol qui lisse et hydrate : une peau visiblement plus ferme, en douceur."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Bidens Pilosa",
         "tag": "Alternative végétale au rétinol",
         "intro": "L'alternative végétale au rétinol, dans une crème au beurre de mangue, au jojoba et à l'argousier.",
         "actions": [
           {
-            "damage": "Rides de fatigue",
+            "damage": "Ridules marquées",
             "title": "Des traits adoucis",
             "text": "Le Bidens Pilosa aide la peau à paraître plus lisse et plus ferme, jour après jour."
           },
@@ -7230,8 +7231,7 @@
           }
         ],
         "feel": "Une peau plus lisse, sans compromis sur son confort."
-      },
-      "page_bg": "#f8dd86"
+      }
     },
     {
       "id": "soin-hydratant-cheveux-boucles",
@@ -7436,7 +7436,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#f9db85",
+      "fatigue": {
         "signs": [
           "Boucles sèches",
           "Frisottis",
@@ -7444,7 +7445,7 @@
         ],
         "text": "Il hydrate, définit et nourrit en un seul geste : des boucles rebondies, sans effort."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Protéine de riz hydrolysée",
         "tag": "Protéine de définition",
         "intro": "La protéine de riz, associée à l'huile d'argan et aux extraits de lin et de raisin.",
@@ -7466,8 +7467,7 @@
           }
         ],
         "feel": "Des boucles qui ont du caractère, sans effort."
-      },
-      "page_bg": "#f9db85"
+      }
     },
     {
       "id": "brume-capillaire-anti-frisottis",
@@ -7669,7 +7669,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#f9db85",
+      "fatigue": {
         "signs": [
           "Frisottis",
           "Cheveux électriques",
@@ -7677,7 +7678,7 @@
         ],
         "text": "Elle assouplit et protège : des cheveux disciplinés et doux, même par temps humide."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Protéine de riz hydrolysée",
         "tag": "Protéine de définition",
         "intro": "La protéine de riz en brume légère, avec de l'aloe vera et des extraits de lin et de raisin.",
@@ -7699,8 +7700,7 @@
           }
         ],
         "feel": "Une coiffure qui tient, même quand la journée déborde."
-      },
-      "page_bg": "#f9db85"
+      }
     },
     {
       "id": "creme-anti-rides-acide-hyaluronique",
@@ -7897,7 +7897,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#e5c6ef",
+      "fatigue": {
         "signs": [
           "Rides",
           "Peau déshydratée",
@@ -7905,7 +7906,7 @@
         ],
         "text": "L'acide hyaluronique repulpe : une peau rebondie et des traits visiblement lissés."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Acide hyaluronique multi-moléculaire",
         "tag": "Hydratant",
         "intro": "Plusieurs tailles d'acide hyaluronique pour hydrater toutes les couches de surface, avec des baies antioxydantes.",
@@ -7916,7 +7917,7 @@
             "text": "L'acide hyaluronique repulpe la surface : les rides paraissent visiblement atténuées."
           },
           {
-            "damage": "Stress oxydatif",
+            "damage": "Peau qui s'use",
             "title": "Une peau protégée",
             "text": "Airelle rouge, cassis et sureau noir apportent des antioxydants naturels."
           },
@@ -7927,8 +7928,7 @@
           }
         ],
         "feel": "Une peau rebondie, qui retrouve l'air reposé de vos meilleurs jours."
-      },
-      "page_bg": "#e5c6ef"
+      }
     },
     {
       "id": "brume-visage-prebiotiques-acide-hyaluronique",
@@ -8123,7 +8123,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#e5c6ef",
+      "fatigue": {
         "signs": [
           "Peau qui tiraille",
           "Teint fatigué",
@@ -8131,7 +8132,7 @@
         ],
         "text": "Une brume, et la peau respire : fraîcheur, hydratation et une vraie pause dans la journée."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Prébiotiques",
         "tag": "Équilibre de la peau",
         "intro": "Des sucres naturels (rhamnose, glucose, acide glucuronique) qui nourrissent la flore de la peau, associés à un ferment de Lactobacillus.",
@@ -8144,7 +8145,7 @@
           {
             "damage": "Flore déséquilibrée",
             "title": "Une peau rééquilibrée",
-            "text": "Les prébiotiques nourrissent les bonnes bactéries de la peau, que le stress a tendance à bousculer."
+            "text": "Les prébiotiques nourrissent les bonnes bactéries de la peau, que la fatigue a tendance à bousculer."
           },
           {
             "damage": "Tiraillements",
@@ -8153,8 +8154,7 @@
           }
         ],
         "feel": "Une respiration pour la peau, une pause pour vous, à tout moment de la journée."
-      },
-      "page_bg": "#e5c6ef"
+      }
     },
     {
       "id": "creme-jour-hydratante-anti-age",
@@ -8348,7 +8348,8 @@
         ],
         "source": "Résultats d'auto-évaluation. Les résultats peuvent varier d'une personne à l'autre."
       },
-      "stress": {
+      "page_bg": "#f9db85",
+      "fatigue": {
         "signs": [
           "Peau déshydratée",
           "Teint fatigué",
@@ -8356,7 +8357,7 @@
         ],
         "text": "Elle hydrate toute la journée : une peau confortable et lumineuse du matin au soir."
       },
-      "stress_active": {
+      "fatigue_active": {
         "name": "Acide hyaluronique",
         "tag": "Hydratant",
         "intro": "L'acide hyaluronique, associé à l'aloe vera, au jojoba, au karité et à l'avocat.",
@@ -8378,8 +8379,7 @@
           }
         ],
         "feel": "Une base de confort qui vous accompagne, quoi que la journée vous réserve."
-      },
-      "page_bg": "#f9db85"
+      }
     },
     {
       "id": "carte-cadeau-50",
