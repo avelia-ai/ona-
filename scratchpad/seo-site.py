@@ -155,7 +155,7 @@ FOOTER = ('<!-- FOOTER-SEO -->\n<footer class="ofoot" aria-label="Plan du site O
   '<p>Onaé est une marque de cosmétiques naturels <strong>élaborée en France</strong> : soins visage, contour des yeux et cheveux aux peptides et actifs végétaux, '
   'pensés en routines simples de trois gestes. Quatre gammes — o·boost, o·care, o·hydraline et o·répare — pour révéler la beauté naturelle de chaque peau.</p>'
   '<p class="of-m"><a href="mailto:contact@onaecosmetics.fr">contact@onaecosmetics.fr</a><br>Livraison dans toute l’Europe, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège · offerte en France et en Europe</p></div>'
-  + col('Nos soins', [('Soins visage', '/soins-visage.html'), ('Soins contour des yeux', '/soins-yeux.html'), ('Soins cheveux', '/soins-cheveux.html'), ('Onaé Makeup', '/makeup.html'), ('Onaé Homme', '/homme.html'),
+  + col('Nos soins', [('Soins visage', '/soins-visage.html'), ('Soins contour des yeux', '/soins-yeux.html'), ('Soins cheveux', '/soins-cheveux.html'), ('Onaé Homme', '/homme.html'),
                       ('Nouveautés', '/nouveautes.html'), ('Les Box', '/box.html'), ('Coffrets & duos', '/coffrets-duos.html'), ('Bar à routines', '/bar-a-routines.html'), ('Carte cadeau', '/carte-cadeau.html')])
   + col('Nos gammes', [('o·boost — énergie & éclat', '/gamme-boost.html'), ('o·care — équilibre', '/gamme-care.html'), ('o·hydraline — hydratation', '/gamme-hydraline.html'),
                        ('o·répare — réparation', '/gamme-repare.html'), ('Toutes nos gammes', '/nos-gammes.html'), ('Sérum aux peptides', '/serum-peptides.html'),

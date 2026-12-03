@@ -440,6 +440,8 @@ http.createServer((req, res) => {
       res.writeHead(302, { Location: '/' + (qs ? '?' + qs : ''), 'Cache-Control': 'no-store', Vary: 'Referer' }); res.end(); return;
     }
   }
+  // Onaé Makeup retiré du site pour le moment (03/12/2026) : page gardée sur le disque, redirection temporaire
+  if (urlPath === '/makeup.html' || urlPath === '/makeup') { res.writeHead(302, { Location: '/soins-visage.html', 'Cache-Control': 'no-store' }); res.end(); return; }
   if (process.env.PRELAUNCH !== '1' && (urlPath === '/concours' || urlPath === '/concours.html')) { res.writeHead(301, { Location: '/', 'Cache-Control': 'public, max-age=3600' }); res.end(); return; }
   if (mailing.route(req, res, urlPath, admin)) return;   // e-mails : /admin/emails, /desinscription
   if (stats.route(req, res, urlPath, admin, admin.toPrep)) return;   // statistiques : /api/ev (collecte), /admin/stats

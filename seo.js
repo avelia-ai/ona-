@@ -25,7 +25,7 @@ const RETIRED = {
   'huile-nuit-reparatrice': 'creme-onctueuse-nourrissante',
 };
 // Pages privées ou transactionnelles : jamais indexées
-const NOINDEX = new Set(['/banniere-peptides.html', '/banniere-retinol.html', '/banniere-routine.html', '/banniere-noel.html', '/banniere-antistress.html', '/banniere-stress.html', '/banniere-noel-peptides.html', '/banniere-peptides-fatigue.html', '/banniere-bar.html', '/apercu-banniere-serum.html', '/apercu-banniere-routine.html', '/panier.html', '/checkout.html', '/paiement.html', '/compte.html', '/mon-compte.html', '/suivi-commande.html', '/product.html', '/mentions-legales-concours.html', '/reglement-concours.html', '/reglement-concours']);
+const NOINDEX = new Set(['/banniere-peptides.html', '/banniere-retinol.html', '/banniere-routine.html', '/banniere-noel.html', '/banniere-antistress.html', '/banniere-stress.html', '/banniere-noel-peptides.html', '/banniere-peptides-fatigue.html', '/makeup.html', '/banniere-bar.html', '/apercu-banniere-serum.html', '/apercu-banniere-routine.html', '/panier.html', '/checkout.html', '/paiement.html', '/compte.html', '/mon-compte.html', '/suivi-commande.html', '/product.html', '/mentions-legales-concours.html', '/reglement-concours.html', '/reglement-concours']);
 const CAT = {
   visage:  { label: 'Soins visage',  url: '/soins-visage.html' },
   yeux:    { label: 'Soins yeux',    url: '/soins-yeux.html' },
@@ -410,7 +410,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     if (m && !/\.(jpg|png|webp|js|json)$/i.test(m[1])) { const h = decodeURIComponent(m[1]).toLowerCase(); const p = find(RETIRED[h] || h) || bestProduct(h); return p ? `/produits/${encodeURIComponent(p.slug || p.id)}` : catOf(h); }
     if (urlPath === '/products') return '/nos-gammes.html';
     m = urlPath.match(/^\/collections(?:\/([^/]+))?$/);
-    if (m) { const h = (m[1] || 'all').toLowerCase(); if (/^(all|frontpage|tous|bestsellers?|best-sellers?)$/.test(h)) return h.startsWith('best') ? '/#products' : '/nos-gammes.html'; if (/nouveau/.test(h)) return '/nouveautes.html'; if (/box|coffret|duo/.test(h)) return '/coffrets-duos.html'; if (/cadeau|gift/.test(h)) return '/carte-cadeau.html'; if (/homme|men/.test(h)) return '/homme.html'; if (/makeup|maquillage/.test(h)) return '/makeup.html'; return catOf(h); }
+    if (m) { const h = (m[1] || 'all').toLowerCase(); if (/^(all|frontpage|tous|bestsellers?|best-sellers?)$/.test(h)) return h.startsWith('best') ? '/#products' : '/nos-gammes.html'; if (/nouveau/.test(h)) return '/nouveautes.html'; if (/box|coffret|duo/.test(h)) return '/coffrets-duos.html'; if (/cadeau|gift/.test(h)) return '/carte-cadeau.html'; if (/homme|men/.test(h)) return '/homme.html'; return catOf(h); }
     m = urlPath.match(/^\/pages\/([^/]+)$/);
     if (m) { const h = m[1].toLowerCase(); const map = [[/contact/, '/contact.html'], [/faq|question/, '/faq.html'], [/propos|histoire|marque|about|story/, '/notre-histoire.html'], [/livraison|expedition|retour|shipping/, '/livraison-retours.html'], [/cgv|vente|terms/, '/cgv.html'], [/mention|legal/, '/mentions-legales.html'], [/suivi|track/, '/suivi-commande.html'], [/ingredient/, '/nos-ingredients.html'], [/engagement/, '/nos-engagements.html'], [/presse|partenaire/, '/presse-partenariats.html'], [/fidelite|privilege|rewards?/, '/fidelite.html'], [/diagnostic/, '/diagnostic.html'], [/routine/, '/routine.html']]; for (const [re, to] of map) if (re.test(h)) return to; return '/'; }
     m = urlPath.match(/^\/policies\/([^/]+)$/);
