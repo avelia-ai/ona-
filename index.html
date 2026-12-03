@@ -1669,6 +1669,104 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 })();
 </script>
 
+<!-- NOTRE HISTOIRE (03/12) -->
+<section class="hs" id="histoire" aria-labelledby="hsT">
+<style>
+.hs{position:relative;overflow:hidden;isolation:isolate;padding:clamp(56px,6vw,88px) 0 clamp(64px,6.5vw,96px);
+  background:radial-gradient(70% 90% at 85% 40%,#f6dfe2 0%,rgba(246,223,226,0) 70%),linear-gradient(180deg,#fbf4f1 0%,#f7e9e6 100%);color:#2a0f18}
+.hs::before{content:"Geeyom";position:absolute;right:-1%;top:-4%;z-index:-1;font-family:var(--font-d);font-style:italic;font-size:clamp(110px,14vw,220px);line-height:1;
+  color:rgba(201,85,110,.07);letter-spacing:-.03em;pointer-events:none}
+.hs-in{width:min(1320px,calc(100% - 80px));margin:0 auto;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(40px,5.5vw,84px);align-items:center}
+.hs-eye{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#a8476a;margin:0 0 16px}
+.hs-eye::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,#c9a26a,rgba(201,162,106,.2))}
+.hs-t{font-family:var(--font-d);font-weight:400;font-size:clamp(30px,3.2vw,48px);line-height:1.06;letter-spacing:-.015em;margin:0;color:#2a0f18}
+.hs-t em{display:block;font-style:italic;background:linear-gradient(100deg,#7a2443,#b8486a 40%,#c9955a 55%,#7a2443);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hs-p{margin:18px 0 0;font-size:15px;line-height:1.75;color:rgba(42,15,24,.74);max-width:520px}
+.hs-p b{color:#2a0f18;font-weight:600}
+.hs-q{position:relative;margin:22px 0 0;padding:4px 0 4px 22px;border-left:1px solid #c9a26a;font-family:var(--font-d);font-style:italic;font-size:clamp(18px,1.5vw,22px);line-height:1.4;color:#5a1a33;max-width:500px}
+.hs-sig{display:flex;align-items:center;gap:14px;margin-top:22px}
+.hs-sig b{font-family:var(--font-d);font-style:italic;font-weight:400;font-size:34px;line-height:1;color:#7a2443}
+.hs-sig span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(42,15,24,.55);line-height:1.5}
+.hs-stats{display:flex;gap:0;margin-top:28px;border-top:1px solid rgba(122,36,67,.14);border-bottom:1px solid rgba(122,36,67,.14)}
+.hs-stats div{flex:1;padding:15px 14px 14px 0}
+.hs-stats div+div{padding-left:18px;border-left:1px solid rgba(122,36,67,.14)}
+.hs-stats b{display:block;font-family:var(--font-d);font-weight:400;font-size:28px;line-height:1;color:#7a2443}
+.hs-stats small{display:block;margin-top:6px;font-size:11.5px;line-height:1.35;color:rgba(42,15,24,.62)}
+.hs-cta{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:17px 30px;border-radius:999px;text-decoration:none;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#5a1630,#2a0814);color:#fbf6f3;font:600 12px/1 var(--font-b);letter-spacing:.16em;text-transform:uppercase;
+  box-shadow:0 16px 36px -14px rgba(90,22,48,.6),inset 0 0 0 1px rgba(232,203,160,.45);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.hs-cta:hover{transform:translateY(-2px)}
+.hs-cta svg{width:15px;height:15px;fill:none;stroke:#e8cba0;stroke-width:1.9}
+.hs-cta::after{content:"";position:absolute;top:0;left:-55%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,235,210,.35),transparent);transform:skewX(-20deg);animation:hsGl 4.2s ease-in-out infinite}
+@keyframes hsGl{0%{left:-55%}55%,100%{left:130%}}
+/* photo */
+.hs-fig{position:relative;margin:0}
+.hs-ph{position:relative;aspect-ratio:3/2;border-radius:30px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(90,22,48,.55),0 0 0 1px rgba(201,162,106,.45)}
+.hs-ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 2.4s cubic-bezier(.16,1,.3,1)}
+.hs.on .hs-ph img{transform:scale(1)}
+.hs-ph::before{content:"";position:absolute;inset:12px;border-radius:20px;border:1px solid rgba(255,248,236,.75);z-index:2;pointer-events:none}
+.hs-ph::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:26%;z-index:2;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);
+  transform:translateX(-200%) skewX(-14deg);animation:hsSw 10s 2s ease-in-out infinite}
+@keyframes hsSw{0%{transform:translateX(-200%) skewX(-14deg)}38%,100%{transform:translateX(520%) skewX(-14deg)}}
+.hs-badge{position:absolute;z-index:3;left:6%;top:9%;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:999px;
+  background:rgba(255,250,247,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(201,162,106,.55);box-shadow:0 18px 40px -18px rgba(90,22,48,.45)}
+.hs-badge i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#7a2443,#2a0814);color:#f3d9ae;font:italic 400 15px/1 var(--font-d)}
+.hs-badge b{display:block;font-family:var(--font-d);font-weight:400;font-size:20px;line-height:1;color:#2a0f18}
+.hs-badge small{display:block;margin-top:3px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(42,15,24,.6)}
+.hs-tag{position:absolute;z-index:3;right:-3%;bottom:-7%;padding:16px 20px;border-radius:20px;max-width:240px;
+  background:linear-gradient(150deg,rgba(90,22,48,.95),rgba(34,6,15,.96));border:1px solid rgba(232,203,160,.55);color:#fbf6f3;box-shadow:0 30px 60px -22px rgba(42,8,20,.7)}
+.hs-tag p{margin:0;font-family:var(--font-d);font-style:italic;font-size:16px;line-height:1.35}
+.hs-tag small{display:block;margin-top:8px;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#e8cba0}
+/* apparition */
+.hs-txt>*,.hs-fig{opacity:0;transform:translateY(16px);transition:opacity 1s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+.hs.on .hs-txt>*,.hs.on .hs-fig{opacity:1;transform:none}
+.hs.on .hs-txt>:nth-child(2){transition-delay:.08s}.hs.on .hs-txt>:nth-child(3){transition-delay:.16s}.hs.on .hs-txt>:nth-child(4){transition-delay:.24s}
+.hs.on .hs-txt>:nth-child(5){transition-delay:.32s}.hs.on .hs-txt>:nth-child(n+6){transition-delay:.4s}
+@media(max-width:899px){
+  .hs{padding:48px 0 60px}
+  .hs-in{grid-template-columns:1fr;gap:34px;width:calc(100% - 36px)}
+  .hs-fig{order:-1}
+  .hs-ph{border-radius:22px}.hs-ph::before{inset:9px;border-radius:15px}
+  .hs-badge{left:4%;top:6%;padding:8px 13px 8px 8px;gap:9px}
+  .hs-badge i{width:30px;height:30px;font-size:12px}.hs-badge b{font-size:16px}.hs-badge small{font-size:8px}
+  .hs-tag{display:none}
+  .hs-tag p{font-size:12.5px}.hs-tag small{font-size:8px;margin-top:5px}
+  .hs-p{font-size:14px;line-height:1.7}
+  .hs-q{font-size:17px}
+  .hs-stats b{font-size:23px}.hs-stats small{font-size:10.5px}
+  .hs-stats div+div{padding-left:12px}
+  .hs-cta{width:100%;justify-content:center;padding:17px 18px}
+  .hs::before{font-size:96px;top:auto;bottom:-1%;right:-4%}
+}
+@media(prefers-reduced-motion:reduce){.hs *{animation:none!important;transition:none!important}.hs .hs-txt>*,.hs .hs-fig{opacity:1!important;transform:none!important}}
+</style>
+<div class="hs-in">
+  <div class="hs-txt">
+    <p class="hs-eye">Notre histoire</p>
+    <h2 class="hs-t" id="hsT">Derrière Onaé,<em>une voix que vous connaissez.</em></h2>
+    <p class="hs-p">Je m'appelle Guillaume, mais vous me connaissez peut-être sous le nom de <b>Geeyom</b>. Chaque jour, je parle santé à plus d'<b>1,5 million de personnes</b>&nbsp;: sommeil, nutrition, énergie. Et une chose revient toujours&nbsp;: la fatigue finit par se lire sur le visage, dans le regard, jusque dans les cheveux.</p>
+    <p class="hs-p">J'ai créé Onaé pour y répondre avec la même exigence que mes conseils&nbsp;: des soins sincères, des formules lisibles, des promesses mesurées. Des gestes simples, qui redonnent l'envie de se regarder.</p>
+    <p class="hs-q">« Prendre soin de soi n'est pas un luxe. C'est la première chose que l'on mérite. »</p>
+    <div class="hs-sig"><b>Geeyom</b><span>Fondateur d'Onaé<br>Créateur de contenu santé</span></div>
+    <div class="hs-stats">
+      <div><b>1,5 M</b><small>personnes qui suivent ses conseils santé</small></div>
+      <div><b>37</b><small>soins pour le visage, le regard et les cheveux</small></div>
+      <div><b>FR</b><small>une marque élaborée en France</small></div>
+    </div>
+    <a class="hs-cta" href="/notre-histoire.html">Découvrir notre histoire <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <figure class="hs-fig">
+    <div class="hs-ph"><picture><source media="(max-width:899px)" srcset="histoire-geeyom-m.jpg"><img src="histoire-geeyom.jpg" alt="Geeyom, fondateur d'Onaé, à côté du rituel aux peptides : Crème Anti-âge, Sérum Visage et Crème contour des yeux" loading="lazy" decoding="async" width="1800" height="1200"></picture></div>
+    <div class="hs-badge" aria-hidden="true"><i>G</i><span><b>1,5 M d'abonnés</b><small>Contenus santé</small></span></div>
+    <figcaption class="hs-tag"><p>« J'ai voulu des soins à la hauteur de ce que je conseille. »</p><small>Geeyom · Fondateur</small></figcaption>
+  </figure>
+</div>
+<script>
+(function(){ const s=document.getElementById('histoire'); if(!('IntersectionObserver' in window)) return s.classList.add('on');
+  const io=new IntersectionObserver(e=>{ if(e[0].isIntersecting){ s.classList.add('on'); io.disconnect(); } },{threshold:.18}); io.observe(s); })();
+</script>
+</section>
+
 <!-- FIDÉLITÉ -->
 <section class="lp" id="fidelite" aria-label="Programme fidélité Onaé Privilège">
   <div class="lp-dust" aria-hidden="true"></div>
