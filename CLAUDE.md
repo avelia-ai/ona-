@@ -380,6 +380,8 @@ Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique
 
 **03/12/2026 (soir) — 2 retouches mobile (Guillaume)** : (1) plus d'espace sous le renvoi « Composer ma routine » avant l'arche de « Pourquoi Onaé » : `#routines.rtc` padding-bottom 102 px sur mobile (≤ 699 px). (2) « Pourquoi Onaé » sur mobile/tablette (≤ 899 px) : **titre, sur-titre et texte d'intro au-dessus de la photo**, centrés (`.wy-txt{display:contents}` + `.cmp-head{order:-1}`), puis photo, puis les 4 arguments et le bouton ; ordinateur inchangé (photo à gauche, texte à droite).
 
+**03/12/2026 (soir) — Hero Noël peptides, mobile (Guillaume : « image trop petite, bloc du bouton trop gros »)** : écrin compact sur mobile (titres des bénéfices seuls, sans sous-texte ; nom 15 px, bouton 11 px de padding) et visuel agrandi : `fit()` cadre désormais la bande 23 %→82 % du visuel entre le titre et l'écrin (largeur max 1,6× l'écran au lieu de 1,15×), fondu haut du masque 12 %→22 %. banniere-noel-peptides.html?v=3.
+
 ---
 
 # ⚑ POINT DE REPRISE — 02/12/2026, 23 h 30 : POSITIONNEMENT DE MARQUE ET HERO (conversation à poursuivre)

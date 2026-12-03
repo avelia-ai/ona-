@@ -118,9 +118,9 @@ h1 .l1{display:block}
     linear-gradient(180deg,rgba(253,236,242,.96) 0%,rgba(252,228,237,.82) 20%,transparent 38%),
     linear-gradient(0deg,rgba(243,169,198,.5) 0%,transparent 40%)}
   .ph{left:50%;top:var(--imT,120px);width:var(--imW,390px);height:var(--imH,517px);transform:translateX(-50%);
-    -webkit-mask-image:linear-gradient(180deg,transparent 18%,#000 30%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+    -webkit-mask-image:linear-gradient(180deg,transparent 12%,#000 22%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
     -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(180deg,transparent 18%,#000 30%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 12%,#000 22%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
     mask-composite:intersect}
   .ph img{object-position:50% 50%}
   .copy{position:absolute;inset:0;transform:none;width:100%;max-width:none;padding:3.4% 18px 0;text-align:center;pointer-events:none}
@@ -146,10 +146,23 @@ h1 .l1{display:block}
   .bn b{font-size:12.5px;display:inline;margin-right:6px}
   .cta{padding:15px 16px;font-size:11.5px;letter-spacing:.11em}
   .band{padding:9px 0}.run span{font-size:9px}
+  /* écrin compact : titres des bénéfices seuls, bouton plus fin */
+  .card{bottom:40px;left:18px;right:18px;padding:10px 14px 11px;border-radius:16px}
+  .card::before{inset:4px;border-radius:12px}
+  .card .tg{font-size:7.5px;letter-spacing:.26em}
+  .card .nm{font-size:15px;margin:2px 0 7px}
+  .bn{gap:3px;margin:0 auto 9px}
+  .bn .sh{display:none}
+  .bn b{font-size:11.5px;font-weight:500;margin:0;color:rgba(255,255,255,.92)}
+  .bn i{width:13px;height:13px;box-shadow:0 0 0 2px rgba(232,203,160,.14)}
+  .bn i::after{left:4.3px;top:2.2px;width:3px;height:6px;border-width:0 1.5px 1.5px 0}
+  .bn li{gap:8px}
+  .cta{padding:11px 14px;font-size:10.5px;letter-spacing:.12em;gap:9px}
+  .cta svg{width:13px;height:13px}
 }
 @media (max-aspect-ratio:1/1) and (max-height:580px){
   h1{font-size:clamp(23px,6.8vw,30px)}
-  .card{bottom:38px;padding:11px 13px 11px}
+  .card{bottom:36px;padding:9px 13px 10px}
   .bn .sh{display:none}
   .bn{gap:6px}
 }
@@ -224,13 +237,13 @@ h1 .l1{display:block}
     if (mob){
       const h1 = document.querySelector('h1').getBoundingClientRect();
       const card = document.querySelector('.card').getBoundingClientRect();
-      const top = h1.bottom + 6, bot = card.top + 10;
-      // bande produits + podiums = 21 % → 84 % de la hauteur du visuel
-      let H = (bot - top) / .63, W = H * R;
-      if (W > innerWidth * 1.15){ W = innerWidth * 1.15; H = W / R; }
+      const top = h1.bottom + 4, bot = card.top + 16;
+      // bande produits + podiums = 23 % → 82 % de la hauteur du visuel
+      let H = (bot - top) / .59, W = H * R;
+      if (W > innerWidth * 1.6){ W = innerWidth * 1.6; H = W / R; }
       sc.style.setProperty('--imH', Math.round(H) + 'px');
       sc.style.setProperty('--imW', Math.round(W) + 'px');
-      sc.style.setProperty('--imT', Math.round(top - .21 * H) + 'px');
+      sc.style.setProperty('--imT', Math.round(top - .23 * H) + 'px');
     }
     else {
       // bande 14 % → 88 % du visuel sur la hauteur (au-dessus du bandeau)
