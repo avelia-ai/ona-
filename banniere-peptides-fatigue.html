@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Onaé — Sérum Visage Anti-âge aux Peptides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap">
+<link rel="preload" as="image" href="hero-peptides-vitrine.jpg">
+<style>
+:root{
+  --deep:#0d0409;--berry:#7a2443;--gold:#e8cba0;--gold-hi:#f8e9cb;--rose:#c9556e;--cream:#fbf6f3;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --font-d:'DM Serif Display',Georgia,serif;--font-b:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font-b);-webkit-font-smoothing:antialiased;overflow:hidden;color:var(--cream);background:#0d0409}
+
+.sc{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;
+  background:
+    radial-gradient(44% 52% at 72% 42%,rgba(150,185,235,.26),transparent 64%),
+    radial-gradient(72% 70% at 80% 54%,rgba(122,36,67,.5),transparent 72%),
+    radial-gradient(40% 42% at 8% 6%,rgba(232,203,160,.13),transparent 72%),
+    linear-gradient(152deg,#2e0d1d 0%,#190810 54%,#0b0307 100%)}
+.beam{position:absolute;top:-24%;width:26%;height:150%;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(248,233,203,.12),transparent 70%);
+  filter:blur(30px);transform:rotate(13deg);animation:beam 12s var(--ease) infinite alternate}
+.beam.b1{left:8%}.beam.b2{left:52%;width:16%;animation-delay:-6s;opacity:.6}
+@keyframes beam{to{opacity:.4;transform:rotate(10deg) translateX(20px)}}
+
+/* ── VITRINE ── */
+.cw{position:absolute;right:5%;top:50%;transform:translateY(-50%);
+  width:40%;max-width:480px;aspect-ratio:21/25;z-index:2}
+.case{position:absolute;inset:0;border-radius:999px 999px 26px 26px;overflow:hidden;
+  box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(232,203,160,.55),0 0 80px rgba(190,215,255,.16);
+  opacity:0;animation:rise 1.5s .15s var(--ease) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.case img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;
+  animation:zoom 24s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.07)}}
+/* filet intérieur + reflet de verre */
+.case::before{content:"";position:absolute;inset:11px;border-radius:999px 999px 18px 18px;
+  border:1px solid rgba(255,255,255,.5);z-index:3;pointer-events:none}
+.case::after{content:"";position:absolute;top:-10%;left:-60%;width:46%;height:130%;z-index:4;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.4) 48%,transparent);
+  transform:skewX(-18deg);filter:blur(6px);animation:glass 7.5s 1.6s ease-in-out infinite}
+@keyframes glass{0%{left:-60%}46%,100%{left:135%}}
+/* halo chaud derrière la vitrine */
+.halo{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:50%;max-width:600px;
+  aspect-ratio:1;border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(circle,rgba(205,228,255,.3),transparent 66%);filter:blur(30px);
+  animation:pulse 9s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.65;transform:translateY(-50%) scale(1.07)}}
+/* sceau */
+.seal{position:absolute;left:-13%;top:4%;width:116px;height:116px;z-index:5;display:grid;place-items:center;
+  border-radius:50%;background:radial-gradient(circle at 34% 28%,#9d3652,#6b1c35 68%);
+  box-shadow:0 0 0 1px rgba(232,203,160,.78),0 18px 42px rgba(0,0,0,.5);
+  opacity:0;animation:pop .9s 1s var(--ease) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+.seal .ring{position:absolute;inset:0;animation:spin 26s linear infinite}
+.seal .ring text{font:600 7.8px/1 var(--font-b);letter-spacing:.24em;fill:var(--gold);text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seal b{font:400 31px/1 var(--font-d);color:var(--gold-hi);text-align:center;display:block}
+.seal span{display:block;text-align:center;font-size:7.6px;letter-spacing:.18em;text-transform:uppercase;color:rgba(248,233,203,.82);margin-top:3px}
+
+.grain{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:radial-gradient(112% 92% at 60% 44%,transparent 46%,rgba(5,2,4,.72))}
+
+/* ── TEXTE ── */
+.copy{position:absolute;left:5.5%;top:50%;transform:translateY(-50%);width:48%;max-width:620px;z-index:7}
+.kick{display:flex;align-items:center;gap:13px;font-size:10px;letter-spacing:.36em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:22px;opacity:0;animation:fade 1s .45s var(--ease) forwards}
+.kick::before{content:"";width:38px;height:1px;background:var(--gold);opacity:.75}
+h1{font-family:var(--font-d);font-weight:400;font-size:clamp(32px,4.2vw,62px);line-height:1.02;letter-spacing:-.022em;
+  opacity:0;animation:fade 1.3s .6s var(--ease) forwards;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+h1 em{display:block;font-style:italic;
+  background:linear-gradient(100deg,#b98f55,#f8e9cb 38%,#fff6e4 50%,#e8cba0 62%,#b98f55);
+  background-size:230% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:230% 0}}
+@media (min-aspect-ratio:1/1){h1 .l1{display:block}}
+@keyframes fade{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+.sub{margin-top:18px;font-size:clamp(13.5px,1.08vw,16px);line-height:1.58;color:rgba(251,246,243,.82);max-width:26em;
+  opacity:0;animation:fade 1.2s .8s var(--ease) forwards}
+
+/* ── ÉCRIN DE VERRE ── */
+.card{position:relative;margin-top:28px;max-width:452px;padding:20px 22px;
+  border:1px solid rgba(232,203,160,.4);border-radius:20px;
+  background:linear-gradient(145deg,rgba(255,240,222,.11),rgba(255,240,222,.04));
+  -webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
+  box-shadow:0 26px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,245,230,.22);
+  opacity:0;animation:fade 1.2s .95s var(--ease) forwards}
+.card .ct{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.card .nm{font-family:var(--font-d);font-size:19px;line-height:1.15}
+.card .pct{flex:none;padding:5px 11px;border-radius:999px;background:var(--gold);color:#2a0c1a;
+  font:600 11px/1 var(--font-b);letter-spacing:.09em}
+.card .zn{font-size:11.5px;color:rgba(251,246,243,.68);margin:5px 0 14px}
+.card .pr{display:flex;align-items:flex-end;gap:10px;margin-bottom:15px}
+.card .pr .v{font-family:var(--font-d);font-size:33px;line-height:1;color:#fff}
+.card .pr s{font-size:14.5px;color:rgba(251,246,243,.5);padding-bottom:5px}
+.cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:17px 22px;border-radius:999px;
+  background:var(--cream);color:#140509;font:600 12.5px/1 var(--font-b);letter-spacing:.15em;text-transform:uppercase;
+  text-decoration:none;position:relative;overflow:hidden;transition:transform .35s var(--ease),background .35s}
+.cta:hover{transform:translateY(-2px);background:var(--gold)}
+.cta::after{content:"";position:absolute;top:0;left:-55%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);
+  animation:gl 3.8s ease-in-out infinite}
+@keyframes gl{0%{left:-55%}55%,100%{left:130%}}
+.cta svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.8;fill:none}
+.card .fine{margin-top:10px;text-align:center;font-size:10.5px;color:rgba(251,246,243,.55)}
+.card .fine i{font-style:normal;color:var(--gold);margin:0 6px}
+
+.band{position:absolute;left:0;right:0;bottom:0;z-index:8;padding:11px 0;overflow:hidden;line-height:1;
+  background:rgba(8,2,5,.4);border-top:1px solid rgba(232,203,160,.2);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.run{display:flex;width:max-content;align-items:center;gap:22px;animation:run 28s linear infinite}
+.run span{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,246,243,.84);white-space:nowrap}
+.run i{font-style:normal;font-size:8.5px;color:var(--gold);opacity:.75}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* ── MOBILE ── */
+@media (max-aspect-ratio:1/1){
+  .sc{background:
+    radial-gradient(52% 28% at 56% 40%,rgba(150,185,235,.24),transparent 64%),
+    radial-gradient(90% 50% at 58% 50%,rgba(122,36,67,.46),transparent 72%),
+    linear-gradient(170deg,#2e0d1d 0%,#190810 56%,#0b0307 100%)}
+  .copy{position:absolute;inset:0;transform:none;width:100%;max-width:none;padding:3.6% 20px 0;text-align:center;pointer-events:none}
+  .kick{justify-content:center;font-size:8.5px;letter-spacing:.3em;margin-bottom:11px}
+  .kick::before{width:20px}
+  h1{font-size:clamp(27px,7.8vw,38px);line-height:1.06}
+  .sub{display:none}
+  .cw{left:50%;right:auto;top:var(--topH,186px);transform:translateX(-50%);
+    width:auto;height:var(--caseH,230px);max-width:none;aspect-ratio:21/25}
+  .case{border-radius:999px 999px 18px 18px}
+  .case::before{inset:8px;border-radius:999px 999px 12px 12px}
+  .halo{left:50%;right:auto;top:var(--topH,186px);transform:translateX(-50%);
+    width:min(86%,330px);height:var(--caseH,230px);aspect-ratio:auto;border-radius:50%;
+    animation:none;opacity:.8}
+  .seal{left:-22px;right:auto;top:-14px;width:78px;height:78px}
+  .seal b{font-size:23px}.seal span{font-size:6.6px}
+  .seal .ring text{font-size:6.4px;letter-spacing:.2em}
+  .card{pointer-events:auto;position:absolute;left:14px;right:14px;bottom:44px;margin:0;max-width:none;padding:14px 15px 15px;border-radius:17px}
+  .card .nm{font-size:16px}
+  .card .zn{font-size:10.5px;margin:4px 0 10px}
+  .card .pr{margin-bottom:11px}
+  .card .pr .v{font-size:27px}
+  .card .pr s{font-size:13px}
+  .card .pct{font-size:10px;padding:4px 9px}
+  .cta{padding:16px 18px;font-size:12px;letter-spacing:.11em}
+  .card .fine{font-size:9.5px;margin-top:8px}
+  .band{padding:9px 0}.run span{font-size:9px}
+}
+@media (max-aspect-ratio:1/1) and (max-height:620px){
+  h1{font-size:clamp(24px,7vw,31px)}
+  .card{bottom:38px;padding:12px 13px 13px}
+  .card .pr .v{font-size:24px}
+  .card .fine{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+  .case,.kick,h1,.sub,.card,.seal{opacity:1!important}}
+</style>
+</head>
+<body>
+<div class="sc" id="sc">
+  <i class="beam b1"></i><i class="beam b2"></i>
+  <i class="halo"></i>
+
+  <div class="cw">
+    <div class="case">
+    <img src="hero-peptides-vitrine.jpg" alt="Sérum Visage Anti-âge aux Peptides Onaé" decoding="async" fetchpriority="high">
+    </div>
+    <div class="seal">
+      <svg class="ring" viewBox="0 0 116 116" aria-hidden="true">
+        <defs><path id="cir" d="M58,58 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+        <text><textPath href="#cir" startOffset="0">Le sérum signature ✦ Onaé Paris ✦ Peptides ✦</textPath></text>
+      </svg>
+      <div><b>−22%</b><span>le sérum</span></div>
+    </div>
+  </div>
+
+  <div class="copy">
+    <p class="kick">Onaé Paris · Le sérum signature</p>
+    <h1><span class="l1">La fatigue marque</span> votre peau.<em>Les peptides l'apaisent.</em></h1>
+    <p class="sub">Nuits courtes, journées sous pression : ça se lit sur le visage. Un geste le matin, un le soir.</p>
+
+    <div class="card">
+      <div class="ct">
+        <span class="nm">Sérum Visage Anti-âge aux Peptides</span>
+        <span class="pct">−22 %</span>
+      </div>
+      <p class="zn">Rides, fermeté, éclat · le geste qui change tout</p>
+      <div class="pr"><span class="v">34,99 €</span><s>44,99 €</s></div>
+      <a class="cta" href="/produits/serum-anti-age-peptides" target="_top">
+        Je découvre le sérum
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="fine">Livraison offerte<i>✦</i>Guide Beauté offert</p>
+    </div>
+  </div>
+
+  <i class="grain"></i><i class="vig"></i>
+  <div class="band"><div class="run" id="run"></div></div>
+</div>
+
+<script>
+(function(){
+  const items = ['Livraison offerte','Guide Beauté offert','Marque élaborée en France','Paiement sécurisé','Le sérum signature Onaé'];
+  const one = items.map(t => '<span>'+t+'</span><i>✦</i>').join('');
+  document.getElementById('run').innerHTML = one + one;
+})();
+
+/* mobile : caler la vitrine entre le titre et l'écrin de prix */
+(function(){
+  const sc = document.getElementById('sc');
+  function fit(){
+    if (innerWidth > innerHeight) return;
+    const copy = document.querySelector('.kick').parentNode;
+    const h1 = document.querySelector('h1'), card = document.querySelector('.card');
+    const top = h1.getBoundingClientRect().bottom + 20;
+    const bottom = card.getBoundingClientRect().top - 16;
+    sc.style.setProperty('--topH', Math.round(top) + 'px');
+    sc.style.setProperty('--caseH', Math.max(140, Math.round(bottom - top)) + 'px');
+  }
+  addEventListener('resize', fit); addEventListener('load', fit); fit();
+  setTimeout(fit, 300); setTimeout(fit, 1200);
+})();
+
+addEventListener('message', e => {
+  const m = e.data && e.data.onaeBanner; if (!m) return;
+  const st = m === 'play' ? 'running' : 'paused';
+  document.querySelectorAll('.beam,.halo,.run,.ring,h1 em,.cta,.case img,.cw').forEach(el => el.style.animationPlayState = st);
+});
+</script>
+</body>
+</html>
