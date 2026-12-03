@@ -350,6 +350,56 @@ Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique
   - **Nouvelle question « Pour commencer, vous préférez… »** (geste essentiel / duo de soins / routine complète) ajoutée au questionnaire, utilisée pour présélectionner le niveau de rituel dans les résultats.
   - **Rituel recommandé (Solo / Duo / Routine)** : le moteur (`guided()`) calcule, pour chaque zone, le produit le mieux adapté puis va chercher dans `products.json` ses offres déjà curées (`bundles[0]` = Solo, l'entrée `popular:true` = Duo, l'entrée avec un `tag` = Routine/Meilleure offre) — aucune combinaison inventée, uniquement des bundles et remises déjà en place sur les fiches produit. Affiché en haut des résultats (avant le détail critère par critère) sous forme de 3 cartes (prix barré + % de remise, pastilles « LE PLUS POPULAIRE » / « MEILLEURE OFFRE »), la carte correspondant à la préférence exprimée étant présélectionnée ; bouton « Ajouter mon rituel au panier » (ajoute la formule exacte via `OnaeCart.addWithFeedback`, id `<produit>--<bundle>`). Champ `rituel` ajouté à la sanitisation serveur (`sanitize()`) pour survivre à l'enregistrement/partage du diagnostic. Vérifié en vrai (Playwright, ordinateur et mobile, zones peau et cheveux) : rendu premium conforme à la charte du site, panier incrémenté, aucune erreur console.
 
+---
+
+# ⚑ POINT DE REPRISE — 02/12/2026, 23 h 30 : POSITIONNEMENT DE MARQUE ET HERO (conversation à poursuivre)
+
+**Sujet ouvert, c'est LE sujet en cours.** Guillaume : « on a des visites mais aucune vente ». Après la refonte de l'accueil (voir l'entrée 02/12 plus haut), il a demandé un hero « incroyablement sexy, ultra désirable, effet waouh » puis, en creusant, a identifié le vrai problème : **Onaé n'a pas d'axe de positionnement**.
+
+## Analyse concurrentielle faite (sites lus en ligne)
+Chaque marque qui marche possède **un territoire** : Unbottled = le plastique (produits solides) ; Dieux = la science expliquée « jusqu'à la molécule » ; Skin & Out = l'acné (« Tes boutons, notre mission », 8 tuiles par problématique, offre phare « La Bento » 111 € au lieu de 131 €) ; Lume = l'odeur 72 h (300 000 avis 5 étoiles) ; **Krème** (demandé par Guillaume) = les probiotiques pour rééquilibrer le microbiome, haute tolérance, routine en 3 étapes, fondée en 2019 par 2 ex-formulatrices.
+**Leçon de Krème, qui a servi de modèle de raisonnement** : l'axe est un **mécanisme**, pas une promesse de résultat (un mécanisme ne peut pas « tomber à l'eau »), il est présent dans **100 % des produits**, il débouche sur un **bénéfice ressenti + une cible**, et il justifie une **routine courte**. Formule : mécanisme → bénéfice → cible → routine.
+
+## Audit du catalogue (chiffres vérifiés dans products.json — à ne pas refaire)
+- **Peptides : 5 soins sur 37.** ⚠️ La page `nos-ingredients.html` annonce les peptides comme « actif signature » → **à corriger, c'est faux à 86 %**.
+- Alternative au rétinol : 3/37. Acide hyaluronique : 18/37. COSMOS Natural : 11/37. Ecocert : 13/37.
+- « Naturel » : 32/37 — mais territoire le plus encombré du marché **et** le plus attaquable (parfum + conservateurs dans la plupart des INCI, déjà signalé partout).
+- **Conclusion : aucun actif ni aucune certification ne peut servir d'axe.** Copier Krème est impossible.
+- Répartition : **24 soins visage/regard + 13 soins cheveux** → c'est la seule singularité structurelle, et aucun concurrent cité ne fait les deux.
+- Tests d'usage : 36/37 soins ont un chiffre, 33 ont un résultat à 3 semaines (89 à 94 %).
+
+## Axes proposés et verdicts de Guillaume
+1. **« Le résultat en 3 semaines »** → **REFUSÉ** : « si la promesse ne tient pas en 3 semaines ça tombe à l'eau ». Ne pas reproposer d'axe avec un délai.
+2. **« La fatigue se voit à trois endroits : le teint, le regard, les cheveux. On s'occupe des trois. »** → **« Très intéressant »**, axe retenu sur le fond. Vrai sur 100 % du catalogue, aucun délai, aucun concurrent ne l'occupe, et surtout **il colle au contenu santé/sommeil/nutrition des 1,5 M d'abonnés TikTok de Guillaume** — personne ne peut copier ça. Le « stress » devient l'explication, plus la promesse.
+3. ⚠️ **La formulation du hero n'est pas encore validée.** Guillaume trouve l'axe bon mais veut une promesse plus désirable.
+
+## Trois heros construits (fichiers présents, AUCUN branché sur l'accueil)
+Tous en noindex, non référencés dans index.html. Pour en brancher un : remplacer la 1re iframe de `#hbTrack` dans index.html et ajouter le fichier à NOINDEX de seo.js.
+1. **`banniere-eclat.html`** — « La routine qui fait dire *tu as changé quelque chose ?* » puis v2 « Rides, fermeté, regard fatigué ? / Trois soins. Trois semaines. » avec avant/après. **Abandonné** : Guillaume — « on ne parle que des cernes », et la promesse à 3 semaines est refusée.
+2. **`banniere-fatigue.html`** — « La fatigue se voit à trois endroits. On s'occupe des trois. » Triptyque teint/regard/cheveux sur ordinateur, mannequin avec 3 repères sur mobile. Axe validé, exécution jugée pas assez désirable.
+3. **`banniere-nuit.html` — LA PLUS ABOUTIE, celle à reprendre.** « **Dormez peu. Que ça ne se voie pas.** » Image pleine page (mannequin `stress-modele.webp` débordant du cadre, halo chaud derrière le visage, contraste/grain/vignettage, zoom lent, balayage de lumière toutes les 9 s), titre jusqu'à 68 px en DM Serif italique doré, **offre dans un écrin de verre** (backdrop-filter, filet doré) : « Le Rituel complet · −20 % · dès 69,99 € » + bouton vers `/bar-a-routines.html`, et 3 repères dorés discrets (Cheveux / Regard / Teint) calés en JS sur le visage en % de la photo (`pins` dans le script, à réajuster si la photo change).
+   **Variantes de titre proposées, Guillaume n'a pas encore choisi** : « Personne ne saura que vous avez mal dormi. » / « L'art de ne pas avoir l'air fatigué. » / « Vos nuits ne regardent personne. »
+
+## Prix affiché : 69,99 €
+= vrai minimum du Bar à routines, calculé avec la formule réelle `barPriceCents` sur le trio le moins cher (un visage + un yeux + un cheveux). **Ne pas inventer d'autre chiffre sans le recalculer.**
+
+## Visuels créés pour ces heros
+`hero-ba-avant.jpg` / `hero-ba-apres.jpg` (440×550, recadrés sur le visage depuis `ba-peptides-1-*`) ; `zone-teint.jpg` / `zone-regard.jpg` / `zone-cheveux.jpg` (480×720, 2:3, depuis `ba-visage-teint-apres`, `ba-yeux-fatigue-apres`, `ba-cheveux-boucles-1-apres`) ; `zone-model.webp` (740×860, buste détouré depuis `stress-modele.webp`, **enregistré en WebP lossless** — en lossy la transparence se salit et un rectangle apparaît autour du sujet).
+
+## Méthode de rendu des captures (à réutiliser)
+Les polices Google sont bloquées dans le bac à sable → les captures tombaient en Georgia. Solution : `npm install @fontsource/dm-serif-display @fontsource/dm-sans --prefix /tmp/fnt`, puis dans Playwright intercepter `**/fonts.googleapis.com/**` avec un CSS `@font-face` maison et `**/__f/*.woff2` avec les fichiers locaux. Script de travail : `/tmp/shoteclat.js` (3 tailles : PC 1440×662, mobile 390×604, petit 375×540 — ce sont les hauteurs réelles de l'iframe de l'accueil).
+
+## À faire / décisions en attente de Guillaume
+1. **Choisir la formulation du titre** (les 4 options ci-dessus) et valider `banniere-nuit.html`, puis la brancher.
+2. **Créer un « Rituel Fatigue » tout fait** (1 soin teint + 1 regard + 1 cheveux à prix fixe) : aujourd'hui le bouton mène au Bar à routines, qui demande à la cliente de composer elle-même — c'est un frein. **Décision produit + prix qui appartient à Guillaume.**
+3. **Question posée, jamais répondue** : les tests d'usage (89-94 %) ont-ils des **rapports écrits** de NORD Beauty (nb de participantes, durée, protocole) ? Tant que non, **hypothèse retenue : on ne les a pas** → les chiffres restent en preuve secondaire sur les fiches, jamais en promesse de marque.
+4. **Corriger `nos-ingredients.html`** (peptides ≠ actif signature, 5/37).
+5. Si l'axe est validé, il faut le décliner : titres des 3 pages catégories, discours TikTok, e-mails.
+6. **Le vrai goulot reste le trafic et la preuve** : 176 visites/30 j, 4 avis. Aucun hero ne compense. Recommandation faite : envoyer des produits à ~30 personnes contre un avis honnête, et comprendre pourquoi 1,5 M d'abonnés TikTok ne produisent que 34 visites.
+7. Détail : un léger liseré reste visible autour de la photo sur mobile dans `banniere-fatigue.html` (reste de détourage).
+
+---
+
 ## En attente / décisions ouvertes
 - **Stripe (vérifié le 06/11 via le bilan `[stripe-diag]` écrit dans les journaux Railway à chaque démarrage)** : clés RÉELLES (sk_live / pk_live / whsec_) présentes sur Railway ; compte « Onaé Cosmetics » FR activé (paiements + virements, dossier complet) ; webhook `https://www.onaecosmetics.fr/api/stripe/webhook` actif sur `checkout.session.completed` ; moyens de paiement (06/11, demande de Guillaume) : UNIQUEMENT carte, Apple Pay, Google Pay, Bancontact ; tout le reste désactivé (Link, Klarna, Amazon Pay, BLIK, crypto, EPS, Giropay, Kakao/Naver Pay, Payco, Samsung Pay, PayPal). Livraison : voir « Zones de livraison (16/11) » plus bas (`shipping_address_collection` = pays de la zone choisie au panier) ; Afrique : décision de Guillaume (06/11) de NE PAS livrer en Afrique, ne pas reproposer. Méthode utilisée : code ponctuel idempotent dans stripeDiagnostic() (payment_method_configurations/<id défaut>), retiré après exécution. Paiement réel de bout en bout validé le 07/11 (commande ON6A4P4O, webhook 200). Boutique FERMÉE au public : `PRELAUNCH=1` sur Railway (tout redirige vers /concours ; accès privé via `?acces=<PREVIEW_KEY>`) → mettre PRELAUNCH à 0 (ou supprimer) pour ouvrir, décision de Guillaume.
 - **À confirmer par Guillaume** : prix de référence barré de la Crème Cannabidiol (mis 49,99 €, -20 %). Confirmer aussi que l'avant/après s'affiche bien sur PC en ligne.
