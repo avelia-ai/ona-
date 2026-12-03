@@ -700,7 +700,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 <!-- MANIFESTE FATIGUE (03/12/2026 : section éditoriale « Notre conviction ») -->
 <section class="mx" id="manifeste" aria-labelledby="mfT">
 <style>
-.mx{--bd:#2a0f18;--bd2:#5c1a33;--rose:#c9556e;--gold:#d9b47c;--gold2:#f0d9b0;position:relative;padding:56px 0 70px;background:linear-gradient(180deg,#fff 0%,#fdf3f1 38%,#fbe9e7 72%,#fff 100%);overflow:hidden}
+.mx{--bd:#2a0f18;--bd2:#5c1a33;--rose:#c9556e;--gold:#d9b47c;--gold2:#f0d9b0;position:relative;padding:40px 0 48px;background:linear-gradient(180deg,#fff 0%,#fdf3f1 38%,#fbe9e7 72%,#fff 100%);overflow:hidden}
 .mx-in{width:min(1240px,calc(100% - 40px));margin:0 auto;position:relative}
 .mx-head{text-align:center;max-width:900px;margin:0 auto}
 .mx-eye{display:inline-flex;align-items:center;gap:14px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);margin:0 0 20px}
@@ -710,36 +710,14 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .mx .w{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*55ms)}
 .mx.on .w{opacity:1;transform:none}
 
-/* 1 · ce que la fatigue laisse (écrin velours) */
-.mx-dmg{position:relative;margin-top:44px;border-radius:var(--r-block,28px);overflow:hidden;color:#f7ecef;
-  background:radial-gradient(120% 90% at 85% 0%,#7a2443 0%,rgba(122,36,67,0) 55%),radial-gradient(90% 80% at 0% 100%,#4a1428 0%,rgba(74,20,40,0) 60%),linear-gradient(135deg,#2a0f18,#3b1222 60%,#200a12);
-  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:44px;padding:50px 52px;box-shadow:0 40px 80px -50px rgba(42,15,24,.9)}
-.mx-dmg::before{content:"";position:absolute;inset:12px;border:1px solid rgba(217,180,124,.28);border-radius:calc(var(--r-block,28px) - 8px);pointer-events:none}
-.mx-dmg::after{content:"FATIGUE";position:absolute;right:-1%;bottom:-6%;font-family:var(--font-d);font-size:clamp(90px,14vw,210px);line-height:1;color:rgba(255,255,255,.035);letter-spacing:-.02em;pointer-events:none}
 .mx-k{display:inline-flex;align-items:center;gap:12px;font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
 .mx-k::before{content:"";width:26px;height:1px;background:currentColor}
-.mx-h{font-family:var(--font-d);font-weight:400;font-size:clamp(26px,2.8vw,38px);line-height:1.12;margin:0 0 18px;text-wrap:balance}
+.mx-h{font-family:var(--font-d);font-weight:400;font-size:clamp(24px,2.5vw,33px);line-height:1.12;margin:0 0 16px;text-wrap:balance}
 .mx-h em{font-style:italic;color:var(--gold2)}
-.mx-dmg .mx-p{font-size:15.5px;line-height:1.75;color:rgba(247,236,239,.82);margin:0 0 14px;text-wrap:pretty}
-.mx-dmg .mx-p b{color:#fff;font-weight:600}
-.mx-causes{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
-.mx-causes li{font-size:12px;letter-spacing:.04em;padding:7px 13px;border:1px solid rgba(217,180,124,.35);border-radius:999px;color:var(--gold2);background:rgba(255,255,255,.04)}
-.mx-zones{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-self:center}
-.mx-z{position:relative;margin:0}
-.mx-z .ph{position:relative;aspect-ratio:2/3;border-radius:999px 999px 18px 18px;overflow:hidden;background:#3a1322;box-shadow:0 26px 50px -26px rgba(0,0,0,.8);outline:1px solid rgba(217,180,124,.35);outline-offset:5px}
-.mx-z img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.85) brightness(.62) contrast(.95) blur(.4px);transform:scale(1.06);transition:filter 2.2s ease,transform 2.6s cubic-bezier(.16,1,.3,1)}
-.mx-z .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,15,24,0) 30%,rgba(42,15,24,.92) 100%)}
-.mx-z figcaption{position:absolute;left:0;right:0;bottom:14px;z-index:2;text-align:center}
-.mx-z .zn{display:block;font-family:var(--font-d);font-style:italic;font-size:24px;color:#fff;margin-bottom:8px}
-.mx-z ul{list-style:none;margin:0;padding:0 8px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.mx-z li{position:relative;font-size:13px;color:#fff;padding:0 2px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.mx-z li::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.16,1,.3,1);transition-delay:calc(1.4s + var(--j,0)*160ms)}
-.mx-dmg.on .mx-z li::after{transform:scaleX(1)}
-.mx-z:nth-child(2){transform:translateY(26px)}
 
 /* 2 · l'intervention Onaé */
-.mx-act{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;margin-top:78px}
-.mx-vis{position:relative;aspect-ratio:1/1.02;max-width:500px;width:100%;justify-self:center}
+.mx-act{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:48px;align-items:center;margin-top:46px}
+.mx-vis{position:relative;aspect-ratio:1/1.02;max-width:340px;width:100%;justify-self:center}
 .mx-arch{position:absolute;left:10%;right:10%;top:6%;bottom:0;border-radius:999px 999px 26px 26px;background:radial-gradient(70% 55% at 50% 38%,#fff6ef 0%,#f7d6d9 55%,#eab5bf 100%);box-shadow:inset 0 0 0 1px rgba(201,85,110,.18),0 40px 70px -40px rgba(122,36,67,.55);overflow:hidden}
 .mx-arch::after{content:"";position:absolute;top:-30%;bottom:-30%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-14deg);animation:mxSweep 9s ease-in-out infinite 2s}
 @keyframes mxSweep{0%,70%{left:-60%}100%{left:130%}}
@@ -757,21 +735,21 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .mx-act .mx-h em{color:var(--rose)}
 .mx-act .mx-p{font-size:15.5px;line-height:1.75;color:#5a5466;margin:0 0 22px;text-wrap:pretty}
 .mx-acts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.mx-acts li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:14px 16px;background:rgba(255,255,255,.72);border:1px solid rgba(201,85,110,.14);border-radius:var(--r-card,20px);box-shadow:0 14px 30px -24px rgba(122,36,67,.5)}
+.mx-acts li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;padding:10px 13px;background:rgba(255,255,255,.72);border:1px solid rgba(201,85,110,.14);border-radius:var(--r-card,20px);box-shadow:0 14px 30px -24px rgba(122,36,67,.5)}
 .mx-acts .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f6d9a8,#c99a5b);color:#fff;font-family:var(--font-d);font-size:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
 .mx-acts b{display:block;font-size:14.5px;color:var(--ink,#141414);margin-bottom:2px}
 .mx-acts small{font-size:13px;color:#6d6778;line-height:1.45}
 
 /* 3 · la beauté en 3 gestes */
-.mx-g{margin-top:84px;text-align:center}
+.mx-g{margin-top:44px;text-align:center}
 .mx-g .mx-k{color:var(--rose)}
 .mx-g .mx-h{color:var(--ink,#141414);margin-bottom:8px}
 .mx-g .mx-h em{color:var(--rose)}
-.mx-gsub{font-size:15px;color:#6d6778;margin:0 auto 36px;max-width:560px}
+.mx-gsub{font-size:14px;color:#6d6778;margin:0 auto 24px;max-width:560px}
 .mx-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;text-align:left;counter-reset:st}
 .mx-st{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d)*160ms)}
 .mx-g.on .mx-st{opacity:1;transform:none}
-.mx-st .ph{position:relative;aspect-ratio:3/4;border-radius:var(--r-card,20px);overflow:hidden;background:#f3e3e3;box-shadow:0 30px 60px -36px rgba(122,36,67,.6)}
+.mx-st .ph{position:relative;aspect-ratio:4/3;border-radius:var(--r-card,20px);overflow:hidden;background:#f3e3e3;box-shadow:0 30px 60px -36px rgba(122,36,67,.6)}
 .mx-st .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
 .mx-st:hover .ph img{transform:scale(1.06)}
 .mx-st .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,15,24,0) 45%,rgba(42,15,24,.78) 100%)}
@@ -784,12 +762,12 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .mx-st:not(:last-child)::after{content:"";position:absolute;top:calc(50% - 40px);right:-20px;width:14px;height:14px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:rotate(45deg);opacity:.9}
 
 /* 4 · la routine anti-fatigue */
-.mx-cta{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:0;margin-top:64px;border-radius:var(--r-block,28px);overflow:hidden;background:linear-gradient(135deg,#2a0f18,#4a1428 55%,#2a0f18);color:#f7ecef;box-shadow:0 40px 80px -46px rgba(42,15,24,.85);text-decoration:none}
-.mx-cta .ph{position:relative;align-self:stretch;min-height:340px;overflow:hidden}
+.mx-cta{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:0;margin-top:40px;border-radius:var(--r-block,28px);overflow:hidden;background:linear-gradient(135deg,#2a0f18,#4a1428 55%,#2a0f18);color:#f7ecef;box-shadow:0 40px 80px -46px rgba(42,15,24,.85);text-decoration:none}
+.mx-cta .ph{position:relative;align-self:stretch;min-height:210px;overflow:hidden}
 .mx-cta .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;transition:transform 2s cubic-bezier(.16,1,.3,1)}
 .mx-cta:hover .ph img{transform:scale(1.04)}
 .mx-cta .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,15,24,0) 60%,rgba(42,15,24,.9) 100%)}
-.mx-cta .bd{position:relative;padding:44px 50px}
+.mx-cta .bd{position:relative;padding:28px 40px}
 .mx-cta .bd::before{content:"";position:absolute;inset:14px 14px 14px 0;border:1px solid rgba(217,180,124,.28);border-left:0;border-radius:0 calc(var(--r-block,28px) - 10px) calc(var(--r-block,28px) - 10px) 0;pointer-events:none}
 .mx-cta .mx-k{color:var(--gold)}
 .mx-cta h3{font-family:var(--font-d);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.08;margin:0 0 14px}
@@ -809,84 +787,56 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .mx-cta:hover .mx-btn svg{transform:translateX(4px)}
 .mx-note{display:block;margin-top:14px;font-size:12px;color:rgba(247,236,239,.6)}
 
-.mx-dmg .mx-in2,.mx-act > *{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+.mx-act > *{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform 1s cubic-bezier(.16,1,.3,1)}
 .mx-act > :nth-child(2){transition-delay:.15s}
-.mx-dmg.on .mx-in2,.mx-act.on > *{opacity:1;transform:none}
-.mx-dmg.on .mx-z img{filter:grayscale(.55) brightness(.75) contrast(1) blur(0);transform:scale(1)}
+.mx-act.on > *{opacity:1;transform:none}
 
 @media(max-width:1023px){
-  .mx-dmg{grid-template-columns:1fr;gap:30px;padding:40px 32px}
-  .mx-act{grid-template-columns:1fr;gap:34px;margin-top:60px}
-  .mx-vis{max-width:420px}
+  .mx-act{grid-template-columns:1fr;gap:28px;margin-top:36px}
+  .mx-vis{max-width:300px}
   .mx-cta{grid-template-columns:1fr}
   .mx-cta .ph{min-height:0;aspect-ratio:16/10}
   .mx-cta .ph::after{background:linear-gradient(180deg,rgba(42,15,24,0) 55%,rgba(42,15,24,.95) 100%)}
   .mx-cta .bd::before{display:none}
 }
 @media(max-width:760px){
-  .mx{padding:40px 0 52px}
+  .mx{padding:32px 0 40px}
   .mx-in{width:calc(100% - 32px)}
-  .mx-dmg{margin-top:30px;padding:32px 20px 30px;border-radius:22px}
-  .mx-dmg::before{inset:8px;border-radius:16px}
-  .mx-dmg .mx-p{font-size:14.5px;line-height:1.7}
-  .mx-zones{grid-template-columns:1fr;gap:10px}
-  .mx-z,.mx-z:nth-child(2){display:grid;grid-template-columns:74px 1fr;gap:14px;align-items:center;transform:none;padding:10px 12px 10px 10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(217,180,124,.22)}
-  .mx-z .ph{aspect-ratio:1;border-radius:50%;outline-offset:3px}
-  .mx-z .ph::after{display:none}
-  .mx-z figcaption{position:static;text-align:left}
-  .mx-z .zn{font-size:19px;margin-bottom:5px}
-  .mx-z ul{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:0}
-  .mx-z li{font-size:12px;color:rgba(247,236,239,.85);text-shadow:none}
-  .mx-causes{margin-top:16px}
-  .mx-causes li{font-size:11px;padding:6px 11px}
-  .mx-act{margin-top:52px}
-  .mx-vis{max-width:330px}
+  .mx-act{margin-top:34px}
+  .mx-vis{max-width:230px}
   .mx-pin span{font-size:9.5px;padding:5px 9px}
-  .mx-act .mx-p{font-size:14.5px}
-  .mx-acts li{padding:12px 13px;grid-template-columns:36px 1fr;gap:12px}
-  .mx-acts .ic{width:36px;height:36px;font-size:16px}
-  .mx-g{margin-top:56px}
-  .mx-gsub{margin-bottom:24px;font-size:14px}
-  .mx-steps{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
+  .mx-act .mx-p{font-size:14px;margin-bottom:16px}
+  .mx-acts{gap:9px}
+  .mx-acts li{padding:10px 12px;grid-template-columns:32px 1fr;gap:10px}
+  .mx-acts .ic{width:32px;height:32px;font-size:14px}
+  .mx-acts small{font-size:12px}
+  .mx-g{margin-top:34px}
+  .mx-gsub{margin-bottom:18px;font-size:13.5px}
+  .mx-steps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
   .mx-steps::-webkit-scrollbar{display:none}
-  .mx-st{flex:0 0 72%;scroll-snap-align:center}
+  .mx-st{flex:0 0 66%;scroll-snap-align:center}
   .mx-st:not(:last-child)::after{display:none}
-  .mx-st .verb{font-size:32px;left:16px;bottom:14px}
-  .mx-st p{font-size:13.5px}
-  .mx-swipe{display:flex;justify-content:center;gap:6px;margin-top:14px}
+  .mx-st .num{width:38px;height:38px;font-size:15px;top:12px;left:12px}
+  .mx-st .verb{font-size:26px;left:14px;bottom:12px}
+  .mx-st .tx{padding:12px 2px 0}
+  .mx-st p{font-size:13px}
+  .mx-swipe{display:flex;justify-content:center;gap:6px;margin-top:10px}
   .mx-swipe i{width:6px;height:6px;border-radius:50%;background:rgba(201,85,110,.25);transition:background .3s,width .3s}
   .mx-swipe i.on{width:20px;border-radius:999px;background:var(--rose)}
-  .mx-cta{margin-top:44px;border-radius:22px}
-  .mx-cta .bd{padding:26px 22px 28px}
-  .mx-price b{font-size:30px}
+  .mx-cta{margin-top:30px;border-radius:22px}
+  .mx-cta .ph{aspect-ratio:21/9}
+  .mx-cta .bd{padding:20px 18px 22px}
+  .mx-trio{margin-bottom:16px}
+  .mx-price b{font-size:28px}
   .mx-btn{width:100%;justify-content:center;padding:16px 18px;font-size:11px}
 }
 @media(min-width:761px){.mx-swipe{display:none}}
-@media(prefers-reduced-motion:reduce){.mx *,.mx *::before,.mx *::after{animation:none!important;transition:none!important}.mx .w,.mx-st,.mx-dmg .mx-in2,.mx-act > *{opacity:1!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.mx *,.mx *::before,.mx *::after{animation:none!important;transition:none!important}.mx .w,.mx-st,.mx-act > *{opacity:1!important;transform:none!important}}
 </style>
 <div class="mx-in">
   <div class="mx-head">
     <p class="mx-eye">Notre conviction</p>
     <h2 class="mx-lead" id="mfT" data-split>La fatigue se voit. Sur votre peau, dans vos cheveux. <em>Nous l'apaisons.</em></h2>
-  </div>
-
-  <!-- 1 · ce que la fatigue laisse -->
-  <div class="mx-dmg" data-rv>
-    <div class="mx-in2">
-      <p class="mx-k">Ce que la fatigue laisse</p>
-      <h3 class="mx-h">Elle ne reste jamais dans la tête. <em>Elle s'écrit sur le visage.</em></h3>
-      <p class="mx-p">Nuits trop courtes, écrans tard le soir, journées qui s'enchaînent : la peau récupère moins bien. Elle perd son eau et son éclat, le teint se voile, <b>les traits se creusent</b> et les ridules se marquent davantage.</p>
-      <p class="mx-p">Le regard est le premier à parler : <b>cernes, poches, paupières lourdes</b>. Et les cheveux suivent : cuir chevelu plus lourd, longueurs ternes, fibre qui casse plus facilement.</p>
-      <ul class="mx-causes" aria-label="Ce qui fatigue la peau"><li>Nuits courtes</li><li>Écrans</li><li>Stress</li><li>Pollution</li><li>Rythme effréné</li></ul>
-    </div>
-    <div class="mx-zones mx-in2">
-      <figure class="mx-z"><div class="ph"><img src="zone-teint.jpg" alt="Teint fatigué" loading="lazy" decoding="async"></div>
-        <figcaption><span class="zn">Le teint</span><ul><li style="--j:0">Éclat éteint</li><li style="--j:1">Grain irrégulier</li><li style="--j:2">Ridules marquées</li></ul></figcaption></figure>
-      <figure class="mx-z"><div class="ph"><img src="zone-regard.jpg" alt="Regard fatigué" loading="lazy" decoding="async"></div>
-        <figcaption><span class="zn">Le regard</span><ul><li style="--j:3">Cernes</li><li style="--j:4">Poches</li><li style="--j:5">Paupières lourdes</li></ul></figcaption></figure>
-      <figure class="mx-z"><div class="ph"><img src="zone-cheveux.jpg" alt="Cheveux fatigués" loading="lazy" decoding="async"></div>
-        <figcaption><span class="zn">Les cheveux</span><ul><li style="--j:6">Longueurs ternes</li><li style="--j:7">Cuir chevelu lourd</li><li style="--j:8">Casse</li></ul></figcaption></figure>
-    </div>
   </div>
 
   <!-- 2 · l'intervention Onaé -->
@@ -2101,7 +2051,7 @@ html body #hbCar.hb-car{margin-bottom:0!important}
    depuis le retrait de « On parle de nous », qui occupait cette place */
 html body #products{padding-top:78px}
 html body #manifeste{padding-top:56px}
-@media(max-width:760px){html body #manifeste{padding-top:38px}}
+@media(max-width:760px){html body #manifeste{padding-top:22px}}
 /* 02/12 — Accueil orienté achat : sur mobile la bannière laisse voir le début des produits dès l'arrivée
    (avant : 212vw = tout l'écran, premier produit à 1,6 écran). Les bannières se recomposent seules à cette hauteur. */
 @media(max-width:899px){
