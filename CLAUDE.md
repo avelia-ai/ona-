@@ -362,6 +362,8 @@ Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique
 
 **03/12/2026 (suite)** : « Pourquoi Onaé » compactée (commit 614b08f : bloc CSS « version compacte » juste après la règle mobile `#pourquoi{--arc:38px}` ; photo 380 px, arguments en 2 colonnes sur PC, textes d'une phrase ; 650 px de haut sur PC, 1080 px sur mobile). Bloc Noël « Cette année, offrez un rituel » **retiré de l'accueil uniquement** (commit d5327e3 : `band()` de onae-noel.js sort si `path === 'index.html'`, onae-noel.js?v=7 partout) ; il reste sur les autres pages.
 
+**03/12/2026 — Section « Notre histoire » sur l'accueil (demande de Guillaume, commit 2df3fb1, déployé)** : `#histoire` (classes `.hs-*`, styles dans la section) entre `#pourquoi` et `<!-- FIDÉLITÉ -->`. Fond rose poudré/crème (respiration entre 2 sections sombres), filigrane « Geeyom ». Photo fournie par Guillaume (lui + Crème, Sérum et Contour peptides) → `histoire-geeyom.jpg` (1800×1200) / `-m.jpg` (900×600), **logo ONAĒ incrusté effacé** (interpolation verticale). Pastille verre « 1,5 M d'abonnés · Contenus santé », écrin citation « J'ai voulu des soins à la hauteur de ce que je conseille. » (masqué sur mobile). Texte 1re personne : « Derrière Onaé, une voix que vous connaissez. » — Guillaume / Geeyom, 1,5 M de personnes, sommeil/nutrition/énergie, la fatigue se lit sur le visage… ; citation « Prendre soin de soi n'est pas un luxe… » ; signature Geeyom ; chiffres 1,5 M / 37 soins / FR ; bouton « Découvrir notre histoire » → /notre-histoire.html. ⚠️ La page notre-histoire.html elle-même ne parle PAS encore de Geeyom (texte générique « nous ») → à aligner si Guillaume le veut.
+
 ---
 
 # ⚑ POINT DE REPRISE — 02/12/2026, 23 h 30 : POSITIONNEMENT DE MARQUE ET HERO (conversation à poursuivre)
