@@ -378,6 +378,8 @@ Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique
 
 **03/12/2026 (soir) — « Notre conviction » et « Le rituel anti-fatigue » bien séparés (Guillaume : « on ne comprend pas bien les sections »)** : les 3 gestes + la carte routine sont regroupés dans un écrin `.mx-rit` **pleine largeur rose poudré** (#f7dbe0 → #f1c9d1, reflets clairs), au **haut arrondi en arche** avec filet doré intérieur et un **sceau doré ✦** posé sur l'arche (`.mx-rit-seal`) ; la partie « Notre conviction » (titre + « Là où Onaé intervient ») reste sur fond blanc. L'écrin descend jusqu'à la vague de « La preuve » : `.ti-wave path` de l'accueil passé en #f1c9d1 (était blanc), vague remontée de 2 px et bande de 6 px #f1c9d1 en haut de `#manifeste+.testi-section` pour supprimer le liseré de jonction ; `.mx` en `z-index:3`, ombre de la carte routine adoucie dans l'écrin.
 
+**03/12/2026 (soir) — 2 retouches mobile (Guillaume)** : (1) plus d'espace sous le renvoi « Composer ma routine » avant l'arche de « Pourquoi Onaé » : `#routines.rtc` padding-bottom 102 px sur mobile (≤ 699 px). (2) « Pourquoi Onaé » sur mobile/tablette (≤ 899 px) : **titre, sur-titre et texte d'intro au-dessus de la photo**, centrés (`.wy-txt{display:contents}` + `.cmp-head{order:-1}`), puis photo, puis les 4 arguments et le bouton ; ordinateur inchangé (photo à gauche, texte à droite).
+
 ---
 
 # ⚑ POINT DE REPRISE — 02/12/2026, 23 h 30 : POSITIONNEMENT DE MARQUE ET HERO (conversation à poursuivre)
