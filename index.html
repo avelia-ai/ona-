@@ -1432,55 +1432,86 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 <style>
 .cmp{position:relative;padding:96px 20px 150px;background:#fff;overflow:visible}
 .cmp-in{width:min(1320px,100%);margin:0 auto}
-.cmp-head{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-bottom:64px}
 .cmp-eye{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#999;margin:0 0 14px}
-.cmp-t{font-family:var(--font-d);font-weight:400;font-size:clamp(28px,3.4vw,46px);line-height:1.08;margin:0;color:var(--ink,#141414)}
+.cmp-t{font-family:var(--font-d);font-weight:400;font-size:clamp(30px,3.6vw,52px);line-height:1.04;margin:0;color:var(--ink,#141414);letter-spacing:-.015em}
 .cmp-t em{font-style:italic;color:#c9556e}
-.cmp-sub{max-width:440px;margin:18px 0 0;color:#666;font-size:15px;line-height:1.75}
-.cmp-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)}
-/* colonne ONAĒ : un écrin sombre qui dépasse du tableau */
-.cmp-pillar{position:absolute;z-index:0;top:-30px;bottom:-30px;left:calc(100%*1.7/3.7);width:calc(100%/3.7);border-radius:28px;overflow:hidden;
-  background:radial-gradient(120% 60% at 50% 0%,#5a2335 0%,rgba(90,35,53,0) 60%),linear-gradient(180deg,#1d1418 0%,#141012 100%);
-  box-shadow:0 30px 60px -28px rgba(90,25,50,.5),0 0 0 1px rgba(255,255,255,.04) inset;transform:translateY(24px);opacity:0;transition:transform 1.2s cubic-bezier(.16,1,.3,1),opacity 1.2s ease}
-.cmp-pillar::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(232,160,176,.9),rgba(232,160,176,0) 35%,rgba(232,160,176,0) 70%,rgba(232,160,176,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.cmp-pillar::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent);transform:translateX(-120%) skewX(-12deg);animation:cmpSheen 6s ease-in-out 1.6s infinite}
-@keyframes cmpSheen{0%{transform:translateX(-120%) skewX(-12deg)}55%,100%{transform:translateX(260%) skewX(-12deg)}}
-.cmp-row,.cmp-hd{display:contents}
-.cmp-c{position:relative;z-index:1;display:flex;align-items:center;min-height:74px;padding:0 24px;border-bottom:1px solid rgba(20,20,20,.07)}
-.cmp-hd .cmp-c{min-height:86px;border-bottom:1px solid rgba(20,20,20,.14);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#999}
-.cmp-hd .cmp-o{justify-content:center;flex-direction:column;gap:6px;border-bottom-color:rgba(255,255,255,.12);color:#fff}
-.cmp-logo{font-family:var(--font-d);font-size:26px;letter-spacing:.18em;text-transform:none;color:#fff}
-.cmp-mac{position:relative;display:inline-block;letter-spacing:0;line-height:1}.cmp-mac::before{content:"";position:absolute;left:10%;right:10%;top:-.08em;height:.07em;border-radius:1px;background:currentColor}
-.cmp-logo small{display:block;margin-top:4px;font-family:var(--font-b);font-size:9px;letter-spacing:.3em;color:#e8a0b0;text-align:center}
-.cmp-hd .cmp-x{justify-content:center}
-.cmp-k{gap:18px;font-size:16px;font-weight:500;color:#141414;letter-spacing:.005em}
-.cmp-n{font-family:var(--font-d);font-style:italic;font-size:15px;color:#c9556e;min-width:22px}
-.cmp-o,.cmp-x{justify-content:center}
-.cmp-o{border-bottom-color:rgba(255,255,255,.08)}
-.cmp-row:last-child .cmp-c{border-bottom:0}
-.cmp-ok{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#f2b6c3,#c9556e);box-shadow:0 8px 22px -6px rgba(201,85,110,.8),inset 0 1px 1px rgba(255,255,255,.5);transform:scale(.4);opacity:0;transition:transform .8s cubic-bezier(.34,1.56,.64,1),opacity .5s ease;transition-delay:calc(.35s + var(--i)*.09s)}
-.cmp-ok svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.cmp-ok path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s ease;transition-delay:calc(.6s + var(--i)*.09s)}
-.cmp-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(20,20,20,.1);opacity:0;transition:opacity .6s ease;transition-delay:calc(.4s + var(--i)*.09s)}
-.cmp-no svg{width:12px;height:12px;fill:none;stroke:#bbb;stroke-width:2;stroke-linecap:round}
-.cmp-k,.cmp-x{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(.2s + var(--i)*.09s)}
-.cmp-row:hover .cmp-k{color:#c9556e}
-.cmp-row:hover .cmp-ok{transform:scale(1.12)!important}
-.cmp.on .cmp-pillar{transform:none;opacity:1}
-.cmp.on .cmp-k,.cmp.on .cmp-x{opacity:1;transform:none}
-.cmp.on .cmp-ok{transform:scale(1);opacity:1}
-.cmp.on .cmp-ok path{stroke-dashoffset:0}
-.cmp.on .cmp-no{opacity:1}
+.cmp-sub{max-width:470px;margin:20px 0 0;color:#666;font-size:15.5px;line-height:1.75}
+/* ═══ Pourquoi Onaé · éditorial (03/12) ═══ */
+.wy{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(48px,7vw,110px);align-items:center}
+.wy-fig{position:relative;margin:0;width:min(100%,520px);justify-self:center}
+.wy-glow{position:absolute;left:-16%;right:-16%;top:-10%;bottom:-6%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 45%,rgba(242,182,195,.30),rgba(201,85,110,.12) 45%,transparent 72%);filter:blur(12px);animation:wyBreath 7s ease-in-out infinite alternate}
+@keyframes wyBreath{from{opacity:.6;transform:scale(.97)}to{opacity:1;transform:scale(1.03)}}
+.wy-arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 30px 30px;overflow:hidden;background:#d9c3b4;
+  box-shadow:0 60px 110px -40px rgba(0,0,0,.9),0 0 0 1px rgba(232,203,160,.6);
+  clip-path:inset(0 round 999px 999px 30px 30px)}
+.wy-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;
+  transform:scale(1.12);opacity:0;transition:transform 2.4s cubic-bezier(.16,1,.3,1),opacity 1.4s ease}
+.cmp.on .wy-ph{transform:scale(1.02);opacity:1}
+.wy-arch::before{content:"";position:absolute;inset:12px;border-radius:999px 999px 20px 20px;border:1px solid rgba(248,233,203,.85);pointer-events:none;z-index:3;
+  box-shadow:inset 0 0 0 1px rgba(248,233,203,.15)}
+.wy-arch::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:30%;z-index:3;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-160%) skewX(-14deg);animation:wySweep 10s 2s ease-in-out infinite}
+@keyframes wySweep{0%{transform:translateX(-160%) skewX(-14deg)}38%,100%{transform:translateX(460%) skewX(-14deg)}}
+/* halo de la bougie qui vacille */
+.wy-flame{position:absolute;z-index:2;left:-6%;top:28%;width:34%;aspect-ratio:1;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,214,150,.75),rgba(255,180,110,.25) 38%,transparent 68%);animation:wyFlick 3.2s ease-in-out infinite}
+@keyframes wyFlick{0%,100%{opacity:.75;transform:scale(1)}23%{opacity:.95;transform:scale(1.05)}47%{opacity:.7;transform:scale(.97)}71%{opacity:1;transform:scale(1.07)}}
+.wy-pin{position:absolute;z-index:4;display:flex;align-items:center;gap:9px;opacity:0;transform:translateY(8px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.cmp.on .wy-pin{opacity:1;transform:none}
+.wy-pin i{position:relative;width:11px;height:11px;border-radius:50%;background:#f3d9ae;box-shadow:0 0 0 3px rgba(243,217,174,.28),0 0 14px rgba(243,217,174,.9)}
+.wy-pin i::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(243,217,174,.8);animation:wyPing 2.6s ease-out infinite}
+@keyframes wyPing{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+.wy-pin span{font:600 10px/1 var(--font-b);letter-spacing:.22em;text-transform:uppercase;color:#3a0a1d;padding:7px 11px;border-radius:999px;
+  background:rgba(255,248,244,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 20px -8px rgba(58,10,29,.5);border:1px solid rgba(232,203,160,.7)}
+.wy-pin.l{flex-direction:row-reverse}
+.wy-card{position:absolute;z-index:5;right:-9%;bottom:7%;max-width:260px;padding:18px 20px 17px;border-radius:20px;
+  background:linear-gradient(150deg,rgba(90,22,48,.92),rgba(34,6,15,.94));border:1px solid rgba(232,203,160,.55);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.75);color:#fbf6f3;opacity:0;transform:translateX(14px);transition:opacity 1s .9s ease,transform 1s .9s cubic-bezier(.16,1,.3,1)}
+.cmp.on .wy-card{opacity:1;transform:none}
+.wy-card p{margin:0;font-family:var(--font-d);font-style:italic;font-size:18px;line-height:1.35}
+.wy-card small{display:block;margin-top:10px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#e8cba0}
+.wy-list{list-style:none;margin:40px 0 0;padding:0;counter-reset:wy}
+.wy-list li{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;padding:22px 0 22px;border-top:1px solid rgba(255,255,255,.1);
+  opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(.35s + var(--i)*.12s)}
+.wy-list li:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+.cmp.on .wy-list li{opacity:1;transform:none}
+.wy-list li::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:linear-gradient(90deg,#e8cba0,rgba(232,203,160,0));transition:width 1.2s cubic-bezier(.16,1,.3,1);transition-delay:calc(.5s + var(--i)*.12s)}
+.cmp.on .wy-list li::before{width:62%}
+.wy-n{grid-row:span 2;font-family:var(--font-d);font-style:italic;font-size:44px;line-height:.9;
+  background:linear-gradient(160deg,#f8e9cb,#d7a46a 60%,#b07c45);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wy-list h3{margin:0;font-family:var(--font-d);font-weight:400;font-size:clamp(20px,1.6vw,24px);line-height:1.2;color:#fff}
+.wy-list p{margin:6px 0 0;font-size:14px;line-height:1.7;color:rgba(255,255,255,.66);max-width:470px}
+.wy-list li:hover h3{color:#f2b6c3;transition:color .3s}
+.wy-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:38px;opacity:0;transition:opacity 1s 1s ease}
+.cmp.on .wy-cta{opacity:1}
+.wy-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:12px;padding:17px 30px;border-radius:999px;text-decoration:none;
+  background:linear-gradient(100deg,#f3dcb5,#e8cba0 50%,#d9b27c);color:#2a0814;font:700 12px/1 var(--font-b);letter-spacing:.16em;text-transform:uppercase;
+  box-shadow:0 14px 34px -12px rgba(232,203,160,.55);transition:transform .35s cubic-bezier(.16,1,.3,1),filter .35s}
+.wy-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.wy-btn::after{content:"";position:absolute;top:0;left:-55%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:wyGl 3.8s ease-in-out infinite}
+@keyframes wyGl{0%{left:-55%}55%,100%{left:130%}}
+.wy-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9}
+.wy-lnk{color:#f2b6c3;font-size:13.5px;text-decoration:none;border-bottom:1px solid rgba(242,182,195,.4);padding-bottom:3px;transition:border-color .3s}
+.wy-lnk:hover{border-color:#f2b6c3}
+.cmp-head{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+.cmp.on .cmp-head{opacity:1;transform:none}
 @media(min-width:900px){.cmp{padding-left:0;padding-right:0}.cmp-in{width:min(1320px,calc(100% - 80px))}}
-@media(max-width:699px){
-  .cmp{padding:64px 16px 76px}.cmp-head{margin-bottom:40px}
-  .cmp-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,.8fr)}
-  .cmp-pillar{left:calc(100%*1.5/3.1);width:calc(100%*.8/3.1);border-radius:18px;top:-18px;bottom:-18px}
-  .cmp-c{min-height:62px;padding:0 10px}.cmp-k{font-size:13.5px;gap:8px;padding-left:4px}.cmp-n{display:none}
-  .cmp-logo{font-size:17px;letter-spacing:.12em}.cmp-hd .cmp-c{font-size:9px;letter-spacing:.1em}
-  .cmp-ok{width:30px;height:30px}.cmp-ok svg{width:16px;height:16px}.cmp-no{width:24px;height:24px}
+@media(max-width:899px){
+  .wy{grid-template-columns:1fr;gap:44px}
+  .wy-fig{width:min(88%,420px)}
+  .wy-card{right:-5%;bottom:3%;max-width:165px;padding:11px 13px 10px;border-radius:14px}
+  .wy-card p{font-size:13px;line-height:1.3}.wy-card small{font-size:8px;margin-top:7px}
+  .wy-pin span{font-size:8.5px;padding:6px 9px;letter-spacing:.18em}
+  .wy-list{margin-top:30px}
+  .wy-list li{grid-template-columns:48px minmax(0,1fr);gap:2px 12px;padding:18px 0}
+  .wy-n{font-size:34px}
+  .wy-list h3{font-size:19px}.wy-list p{font-size:13.5px;line-height:1.65}
+  .wy-cta{margin-top:30px}.wy-btn{width:100%;justify-content:center;padding:17px 18px}
+  .wy-lnk{margin:0 auto}
 }
-@media(prefers-reduced-motion:reduce){.cmp *{transition:none!important;animation:none!important}}
+@media(max-width:699px){.cmp{padding:64px 18px 80px}}
+@media(prefers-reduced-motion:reduce){.cmp *{transition:none!important;animation:none!important}.cmp .wy-ph,.cmp .wy-pin,.cmp .wy-card,.cmp .wy-list li,.cmp .wy-cta,.cmp .cmp-head{opacity:1!important;transform:none!important}}
 /* ═══ Cartes soins phares avec sélecteur de formule (10/11) ═══ */
 .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px}
 .ph-card{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(20,20,20,.07);transition:box-shadow .25s,transform .25s}
@@ -1546,26 +1577,37 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
   box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 60px -10px rgba(201,85,110,.35),0 0 0 1px rgba(255,255,255,.06) inset}
 @media(max-width:699px){section#gammes,#pourquoi{--arc:38px}#pourquoi{padding-top:44px}}
 </style>
-<div class="cmp-in">
-  <div class="cmp-head">
-    <div><p class="cmp-eye">Pourquoi Onaē</p><h2 class="cmp-t" id="cmpT">Face à la fatigue,<br><em>la différence Onaé.</em></h2></div>
-    <p class="cmp-sub">Ce qui fait d'Onaé un allié face à la fatigue, en un coup d'œil. Des soins qui apaisent la peau, les cheveux, et l'esprit qui va avec.</p>
-  </div>
-  <div class="cmp-grid" role="table" aria-label="Comparatif Onaē">
-    <div class="cmp-pillar" aria-hidden="true"></div>
-    <div class="cmp-hd" role="row"><div class="cmp-c cmp-k" role="columnheader" style="--i:0;font-size:11px;font-weight:400;color:#999">Avantage</div><div class="cmp-c cmp-o" role="columnheader"><span class="cmp-logo" aria-label="Onaé">ONA<span class="cmp-mac">E</span><small>PARIS</small></span></div><div class="cmp-c cmp-x" role="columnheader" style="--i:0">Soins classiques</div></div>
-    <div class="cmp-row" role="row" style="--i:0"><div class="cmp-c cmp-k" role="cell"><span class="cmp-n">01</span>Des soins pensés contre les marques de la fatigue</div><div class="cmp-c cmp-o" role="cell"><span class="cmp-ok" aria-label="Oui"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg></span></div><div class="cmp-c cmp-x" role="cell"><span class="cmp-no" aria-label="Non"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></div></div>
-    <div class="cmp-row" role="row" style="--i:1"><div class="cmp-c cmp-k" role="cell"><span class="cmp-n">02</span>Les peptides, actif signature de nos routines visage</div><div class="cmp-c cmp-o" role="cell"><span class="cmp-ok" aria-label="Oui"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg></span></div><div class="cmp-c cmp-x" role="cell"><span class="cmp-no" aria-label="Non"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></div></div>
-    <div class="cmp-row" role="row" style="--i:2"><div class="cmp-c cmp-k" role="cell"><span class="cmp-n">03</span>Des rituels courts : 3 gestes, 3 minutes</div><div class="cmp-c cmp-o" role="cell"><span class="cmp-ok" aria-label="Oui"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg></span></div><div class="cmp-c cmp-x" role="cell"><span class="cmp-no" aria-label="Non"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></div></div>
-    <div class="cmp-row" role="row" style="--i:3"><div class="cmp-c cmp-k" role="cell"><span class="cmp-n">04</span>Visage, regard et cheveux réunis dans une même marque</div><div class="cmp-c cmp-o" role="cell"><span class="cmp-ok" aria-label="Oui"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg></span></div><div class="cmp-c cmp-x" role="cell"><span class="cmp-no" aria-label="Non"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></div></div>
-    <div class="cmp-row" role="row" style="--i:4"><div class="cmp-c cmp-k" role="cell"><span class="cmp-n">05</span>Résultats mesurés en test d'usage dès 3 semaines</div><div class="cmp-c cmp-o" role="cell"><span class="cmp-ok" aria-label="Oui"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg></span></div><div class="cmp-c cmp-x" role="cell"><span class="cmp-no" aria-label="Non"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></div></div>
-    <div class="cmp-row" role="row" style="--i:5"><div class="cmp-c cmp-k" role="cell"><span class="cmp-n">06</span>Votre routine de 3 soins composée à −20 %</div><div class="cmp-c cmp-o" role="cell"><span class="cmp-ok" aria-label="Oui"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg></span></div><div class="cmp-c cmp-x" role="cell"><span class="cmp-no" aria-label="Non"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></div></div>
-    <div class="cmp-row" role="row" style="--i:6"><div class="cmp-c cmp-k" role="cell"><span class="cmp-n">07</span>Le Guide Beauté Onaé offert à chaque commande</div><div class="cmp-c cmp-o" role="cell"><span class="cmp-ok" aria-label="Oui"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg></span></div><div class="cmp-c cmp-x" role="cell"><span class="cmp-no" aria-label="Non"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></div></div>
+<div class="cmp-in wy">
+  <figure class="wy-fig" aria-hidden="true">
+    <i class="wy-glow"></i>
+    <div class="wy-arch">
+      <img class="wy-ph" src="serum-anti-age-peptides-5.jpg" alt="" loading="lazy" decoding="async" width="1050" height="1400">
+      <i class="wy-flame"></i>
+    </div>
+    <span class="wy-pin" style="left:49%;top:47%;transition-delay:1.2s"><i></i><span>Le sérum signature</span></span>
+    <figcaption class="wy-card"><p>«&nbsp;Le soir, un geste. Le matin, on ne lit plus la semaine sur votre visage.&nbsp;»</p><small>Le rituel Onaé</small></figcaption>
+  </figure>
+  <div class="wy-txt">
+    <div class="cmp-head">
+      <p class="cmp-eye">Pourquoi Onaē</p>
+      <h2 class="cmp-t" id="cmpT">Face à la fatigue,<br><em>la différence Onaé.</em></h2>
+      <p class="cmp-sub">Nuits courtes, journées pleines : la fatigue finit toujours par se voir. Voici ce qui permet à nos soins de l'apaiser visiblement, sur la peau comme dans les cheveux.</p>
+    </div>
+    <ol class="wy-list">
+      <li style="--i:0"><span class="wy-n">01</span><h3>Les trois endroits où la fatigue se voit</h3><p>Le teint qui s'éteint, le regard qui se creuse, les cheveux qui perdent leur ressort. Onaé les soigne tous les trois, dans une même routine.</p></li>
+      <li style="--i:1"><span class="wy-n">02</span><h3>Des actifs qui réveillent</h3><p>Peptides, caféine, vitamine C, acide hyaluronique, romarin : chaque soin s'appuie sur un actif choisi pour l'éclat, la fermeté ou la vitalité.</p></li>
+      <li style="--i:2"><span class="wy-n">03</span><h3>3 gestes, 3 minutes</h3><p>Des rituels courts, rangés dans le bon ordre, pensés pour les journées qui ne laissent pas de temps. Une routine qu'on tient vaut mieux qu'une routine parfaite.</p></li>
+      <li style="--i:3"><span class="wy-n">04</span><h3>Testés en usage réel</h3><p>Nos soins sont évalués en conditions d'utilisation réelles, et leurs résultats sont affichés sur chaque fiche. Rien d'inventé, rien d'exagéré.</p></li>
+    </ol>
+    <div class="wy-cta">
+      <a class="wy-btn" href="/bar-a-routines.html">Composer mon rituel anti-fatigue <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="wy-lnk" href="/diagnostic.html">Trouver mes soins en 2 minutes</a>
+    </div>
   </div>
 </div>
 <script>
 (function(){ const s = document.getElementById('pourquoi'); if(!('IntersectionObserver' in window)) return s.classList.add('on');
-  const io = new IntersectionObserver(e => { if(e[0].isIntersecting){ s.classList.add('on'); io.disconnect(); } }, {threshold:.25}); io.observe(s); })();
+  const io = new IntersectionObserver(e => { if(e[0].isIntersecting){ s.classList.add('on'); io.disconnect(); } }, {threshold:.18}); io.observe(s); })();
 </script>
 </section>
 
