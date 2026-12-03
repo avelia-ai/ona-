@@ -1576,6 +1576,42 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 #pourquoi .cmp-pillar{background:radial-gradient(130% 55% at 50% 0%,#b0506c 0%,rgba(176,80,108,0) 62%),linear-gradient(180deg,#5a2335 0%,#3a1826 55%,#2a121c 100%);
   box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 60px -10px rgba(201,85,110,.35),0 0 0 1px rgba(255,255,255,.06) inset}
 @media(max-width:699px){section#gammes,#pourquoi{--arc:38px}#pourquoi{padding-top:44px}}
+/* ═══ Pourquoi Onaé · version compacte (03/12, Guillaume : « doit prendre moins de place ») ═══ */
+#pourquoi.cmp{padding-top:56px;padding-bottom:84px}
+#pourquoi .wy{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(36px,5vw,72px)}
+#pourquoi .wy-fig{width:min(100%,380px)}
+#pourquoi .cmp-t{font-size:clamp(28px,2.9vw,42px)}
+#pourquoi .cmp-sub{margin-top:12px;font-size:14.5px;line-height:1.65;max-width:560px}
+#pourquoi .wy-list{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;margin-top:26px}
+#pourquoi .wy-list li{grid-template-columns:44px minmax(0,1fr);gap:2px 12px;padding:16px 0}
+#pourquoi .wy-list li:last-child{border-bottom:0}
+#pourquoi .wy-list li:nth-last-child(-n+2){border-bottom:1px solid rgba(255,255,255,.1)}
+#pourquoi .wy-n{font-size:32px}
+#pourquoi .wy-list h3{font-size:18px}
+#pourquoi .wy-list p{font-size:13px;line-height:1.6;margin-top:4px}
+#pourquoi .wy-cta{margin-top:24px}
+#pourquoi .wy-btn{padding:15px 24px}
+#pourquoi .wy-card{max-width:220px;padding:14px 16px 13px}
+#pourquoi .wy-card p{font-size:15px}
+@media(max-width:899px){
+  #pourquoi .wy{grid-template-columns:1fr;gap:30px}
+  #pourquoi .wy-fig{width:min(64%,250px)}
+  #pourquoi .wy-card{right:-22%;bottom:4%;max-width:150px;padding:10px 12px 9px}
+  #pourquoi .wy-card p{font-size:12px}
+  #pourquoi .wy-pin span{font-size:7.5px;padding:5px 8px}
+  #pourquoi .wy-list{grid-template-columns:1fr;margin-top:18px}
+  #pourquoi .wy-list li{grid-template-columns:36px minmax(0,1fr);padding:12px 0}
+  #pourquoi .wy-list li:nth-last-child(-n+2){border-bottom:0}
+  #pourquoi .wy-list li:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+  #pourquoi .wy-n{font-size:26px}
+  #pourquoi .wy-list h3{font-size:16.5px}
+  #pourquoi .wy-list p{font-size:12.5px;line-height:1.55}
+  #pourquoi .cmp-sub{font-size:13.5px}
+  #pourquoi .wy-btn{font-size:11px;letter-spacing:.1em;white-space:nowrap;padding:16px 14px}
+  #pourquoi .wy-pin span{white-space:nowrap}
+}
+@media(max-width:699px){#pourquoi.cmp{padding-top:36px;padding-bottom:56px}}
+
 </style>
 <div class="cmp-in wy">
   <figure class="wy-fig" aria-hidden="true">
@@ -1591,13 +1627,13 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
     <div class="cmp-head">
       <p class="cmp-eye">Pourquoi Onaē</p>
       <h2 class="cmp-t" id="cmpT">Face à la fatigue,<br><em>la différence Onaé.</em></h2>
-      <p class="cmp-sub">Nuits courtes, journées pleines : la fatigue finit toujours par se voir. Voici ce qui permet à nos soins de l'apaiser visiblement, sur la peau comme dans les cheveux.</p>
+      <p class="cmp-sub">Nuits courtes, journées pleines : la fatigue finit toujours par se voir. Voici ce qui permet à nos soins de l'apaiser visiblement.</p>
     </div>
     <ol class="wy-list">
-      <li style="--i:0"><span class="wy-n">01</span><h3>Les trois endroits où la fatigue se voit</h3><p>Le teint qui s'éteint, le regard qui se creuse, les cheveux qui perdent leur ressort. Onaé les soigne tous les trois, dans une même routine.</p></li>
-      <li style="--i:1"><span class="wy-n">02</span><h3>Des actifs qui réveillent</h3><p>Peptides, caféine, vitamine C, acide hyaluronique, romarin : chaque soin s'appuie sur un actif choisi pour l'éclat, la fermeté ou la vitalité.</p></li>
-      <li style="--i:2"><span class="wy-n">03</span><h3>3 gestes, 3 minutes</h3><p>Des rituels courts, rangés dans le bon ordre, pensés pour les journées qui ne laissent pas de temps. Une routine qu'on tient vaut mieux qu'une routine parfaite.</p></li>
-      <li style="--i:3"><span class="wy-n">04</span><h3>Testés en usage réel</h3><p>Nos soins sont évalués en conditions d'utilisation réelles, et leurs résultats sont affichés sur chaque fiche. Rien d'inventé, rien d'exagéré.</p></li>
+      <li style="--i:0"><span class="wy-n">01</span><h3>Les trois endroits où la fatigue se voit</h3><p>Teint, regard, cheveux : Onaé les soigne tous les trois, dans une même routine.</p></li>
+      <li style="--i:1"><span class="wy-n">02</span><h3>Des actifs qui réveillent</h3><p>Peptides, caféine, vitamine C, acide hyaluronique, romarin : choisis pour l'éclat et la vitalité.</p></li>
+      <li style="--i:2"><span class="wy-n">03</span><h3>3 gestes, 3 minutes</h3><p>Des rituels courts, dans le bon ordre. Une routine qu'on tient vaut mieux qu'une routine parfaite.</p></li>
+      <li style="--i:3"><span class="wy-n">04</span><h3>Testés en usage réel</h3><p>Résultats mesurés en conditions réelles et affichés sur chaque fiche. Rien d'inventé.</p></li>
     </ol>
     <div class="wy-cta">
       <a class="wy-btn" href="/bar-a-routines.html">Composer mon rituel anti-fatigue <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
