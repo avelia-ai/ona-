@@ -298,7 +298,9 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .testi-section::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 420px at 50% 0%,rgba(201,85,110,.38) 0%,rgba(201,85,110,0) 100%),radial-gradient(55% 40% at 88% 10%,rgba(234,192,138,.16) 0%,rgba(234,192,138,0) 100%)}
 .testi-section::after{content:"";position:absolute;left:0;right:0;bottom:0;height:max(300px,46%);z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(83,36,47,0) 0%,rgba(122,58,76,.38) 22%,rgba(196,136,152,.62) 48%,rgba(240,214,221,.9) 74%,#fdf6f8 90%,#fff 100%)}
 .ti-wave{position:absolute;top:0;left:0;width:100%;height:58px;display:block;z-index:1}
-.ti-wave path{fill:#fff}
+.ti-wave path{fill:#f1c9d1}
+#manifeste+.testi-section .ti-wave{top:-2px}
+#manifeste+.testi-section{background:linear-gradient(#f1c9d1,#f1c9d1) top/100% 6px no-repeat,linear-gradient(180deg,#2c111a 0%,#33151e 38%,#45202a 70%,#53242f 100%)}
 .testi-section>.sec-inner{position:relative;z-index:2}
 .testi-section .sec-label{color:#eac08a}
 .testi-section .sec-title{color:#fff}
@@ -700,7 +702,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 <!-- MANIFESTE FATIGUE (03/12/2026 : section éditoriale « Notre conviction », version compacte) -->
 <section class="mx" id="manifeste" aria-labelledby="mfT">
 <style>
-.mx{--bd:#2a0f18;--rose:#c9556e;--gold:#d9b47c;--gold2:#f0d9b0;position:relative;padding:40px 0 48px;background:linear-gradient(180deg,#fff 0%,#fdf3f1 40%,#fbe9e7 75%,#fff 100%);overflow:hidden}
+.mx{--bd:#2a0f18;--rose:#c9556e;--gold:#d9b47c;--gold2:#f0d9b0;position:relative;z-index:3;padding:40px 0 0;background:linear-gradient(180deg,#fff 0%,#fff8f7 100%);overflow:hidden}
 .mx-in{width:min(1180px,calc(100% - 40px));margin:0 auto;position:relative}
 .mx-head{text-align:center;max-width:860px;margin:0 auto}
 .mx-eye{display:inline-flex;align-items:center;gap:14px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);margin:0 0 14px}
@@ -737,8 +739,18 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .mx-acts b{display:block;font-size:13.5px;color:var(--ink,#141414);line-height:1.25}
 .mx-acts small{display:block;font-size:12px;color:#6d6778;line-height:1.4;margin-top:3px}
 
+/* 2 · le rituel anti-fatigue : écrin rose poudré qui le sépare de « Notre conviction » */
+.mx-rit{position:relative;margin:64px calc(50% - 50vw) 0;padding:64px max(20px,calc((100vw - 1180px)/2)) 70px;
+  background:radial-gradient(55% 260px at 15% 0%,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 100%),radial-gradient(45% 300px at 88% 40%,rgba(226,150,170,.35) 0%,rgba(226,150,170,0) 100%),linear-gradient(180deg,#f7dbe0 0%,#f1c9d1 100%);margin-bottom:-3px;
+  border-radius:56% 56% 0 0 / 70px 70px 0 0;box-shadow:inset 0 1px 0 rgba(217,180,124,.55)}
+.mx-rit::before{content:"";position:absolute;left:max(16px,calc((100vw - 1240px)/2));right:max(16px,calc((100vw - 1240px)/2));top:16px;height:60px;border-top:1px solid rgba(217,180,124,.55);border-radius:50% 50% 0 0 / 60px 60px 0 0;pointer-events:none}
+.mx-rit>*{position:relative;z-index:1}
+.mx-rit-seal{position:absolute!important;left:50%;top:0;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:17px;color:#fff;background:radial-gradient(circle at 35% 30%,#f6dcae 0%,#d4a464 55%,#a87a3e 100%);box-shadow:0 0 0 6px #fff,0 0 0 7px rgba(217,180,124,.55),0 14px 30px -12px rgba(122,36,67,.55)}
+.mx-rit .mx-k{color:#a8445d}
+.mx-rit .mx-cta{box-shadow:0 26px 46px -32px rgba(42,15,24,.8)}
+.mx-rit .mx-see{background:rgba(255,255,255,.9);border-color:rgba(122,36,67,.22)}
 /* 2 · la beauté en 3 gestes */
-.mx-g{margin-top:44px;text-align:center}
+.mx-g{margin-top:0;text-align:center}
 .mx-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:980px;margin:6px auto 0}
 .mx-st{position:relative;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d)*150ms)}
 .mx-g.on .mx-st{opacity:1;transform:none}
@@ -790,7 +802,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   .mx-cta .ph{grid-row:1/3}
 }
 @media(max-width:760px){
-  .mx{padding:22px 0 30px}
+  .mx{padding:22px 0 0}
   .mx-in{width:calc(100% - 32px)}
   .mx-lead{font-size:26px}
   .mx-act{grid-template-columns:1fr;gap:16px;margin-top:22px;text-align:center}
@@ -804,7 +816,10 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   .mx-acts .ic{width:26px;height:26px;font-size:12px}
   .mx-acts b{font-size:11.5px}
   .mx-acts small{display:none}
-  .mx-g{margin-top:30px}
+  .mx-g{margin-top:0}
+  .mx-rit{margin-top:44px;padding:44px 16px 34px;border-radius:50% 50% 0 0 / 34px 34px 0 0}
+  .mx-rit::before{left:10px;right:10px;top:10px;height:32px;border-radius:50% 50% 0 0 / 32px 32px 0 0}
+  .mx-rit-seal{width:40px;height:40px;font-size:14px;box-shadow:0 0 0 5px #fff,0 0 0 6px rgba(217,180,124,.55),0 10px 22px -10px rgba(122,36,67,.55)}
   .mx-steps{gap:8px}
   .mx-st{gap:8px}
   .mx-st .ph{aspect-ratio:4/5;border-radius:14px}
@@ -859,7 +874,9 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     </div>
   </div>
 
-  <!-- 2 · la beauté en 3 gestes -->
+  <!-- 2 · le rituel anti-fatigue : écrin distinct (3 gestes + routine phare) -->
+  <div class="mx-rit">
+  <span class="mx-rit-seal" aria-hidden="true">✦</span>
   <div class="mx-g" data-rv>
     <p class="mx-k">Le rituel anti-fatigue</p>
     <h3 class="mx-h">La beauté en <em>3 gestes.</em></h3>
@@ -892,6 +909,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
       <span class="mx-btn"><span class="l">Découvrir la routine</span><span class="s">Je découvre</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </div>
   </a>
+  </div>
 </div>
 <script>
 (function(){
