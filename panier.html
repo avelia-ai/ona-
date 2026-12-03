@@ -933,7 +933,7 @@ body{background:#fbf7f8}
   const X = '<svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   function itemHTML(l, i){
     const p = C.info(l.id) || { name: l.id, sub: '', gamme: '', color: '#f0ece8', deep: '#9b6fb5', price: 0, vol: '', img: '' };
-    const href = l.id.includes('--bar-') ? '/#bar-routines' : '/produits/' + l.id.split('--')[0];
+    const href = l.id.includes('--bar-') ? '/bar-a-routines.html' : '/produits/' + l.id.split('--')[0];
     /* prix de base barré + % de remise ; pour une routine sur mesure, détail de tout ce que la cliente gagne */
     const pc = C.pct ? C.pct(p.ref, p.price) : 0;
     const gain = l.id.includes('--bar-') && p.ref > p.price
