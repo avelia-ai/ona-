@@ -89,7 +89,17 @@ function waSection(w){
   <div class="wa-grid">${conv || '<div class="empty">Aucune conversation pour le moment.</div>'}</div>
   <details class="wa-tpls"><summary>Modèles de messages à faire valider par Meta (catégorie Marketing, langue français)</summary>${tpl}</details></div>`;
 }
-function dashboard(entries, stats, reviews, names, wa){
+
+function reqSection(id, title, list, kind){
+  list = (list || []).slice().sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  const TY = { createur: 'Créateur·rice', presse: 'Presse', professionnel: 'Professionnel', marque: 'Marque', autre: 'Autre', commande: 'Commande', conseil: 'Conseil', retour: 'Retour', fidelite: 'Fidélité', partenariat: 'Partenariat' };
+  const rows = list.map(m => {
+    const meta = kind === 'p' ? [m.company, m.handle, (m.platforms || []).join(' / '), m.audience ? 'audience ' + m.audience : '', m.niche, m.phone].filter(Boolean).map(esc).join(' · ') : [m.order ? 'commande ' + m.order : '', m.phone].filter(Boolean).map(esc).join(' · ');
+    return `<div class="rv ${m.status === 'nouveau' ? 'en_attente' : ''}"><div class="rv-h"><span class="rv-st">${esc(TY[kind === 'p' ? m.type : m.topic] || m.type || m.topic || '')}</span><span class="rv-p">${esc(m.name)}</span><span class="rv-d">${esc(m.ref)} · ${esc(new Date(m.at).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'short', timeStyle: 'short' }))}</span></div><p><a href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Re : votre demande Onaé ' + m.ref)}">${esc(m.email)}</a>${meta ? ' · ' + meta : ''}${m.link ? ' · <a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + esc(m.link) + '</a>' : ''}</p><p>${esc(m.message).replace(/\n/g, '<br>')}</p></div>`;
+  }).join('');
+  return `<h2 id="${id}">${title} <small>${list.length} au total</small></h2><div class="rvs">${rows || '<div class="empty tw">Aucune demande pour le moment.</div>'}</div>`;
+}
+function dashboard(entries, stats, reviews, names, wa, partners, contacts){
   reviews = (reviews || []).slice().sort((a, b) => String(b.at).localeCompare(String(a.at))); names = names || {};
   const pend = reviews.filter(r => r.status === 'en_attente').length;
   const ST = { en_attente: 'En attente', publie: 'Publié', refuse: 'Refusé' };
@@ -165,6 +175,8 @@ ${adminNav('dash', ORD.read().filter(o => (o.status || 'Confirmée') === 'Confir
   <p style="font-size:12.5px;color:var(--mid);margin:10px 4px 0">Une ligne par adresse e-mail, même inscrite à plusieurs endroits. « E-mails : Oui » = a accepté de recevoir nos e-mails (les listes d'attente Makeup/Homme ne comptent pas). Le pop-up −10 % inscrit aussi à la newsletter et, pour la bienvenue, à Onaé Privilège.</p>
   <h2 id="avis">Avis clients <small>${pend} en attente · ${reviews.length} au total</small></h2>
   <div class="rvs">${rvRows || '<div class="empty tw">Aucun avis reçu pour le moment.</div>'}</div>
+  ${reqSection('partenariats', 'Demandes de partenariat', partners, 'p')}
+  ${reqSection('messages', 'Messages de contact', contacts, 'c')}
   ${waSection(wa)}
   <h2>Autres données</h2>
   <div class="xs">
@@ -352,7 +364,7 @@ function route(req, res, urlPath, data){
   }
   if (!isAdmin(req)){ html(200, loginPage(!secret() ? "La variable <b>NEWSLETTER_KEY</b> n'existe pas encore sur Railway (service onae-boutique → Variables). Ajoutez-la, attendez le redéploiement, puis connectez-vous ici." : '')); return true; }
   if (urlPath === '/admin/commandes'){ html(200, ordersPage()); return true; }
-  html(200, dashboard(data.entries(), data.stats ? data.stats() : {}, data.reviews ? data.reviews() : [], data.names ? data.names() : {}, data.wa ? data.wa() : null));
+  html(200, dashboard(data.entries(), data.stats ? data.stats() : {}, data.reviews ? data.reviews() : [], data.names ? data.names() : {}, data.wa ? data.wa() : null, data.partners ? data.partners() : [], data.contacts ? data.contacts() : []));
   return true;
 }
 

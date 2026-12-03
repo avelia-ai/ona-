@@ -252,6 +252,7 @@ function handleContact(req, res){
     catch(e) { console.error('contact write failed', e); return send(500, { error: 'storage' }); }
     hits.push(now); ctHits.set(ip, hits);
     console.log('[contact] nouveau message', ref, d.topic);
+    try { const e = x => String(x || '').replace(/</g, '&lt;'); require('./notify').sendMail({ subject: `Nouveau message ${ref} · ${d.topic || 'autre'}`, html: `<p><b>${e(name)}</b> (${e(email)})</p><p>${e(message).replace(/\n/g, '<br>')}</p><p>Espace admin : https://www.onaecosmetics.fr/admin#messages</p>` }); } catch (_) {}
     send(200, { ok: true, ref });
   });
 }
@@ -288,6 +289,7 @@ function handlePartner(req, res){
     catch(e) { console.error('partner write failed', e); return send(500, { error: 'storage' }); }
     hits.push(now); ptHits.set(ip, hits);
     console.log('[partenariat] nouvelle demande', ref, type);
+    try { const e = x => String(x || '').replace(/</g, '&lt;'); require('./notify').sendMail({ subject: `Nouvelle demande de partenariat ${ref} · ${type}`, html: `<p><b>${e(name)}</b> (${e(email)}) · ${e(type)}${d.company ? ' · ' + e(clean(d.company, 120)) : ''}</p><p>${e(message).replace(/\n/g, '<br>')}</p><p>À consulter dans l'espace admin : https://www.onaecosmetics.fr/admin#partenariats</p>` }); } catch (_) {}
     send(200, { ok: true, ref });
   });
 }
@@ -445,7 +447,7 @@ http.createServer((req, res) => {
   if (process.env.PRELAUNCH !== '1' && (urlPath === '/concours' || urlPath === '/concours.html')) { res.writeHead(301, { Location: '/', 'Cache-Control': 'public, max-age=3600' }); res.end(); return; }
   if (mailing.route(req, res, urlPath, admin)) return;   // e-mails : /admin/emails, /desinscription
   if (stats.route(req, res, urlPath, admin, admin.toPrep)) return;   // statistiques : /api/ev (collecte), /admin/stats
-  if (admin.route(req, res, urlPath, { entries: readEntries, stats: reviewStats, reviews: readReviews, names: productNames, wa: whatsapp.summary })) return;   // espace administrateur /admin
+  if (admin.route(req, res, urlPath, { entries: readEntries, stats: reviewStats, reviews: readReviews, names: productNames, wa: whatsapp.summary, partners: readPartners, contacts: readMsgs })) return;   // espace administrateur /admin
   if (urlPath === '/products.json' && req.method === 'GET') {          // catalogue + notes réelles (avis publiés), pour toutes les cartes du site
     try {
       const cat = JSON.parse(fs.readFileSync(path.join(__dirname, 'products.json'), 'utf8'));
