@@ -317,7 +317,7 @@ body{background:#fff}
 @keyframes bxhBurst{from{opacity:0;transform:translate(var(--fx),var(--fy)) scale(.2) rotate(var(--fr))}to{opacity:1;transform:none}}
 .p1{--fx:120%;--fy:-10%;--fr:-30deg}.p2{--fx:-90%;--fy:-10%;--fr:25deg}.p3{--fx:90%;--fy:-40%;--fr:20deg}
 @keyframes bxhFloat{50%{transform:translateY(-9px)}}
-/* sceau −40 % */
+/* sceau −41 % */
 .bxh-seal{position:absolute;right:2%;top:4%;z-index:6;width:clamp(92px,24vw,128px);aspect-ratio:1;opacity:0;transform:scale(.3) rotate(-40deg)}
 .bxh-stage.landed .bxh-seal{animation:bxhSeal 1s cubic-bezier(.34,1.56,.64,1) .9s forwards}
 @keyframes bxhSeal{to{opacity:1;transform:none}}
@@ -443,12 +443,12 @@ body{background:#fff}
       <div class="bxh-p p3"><img src="rt-yeux.webp" alt="Crème contour des yeux aux peptides de la Box Onaé"></div>
       <div class="bxh-p p2"><img src="rt-creme.webp" alt="Crème anti-âge aux peptides de la Box Onaé"></div>
       <div class="box3d" id="bxBox"><img src="coffret-face.webp" alt="Box Anti-âge aux Peptides Onaé, face avant"></div>
-      <div class="bxh-seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="bxc" d="M50 50 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"/></defs><text><textPath href="#bxc">ÉDITION PEPTIDES · BOX ANTI-ÂGE ·</textPath></text></svg><b>−40&nbsp;%<small>remise</small></b></div>
+      <div class="bxh-seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="bxc" d="M50 50 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"/></defs><text><textPath href="#bxc">ÉDITION PEPTIDES · BOX ANTI-ÂGE ·</textPath></text></svg><b>−41&nbsp;%<small>remise</small></b></div>
       <div class="bxh-hint" aria-hidden="true"><i></i>Faites-la tourner<i></i></div>
     </div>
     <div class="bxh-b">
       <p class="bxh-lead">Sérum, crème et contour des yeux aux peptides, réunis dans un coffret qui se savoure dès l'ouverture. Le rituel anti-âge complet, prêt à offrir. Ou à s'offrir, enfin.</p>
-      <div class="bxh-price"><b>74,99 €</b><s>126,97 €</s><span class="off">−40 %</span></div>
+      <div class="bxh-price"><b>74,99 €</b><s>127,97 €</s><span class="off">−41 %</span></div>
       <div class="bx-hcta"><button class="bx-btn gold" type="button" data-add-to-cart="box-anti-age-peptides">J'en profite <span aria-hidden="true">→</span></button><a class="bx-btn ghost" href="#vitrine">Voir ce qu'elle contient</a></div>
       <div class="bxh-trust"><span>Livraison offerte</span><span>Expédiée sous 24 h</span><span>Prête à offrir</span></div>
     </div>
@@ -551,7 +551,7 @@ body{background:#fff}
   if(!still){ addEventListener('scroll', scene, {passive:true}); addEventListener('resize', scene); scene(); }
 
   /* vitrine + collection depuis products.json */
-  fetch('products.json?v=266').then(r => r.json()).then(d => {
+  fetch('products.json?v=267').then(r => r.json()).then(d => {
     const all = d.products || [], CAT = {}; all.forEach(p => CAT[p.id] = p);
     const boxes = all.filter(p => p.category === 'box');
     const f = boxes[0]; if(!f) return;

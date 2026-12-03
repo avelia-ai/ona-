@@ -70,7 +70,7 @@ module.exports = function (ROOT) {
   const find = slug => products().find(p => p.slug === slug || p.id === slug);
   const purl = p => `${SITE}/produits/${encodeURIComponent(p.slug || p.id)}`;
   const img = s => s ? (/^https?:/.test(s) ? s : `${SITE}/${String(s).replace(/^\//, '')}`) : `${SITE}/og/onae.jpg`;
-  const OG_V = 2;
+  const OG_V = 3;
   const ogImg = p => fs.existsSync(path.join(ROOT, 'og', p.id + '.jpg')) ? `${SITE}/og/${p.id}.jpg?v=${OG_V}` : img(p.image);  // OG_V : à incrémenter après chaque `python3 -I scratchpad/gen-og.py` (Facebook/WhatsApp gardent l'image en cache par URL)
   const SHIP_FREE = 0, SHIP_COST = 4.9, RETURN_DAYS = 14;
   /* zones de livraison (mêmes valeurs que stripe.js) */

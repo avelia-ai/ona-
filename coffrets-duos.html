@@ -386,7 +386,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
       <p>Notre actif signature, décliné en trois gestes qui se complètent matin et soir. Le rituel peptidique complet, réuni dans un seul écrin.</p>
       <ul class="cd-steps" id="boxSteps"></ul>
       <div class="cd-buy">
-        <div class="cd-price"><b id="boxPrice">79,99 €</b><span class="cd-save" id="boxSave"></span></div>
+        <div class="cd-price"><b id="boxPrice">74,99 €</b><span class="cd-save" id="boxSave"></span></div>
         <button class="btn-ink" type="button" id="boxAdd">Ajouter au panier</button>
         <a href="box.html" class="cd-more" style="margin-top:0">Découvrir la Box</a>
       </div>
@@ -464,7 +464,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   const watch = root => root.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
   watch(document);
 
-  fetch('products.json?v=266').then(r => r.json()).then(data => {
+  fetch('products.json?v=267').then(r => r.json()).then(data => {
     const P = data.products || data, byId = {}, byImg = {};
     P.forEach(p => { byId[p.id] = p; byImg['cart-' + p.id + '.jpg'] = p.id; });
     const solo = p => (p && p.bundles && p.bundles[0] && p.bundles[0].price_raw) || 0;
