@@ -682,7 +682,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 </section>
 
 <!-- PRODUCTS / BESTSELLERS -->
-<section class="section products-section" style="padding-top:0;margin-top:0" id="products">
+<section class="section products-section" style="margin-top:0" id="products">
   <div class="sec-inner">
     <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:44px;">
       <div>
@@ -1728,13 +1728,16 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 <style>
 /* écart réduit sous la bannière */
 html body #hbCar.hb-car{margin-bottom:0!important}
+/* 03/12 — les bestsellers étaient collés sous la bannière (0 px sur PC, 22 px sur mobile)
+   depuis le retrait de « On parle de nous », qui occupait cette place */
+html body #products{padding-top:78px}
 html body #manifeste{padding-top:56px}
 @media(max-width:760px){html body #manifeste{padding-top:38px}}
 /* 02/12 — Accueil orienté achat : sur mobile la bannière laisse voir le début des produits dès l'arrivée
    (avant : 212vw = tout l'écran, premier produit à 1,6 écran). Les bannières se recomposent seules à cette hauteur. */
 @media(max-width:899px){
   html body #hbCar .hb-mob iframe{height:clamp(540px,calc(100svh - 300px),160vw)!important}
-  html body #products{padding-top:22px!important}
+  html body #products{padding-top:46px!important}
   html body #products .sec-inner>div:first-child{margin-bottom:16px!important;gap:10px!important;align-items:center!important}
   html body #products .sec-label{margin-bottom:4px}
   html body #products .sec-title{font-size:25px;line-height:1.12}
