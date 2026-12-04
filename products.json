@@ -936,8 +936,8 @@
           "id": "duo-shampoing-masque-keratine",
           "name": "Duo Kératine Volume & Réparation",
           "description": "Shampoing nourrissant & volumateur à la Kératine + Masque Cheveux Réparateur Intensif à la Kératine",
-          "price": "64,99 €",
-          "price_raw": 64.99,
+          "price": "52,99 €",
+          "price_raw": 52.99,
           "popular": true,
           "popular_label": "Le plus populaire",
           "product_images": [
@@ -946,7 +946,7 @@
           ],
           "original_price": "70,98 €",
           "original_price_raw": 70.98,
-          "savings": "-8%"
+          "savings": "-25%"
         },
         {
           "id": "rituel-keratine-shampoing",
@@ -1390,8 +1390,8 @@
           "id": "duo-hydratation-cheveux",
           "name": "Duo Hydratation Soyeuse",
           "description": "Après-shampoing hydratant + Shampoing Doux & Hydratant",
-          "price": "54,99 €",
-          "price_raw": 54.99,
+          "price": "42,99 €",
+          "price_raw": 42.99,
           "popular": true,
           "popular_label": "Le plus populaire",
           "product_images": [
@@ -1400,7 +1400,7 @@
           ],
           "original_price": "55,98 €",
           "original_price_raw": 55.98,
-          "savings": "-1%"
+          "savings": "-23%"
         },
         {
           "id": "rituel-hydratation-cheveux",
@@ -2058,8 +2058,8 @@
           "id": "duo-hydratation-cheveux",
           "name": "Duo Hydratation Soyeuse",
           "description": "Shampoing Doux & Hydratant + Après-shampoing hydratant",
-          "price": "54,99 €",
-          "price_raw": 54.99,
+          "price": "42,99 €",
+          "price_raw": 42.99,
           "popular": true,
           "popular_label": "Le plus populaire",
           "product_images": [
@@ -2068,7 +2068,7 @@
           ],
           "original_price": "55,98 €",
           "original_price_raw": 55.98,
-          "savings": "-1%"
+          "savings": "-23%"
         },
         {
           "id": "rituel-hydratation-cheveux",
@@ -2499,8 +2499,8 @@
           "id": "duo-brume-masque-keratine",
           "name": "Duo Kératine Sublime",
           "description": "Brume Capillaire à la Kératine + Masque Cheveux Réparateur à la Kératine",
-          "price": "59,99 €",
-          "price_raw": 59.99,
+          "price": "49,99 €",
+          "price_raw": 49.99,
           "popular": true,
           "popular_label": "Le plus populaire",
           "product_images": [
@@ -2509,7 +2509,7 @@
           ],
           "original_price": "62,98 €",
           "original_price_raw": 62.98,
-          "savings": "-4%"
+          "savings": "-20%"
         },
         {
           "id": "rituel-keratine",
