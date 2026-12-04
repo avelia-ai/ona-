@@ -1167,8 +1167,8 @@
           "id": "duo-boucles",
           "name": "Duo Boucles Hydratées",
           "description": "Shampoing hydratant Cheveux bouclés + Soin Hydratant 3 en 1 Cheveux Bouclés",
-          "price": "59,99 €",
-          "price_raw": 59.99,
+          "price": "49,99 €",
+          "price_raw": 49.99,
           "popular": true,
           "popular_label": "Le plus populaire",
           "product_images": [
@@ -1177,7 +1177,7 @@
           ],
           "original_price": "65,98 €",
           "original_price_raw": 65.98,
-          "savings": "-9%"
+          "savings": "-24%"
         },
         {
           "id": "trio-boucles",
@@ -1840,8 +1840,8 @@
           "id": "duo-agrumes-shampoing-sec",
           "name": "Duo Fraîcheur Express",
           "description": "Après-Shampoing rafraîchissant aux Agrumes + Shampoing Sec Quick Refresh",
-          "price": "59,99 €",
-          "price_raw": 59.99,
+          "price": "47,99 €",
+          "price_raw": 47.99,
           "popular": true,
           "popular_label": "Le plus populaire",
           "product_images": [
@@ -1850,7 +1850,7 @@
           ],
           "original_price": "65,98 €",
           "original_price_raw": 65.98,
-          "savings": "-9%"
+          "savings": "-27%"
         },
         {
           "id": "rituel-fraicheur-agrumes",
@@ -2732,8 +2732,8 @@
           "id": "duo-cuir-chevelu",
           "name": "Duo Cuir Chevelu Revitalisé",
           "description": "Sérum Revitalisant pour Cuir Chevelu + Huile Fortifiante au Romarin",
-          "price": "59,99 €",
-          "price_raw": 59.99,
+          "price": "52,99 €",
+          "price_raw": 52.99,
           "popular": true,
           "popular_label": "Le plus populaire",
           "product_images": [
@@ -2742,7 +2742,7 @@
           ],
           "original_price": "77,98 €",
           "original_price_raw": 77.98,
-          "savings": "-23%"
+          "savings": "-32%"
         },
         {
           "id": "rituel-cuir-chevelu",
@@ -3903,9 +3903,9 @@
             "cart-serum-correcteur-pigmentation.jpg",
             "cart-serum-contour-yeux-retinol.jpg"
           ],
-          "original_price": "89,98 €",
-          "original_price_raw": 89.98,
-          "savings": "-35%"
+          "original_price": "84,98 €",
+          "original_price_raw": 84.98,
+          "savings": "-31%"
         },
         {
           "id": "trio",
@@ -3920,9 +3920,9 @@
             "cart-serum-contour-yeux-retinol.jpg",
             "cart-creme-jour-hydratante-anti-age.jpg"
           ],
-          "original_price": "133,97 €",
-          "original_price_raw": 133.97,
-          "savings": "-44%"
+          "original_price": "128,97 €",
+          "original_price_raw": 128.97,
+          "savings": "-41%"
         }
       ],
       "benefits": [
@@ -4130,9 +4130,9 @@
             "cart-serum-alternatif-retinol.jpg",
             "cart-serum-contour-yeux-retinol.jpg"
           ],
-          "original_price": "77,98 €",
-          "original_price_raw": 77.98,
-          "savings": "-23%"
+          "original_price": "72,98 €",
+          "original_price_raw": 72.98,
+          "savings": "-17%"
         },
         {
           "id": "routine-retinol",
@@ -4147,9 +4147,9 @@
             "cart-creme-alternative-retinol.jpg",
             "cart-serum-contour-yeux-retinol.jpg"
           ],
-          "original_price": "117,97 €",
-          "original_price_raw": 117.97,
-          "savings": "-40%"
+          "original_price": "112,97 €",
+          "original_price_raw": 112.97,
+          "savings": "-38%"
         }
       ],
       "benefits": [
@@ -5028,7 +5028,7 @@
         "serum-contour-yeux-retinol-v2-9.jpg"
       ],
       "volume": "15 ml",
-      "price_before": 44.99,
+      "price_before": 39.99,
       "origin": "Paris",
       "category": "yeux",
       "rating": 0,
@@ -5040,30 +5040,30 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Sérum Contour des Yeux Anti-âge alternatif au Rétinol 15 ml",
-          "price": "32,99 €",
-          "price_raw": 32.99,
+          "price": "29,99 €",
+          "price_raw": 29.99,
           "popular": false,
           "product_images": [
             "cart-serum-contour-yeux-retinol.jpg"
           ],
-          "original_price": "44,99 €",
-          "original_price_raw": 44.99,
-          "savings": "-26%"
+          "original_price": "39,99 €",
+          "original_price_raw": 39.99,
+          "savings": "-25%"
         },
         {
           "id": "duo-retinol",
           "name": "Duo Rétinol",
           "description": "Crème Visage alternative au Rétinol + Sérum Contour des Yeux alternatif au Rétinol",
-          "price": "59,99 €",
-          "price_raw": 59.99,
+          "price": "54,99 €",
+          "price_raw": 54.99,
           "popular": true,
           "product_images": [
             "cart-creme-alternative-retinol.jpg",
             "cart-serum-contour-yeux-retinol.jpg"
           ],
-          "original_price": "84,98 €",
-          "original_price_raw": 84.98,
-          "savings": "-29%",
+          "original_price": "79,98 €",
+          "original_price_raw": 79.98,
+          "savings": "-31%",
           "popular_label": "Le plus populaire"
         },
         {
@@ -5078,9 +5078,9 @@
             "cart-creme-alternative-retinol.jpg",
             "cart-serum-contour-yeux-retinol.jpg"
           ],
-          "original_price": "117,97 €",
-          "original_price_raw": 117.97,
-          "savings": "-40%",
+          "original_price": "112,97 €",
+          "original_price_raw": 112.97,
+          "savings": "-38%",
           "tag": "Meilleure offre"
         }
       ],
@@ -5505,15 +5505,12 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 boîte · 7 paires de Patchs oculaires Hydrogel Anti-fatigue",
-          "price": "39,99 €",
-          "price_raw": 39.99,
+          "price": "34,99 €",
+          "price_raw": 34.99,
           "popular": false,
           "product_images": [
             "cart-patchs-yeux-hydrogel-anti-fatigue-v2.jpg"
-          ],
-          "original_price": "49,99 €",
-          "original_price_raw": 49.99,
-          "savings": "-20%"
+          ]
         }
       ],
       "benefits": [
@@ -5612,7 +5609,7 @@
           "a": "Expédition sous 24h (jours ouvrés). Livraison en France métropolitaine en 2–3 jours ouvrés. Livraison offerte en France et en Europe."
         }
       ],
-      "price_before": 49.99,
+      "price_before": null,
       "efficacy": {
         "claim": "Quinze minutes rien qu'à vous. Et dans le miroir, le regard que vous aimez retrouver.",
         "stats": [
@@ -5701,18 +5698,15 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 boîte · 7 paires de Patchs oculaires Hydrogel énergisants à la Caféine & Vitamine C",
-          "price": "39,99 €",
-          "price_raw": 39.99,
+          "price": "34,99 €",
+          "price_raw": 34.99,
           "popular": false,
           "product_images": [
             "cart-patchs-yeux-cafeine-vitamine-c.jpg"
-          ],
-          "original_price": "49,99 €",
-          "original_price_raw": 49.99,
-          "savings": "-20%"
+          ]
         }
       ],
-      "price_before": 49.99,
+      "price_before": null,
       "benefits": [
         {
           "title": "Un coup d'éclat avant de sortir",
@@ -5901,18 +5895,15 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 boîte · 7 paires de Patchs oculaires Hydrogel Anti-âge Niacinamide & Acide hyaluronique",
-          "price": "39,99 €",
-          "price_raw": 39.99,
+          "price": "34,99 €",
+          "price_raw": 34.99,
           "popular": false,
           "product_images": [
             "cart-patchs-yeux-niacinamide-acide-hyaluronique.jpg"
-          ],
-          "original_price": "49,99 €",
-          "original_price_raw": 49.99,
-          "savings": "-20%"
+          ]
         }
       ],
-      "price_before": 49.99,
+      "price_before": null,
       "benefits": [
         {
           "title": "Un regard lissé, rajeuni",
@@ -7022,17 +7013,17 @@
           "id": "duo-retinol",
           "name": "Duo Rétinol",
           "description": "Crème Visage alternative au Rétinol + Sérum Contour des Yeux alternatif au Rétinol",
-          "price": "59,99 €",
-          "price_raw": 59.99,
+          "price": "54,99 €",
+          "price_raw": 54.99,
           "popular": true,
           "popular_label": "Le plus populaire",
           "product_images": [
             "cart-creme-alternative-retinol.jpg",
             "cart-serum-contour-yeux-retinol.jpg"
           ],
-          "original_price": "84,98 €",
-          "original_price_raw": 84.98,
-          "savings": "-29%"
+          "original_price": "79,98 €",
+          "original_price_raw": 79.98,
+          "savings": "-31%"
         },
         {
           "id": "routine-retinol",
@@ -7047,9 +7038,9 @@
             "cart-creme-alternative-retinol.jpg",
             "cart-serum-contour-yeux-retinol.jpg"
           ],
-          "original_price": "117,97 €",
-          "original_price_raw": 117.97,
-          "savings": "-40%"
+          "original_price": "112,97 €",
+          "original_price_raw": 112.97,
+          "savings": "-38%"
         }
       ],
       "benefits": [
@@ -7253,8 +7244,8 @@
           "id": "duo-boucles",
           "name": "Duo Boucles Hydratées",
           "description": "Soin Hydratant 3 en 1 Cheveux Bouclés + Shampoing hydratant Cheveux bouclés",
-          "price": "59,99 €",
-          "price_raw": 59.99,
+          "price": "49,99 €",
+          "price_raw": 49.99,
           "popular": true,
           "popular_label": "Le plus populaire",
           "product_images": [
@@ -7263,7 +7254,7 @@
           ],
           "original_price": "65,98 €",
           "original_price_raw": 65.98,
-          "savings": "-9%"
+          "savings": "-24%"
         },
         {
           "id": "trio-boucles",
@@ -7486,8 +7477,8 @@
           "id": "duo-brume-soin",
           "name": "Duo Boucles Sublimées",
           "description": "Brume Capillaire Anti-frisottis + Soin Hydratant 3 en 1 Cheveux Bouclés",
-          "price": "54,99 €",
-          "price_raw": 54.99,
+          "price": "46,99 €",
+          "price_raw": 46.99,
           "popular": true,
           "popular_label": "Le plus populaire",
           "product_images": [
@@ -7496,7 +7487,7 @@
           ],
           "original_price": "62,98 €",
           "original_price_raw": 62.98,
-          "savings": "-12%"
+          "savings": "-25%"
         },
         {
           "id": "trio-boucles",
@@ -8173,17 +8164,17 @@
           "id": "duo-regard",
           "name": "Duo Jour & Regard",
           "description": "Crème Visage de Jour Anti-âge Hydratante + Sérum Contour des Yeux alternatif au Rétinol",
-          "price": "62,99 €",
-          "price_raw": 62.99,
+          "price": "57,99 €",
+          "price_raw": 57.99,
           "popular": true,
           "popular_label": "Le plus populaire",
           "product_images": [
             "cart-creme-jour-hydratante-anti-age.jpg",
             "cart-serum-contour-yeux-retinol.jpg"
           ],
-          "original_price": "88,98 €",
-          "original_price_raw": 88.98,
-          "savings": "-29%"
+          "original_price": "83,98 €",
+          "original_price_raw": 83.98,
+          "savings": "-30%"
         },
         {
           "id": "trio",
@@ -8198,9 +8189,9 @@
             "cart-serum-contour-yeux-retinol.jpg",
             "cart-creme-jour-hydratante-anti-age.jpg"
           ],
-          "original_price": "133,97 €",
-          "original_price_raw": 133.97,
-          "savings": "-44%"
+          "original_price": "128,97 €",
+          "original_price_raw": 128.97,
+          "savings": "-41%"
         }
       ],
       "benefits": [
