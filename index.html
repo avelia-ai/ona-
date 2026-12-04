@@ -905,7 +905,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
       <ul class="mx-trio"><li><b>01</b>Sérum visage</li><li><b>02</b>Crème visage</li><li><b>03</b>Contour des yeux</li></ul>
     </div>
     <div class="mx-buy">
-      <span class="mx-price"><b id="mxP">74,99 €</b><s id="mxR">127,97 €</s><i id="mxO">−41 %</i></span>
+      <span class="mx-price"><b id="mxP">74,99 €</b><s id="mxR">112,97 €</s><i id="mxO">−33 %</i></span>
       <span class="mx-btn"><span class="l">Découvrir la routine</span><span class="s">Je découvre</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </div>
   </a>
@@ -1700,7 +1700,7 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 </div>
 <script>
 /* Nombre de soins par univers, relu dans le catalogue (jamais écrit en dur) */
-(function(){ fetch('/products.json?v=268').then(r => r.json()).then(d => {
+(function(){ fetch('/products.json?v=269').then(r => r.json()).then(d => {
   const P = Array.isArray(d) ? d : (d.products || []), c = {};
   P.forEach(p => { if (/^carte-cadeau/.test(p.id)) return; const k = p.category || 'visage'; c[k] = (c[k] || 0) + 1; });
   document.querySelectorAll('#pourquoi .zn-n').forEach(el => { const n = c[el.dataset.cat]; if (n) el.textContent = n + ' soins'; });
@@ -2322,7 +2322,7 @@ html body :is(#products,#nouveautes) .pg-arr{display:none!important}
     </div>`;
   }
 
-  fetch('/products.json?v=268')
+  fetch('/products.json?v=269')
     .then(r => r.json())
     .then(data => {
       const DEMO = new Set(['serum-eclat-peptides','creme-reparatrice-intense','essence-hydratante-pro','huile-nuit-reparatrice']);
