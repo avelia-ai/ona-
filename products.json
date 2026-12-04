@@ -460,7 +460,7 @@
       ],
       "image_alt": "Huile fortifiante cheveux et cuir chevelu au romarin Onaé",
       "volume": "30 ml",
-      "price_before": 37.99,
+      "price_before": 39.99,
       "origin": "France",
       "rating": 0,
       "review_count": 0,
@@ -477,9 +477,9 @@
           "product_images": [
             "cart-huile-fortifiante-romarin.jpg"
           ],
-          "original_price": "37,99 €",
-          "original_price_raw": 37.99,
-          "savings": "-21%"
+          "original_price": "39,99 €",
+          "original_price_raw": 39.99,
+          "savings": "-25%"
         },
         {
           "id": "duo-force-brillance",
@@ -493,9 +493,9 @@
             "cart-huile-fortifiante-romarin.jpg",
             "cart-masque-cheveux-keratine.jpg"
           ],
-          "original_price": "87,98 €",
-          "original_price_raw": 87.98,
-          "savings": "-31%"
+          "original_price": "72,98 €",
+          "original_price_raw": 72.98,
+          "savings": "-17%"
         },
         {
           "id": "rituel-cuir-chevelu",
@@ -510,9 +510,9 @@
             "cart-serum-cuir-chevelu-revitalisant.jpg",
             "cart-masque-cheveux-keratine.jpg"
           ],
-          "original_price": "137,97 €",
-          "original_price_raw": 137.97,
-          "savings": "-39%"
+          "original_price": "110,97 €",
+          "original_price_raw": 110.97,
+          "savings": "-25%"
         }
       ],
       "benefits": [
@@ -702,15 +702,12 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Masque Cheveux Réparateur Intensif à la Kératine 170 ml",
-          "price": "39,99 €",
-          "price_raw": 39.99,
+          "price": "32,99 €",
+          "price_raw": 32.99,
           "popular": false,
           "product_images": [
             "cart-masque-cheveux-keratine.jpg"
-          ],
-          "original_price": "49,99 €",
-          "original_price_raw": 49.99,
-          "savings": "-20%"
+          ]
         },
         {
           "id": "duo-force-brillance",
@@ -724,9 +721,9 @@
             "cart-masque-cheveux-keratine.jpg",
             "cart-huile-fortifiante-romarin.jpg"
           ],
-          "original_price": "87,98 €",
-          "original_price_raw": 87.98,
-          "savings": "-31%"
+          "original_price": "72,98 €",
+          "original_price_raw": 72.98,
+          "savings": "-17%"
         },
         {
           "id": "rituel-cuir-chevelu",
@@ -741,9 +738,9 @@
             "cart-serum-cuir-chevelu-revitalisant.jpg",
             "cart-huile-fortifiante-romarin.jpg"
           ],
-          "original_price": "137,97 €",
-          "original_price_raw": 137.97,
-          "savings": "-39%"
+          "original_price": "110,97 €",
+          "original_price_raw": 110.97,
+          "savings": "-25%"
         }
       ],
       "benefits": [
@@ -842,7 +839,7 @@
           "a": "Expédition sous 24h (jours ouvrés). Livraison en France métropolitaine en 2–3 jours ouvrés. Livraison offerte en France et en Europe."
         }
       ],
-      "price_before": 49.99,
+      "price_before": null,
       "efficacy": {
         "claim": "Les participantes au test ont constaté une amélioration visible : cheveux réparés en profondeur, plus doux, plus souples et plus brillants dès les premières utilisations.",
         "stats": [
@@ -925,15 +922,15 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Shampoing nourrissant & volumateur à la Kératine 390 ml",
-          "price": "34,99 €",
-          "price_raw": 34.99,
+          "price": "29,99 €",
+          "price_raw": 29.99,
           "popular": false,
           "product_images": [
             "cart-shampoing-keratine.jpg"
           ],
-          "original_price": "44,99 €",
-          "original_price_raw": 44.99,
-          "savings": "-22%"
+          "original_price": "37,99 €",
+          "original_price_raw": 37.99,
+          "savings": "-21%"
         },
         {
           "id": "duo-shampoing-masque-keratine",
@@ -947,9 +944,9 @@
             "cart-shampoing-keratine.jpg",
             "cart-masque-cheveux-keratine.jpg"
           ],
-          "original_price": "94,98 €",
-          "original_price_raw": 94.98,
-          "savings": "-31%"
+          "original_price": "70,98 €",
+          "original_price_raw": 70.98,
+          "savings": "-8%"
         },
         {
           "id": "rituel-keratine-shampoing",
@@ -964,9 +961,9 @@
             "cart-masque-cheveux-keratine.jpg",
             "cart-brume-capillaire-keratine.jpg"
           ],
-          "original_price": "132,97 €",
-          "original_price_raw": 132.97,
-          "savings": "-39%"
+          "original_price": "100,97 €",
+          "original_price_raw": 100.97,
+          "savings": "-20%"
         }
       ],
       "benefits": [
@@ -1065,7 +1062,7 @@
           "a": "Expédition sous 24h (jours ouvrés). Livraison en France métropolitaine en 2–3 jours ouvrés. Livraison offerte en France et en Europe."
         }
       ],
-      "price_before": 44.99,
+      "price_before": 37.99,
       "efficacy": {
         "claim": "Les participantes au test ont constaté une amélioration visible : cheveux plus nourris, plus volumineux et plus brillants dès les premières utilisations.",
         "stats": [
@@ -1156,15 +1153,15 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Shampoing hydratant Cheveux bouclés 390 ml",
-          "price": "34,99 €",
-          "price_raw": 34.99,
+          "price": "29,99 €",
+          "price_raw": 29.99,
           "popular": false,
           "product_images": [
             "cart-shampoing-boucles.jpg"
           ],
-          "original_price": "44,99 €",
-          "original_price_raw": 44.99,
-          "savings": "-22%"
+          "original_price": "37,99 €",
+          "original_price_raw": 37.99,
+          "savings": "-21%"
         },
         {
           "id": "duo-boucles",
@@ -1178,9 +1175,9 @@
             "cart-shampoing-boucles.jpg",
             "cart-soin-hydratant-cheveux-boucles.jpg"
           ],
-          "original_price": "86,98 €",
-          "original_price_raw": 86.98,
-          "savings": "-31%"
+          "original_price": "65,98 €",
+          "original_price_raw": 65.98,
+          "savings": "-9%"
         },
         {
           "id": "trio-boucles",
@@ -1195,9 +1192,9 @@
             "cart-soin-hydratant-cheveux-boucles.jpg",
             "cart-brume-capillaire-anti-frisottis.jpg"
           ],
-          "original_price": "124,97 €",
-          "original_price_raw": 124.97,
-          "savings": "-39%"
+          "original_price": "100,97 €",
+          "original_price_raw": 100.97,
+          "savings": "-25%"
         }
       ],
       "benefits": [
@@ -1292,7 +1289,7 @@
           "a": "Expédition sous 24h (jours ouvrés). Livraison en France métropolitaine en 2–3 jours ouvrés. Livraison offerte en France et en Europe."
         }
       ],
-      "price_before": 44.99,
+      "price_before": 37.99,
       "efficacy": {
         "claim": "Les participantes au test ont constaté une amélioration visible : boucles plus définies, cheveux plus hydratés et moins frisottis dès les premières utilisations.",
         "stats": [
@@ -1382,15 +1379,12 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Après-shampoing hydratant 290 ml",
-          "price": "32,99 €",
-          "price_raw": 32.99,
+          "price": "27,99 €",
+          "price_raw": 27.99,
           "popular": false,
           "product_images": [
             "cart-apres-shampoing-hydratant.jpg"
-          ],
-          "original_price": "41,99 €",
-          "original_price_raw": 41.99,
-          "savings": "-21%"
+          ]
         },
         {
           "id": "duo-hydratation-cheveux",
@@ -1404,9 +1398,9 @@
             "cart-apres-shampoing-hydratant.jpg",
             "cart-shampoing-doux-hydratant.jpg"
           ],
-          "original_price": "83,98 €",
-          "original_price_raw": 83.98,
-          "savings": "-34%"
+          "original_price": "55,98 €",
+          "original_price_raw": 55.98,
+          "savings": "-1%"
         },
         {
           "id": "rituel-hydratation-cheveux",
@@ -1421,9 +1415,9 @@
             "cart-shampoing-doux-hydratant.jpg",
             "cart-serum-cuir-chevelu-revitalisant.jpg"
           ],
-          "original_price": "133,97 €",
-          "original_price_raw": 133.97,
-          "savings": "-40%"
+          "original_price": "93,97 €",
+          "original_price_raw": 93.97,
+          "savings": "-14%"
         }
       ],
       "benefits": [
@@ -1522,7 +1516,7 @@
           "a": "Expédition sous 24h (jours ouvrés). Livraison en France métropolitaine en 2–3 jours ouvrés. Livraison offerte en France et en Europe."
         }
       ],
-      "price_before": 41.99,
+      "price_before": null,
       "efficacy": {
         "claim": "Les participantes au test ont constaté une amélioration visible : cheveux plus doux, plus hydratés et plus faciles à coiffer dès les premières utilisations.",
         "stats": [
@@ -1611,15 +1605,15 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Shampoing Sec Quick Refresh 100 ml",
-          "price": "32,99 €",
-          "price_raw": 32.99,
+          "price": "27,99 €",
+          "price_raw": 27.99,
           "popular": false,
           "product_images": [
             "cart-shampoing-sec-quick-refresh.jpg"
           ],
-          "original_price": "41,99 €",
-          "original_price_raw": 41.99,
-          "savings": "-21%"
+          "original_price": "37,99 €",
+          "original_price_raw": 37.99,
+          "savings": "-26%"
         },
         {
           "id": "duo-fraicheur-cuir-chevelu",
@@ -1633,9 +1627,9 @@
             "cart-shampoing-sec-quick-refresh.jpg",
             "cart-gommage-cuir-chevelu-romarin-menthe.jpg"
           ],
-          "original_price": "91,98 €",
-          "original_price_raw": 91.98,
-          "savings": "-36%"
+          "original_price": "70,98 €",
+          "original_price_raw": 70.98,
+          "savings": "-18%"
         },
         {
           "id": "rituel-fraicheur-cuir-chevelu",
@@ -1650,9 +1644,9 @@
             "cart-gommage-cuir-chevelu-romarin-menthe.jpg",
             "cart-serum-cuir-chevelu-revitalisant.jpg"
           ],
-          "original_price": "141,97 €",
-          "original_price_raw": 141.97,
-          "savings": "-40%"
+          "original_price": "108,97 €",
+          "original_price_raw": 108.97,
+          "savings": "-22%"
         }
       ],
       "benefits": [
@@ -1746,7 +1740,7 @@
           "a": "Expédition sous 24h (jours ouvrés). Livraison en France métropolitaine en 2–3 jours ouvrés. Livraison offerte en France et en Europe."
         }
       ],
-      "price_before": 41.99,
+      "price_before": 37.99,
       "efficacy": {
         "claim": "Les participantes au test ont constaté une amélioration visible : cheveux plus frais et plus légers, racines rafraîchies, chevelure plus volumineuse et plus éclatante.",
         "stats": [
@@ -1835,15 +1829,12 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Après-Shampoing rafraîchissant aux Agrumes 370 ml",
-          "price": "34,99 €",
-          "price_raw": 34.99,
+          "price": "27,99 €",
+          "price_raw": 27.99,
           "popular": false,
           "product_images": [
             "cart-apres-shampoing-agrumes.jpg"
-          ],
-          "original_price": "43,99 €",
-          "original_price_raw": 43.99,
-          "savings": "-20%"
+          ]
         },
         {
           "id": "duo-agrumes-shampoing-sec",
@@ -1857,9 +1848,9 @@
             "cart-apres-shampoing-agrumes.jpg",
             "cart-shampoing-sec-quick-refresh.jpg"
           ],
-          "original_price": "85,98 €",
-          "original_price_raw": 85.98,
-          "savings": "-30%"
+          "original_price": "65,98 €",
+          "original_price_raw": 65.98,
+          "savings": "-9%"
         },
         {
           "id": "rituel-fraicheur-agrumes",
@@ -1874,9 +1865,9 @@
             "cart-shampoing-sec-quick-refresh.jpg",
             "cart-gommage-cuir-chevelu-romarin-menthe.jpg"
           ],
-          "original_price": "135,97 €",
-          "original_price_raw": 135.97,
-          "savings": "-41%"
+          "original_price": "98,97 €",
+          "original_price_raw": 98.97,
+          "savings": "-19%"
         }
       ],
       "benefits": [
@@ -1970,7 +1961,7 @@
           "a": "Expédition sous 24 h. Livraison offerte en France et en Europe."
         }
       ],
-      "price_before": 43.99,
+      "price_before": null,
       "efficacy": {
         "claim": "Les participantes au test ont constaté une amélioration visible : cheveux plus doux, plus lumineux et plus faciles à démêler dès les premières utilisations.",
         "stats": [
@@ -2056,15 +2047,12 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Shampoing Doux & Hydratant 290 ml",
-          "price": "32,99 €",
-          "price_raw": 32.99,
+          "price": "27,99 €",
+          "price_raw": 27.99,
           "popular": false,
           "product_images": [
             "cart-shampoing-doux-hydratant.jpg"
-          ],
-          "original_price": "41,99 €",
-          "original_price_raw": 41.99,
-          "savings": "-21%"
+          ]
         },
         {
           "id": "duo-hydratation-cheveux",
@@ -2078,9 +2066,9 @@
             "cart-shampoing-doux-hydratant.jpg",
             "cart-apres-shampoing-hydratant.jpg"
           ],
-          "original_price": "83,98 €",
-          "original_price_raw": 83.98,
-          "savings": "-34%"
+          "original_price": "55,98 €",
+          "original_price_raw": 55.98,
+          "savings": "-1%"
         },
         {
           "id": "rituel-hydratation-cheveux",
@@ -2095,9 +2083,9 @@
             "cart-apres-shampoing-hydratant.jpg",
             "cart-serum-cuir-chevelu-revitalisant.jpg"
           ],
-          "original_price": "133,97 €",
-          "original_price_raw": 133.97,
-          "savings": "-40%"
+          "original_price": "93,97 €",
+          "original_price_raw": 93.97,
+          "savings": "-14%"
         }
       ],
       "benefits": [
@@ -2187,7 +2175,7 @@
           "a": "Expédition sous 24h (jours ouvrés). Livraison en France métropolitaine en 2–3 jours ouvrés. Livraison offerte en France et en Europe."
         }
       ],
-      "price_before": 41.99,
+      "price_before": null,
       "efficacy": {
         "claim": "Les participantes au test ont constaté une amélioration visible : cheveux et pointes réhydratés, chevelure plus douce, plus lumineuse et naturellement éclatante.",
         "stats": [
@@ -2265,7 +2253,7 @@
       ],
       "image_alt": "Gommage pour cuir chevelu Romarin & Menthe — Onaé",
       "volume": "170 ml",
-      "price_before": 49.99,
+      "price_before": null,
       "origin": "France",
       "rating": 0,
       "review_count": 0,
@@ -2276,15 +2264,12 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Gommage Cuir chevelu Romarin & Menthe 170 ml",
-          "price": "39,99 €",
-          "price_raw": 39.99,
+          "price": "32,99 €",
+          "price_raw": 32.99,
           "popular": false,
           "product_images": [
             "cart-gommage-cuir-chevelu-romarin-menthe.jpg"
-          ],
-          "original_price": "49,99 €",
-          "original_price_raw": 49.99,
-          "savings": "-20%"
+          ]
         },
         {
           "id": "duo-fraicheur-cuir-chevelu",
@@ -2298,9 +2283,9 @@
             "cart-gommage-cuir-chevelu-romarin-menthe.jpg",
             "cart-shampoing-sec-quick-refresh.jpg"
           ],
-          "original_price": "91,98 €",
-          "original_price_raw": 91.98,
-          "savings": "-36%"
+          "original_price": "70,98 €",
+          "original_price_raw": 70.98,
+          "savings": "-18%"
         },
         {
           "id": "rituel-fraicheur-agrumes",
@@ -2315,9 +2300,9 @@
             "cart-apres-shampoing-agrumes.jpg",
             "cart-shampoing-sec-quick-refresh.jpg"
           ],
-          "original_price": "135,97 €",
-          "original_price_raw": 135.97,
-          "savings": "-41%"
+          "original_price": "98,97 €",
+          "original_price_raw": 98.97,
+          "savings": "-19%"
         }
       ],
       "benefits": [
@@ -2491,7 +2476,7 @@
         "brume-capillaire-keratine-3.jpg"
       ],
       "volume": "100 ml",
-      "price_before": 37.99,
+      "price_before": null,
       "origin": "Paris",
       "category": "cheveux",
       "rating": 0,
@@ -2508,10 +2493,7 @@
           "popular": false,
           "product_images": [
             "cart-brume-capillaire-keratine.jpg"
-          ],
-          "original_price": "37,99 €",
-          "original_price_raw": 37.99,
-          "savings": "-21%"
+          ]
         },
         {
           "id": "duo-brume-masque-keratine",
@@ -2525,9 +2507,9 @@
             "cart-brume-capillaire-keratine.jpg",
             "cart-masque-cheveux-keratine.jpg"
           ],
-          "original_price": "87,98 €",
-          "original_price_raw": 87.98,
-          "savings": "-31%"
+          "original_price": "62,98 €",
+          "original_price_raw": 62.98,
+          "savings": "-4%"
         },
         {
           "id": "rituel-keratine",
@@ -2542,9 +2524,9 @@
             "cart-masque-cheveux-keratine.jpg",
             "cart-shampoing-keratine.jpg"
           ],
-          "original_price": "132,97 €",
-          "original_price_raw": 132.97,
-          "savings": "-39%"
+          "original_price": "100,97 €",
+          "original_price_raw": 100.97,
+          "savings": "-20%"
         }
       ],
       "benefits": [
@@ -2724,7 +2706,7 @@
         "serum-cuir-chevelu-revitalisant-9.jpg"
       ],
       "volume": "30 ml",
-      "price_before": 49.99,
+      "price_before": 37.99,
       "origin": "Paris",
       "category": "cheveux",
       "rating": 0,
@@ -2736,15 +2718,15 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Sérum Revitalisant pour Cuir Chevelu 30 ml",
-          "price": "39,99 €",
-          "price_raw": 39.99,
+          "price": "29,99 €",
+          "price_raw": 29.99,
           "popular": false,
           "product_images": [
             "cart-serum-cuir-chevelu-revitalisant.jpg"
           ],
-          "original_price": "49,99 €",
-          "original_price_raw": 49.99,
-          "savings": "-20%"
+          "original_price": "37,99 €",
+          "original_price_raw": 37.99,
+          "savings": "-21%"
         },
         {
           "id": "duo-cuir-chevelu",
@@ -2758,9 +2740,9 @@
             "cart-serum-cuir-chevelu-revitalisant.jpg",
             "cart-huile-fortifiante-romarin.jpg"
           ],
-          "original_price": "87,98 €",
-          "original_price_raw": 87.98,
-          "savings": "-31%"
+          "original_price": "77,98 €",
+          "original_price_raw": 77.98,
+          "savings": "-23%"
         },
         {
           "id": "rituel-cuir-chevelu",
@@ -2775,9 +2757,9 @@
             "cart-huile-fortifiante-romarin.jpg",
             "cart-masque-cheveux-keratine.jpg"
           ],
-          "original_price": "137,97 €",
-          "original_price_raw": 137.97,
-          "savings": "-39%"
+          "original_price": "110,97 €",
+          "original_price_raw": 110.97,
+          "savings": "-25%"
         }
       ],
       "benefits": [
@@ -7260,15 +7242,12 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Soin Hydratant 3 en 1 Cheveux Bouclés 200 ml",
-          "price": "34,99 €",
-          "price_raw": 34.99,
+          "price": "27,99 €",
+          "price_raw": 27.99,
           "popular": false,
           "product_images": [
             "cart-soin-hydratant-cheveux-boucles.jpg"
-          ],
-          "original_price": "41,99 €",
-          "original_price_raw": 41.99,
-          "savings": "-16%"
+          ]
         },
         {
           "id": "duo-boucles",
@@ -7282,9 +7261,9 @@
             "cart-soin-hydratant-cheveux-boucles.jpg",
             "cart-shampoing-boucles.jpg"
           ],
-          "original_price": "86,98 €",
-          "original_price_raw": 86.98,
-          "savings": "-31%"
+          "original_price": "65,98 €",
+          "original_price_raw": 65.98,
+          "savings": "-9%"
         },
         {
           "id": "trio-boucles",
@@ -7299,9 +7278,9 @@
             "cart-shampoing-boucles.jpg",
             "cart-brume-capillaire-anti-frisottis.jpg"
           ],
-          "original_price": "124,97 €",
-          "original_price_raw": 124.97,
-          "savings": "-39%"
+          "original_price": "100,97 €",
+          "original_price_raw": 100.97,
+          "savings": "-25%"
         }
       ],
       "benefits": [
@@ -7402,7 +7381,7 @@
           "a": "Expédition sous 24h (jours ouvrés). Livraison en France métropolitaine en 2–3 jours ouvrés. Livraison offerte en France et en Europe."
         }
       ],
-      "price_before": 41.99,
+      "price_before": null,
       "efficacy": {
         "claim": "Les participantes au test ont constaté une amélioration visible : boucles redéfinies, cheveux hydratés en profondeur, plus souples et plus brillants.",
         "stats": [
@@ -7493,15 +7472,15 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Brume Capillaire Anti-frisottis 125 ml",
-          "price": "29,99 €",
-          "price_raw": 29.99,
+          "price": "24,99 €",
+          "price_raw": 24.99,
           "popular": false,
           "product_images": [
             "cart-brume-capillaire-anti-frisottis.jpg"
           ],
-          "original_price": "37,99 €",
-          "original_price_raw": 37.99,
-          "savings": "-21%"
+          "original_price": "34,99 €",
+          "original_price_raw": 34.99,
+          "savings": "-28%"
         },
         {
           "id": "duo-brume-soin",
@@ -7515,9 +7494,9 @@
             "cart-brume-capillaire-anti-frisottis.jpg",
             "cart-soin-hydratant-cheveux-boucles.jpg"
           ],
-          "original_price": "79,98 €",
-          "original_price_raw": 79.98,
-          "savings": "-31%"
+          "original_price": "62,98 €",
+          "original_price_raw": 62.98,
+          "savings": "-12%"
         },
         {
           "id": "trio-boucles",
@@ -7532,9 +7511,9 @@
             "cart-shampoing-boucles.jpg",
             "cart-soin-hydratant-cheveux-boucles.jpg"
           ],
-          "original_price": "124,97 €",
-          "original_price_raw": 124.97,
-          "savings": "-39%"
+          "original_price": "100,97 €",
+          "original_price_raw": 100.97,
+          "savings": "-25%"
         }
       ],
       "benefits": [
@@ -7635,7 +7614,7 @@
           "a": "Expédition sous 24h (jours ouvrés). Livraison en France métropolitaine en 2–3 jours ouvrés. Livraison offerte en France et en Europe."
         }
       ],
-      "price_before": 37.99,
+      "price_before": 34.99,
       "efficacy": {
         "claim": "Les participantes au test ont constaté une amélioration visible : frisottis disciplinés, boucles réhydratées et redessinées, chevelure plus douce et plus brillante.",
         "stats": [
