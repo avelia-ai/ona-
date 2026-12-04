@@ -423,6 +423,20 @@ http.createServer((req, res) => {
   if (prelaunchGate(req, res, urlPath)) return;
   // jeu-concours terminé (16/11) : une fois la boutique ouverte, l'ancienne page renvoie définitivement vers l'accueil (Google remplace l'ancien résultat)
   /* Fichier de vérification Google Search Console (contenu exact, sans injection SEO) */
+  /* Apple Pay : Stripe exige que ce fichier (sans extension, donc ignoré par le
+     service des fichiers statiques) soit servi en text/plain sur le domaine, sinon
+     le bouton Apple Pay ne s'affiche JAMAIS sur iPhone, sans message d'erreur.
+     Déposer à la racine du dépôt le fichier téléchargé dans Stripe →
+     Paiements → Moyens de paiement → Apple Pay → Ajouter un domaine. */
+  if (urlPath === '/.well-known/apple-developer-merchantid-domain-association') {
+    const f = path.join(__dirname, 'apple-developer-merchantid-domain-association');
+    if (fs.existsSync(f)) {
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+      res.end(fs.readFileSync(f));
+    } else { res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('Not found'); }
+    return;
+  }
+
   if (urlPath === '/google5cae758b4448656d.html') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }); res.end('google-site-verification: google5cae758b4448656d.html'); return; }
   /* Liens courts réseaux sociaux : /tiktok, /tiktok/<video>, /geeyom → accueil + suivi utm + code créateur appliqué */
   { const m = urlPath.toLowerCase().match(/^\/(tiktok|geeyom|insta|instagram)(?:\/([a-z0-9_-]{1,40}))?\/?$/);

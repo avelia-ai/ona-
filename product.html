@@ -1678,7 +1678,11 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
         requestAnimationFrame(tick);
       });
     };
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { run(); o.disconnect(); } }, { threshold: .35 }).observe(eff);
+    /* Seuil bas + repli : à .35, une arrivée au milieu de la section (ancre, scroll
+       rapide, petit écran) laissait les compteurs figés sur « 0 % » — soit l'inverse
+       de la preuve qu'ils sont censés apporter. */
+    if (!('IntersectionObserver' in window)) run();
+    else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { run(); o.disconnect(); } }, { threshold: 0, rootMargin: '0px 0px -15% 0px' }).observe(eff);
   }
 
   // Gallery dots
