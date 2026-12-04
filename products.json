@@ -6356,8 +6356,8 @@
           "id": "duo-peeling-niacinamide",
           "name": "Duo Teint Parfait",
           "description": "Peeling Visage concentré en AHA + Sérum Visage correcteur à la Niacinamide",
-          "price": "56,99 €",
-          "price_raw": 56.99,
+          "price": "49,99 €",
+          "price_raw": 49.99,
           "popular": true,
           "product_images": [
             "cart-peeling-visage-aha.jpg",
@@ -6365,7 +6365,7 @@
           ],
           "original_price": "59,98 €",
           "original_price_raw": 59.98,
-          "savings": "-4%",
+          "savings": "-16%",
           "popular_label": "Le plus populaire"
         },
         {
