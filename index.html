@@ -1620,34 +1620,87 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 }
 
 </style>
-<div class="cmp-in wy">
-  <figure class="wy-fig" aria-hidden="true">
-    <i class="wy-glow"></i>
-    <div class="wy-arch">
-      <img class="wy-ph" src="serum-anti-age-peptides-5.jpg" alt="Sérum Visage Anti-âge aux Peptides — Onaé" loading="lazy" decoding="async" width="1050" height="1400">
-      <i class="wy-flame"></i>
-    </div>
-    <span class="wy-pin" style="left:49%;top:47%;transition-delay:1.2s"><i></i><span>Le sérum signature</span></span>
-    <figcaption class="wy-card"><p>«&nbsp;Le soir, un geste. Le matin, on ne lit plus la semaine sur votre visage.&nbsp;»</p><small>Le rituel Onaé</small></figcaption>
-  </figure>
-  <div class="wy-txt">
-    <div class="cmp-head">
-      <p class="cmp-eye">Pourquoi Onaē</p>
-      <h2 class="cmp-t" id="cmpT">Face à la fatigue,<br><em>la différence Onaé.</em></h2>
-      <p class="cmp-sub">Nuits courtes, journées pleines : la fatigue finit toujours par se voir. Voici ce qui permet à nos soins de l'apaiser visiblement.</p>
-    </div>
-    <ol class="wy-list">
-      <li style="--i:0"><span class="wy-n">01</span><h3>Les trois endroits où la fatigue se voit</h3><p>Teint, regard, cheveux : Onaé les soigne tous les trois, dans une même routine.</p></li>
-      <li style="--i:1"><span class="wy-n">02</span><h3>Des actifs qui réveillent</h3><p>Peptides, caféine, vitamine C, acide hyaluronique, romarin : choisis pour l'éclat et la vitalité.</p></li>
-      <li style="--i:2"><span class="wy-n">03</span><h3>3 gestes, 3 minutes</h3><p>Des rituels courts, dans le bon ordre. Une routine qu'on tient vaut mieux qu'une routine parfaite.</p></li>
-      <li style="--i:3"><span class="wy-n">04</span><h3>Testés en usage réel</h3><p>Résultats mesurés en conditions réelles et affichés sur chaque fiche. Rien d'inventé.</p></li>
-    </ol>
-    <div class="wy-cta">
-      <a class="wy-btn" href="/bar-a-routines.html">Composer mon rituel anti-fatigue <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="wy-lnk" href="/diagnostic.html">Trouver mes soins en 2 minutes</a>
-    </div>
+<style>
+/* ═══ Nos soins · accès aux 3 univers (04/12, remplace « Pourquoi Onaé ») ═══ */
+#pourquoi .zn-head{text-align:center;max-width:640px;margin:0 auto}
+#pourquoi .zn-head .cmp-sub{margin:14px auto 0}
+.zn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,34px);margin:44px auto 0;max-width:1080px}
+.zn-c{position:relative;display:flex;flex-direction:column;text-decoration:none;color:#fff;opacity:0;transform:translateY(18px);
+  transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(.25s + var(--i)*.12s)}
+.cmp.on .zn-c{opacity:1;transform:none}
+.zn-ar{position:relative;display:block;aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;background:#4a1d2c;
+  box-shadow:0 24px 50px -24px rgba(0,0,0,.6)}
+.zn-ar::before{content:"";position:absolute;inset:10px;border-radius:999px 999px 16px 16px;border:1px solid rgba(248,233,203,.7);z-index:2;pointer-events:none}
+.zn-ar::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(42,10,22,0) 55%,rgba(42,10,22,.55) 100%)}
+.zn-ar img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.zn-c:hover .zn-ar img{transform:scale(1.05)}
+.zn-tx{display:flex;flex-direction:column;padding:22px 6px 0}
+.zn-k{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#e8cba0}
+.zn-h{margin:8px 0 0;font-family:var(--font-d);font-weight:400;font-size:clamp(24px,2.1vw,30px);line-height:1.1;color:#fff;transition:color .3s}
+.zn-c:hover .zn-h{color:#f2b6c3}
+.zn-p{margin-top:9px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.7)}
+.zn-f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.zn-n{font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.55)}
+.zn-go{display:inline-flex;align-items:center;gap:8px;font:700 11.5px/1 var(--font-b);letter-spacing:.16em;text-transform:uppercase;color:#f3dcb5}
+.zn-go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.zn-c:hover .zn-go svg{transform:translateX(4px)}
+.zn-c:focus-visible{outline:2px solid #f3dcb5;outline-offset:6px;border-radius:24px}
+@media(max-width:899px){
+  .zn-grid{grid-template-columns:1fr;gap:14px;margin-top:30px}
+  .zn-c{flex-direction:row;align-items:stretch;gap:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:10px}
+  .zn-ar{flex:0 0 38%;aspect-ratio:3/4;border-radius:999px 999px 16px 16px}
+  .zn-ar::before{inset:6px;border-radius:999px 999px 11px 11px}
+  .zn-tx{flex:1;min-width:0;padding:6px 6px 4px 0;justify-content:center}
+  .zn-h{font-size:22px;margin-top:6px}
+  .zn-p{font-size:13px;line-height:1.5;margin-top:6px}
+  .zn-f{margin-top:12px;padding-top:10px}
+}
+@media(prefers-reduced-motion:reduce){.zn-c{opacity:1!important;transform:none!important;transition:none!important}}
+</style>
+<div class="cmp-in zn">
+  <div class="cmp-head zn-head">
+    <p class="cmp-eye">Nos soins</p>
+    <h2 class="cmp-t" id="cmpT">Face à la fatigue,<br><em>un soin pour chaque signe.</em></h2>
+    <p class="cmp-sub">Le teint s'éteint, le regard se creuse, les cheveux perdent leur éclat. Choisissez par où commencer.</p>
+  </div>
+  <div class="zn-grid">
+    <a class="zn-c" href="/soins-visage.html" style="--i:0">
+      <span class="zn-ar"><img src="zone-teint.jpg" alt="" loading="lazy" decoding="async" width="480" height="720"></span>
+      <div class="zn-tx">
+        <span class="zn-k">Le teint</span>
+        <h3 class="zn-h">Soins visage</h3>
+        <span class="zn-p">Sérums et crèmes pour un teint qui retrouve son éclat et une peau visiblement repulpée.</span>
+        <div class="zn-f"><span class="zn-n" data-cat="visage"></span><span class="zn-go">Découvrir <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="zn-c" href="/soins-yeux.html" style="--i:1">
+      <span class="zn-ar"><img src="zone-regard.jpg" alt="" style="object-position:50% 74%" loading="lazy" decoding="async" width="480" height="720"></span>
+      <div class="zn-tx">
+        <span class="zn-k">Le regard</span>
+        <h3 class="zn-h">Soins des yeux</h3>
+        <span class="zn-p">Cernes, poches, ridules : un contour de l'œil qui paraît enfin reposé.</span>
+        <div class="zn-f"><span class="zn-n" data-cat="yeux"></span><span class="zn-go">Découvrir <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="zn-c" href="/soins-cheveux.html" style="--i:2">
+      <span class="zn-ar"><img src="zone-cheveux.jpg" alt="" loading="lazy" decoding="async" width="480" height="720"></span>
+      <div class="zn-tx">
+        <span class="zn-k">Les cheveux</span>
+        <h3 class="zn-h">Soins cheveux</h3>
+        <span class="zn-p">Du cuir chevelu aux longueurs, des cheveux qui retrouvent force et brillance.</span>
+        <div class="zn-f"><span class="zn-n" data-cat="cheveux"></span><span class="zn-go">Découvrir <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+    </a>
   </div>
 </div>
+<script>
+/* Nombre de soins par univers, relu dans le catalogue (jamais écrit en dur) */
+(function(){ fetch('/products.json?v=267').then(r => r.json()).then(d => {
+  const P = Array.isArray(d) ? d : (d.products || []), c = {};
+  P.forEach(p => { if (/^carte-cadeau/.test(p.id)) return; const k = p.category || 'visage'; c[k] = (c[k] || 0) + 1; });
+  document.querySelectorAll('#pourquoi .zn-n').forEach(el => { const n = c[el.dataset.cat]; if (n) el.textContent = n + ' soins'; });
+}).catch(() => {}); })();
+</script>
 <script>
 (function(){ const s = document.getElementById('pourquoi'); if(!('IntersectionObserver' in window)) return s.classList.add('on');
   const io = new IntersectionObserver(e => { if(e[0].isIntersecting){ s.classList.add('on'); io.disconnect(); } }, {threshold:.18}); io.observe(s); })();
