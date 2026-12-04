@@ -673,9 +673,16 @@ function pageBg(p) {
 }
 
 function render(p) {
-  // Pick default bundle (popular one, or first)
+  /* Formule présélectionnée. 04/12/2026 (demande de Guillaume) : c'est le SOLO,
+     plus le duo « Le plus populaire ». Tant que la boutique n'a pas d'historique
+     de ventes, la priorité est le nombre de premières commandes, pas le panier
+     moyen : chaque commande rapporte un avis et une photo. Les duos et routines
+     restent affichés juste en dessous, et ?formule=<id> reste prioritaire
+     (utilisé par les bannières de l'accueil).
+     Pour revenir au duo par défaut : remettre
+     `p.bundles.find(b => b.popular && b.price_raw > 0) ||` avant le find suivant. */
   const wantF = new URLSearchParams(location.search).get('formule');
-  const defaultBundle = (wantF && p.bundles.find(b => b.id === wantF && b.price_raw > 0)) || p.bundles.find(b => b.popular && b.price_raw > 0) || p.bundles.find(b => b.price_raw > 0) || p.bundles[0];
+  const defaultBundle = (wantF && p.bundles.find(b => b.id === wantF && b.price_raw > 0)) || p.bundles.find(b => b.price_raw > 0) || p.bundles[0];
   currentBundle = defaultBundle.id;
 
   // Build bundle cards HTML
