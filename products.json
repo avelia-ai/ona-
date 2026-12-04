@@ -2958,7 +2958,7 @@
       ],
       "image_alt": "Crème Anti-âge Raffermissante aux Peptides — Onaé Paris",
       "volume": "50 ml",
-      "price_before": 44.99,
+      "price_before": null,
       "origin": "Paris",
       "rating": 0,
       "review_count": 0,
@@ -2969,15 +2969,12 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Crème Anti-âge 50 ml",
-          "price": "32,99 €",
-          "price_raw": 32.99,
+          "price": "29,99 €",
+          "price_raw": 29.99,
           "popular": false,
           "product_images": [
             "cart-creme-anti-age-peptides.jpg"
-          ],
-          "original_price": "44,99 €",
-          "original_price_raw": 44.99,
-          "savings": "-26%"
+          ]
         },
         {
           "id": "duo",
@@ -3675,15 +3672,12 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Sérum Visage Anti-âge Boost à la Vitamine C 30 ml",
-          "price": "32,99 €",
-          "price_raw": 32.99,
+          "price": "31,99 €",
+          "price_raw": 31.99,
           "popular": false,
           "product_images": [
             "cart-serum-vitamine-c-boost.jpg"
-          ],
-          "original_price": "44,99 €",
-          "original_price_raw": 44.99,
-          "savings": "-26%"
+          ]
         },
         {
           "id": "duo",
@@ -3815,7 +3809,7 @@
           "a": "Expédition sous 24 h (jours ouvrés), livraison en France métropolitaine en 2 à 3 jours ouvrés. Livraison offerte en France et en Europe."
         }
       ],
-      "price_before": 44.99,
+      "price_before": null,
       "efficacy": {
         "claim": "Les participantes au test ont constaté une amélioration visible : teint plus éclatant et unifié, peau réhydratée et plus lisse, rides et ridules atténuées.",
         "stats": [
@@ -4123,7 +4117,7 @@
         "serum-alternatif-retinol-4.jpg"
       ],
       "volume": "30 ml",
-      "price_before": 44.99,
+      "price_before": null,
       "origin": "Paris",
       "category": "visage",
       "rating": 0,
@@ -4135,15 +4129,12 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Sérum Visage Antioxydant alternatif au Rétinol 30 ml",
-          "price": "34,99 €",
-          "price_raw": 34.99,
+          "price": "32,99 €",
+          "price_raw": 32.99,
           "popular": false,
           "product_images": [
             "cart-serum-alternatif-retinol.jpg"
-          ],
-          "original_price": "44,99 €",
-          "original_price_raw": 44.99,
-          "savings": "-22%"
+          ]
         },
         {
           "id": "duo-serums-retinol",
@@ -6128,15 +6119,12 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Peeling Visage concentré en AHA 30 ml",
-          "price": "32,99 €",
-          "price_raw": 32.99,
+          "price": "29,99 €",
+          "price_raw": 29.99,
           "popular": false,
           "product_images": [
             "cart-peeling-visage-aha.jpg"
-          ],
-          "original_price": "44,99 €",
-          "original_price_raw": 44.99,
-          "savings": "-26%"
+          ]
         },
         {
           "id": "duo-peeling",
@@ -6172,7 +6160,7 @@
           "savings": "-46%"
         }
       ],
-      "price_before": 44.99,
+      "price_before": null,
       "benefits": [
         {
           "title": "Une peau neuve au réveil",
@@ -6357,15 +6345,12 @@
           "id": "solo",
           "name": "Solo",
           "description": "1 × Sérum Visage correcteur à la Niacinamide 50 ml",
-          "price": "32,99 €",
-          "price_raw": 32.99,
+          "price": "29,99 €",
+          "price_raw": 29.99,
           "popular": false,
           "product_images": [
             "cart-serum-niacinamide.jpg"
-          ],
-          "original_price": "42,99 €",
-          "original_price_raw": 42.99,
-          "savings": "-23%"
+          ]
         },
         {
           "id": "duo-peeling-niacinamide",
@@ -6401,7 +6386,7 @@
           "savings": "-46%"
         }
       ],
-      "price_before": 42.99,
+      "price_before": null,
       "benefits": [
         {
           "title": "Un teint parfait, naturellement",
