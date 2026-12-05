@@ -89,7 +89,7 @@
 
   /* ── bloc « Noël chez Onaé » ── */
   function band() {
-    if (noBand || path === 'index.html') return;   // accueil : bloc retiré (03/12, demande de Guillaume)
+    if (noBand || path === 'index.html' || /^(product|produits\/)/.test(path)) return;   // accueil (03/12) et fiches produits (05/12) : bloc retiré, demande de Guillaume
     const s = document.createElement('section'); s.className = 'nl-gift'; s.setAttribute('aria-labelledby', 'nlGiftT');
     s.innerHTML = `<canvas aria-hidden="true"></canvas><div class="nl-gift-in">
       <p class="nl-ey"><span></span>Édition de Noël<span></span></p>
