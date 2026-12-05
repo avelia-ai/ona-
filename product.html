@@ -450,9 +450,7 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
   .step-body .step-desc{font-size:14px;line-height:1.65}
   .ingr-tag{font-size:12px;padding:8px 14px}
 
-  .pd-duo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-top:1px solid var(--border)}
-  .reviews-section{padding:88px max(40px,calc((100vw - 1600px)/2 + 40px)) 88px 40px;padding-left:max(40px,calc((100vw - 1600px)/2))}
-  .faq-section{padding:88px max(40px,calc((100vw - 1600px)/2)) 88px 72px}
+  .faq-section{max-width:1180px;margin:0 auto;padding:88px 40px}
   .faq-q{font-size:15px;padding:6px 0}
   .faq-a{font-size:14px}
 
@@ -601,6 +599,73 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
 /* ═══ Fond de fiche = fond de la 1re photo, dégradé jusqu'à « Vos bénéfices » (26/11) ═══ */
 /* peint en arrière-plan de #app (pas de calque ni d'isolation : sinon le méga-menu PC passe sous la page) */
 #app{background-repeat:no-repeat;background-position:0 0}
+
+/* ═══ Avis clients en carrousel (05/12) ═══ */
+.rv-car{padding:32px 20px 28px;background:var(--bg2);border-top:1px solid var(--border)}
+.rv-rail-wrap{position:relative}
+.rv-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;padding:4px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rv-rail::-webkit-scrollbar{display:none}
+.rv-rail .review-card{flex:0 0 78%;max-width:320px;scroll-snap-align:start;margin-bottom:0;border-radius:14px;box-shadow:0 14px 30px -22px rgba(42,15,24,.3)}
+.rv-rail .pd-noreview{flex:0 0 100%}
+.rv-nav{display:flex;align-items:center;gap:14px;margin-top:12px}
+.rv-bar{flex:1;height:2px;border-radius:2px;background:rgba(20,20,20,.1);overflow:hidden}
+.rv-bar i{display:block;height:100%;width:30%;background:linear-gradient(90deg,#c9556e,#c9a46a);border-radius:2px;transition:transform .2s}
+.rv-arw{display:none;gap:8px;flex:none}
+.rv-arw button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(20,20,20,.16);background:#fff;color:var(--ink);font-size:16px;cursor:pointer;transition:background .25s,color .25s,opacity .25s}
+.rv-arw button:hover{background:var(--ink);color:#fff}
+.rv-arw button:disabled{opacity:.3;cursor:default;background:#fff;color:var(--ink)}
+.rv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:16px}
+.rv-cta{flex:none;padding:11px 18px;border-radius:999px;border:1px solid var(--ink);background:none;color:var(--ink);font:600 10.5px var(--font-b);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:7px;cursor:pointer;transition:background .25s,color .25s}
+.rv-cta:hover{background:var(--ink);color:#fff}
+.rv-cta svg{width:14px;height:14px}
+@media(min-width:1024px){
+  .rv-car{max-width:1680px;margin:0 auto;padding:56px 40px 48px}
+  .rv-rail{gap:20px;padding:4px 2px 10px}
+  .rv-rail .review-card{flex-basis:calc((100% - 60px)/4);max-width:none}
+  .rv-arw{display:flex}
+}
+
+/* ═══ « Vos bénéfices » premium : image + preuve chiffrée (05/12) ═══ */
+.pd-story-h .desc-text{margin-bottom:0}
+.pd-story-img{margin-top:22px;border-radius:18px;overflow:hidden;position:relative;isolation:isolate;box-shadow:0 34px 64px -36px rgba(42,15,24,.45)}
+.pd-story-img::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(201,164,106,.45);pointer-events:none;z-index:2}
+.pd-story-img img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transform:scale(1.03);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.pd-story:hover .pd-story-img img{transform:scale(1.09)}
+.pd-story-badge{position:absolute;left:16px;bottom:16px;z-index:3;display:flex;align-items:baseline;gap:7px;padding:11px 16px;border-radius:14px;background:rgba(255,253,251,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 16px 32px -18px rgba(42,15,24,.5)}
+.pd-story-badge b{font-family:var(--font-d);font-size:23px;font-weight:400;color:#7a2443;line-height:1}
+.pd-story-badge small{font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:#6b5a62;max-width:100px;line-height:1.25}
+.pd-story-b .bl-h{display:none}
+@media(min-width:1024px){
+  .pd-story-img{margin-top:32px}
+  .pd-story-badge{left:28px;bottom:28px;padding:14px 20px}
+  .pd-story-badge b{font-size:30px}
+  .pd-story-badge small{font-size:10px;max-width:120px}
+}
+
+/* ═══ Preuve scientifique + CTA dans « Face à la fatigue » (05/12) ═══ */
+.eff-sci{display:flex;gap:12px;align-items:flex-start;max-width:640px;margin:34px auto 0;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.eff-sci svg{flex:none;width:20px;height:20px;color:#e6c79c;margin-top:1px}
+.eff-sci p{margin:0;font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.72)}
+.eff-add{display:flex;align-items:center;justify-content:center;gap:10px;margin:28px auto 0;padding:19px 36px;border:none;border-radius:999px;background:linear-gradient(135deg,#e8cba0,#c9a46a);color:#2a0f18;font:700 12.5px var(--font-b);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 20px 40px -18px rgba(201,164,106,.5);transition:transform .25s,box-shadow .25s}
+.eff-add:hover{transform:translateY(-2px);box-shadow:0 26px 48px -16px rgba(201,164,106,.65)}
+.eff-add svg{width:17px;height:17px}
+@media(min-width:1024px){.eff-sci{margin-top:44px;padding:22px 26px}.eff-sci p{font-size:13.5px}.eff-add{padding:21px 44px;font-size:13px}}
+
+/* ═══ Réassurance (05/12) ═══ */
+.pd-trust{padding:48px 20px;background:#fff;border-top:1px solid var(--border)}
+.pd-trust-in{max-width:1180px;margin:0 auto}
+.pd-trust-grid{display:grid;grid-template-columns:1fr;gap:26px;margin-top:28px}
+.pd-trust-c{text-align:center}
+.pd-trust-c svg{width:30px;height:30px;color:#c9a46a;margin-bottom:12px}
+.pd-trust-c h3{font-family:var(--font-d);font-weight:400;font-size:17px;color:var(--ink);margin-bottom:6px}
+.pd-trust-c p{font-size:12.5px;line-height:1.55;color:var(--ink-mid);max-width:34ch;margin:0 auto}
+@media(min-width:700px){.pd-trust-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1024px){
+  .pd-trust{padding:80px 40px}
+  .pd-trust-grid{gap:40px}
+  .pd-trust-c svg{width:34px;height:34px}
+  .pd-trust-c h3{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -877,16 +942,35 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       </div>
     </div>
 
-    <div class="reviews-mini">${miniReviewsHTML}</div>
-
+    <section class="rv-car" id="reviews">
+      <p class="sec-eyebrow">Avis clients</p>
+      <h2 class="sec-h2" style="margin-bottom:20px">Ce qu'elles <span>disent</span></h2>
+      <div class="review-summary"${p.review_count ? '' : ' hidden'}>
+        <div>
+          <div class="review-big-num">${p.rating}</div>
+          <div style="color:var(--accent);font-size:18px;margin-top:4px">${stars(p.rating)}</div>
+          <div style="font-size:11px;color:var(--ink-light);margin-top:2px">${p.review_count} avis</div>
+        </div>
+        <div class="review-bars">${rbarsHTML}</div>
+      </div>
+      <div class="rv-rail-wrap">
+        <div class="rv-rail" id="rvRail">${fullReviewsHTML || '<p class="pd-noreview">Ce soin vient d\'arriver : partagez le premier avis après l\'avoir essayé.</p>'}</div>
+      </div>
+      <div class="rv-nav"><div class="rv-bar" aria-hidden="true"><i></i></div><div class="rv-arw"><button type="button" data-dir="-1" aria-label="Avis précédents">←</button><button type="button" data-dir="1" aria-label="Avis suivants">→</button></div></div>
+    </section>
 
     <div class="desc-section pd-story">
       <div class="pd-story-h">
         <p class="sec-eyebrow">Vos bénéfices</p>
         <h2 class="sec-h2">${esc(p.name)}<br><span>${esc(p.name_line2)}</span></h2>
+        <p class="desc-text">${esc(p.description)}</p>
+        <div class="pd-story-img">
+          <img src="bar-${esc(p.id)}-hd.jpg?v=9" alt="${esc(p.image_alt || p.name)}" loading="lazy" decoding="async" onerror="this.closest('.pd-story-img').remove()">
+          ${p.efficacy && p.efficacy.stats && p.efficacy.stats[0] && p.efficacy.stats[0].pct ? `<span class="pd-story-badge"><b>${+p.efficacy.stats[0].pct}%</b><small>${esc(p.efficacy.stats[0].when)}</small></span>` : ''}
+        </div>
       </div>
       <div class="pd-story-b">
-        <p class="desc-text">${esc(p.description)}</p>
+        ${benefitsHTML}
         <div class="pd-volume"><span>${esc(p.volume || '')}</span><span>${esc(p.gamme_label || '')}</span><span>Formule clean beauty</span></div>
       </div>
     </div>
@@ -1551,6 +1635,19 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       </div>
     </div>` : ''}
 
+    <div class="desc-section pd-ritual" style="padding-top:24px">
+      <div class="pd-ritual-a">
+      <p class="sec-eyebrow" style="margin-top:0">Comment l'utiliser</p>
+      <h2 class="sec-h2" style="font-size:20px">${p.how_to_use.length} gestes, <span>tout en douceur</span></h2>
+      <div class="steps">${stepsHTML}</div>
+      </div>
+      <div class="pd-ritual-b">
+      <p class="sec-eyebrow">Ingrédients clés</p>
+      <div class="ingredients">${ingrHTML}</div>
+      ${p.ingredients_full ? `<details class="pd-inci"><summary>Composition complète (INCI)</summary><p>${esc(p.ingredients_full).replace(/\n/g,'<br>')}</p></details>` : ''}
+      </div>
+    </div>
+
     ${p.fatigue_active ? `<section class="psa" aria-labelledby="psaName">
       <div class="psa-in">
         <div class="psa-hd">
@@ -1567,12 +1664,12 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       </div>
     </section>` : ''}
 
-    <!-- SECTION EFFICACITÉ (affichée seulement si un test d'usage sourcé existe) -->
-    ${(() => { const E = (p.efficacy && p.efficacy.stats && p.efficacy.source) ? p.efficacy : { pending:true, claim:"Ce soin fait l'objet d'un test d'usage. Ses résultats seront publiés ici très prochainement.", stats:(p.efficacy_when || ['Après 3 semaines','Après 2 mois','Après 3 mois']).map(w => ({when:w})), source:'' }; return E; })() && (p._eff = (p.efficacy && p.efficacy.stats && p.efficacy.source) ? p.efficacy : { pending:true, claim:"Ce soin fait l'objet d'un test d'usage. Ses résultats seront publiés ici très prochainement.", stats:(p.efficacy_when || ['Après 3 semaines','Après 2 mois','Après 3 mois']).map(w => ({when:w})), source:'' }) ? `<section class="eff${p._eff.pending ? ' eff-pending' : ''}" id="efficacy-section">
+    <!-- SECTION PREUVES : test d'usage réel + littérature sur l'actif, avec bouton d'ajout au panier -->
+    ${(() => { p._eff = (p.efficacy && p.efficacy.stats && p.efficacy.source) ? p.efficacy : { pending:true, claim:"Ce soin fait l'objet d'un test d'usage. Ses résultats seront publiés ici très prochainement.", stats:(p.efficacy_when || ['Après 3 semaines','Après 2 mois','Après 3 mois']).map(w => ({when:w})), source:'' }; return p._eff; })() ? `<section class="eff${p._eff.pending ? ' eff-pending' : ''}" id="efficacy-section">
       <div class="eff-glow" aria-hidden="true"></div>
       <div class="eff-in">
         <div class="eff-head">
-          <p class="eff-eyebrow">Test d'usage</p>
+          <p class="eff-eyebrow">Preuves &amp; science</p>
           <h2 class="eff-h2">Une réelle <em>efficacité</em></h2>
           <p class="eff-claim">${esc(p._eff.claim)}</p>
         </div>
@@ -1603,46 +1700,32 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
         </div>
         `}
         ${p._eff.source ? `<p class="eff-src">${esc(p._eff.source)}</p>` : ''}
+        ${p.fatigue_active ? `<div class="eff-sci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6.3L4.2 18a2 2 0 0 0 1.8 2.9h12a2 2 0 0 0 1.8-2.9L15 8.3V2M9 2h6M7 15h10" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><p>${esc(p.fatigue_active.name)} fait partie des actifs les plus étudiés de la cosmétique active, régulièrement cité dans la littérature scientifique indépendante pour son rôle sur les signes du temps et de la fatigue. Associé à notre test d'usage réel mené auprès de nos clientes, c'est la garantie d'une formule pensée sur des bases sérieuses — jamais sur une promesse en l'air.</p></div>` : ''}
+        ${!p.virtual ? `<button type="button" class="eff-add" id="eff-add-btn" onclick="addToCart()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/><path d="M6 6L5 3H2" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>J'ajoute au panier — <span id="eff-price">${esc(defaultBundle.price)}</span></button>` : ''}
       </div>
     </section>` : ''}
-
-    <div class="desc-section pd-ritual" style="padding-top:24px">
-      <div class="pd-ritual-a">
-      <p class="sec-eyebrow" style="margin-top:0">Comment l'utiliser</p>
-      <h2 class="sec-h2" style="font-size:20px">${p.how_to_use.length} gestes, <span>tout en douceur</span></h2>
-      <div class="steps">${stepsHTML}</div>
-      </div>
-      <div class="pd-ritual-b">
-      <p class="sec-eyebrow">Ingrédients clés</p>
-      <div class="ingredients">${ingrHTML}</div>
-      ${p.ingredients_full ? `<details class="pd-inci"><summary>Composition complète (INCI)</summary><p>${esc(p.ingredients_full).replace(/\n/g,'<br>')}</p></details>` : ''}
-      </div>
-    </div>
-    <div class="pd-duo">
-
-    <div class="reviews-section" id="reviews">
-      <p class="sec-eyebrow">Avis clients</p>
-      <h2 class="sec-h2" style="margin-bottom:20px">Ce qu'elles <span>disent</span></h2>
-      <div class="review-summary"${p.review_count ? '' : ' hidden'}>
-        <div>
-          <div class="review-big-num">${p.rating}</div>
-          <div style="color:var(--accent);font-size:18px;margin-top:4px">${stars(p.rating)}</div>
-          <div style="font-size:11px;color:var(--ink-light);margin-top:2px">${p.review_count} avis</div>
-        </div>
-        <div class="review-bars">${rbarsHTML}</div>
-      </div>
-      ${fullReviewsHTML || '<p class="pd-noreview">Ce soin vient d\'arriver : partagez le premier avis après l\'avoir essayé.</p>'}
-    </div>
-
-    <div id="pdAccord"></div>
 
     <div class="faq-section">
       <p class="sec-eyebrow">FAQ</p>
       <h2 class="sec-h2" style="margin-bottom:20px">Questions <span>fréquentes</span></h2>
       ${faqHTML}
     </div>
+
+    <div id="pdAccord"></div>
     <div id="pdJournal"></div>
-    </div>
+
+    <section class="pd-trust" aria-labelledby="trustH">
+      <div class="pd-trust-in">
+        <p class="sec-eyebrow" style="text-align:center">Onaé Paris</p>
+        <h2 class="sec-h2" id="trustH" style="text-align:center;margin-bottom:0">Une expérience <span>à la hauteur</span></h2>
+        <div class="pd-trust-grid">
+          <div class="pd-trust-c"><svg viewBox="0 0 40 40" fill="none"><path d="M8 16l12-6 12 6v13l-12 6-12-6z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 16l12 6 12-6M20 22v13" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><h3>Livraison offerte</h3><p>En France et partout en Europe, sans minimum d'achat.</p></div>
+          <div class="pd-trust-c"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Expédiée sous 24h</h3><p>Préparée avec soin, livrée en 2 à 3 jours ouvrés en France.</p></div>
+          <div class="pd-trust-c"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="1.3"/></svg><h3>Paiement 100 % sécurisé</h3><p>Carte, Apple Pay, Google Pay — vos données ne nous appartiennent jamais.</p></div>
+          <div class="pd-trust-c"><svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><h3>Qualité exceptionnelle</h3><p>Formules élaborées en France, 14 jours pour changer d'avis.</p></div>
+        </div>
+      </div>
+    </section>
 
     <div class="pd-final" style="background:linear-gradient(135deg,#e8a0b0 0%,#c9556e 60%,#b84460 100%);padding:40px 20px;text-align:center">
       <p style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:10px">Onaé Paris</p>
@@ -1843,6 +1926,8 @@ function selectBundle(id) {
   });
   const pd = document.getElementById('price-display');
   if (pd) pd.textContent = b.price;
+  const pd2 = document.getElementById('eff-price');
+  if (pd2) pd2.textContent = b.price;
   document.getElementById('sticky-price').textContent = b.price;
   document.getElementById('sticky-label').textContent = b.name;
   updateShipGift(true);
@@ -1870,6 +1955,12 @@ function addToCart() {
         img: base.img || product.image
       });
     }
+  }
+  const effBtn = document.getElementById('eff-add-btn');
+  if (effBtn) {
+    const prevHTML = effBtn.innerHTML;
+    effBtn.textContent = '✓ Ajouté au panier !';
+    setTimeout(() => { effBtn.innerHTML = prevHTML; }, 2000);
   }
   if (!btn) return;
   btn.textContent = '✓ Ajouté au panier !';
@@ -2180,8 +2271,26 @@ init();
     if(!product.review_count){ const st0 = document.querySelector('.stars-row .stars'); if(st0) st0.textContent = '☆☆☆☆☆'; }
     const sc = document.querySelector('.stars-count'); if(sc){ sc.removeAttribute('onclick'); sc.classList.add('rv-open'); sc.addEventListener('click', () => { if(sc.dataset.count > 0) document.getElementById('reviews').scrollIntoView({ behavior:'smooth' }); else open(); }); }
   }
+  function syncRv(){
+    const sec = document.getElementById('reviews'); if(!sec) return;
+    const rail = sec.querySelector('#rvRail'), bar = sec.querySelector('.rv-bar i'), arw = sec.querySelectorAll('.rv-arw button');
+    if(!rail || !bar) return;
+    const max = rail.scrollWidth - rail.clientWidth, r = rail.clientWidth / Math.max(1, rail.scrollWidth);
+    bar.style.width = Math.max(12, r * 100) + '%';
+    bar.style.transform = `translateX(${max > 0 ? (rail.scrollLeft / max) * (1 / r - 1) * 100 : 0}%)`;
+    sec.querySelector('.rv-bar').style.display = max > 2 ? '' : 'none';
+    if(arw.length){ arw[0].disabled = rail.scrollLeft < 4; arw[1].disabled = rail.scrollLeft > max - 4; }
+  }
   function load(){
     decorate();
+    (function(){
+      const sec = document.getElementById('reviews'); if(!sec || sec.dataset.rvNav) return; sec.dataset.rvNav = 1;
+      const rail = sec.querySelector('#rvRail'), arw = sec.querySelectorAll('.rv-arw button');
+      if(!rail) return;
+      rail.addEventListener('scroll', syncRv, { passive:true }); window.addEventListener('resize', syncRv);
+      arw.forEach(b => b.addEventListener('click', () => { const c = rail.querySelector('.review-card'); if(c) rail.scrollBy({ left: +b.dataset.dir * (c.offsetWidth + 20) * 2, behavior:'smooth' }); }));
+      syncRv();
+    })();
     fetch('/api/reviews?product=' + encodeURIComponent(product.id)).then(r => r.json()).then(d => {
       if(!d || !d.count) return;
       const sec = document.getElementById('reviews'), sum = sec.querySelector('.review-summary');
@@ -2190,9 +2299,11 @@ init();
       sum.querySelector('.review-big-num').nextElementSibling.nextElementSibling.textContent = d.count + ' avis';
       sum.querySelector('.review-bars').innerHTML = [5,4,3,2,1].map(n => { const pc = Math.round(d.bars[n] / d.count * 100); return `<div class="rbar"><span style="width:16px">${n}★</span><div class="rbar-track"><div class="rbar-fill" style="width:${pc}%"></div></div><span>${pc}%</span></div>`; }).join('');
       const html = d.reviews.map(r => `<div class="review-card"><div class="rc-head"><span>${esc(r.name)}</span><span>${fmtDate(r.date)}</span></div><div class="rc-stars">${starsExact(r.rating)}</div>${r.title ? `<p class="rc-title">${esc(r.title)}</p>` : ''}<p class="rc-text">${esc(r.text)}</p>${(r.photos || []).length ? `<div class="rc-ph">${r.photos.map(u => `<button type="button" data-zoom="${esc(u)}" aria-label="Agrandir la photo"><img decoding="async" src="${esc(u)}" alt="Photo de ${esc(r.name)}" loading="lazy"></button>`).join('')}</div>` : ''}<div class="rc-meta">${r.verified ? '<span class="ok">✓ Achat vérifié</span>' : ''}${r.gifted ? '<span class="rc-gift">Produit offert</span>' : ''}${r.skin ? `<span>Peau ${esc(r.skin.toLowerCase())}</span>` : ''}</div></div>`).join('');
-      const empty = sec.querySelector('.pd-noreview'); if(empty) empty.remove();
-      sec.querySelectorAll('.review-card').forEach(c => c.remove());
-      sec.querySelector('.rv-note').insertAdjacentHTML('beforebegin', html);
+      const rail = sec.querySelector('#rvRail');
+      const empty = rail.querySelector('.pd-noreview'); if(empty) empty.remove();
+      rail.querySelectorAll('.review-card').forEach(c => c.remove());
+      rail.insertAdjacentHTML('beforeend', html);
+      syncRv();
       const sc = document.querySelector('.stars-count'); if(sc){ sc.dataset.count = d.count; sc.textContent = `${String(d.avg).replace('.', ',')} / 5 · ${d.count} avis`; }
       const st = document.querySelector('.stars-row .stars'); if(st) st.textContent = stars(d.avg);
     }).catch(() => {});
@@ -2207,8 +2318,6 @@ init();
 <!-- /FOOTER-SEO -->
 <!-- ═══ L'ACCORD PARFAIT : upsell des fiches produits (27/11, v3 carrousel) — inséré dans product.html par scratchpad/accord/insert.py ═══ -->
 <style>
-/* Placé sous « Avis clients » ; sur ordinateur, ligne pleine largeur sous la grille avis | FAQ */
-@media(min-width:1025px){ .pd-duo > #pdAccord{grid-column:1/-1;order:5} .pd-duo > #pdJournal{order:6} }
 .acc{position:relative;padding:32px 0 26px;background:radial-gradient(900px 300px at 50% -80px,rgba(232,203,160,.32),transparent 70%),linear-gradient(180deg,#fffdfb,#f8ece8);border-top:1px solid rgba(201,164,106,.25);overflow:hidden}
 .acc-in{max-width:1480px;margin:0 auto}
 .acc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 20px;margin-bottom:16px}
