@@ -25,7 +25,11 @@ const RETIRED = {
   'huile-nuit-reparatrice': 'creme-onctueuse-nourrissante',
 };
 // Pages privées ou transactionnelles : jamais indexées
-const NOINDEX = new Set(['/banniere-peptides.html', '/banniere-retinol.html', '/banniere-routine.html', '/banniere-noel.html', '/banniere-antistress.html', '/banniere-stress.html', '/banniere-noel-peptides.html', '/banniere-peptides-fatigue.html', '/makeup.html', '/banniere-bar.html', '/apercu-banniere-serum.html', '/apercu-banniere-routine.html', '/panier.html', '/checkout.html', '/paiement.html', '/compte.html', '/mon-compte.html', '/suivi-commande.html', '/product.html', '/mentions-legales-concours.html', '/reglement-concours.html', '/reglement-concours']);
+const NOINDEX = new Set(['/banniere-peptides.html', '/banniere-retinol.html', '/banniere-routine.html', '/banniere-noel.html', '/banniere-antistress.html', '/banniere-stress.html', '/banniere-noel-peptides.html', '/banniere-peptides-fatigue.html', '/banniere-eclat.html', '/banniere-fatigue.html', '/banniere-nuit.html', '/makeup.html', '/banniere-bar.html', '/apercu-banniere-serum.html', '/apercu-banniere-routine.html', '/panier.html', '/checkout.html', '/paiement.html', '/compte.html', '/mon-compte.html', '/suivi-commande.html', '/product.html', '/mentions-legales-concours.html', '/reglement-concours.html', '/reglement-concours', '/cgv.html', '/mentions-legales.html']);
+/* 05/12/2026 : banniere-eclat/fatigue/nuit + cgv + mentions-legales avaient un <meta robots noindex> codé en dur dans leur HTML
+   mais manquaient de cette liste → enhancePage() leur ajoutait EN PLUS un 2e <meta robots content="index, follow"> contradictoire,
+   et les 3 bannières se retrouvaient quand même listées dans le sitemap. Corrigé ici ; garde-fou générique ci-dessous (hardNoindex)
+   pour qu'un prochain oubli de ce type ne puisse plus produire un robots.txt/sitemap contradictoire. */
 const CAT = {
   visage:  { label: 'Soins visage',  url: '/soins-visage.html' },
   yeux:    { label: 'Soins yeux',    url: '/soins-yeux.html' },
@@ -218,9 +222,17 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
   }
 
   // ---------- Toutes les autres pages HTML ----------
+  // Vrai si la page porte déjà elle-même un <meta name="robots" content="…noindex…"> codé en dur dans le HTML source.
+  // Sert de filet de sécurité : même si une page est oubliée dans NOINDEX ci-dessus, elle ne sera ni doublement balisée ni mise au sitemap.
+  const hasHardNoindex = html => /<meta\s+name=["']robots["'][^>]*noindex/i.test(html);
+
   function enhancePage(html, urlPath) {
     if (html.includes('rel="canonical"') && html.includes('og:title')) return html;   // page déjà complète (concours)
     const page = urlPath === '/' ? '/index.html' : (path.extname(urlPath) ? urlPath : urlPath + '.html');
+    // Si le fichier porte déjà sa propre balise robots (noindex codé en dur sur une page légale/privée),
+    // on la retire ici pour n'en laisser injecter qu'une seule plus bas — jamais deux balises robots contradictoires.
+    const hardNoindex = hasHardNoindex(html);
+    if (hardNoindex) html = html.replace(/<meta\s+name=["']robots["'][^>]*>\s*/gi, '');
     const canonical = SITE + (page === '/index.html' ? '/' : page);
     const title = ((html.match(/<title>([^<]*)<\/title>/) || [])[1] || BRAND).replace(/&amp;/g, '&');
     const description = ((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '').replace(/&amp;/g, '&');
@@ -277,7 +289,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       if (TYPE[page] === 'AboutPage') wp.about = { '@id': SITE + '/#organization' };
       extra = ld(wp) + '\n' + ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs });
     }
-    const robots = NOINDEX.has(page) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+    const robots = (NOINDEX.has(page) || hardNoindex) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
     return inject(html, headTags({ title, description, canonical, image: ogImg ? img(ogImg) : undefined, imageAlt: ogImg ? title : undefined, type: page.startsWith('/blog-') ? 'article' : 'website', robots, extra }));
   }
 
@@ -301,7 +313,11 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     if (prelaunch()) {
       urls.push({ loc: SITE + '/concours', lastmod: day(stat('concours.html')), pri: '1.0' });
     } else {
-      const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !NOINDEX.has('/' + f) && !/concours/.test(f));
+      const pages = fs.readdirSync(ROOT).filter(f => {
+        if (!f.endsWith('.html') || NOINDEX.has('/' + f) || /concours/.test(f)) return false;
+        try { if (hasHardNoindex(fs.readFileSync(path.join(ROOT, f), 'utf8').slice(0, 4000))) return false; } catch (_) {}
+        return true;
+      });
       const jmap = new Map(journal().map(a => [`blog-${a.slug}.html`, a]));
       for (const f of pages) {
         const loc = f === 'index.html' ? SITE + '/' : `${SITE}/${f}`;
