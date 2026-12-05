@@ -398,7 +398,7 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
   .pd-crumb a{color:inherit;text-decoration:none}.pd-crumb a:hover{color:var(--accent)}
   .pd-crumb span{color:var(--ink-mid)}
 
-  .buybox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;max-width:1680px;margin:0 auto;padding:22px 40px 8px}
+  .buybox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;max-width:1680px;margin:0 auto;padding:22px 40px 0}
   .pd-media{position:sticky;top:88px;display:flex;flex-direction:column;gap:14px;align-items:stretch;width:min(100%,max(440px,calc((100vh - 160px) * 1.05)));justify-self:center}
   .pd-media .gallery{order:1}
   .pd-thumbs{order:2;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/7);gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:1px}
@@ -441,11 +441,11 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
   .sec-h2{font-size:clamp(32px,3vw,44px);margin-bottom:22px}
   .desc-text{font-size:16px;line-height:1.9;margin-bottom:26px}
 
-  .before-after-section{max-width:1600px;margin:0 auto;padding:96px 40px 72px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:80px;align-items:center}
+  .before-after-section{max-width:1600px;margin:0 auto;padding:72px 40px 24px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:80px;align-items:center}
   .before-after-section .pd-ba-h{padding:0}
   .ba-slide{padding:0}
 
-  .pd-ritual{max-width:1600px;padding:96px 40px !important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:start}
+  .pd-ritual{max-width:1600px;padding:56px 64px !important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:start}
   .pd-ritual .sec-h2{font-size:clamp(30px,2.8vw,40px)!important}
   .steps{gap:22px}
   .step-num{width:40px;height:40px;font-size:16px}
@@ -624,7 +624,7 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
 .rv-cta:hover{background:var(--ink);color:#fff}
 .rv-cta svg{width:14px;height:14px}
 @media(min-width:1024px){
-  .rv-car{max-width:none;margin:0;padding:40px max(40px,calc((100vw - 1600px)/2)) 64px}
+  .rv-car{max-width:none;margin:0;padding:28px max(40px,calc((100vw - 1600px)/2)) 64px}
   .rv-rail{gap:20px;padding:4px 2px 10px}
   .rv-rail .review-card{flex-basis:calc((100% - 60px)/4);max-width:none}
   .rv-arw{display:flex}
@@ -740,6 +740,28 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
 @media(prefers-reduced-motion:reduce){
   .bnf *,.bnf *::before,.bnf *::after{animation:none!important}
   .bnf .rv{opacity:1;transform:none;transition:none}
+}
+
+
+/* Liseré rose entre le bloc d'achat et les avis (05/12) */
+.rv-car{position:relative}
+.rv-car::before{content:"";display:block;height:1.5px;margin:0 0 30px;background:linear-gradient(90deg,transparent,#e3a3b3 12%,#c9556e 38%,#c9a46a 50%,#c9556e 62%,#e3a3b3 88%,transparent)}
+.rv-car::after{content:"✦";position:absolute;left:50%;top:var(--rvt,40px);transform:translate(-50%,-50%);padding:0 12px;background:#fff;color:#c9556e;font-size:13px;line-height:1}
+@media(min-width:1024px){.rv-car::before{margin-bottom:34px}.rv-car::after{--rvt:28px}}
+
+/* « Comment l'utiliser » + ingrédients dans un écrin délimité (05/12) */
+.pd-rit-w{padding:8px 14px 28px}
+.pd-rit-w .pd-ritual{position:relative;isolation:isolate;padding:30px 20px 26px!important;border-radius:26px;
+  background:radial-gradient(120% 80% at 0% 0%,#fff 0%,rgba(255,255,255,0) 55%),linear-gradient(160deg,#fdf6f3 0%,#f8ebe7 100%);
+  border:1px solid rgba(201,164,106,.45);box-shadow:0 30px 60px -44px rgba(90,28,48,.45)}
+.pd-rit-w .pd-ritual::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,85,110,.22);border-radius:20px;pointer-events:none;z-index:-1}
+.pd-rit-w .pd-ritual::after{content:"✦";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid rgba(201,164,106,.5);color:#c9a46a;font-size:12px}
+.pd-rit-w .ingredients span,.pd-rit-w .ingr-tag{background:#fff}
+@media(min-width:1024px){
+  .pd-rit-w{max-width:1600px;margin:0 auto;padding:24px 40px 64px}
+  .pd-rit-w .pd-ritual{padding:56px 64px!important;border-radius:32px}
+  .pd-rit-w .pd-ritual::before{inset:10px;border-radius:24px}
+  .pd-rit-w .pd-ritual-b{border-left:1px solid rgba(201,164,106,.35);padding-left:64px}
 }
 
 /* ═══ Preuve scientifique + CTA dans « Face à la fatigue » (05/12) ═══ */
@@ -1748,7 +1770,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       </div>
     </div>` : ''}
 
-    <div class="desc-section pd-ritual" style="padding-top:24px">
+    <div class="pd-rit-w"><div class="desc-section pd-ritual">
       <div class="pd-ritual-a">
       <p class="sec-eyebrow" style="margin-top:0">Comment l'utiliser</p>
       <h2 class="sec-h2" style="font-size:20px">${p.how_to_use.length} gestes, <span>tout en douceur</span></h2>
@@ -1759,7 +1781,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       <div class="ingredients">${ingrHTML}</div>
       ${p.ingredients_full ? `<details class="pd-inci"><summary>Composition complète (INCI)</summary><p>${esc(p.ingredients_full).replace(/\n/g,'<br>')}</p></details>` : ''}
       </div>
-    </div>
+    </div></div>
 
     ${p.fatigue_active ? `<section class="psa" aria-labelledby="psaName">
       <div class="psa-in">
