@@ -104,7 +104,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Votre peau est terne, fatiguée, elle perd de son élasticité, vous avez des rides, des ridules, vous souhaitez enfin retrouver votre forme et votre beauté naturelle ? Notre Box Anti-âge aux peptides est parfaite pour vous ! Notre collection réunit une routine peptidique ciblée, du sérum au soin contour des yeux en passant par la crème de jour. Enrichis en peptides naturels, en actifs anti-âge haute performance, en acide hyaluronique et antioxydants, nos soins vous permettent d'estomper vos rides et ridules, de retrouver une peau repulpée, éclatante et souple, et de protéger durablement votre peau pour un résultat visiblement impressionnant !",
+      "description": "Votre peau est terne, mise à rude épreuve, elle perd de son élasticité, vous avez des rides, des ridules, vous souhaitez enfin retrouver votre forme et votre beauté naturelle ? Notre Box Anti-âge aux peptides est parfaite pour vous ! Notre collection réunit une routine peptidique ciblée, du sérum au soin contour des yeux en passant par la crème de jour. Enrichis en peptides naturels, en actifs anti-âge haute performance, en acide hyaluronique et antioxydants, nos soins vous permettent d'estomper vos rides et ridules, de retrouver une peau repulpée, éclatante et souple, et de protéger durablement votre peau pour un résultat visiblement impressionnant !",
       "how_to_use": [
         {
           "step": 1,
@@ -162,7 +162,7 @@
       "fatigue": {
         "signs": [
           "Traits tirés",
-          "Regard fatigué",
+          "regard marqué",
           "Peau qui tiraille"
         ],
         "text": "Le rituel complet aux peptides : un visage et un regard visiblement reposés, et le sentiment de reprendre enfin soin de vous."
@@ -180,7 +180,7 @@
           {
             "damage": "Regard éteint",
             "title": "Un regard qui s'ouvre",
-            "text": "Le contour des yeux aux peptides cible la zone la plus fine, celle qui trahit la fatigue en premier."
+            "text": "Le contour des yeux aux peptides cible la zone la plus fine, celle qui trahit les premiers signes du burn-out cutané."
           },
           {
             "damage": "Teint terne",
@@ -3733,7 +3733,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Vous avez des rides, ridules, des signes de l'âge visibles, la peau fatiguée, déshydratée, le teint terne, qui manque d'éclat, de luminosité... Notre Sérum Visage Anti-âge Boost à la Vitamine C est fait pour vous ! Grâce à sa formule enrichie en Vitamine C et en Acide hyaluronique, vos rides, ridules sont atténuées, votre peau est réhydratée efficacement en profondeur, visiblement rajeunie, votre teint unifié, éclatant, et votre visage retrouve enfin son éclat naturel !",
+      "description": "Vous avez des rides, ridules, des signes de l'âge visibles, la peau mise à rude épreuve, déshydratée, le teint terne, qui manque d'éclat, de luminosité... Notre Sérum Visage Anti-âge Boost à la Vitamine C est fait pour vous ! Grâce à sa formule enrichie en Vitamine C et en Acide hyaluronique, vos rides, ridules sont atténuées, votre peau est réhydratée efficacement en profondeur, visiblement rajeunie, votre teint unifié, éclatant, et votre visage retrouve enfin son éclat naturel !",
       "how_to_use": [
         {
           "step": 1,
@@ -3827,7 +3827,7 @@
           {
             "damage": "Teint terne",
             "title": "Une lumière retrouvée",
-            "text": "La vitamine C ravive l'éclat d'un teint éteint par la fatigue et la pression."
+            "text": "La vitamine C ravive l'éclat d'un teint éteint par le stress et les agressions du quotidien."
           },
           {
             "damage": "Peau qui s'use",
@@ -3837,7 +3837,7 @@
           {
             "damage": "Teint irrégulier",
             "title": "Un teint plus uniforme",
-            "text": "Jour après jour, le teint paraît plus homogène et les marques de fatigue moins visibles."
+            "text": "Jour après jour, le teint paraît plus homogène et les signes du burn-out cutané moins visibles."
           }
         ],
         "feel": "Ce teint lumineux qu'on remarque, et qui fait du bien à soi avant tout."
@@ -4275,7 +4275,7 @@
         "signs": [
           "Ridules",
           "Grain irrégulier",
-          "Teint fatigué"
+          "teint terne"
         ],
         "text": "Une alternative au rétinol tout en douceur : une peau visiblement lissée et un grain affiné."
       },
@@ -4292,7 +4292,7 @@
           {
             "damage": "Peau sensibilisée",
             "title": "Une douceur respectée",
-            "text": "Une approche délicate, pensée pour les peaux que la fatigue rend plus réactives."
+            "text": "Une approche délicate, pensée pour les peaux déjà mises à rude épreuve."
           },
           {
             "damage": "Éclat terni",
@@ -4423,7 +4423,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Vous avez le regard terne et fatigué, des cernes, des poches, des rides, des ridules, ou même encore des pattes d'oie… Notre Crème pour le contour des yeux lissante est exactement celle qu'il vous faut ! Enrichie en acide hyaluronique, notre crème permet de raffermir et lisser le contour des yeux, améliore la fermeté et l'élasticité de la peau, atténue les cernes, poches et rides, et vous redonne un regard frais et défatigué !",
+      "description": "Vous avez le regard terne et marqué, des cernes, des poches, des rides, des ridules, ou même encore des pattes d'oie… Notre Crème pour le contour des yeux lissante est exactement celle qu'il vous faut ! Enrichie en acide hyaluronique, notre crème permet de raffermir et lisser le contour des yeux, améliore la fermeté et l'élasticité de la peau, atténue les cernes, poches et rides, et vous redonne un regard frais et plus frais !",
       "how_to_use": [
         {
           "step": 1,
@@ -4519,7 +4519,7 @@
           {
             "damage": "Ridules de déshydratation",
             "title": "Un contour repulpé",
-            "text": "L'acide hyaluronique hydrate la surface : les ridules de fatigue paraissent visiblement lissées."
+            "text": "L'acide hyaluronique hydrate la surface : les ridules de déshydratation paraissent visiblement lissées."
           },
           {
             "damage": "Poches",
@@ -4655,7 +4655,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Vous avez le regard déshydraté, fatigué, tiré, vous avez même des rides, des ridules, un contour de l'œil moins élastique, moins ferme… Notre Sérum pour le contour des yeux hydratation booster est fait pour vous ! Enrichi en acide hyaluronique et en extraits végétaux, notre gel permet de réhydrater le contour de l'œil en profondeur, de raffermir et lisser le contour des yeux, de renforcer l'élasticité de la peau, et forme une barrière protectrice sur la peau.",
+      "description": "Vous avez le regard déshydraté, marqué, tiré, vous avez même des rides, des ridules, un contour de l'œil moins élastique, moins ferme… Notre Sérum pour le contour des yeux hydratation booster est fait pour vous ! Enrichi en acide hyaluronique et en extraits végétaux, notre gel permet de réhydrater le contour de l'œil en profondeur, de raffermir et lisser le contour des yeux, de renforcer l'élasticité de la peau, et forme une barrière protectrice sur la peau.",
       "how_to_use": [
         {
           "step": 1,
@@ -4777,7 +4777,7 @@
       "bestseller_rank": 6,
       "name": "Crème Contour des Yeux",
       "name_line2": "Anti-âge aux Peptides",
-      "subtitle": "Peptides + Vitamines C & E. Rides et pattes d'oie atténuées, contour de l'œil raffermi, regard défatigué.",
+      "subtitle": "Peptides + Vitamines C & E. Rides et pattes d'oie atténuées, contour de l'œil raffermi, regard plus frais.",
       "image": "creme-contour-yeux-peptides.jpg",
       "image_alt": "Crème Contour des Yeux Anti-âge aux Peptides — Onaé Paris",
       "gallery": [
@@ -4885,7 +4885,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Vous avez des rides et des ridules sur le contour des yeux, des pattes d'oie, le regard fatigué, terne, le contour de l'œil relâché, qui manque de fermeté ? Notre Crème contour des yeux Anti-âge aux peptides est parfaite pour vous ! Enrichie d'un complexe peptidique, en Vitamine C et en Vitamine E, elle soutient la structure cutanée et lisse les premiers signes visibles du vieillissement. Elle estompe vos rides et vos ridules, atténue les pattes d'oie aux coins des yeux, raffermit la peau, rebooste le teint, pour un regard plus frais, défatigué, lumineux et visiblement plus jeune !",
+      "description": "Vous avez des rides et des ridules sur le contour des yeux, des pattes d'oie, le regard marqué, terne, le contour de l'œil relâché, qui manque de fermeté ? Notre Crème contour des yeux Anti-âge aux peptides est parfaite pour vous ! Enrichie d'un complexe peptidique, en Vitamine C et en Vitamine E, elle soutient la structure cutanée et lisse les premiers signes visibles du vieillissement. Elle estompe vos rides et vos ridules, atténue les pattes d'oie aux coins des yeux, raffermit la peau, rebooste le teint, pour un regard plus frais, plus frais, lumineux et visiblement plus jeune !",
       "how_to_use": [
         {
           "step": 1,
@@ -4973,7 +4973,7 @@
       "fatigue": {
         "signs": [
           "Ridules",
-          "Paupières fatiguées",
+          "Paupières mise à rude épreuves",
           "Regard tiré"
         ],
         "text": "Les peptides lissent et raffermissent : un regard reposé qui ne trahit plus vos nuits."
@@ -4986,7 +4986,7 @@
           {
             "damage": "Ridules du regard",
             "title": "Un contour visiblement lissé",
-            "text": "Le peptide aide la peau du contour à paraître plus ferme : les ridules creusées par la fatigue s'estompent visiblement."
+            "text": "Le peptide aide la peau du contour à paraître plus ferme : les ridules marqués par le stress et les agressions du quotidien s'estompent visiblement."
           },
           {
             "damage": "Cernes",
@@ -5010,7 +5010,7 @@
       "badge": "Nouveau",
       "name": "Sérum Contour des Yeux",
       "name_line2": "alternatif au Rétinol",
-      "subtitle": "Bidens Pilosa + Vitamines C & E + Acide hyaluronique. Rides du contour de l'œil, cernes et poches atténués, regard défatigué.",
+      "subtitle": "Bidens Pilosa + Vitamines C & E + Acide hyaluronique. Rides du contour de l'œil, cernes et poches atténués, regard plus frais.",
       "image": "serum-contour-yeux-retinol-v2.jpg",
       "image_alt": "Sérum Contour des Yeux Anti-âge alternatif au Rétinol — Onaé Paris",
       "gallery": [
@@ -5122,7 +5122,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Vous avez des rides et des ridules sur le contour des yeux, des pattes d'oie, des signes de fatigue, le regard terne qui manque d'éclat ? Notre Sérum pour le contour des yeux alternatif au Rétinol est fait pour vous ! Grâce à sa formule enrichie en Bidens Pilosa, en Vitamine C, Vitamine E, acide hyaluronique, et extraits végétaux, votre regard retrouve sa splendeur. Notre sérum estompe les rides et ridules, atténue les cernes et les poches, revitalise la zone du contour de l'œil, et redonne un air frais et lumineux à votre regard !",
+      "description": "Vous avez des rides et des ridules sur le contour des yeux, des pattes d'oie, des signes du burn-out cutané, le regard terne qui manque d'éclat ? Notre Sérum pour le contour des yeux alternatif au Rétinol est fait pour vous ! Grâce à sa formule enrichie en Bidens Pilosa, en Vitamine C, Vitamine E, acide hyaluronique, et extraits végétaux, votre regard retrouve sa splendeur. Notre sérum estompe les rides et ridules, atténue les cernes et les poches, revitalise la zone du contour de l'œil, et redonne un air frais et lumineux à votre regard !",
       "how_to_use": [
         {
           "step": 1,
@@ -5207,9 +5207,9 @@
         "signs": [
           "Ridules",
           "Cernes",
-          "Regard fatigué"
+          "regard marqué"
         ],
-        "text": "Une alternative au rétinol pour le contour de l'œil : un regard visiblement lissé et défatigué, en douceur."
+        "text": "Une alternative au rétinol pour le contour de l'œil : un regard visiblement lissé et plus frais, en douceur."
       },
       "fatigue_active": {
         "name": "Bidens Pilosa",
@@ -5356,7 +5356,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Vous avez des cernes et des poches sous les yeux, le contour des yeux sec, déshydraté, fatigué, marqué… Notre Crème contour des yeux apaisante au Cannabidiol est faite pour vous ! Grâce à sa composition enrichie en Cannabidiol et Acide hyaluronique, elle permet de lutter contre et prévenir l'apparition des cernes et poches, hydrater le contour de l'œil, le rafraîchir et l'apaiser, afin de vous redonner un regard frais et reposé !",
+      "description": "Vous avez des cernes et des poches sous les yeux, le contour des yeux sec, déshydraté, marqué, marqué… Notre Crème contour des yeux apaisante au Cannabidiol est faite pour vous ! Grâce à sa composition enrichie en Cannabidiol et Acide hyaluronique, elle permet de lutter contre et prévenir l'apparition des cernes et poches, hydrater le contour de l'œil, le rafraîchir et l'apaiser, afin de vous redonner un regard frais et reposé !",
       "how_to_use": [
         {
           "step": 1,
@@ -5403,7 +5403,7 @@
         },
         {
           "q": "À quel âge commencer ?",
-          "a": "Dès l'apparition des premiers signes de fatigue, de cernes ou de déshydratation du contour de l'œil. En prévention dès 25 ans."
+          "a": "Dès l'apparition des premiers signes du burn-out cutané, de cernes ou de déshydratation du contour de l'œil. En prévention dès 25 ans."
         },
         {
           "q": "Peut-on l'utiliser matin et soir ?",
@@ -5551,7 +5551,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Vous avez des cernes et des poches sous les yeux, le contour des yeux fatigué, marqué, déshydraté… Nos patchs oculaires Hydrogel Anti-fatigue sont faits pour vous ! Grâce à leur composition inédite en Annona Cherimola et en antioxydants, ils vous permettent de défatiguer le contour de l'œil, estomper les cernes, les poches, les signes de fatigue, de réhydrater la zone du contour de l'œil, pour un regard frais et reposé !",
+      "description": "Vous avez des cernes et des poches sous les yeux, le contour des yeux marqué, marqué, déshydraté… Nos patchs oculaires Hydrogel Anti-fatigue sont faits pour vous ! Grâce à leur composition inédite en Annona Cherimola et en antioxydants, ils vous permettent de raviver le contour de l'œil, estomper les cernes, les poches, les signes du burn-out cutané, de réhydrater la zone du contour de l'œil, pour un regard frais et reposé !",
       "how_to_use": [
         {
           "step": 1,
@@ -5602,7 +5602,7 @@
         },
         {
           "q": "À quelle fréquence les utiliser ?",
-          "a": "En cure quotidienne pendant 7 jours, ou ponctuellement, dès que votre regard paraît fatigué. Astuce : conservez-les au réfrigérateur pour un effet encore plus rafraîchissant."
+          "a": "En cure quotidienne pendant 7 jours, ou ponctuellement, dès que votre regard paraît marqué. Astuce : conservez-les au réfrigérateur pour un effet encore plus rafraîchissant."
         },
         {
           "q": "Quels délais de livraison ?",
@@ -5634,7 +5634,7 @@
           "Poches",
           "Nuit trop courte"
         ],
-        "text": "Quelques minutes de pose et le regard paraît défatigué : le rattrapage express des lendemains difficiles."
+        "text": "Quelques minutes de pose et le regard paraît plus frais : le rattrapage express des lendemains difficiles."
       },
       "fatigue_active": {
         "name": "Rooibos",
@@ -5745,7 +5745,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Vous avez des cernes et des poches sous les yeux, le regard fatigué, terne… Nos Patchs oculaires Hydrogel énergisants à la Caféine & Vitamine C sont faits pour vous ! Grâce à leur formule exclusive enrichie en Caféine et Vitamine C, vos cernes et vos poches sont estompés, votre regard visiblement reposé, frais, lumineux, et le dessous de l'œil tonifié et revitalisé !",
+      "description": "Vous avez des cernes et des poches sous les yeux, le regard marqué, terne… Nos Patchs oculaires Hydrogel énergisants à la Caféine & Vitamine C sont faits pour vous ! Grâce à leur formule exclusive enrichie en Caféine et Vitamine C, vos cernes et vos poches sont estompés, votre regard visiblement reposé, frais, lumineux, et le dessous de l'œil tonifié et revitalisé !",
       "how_to_use": [
         {
           "step": 1,
@@ -5993,7 +5993,7 @@
         },
         {
           "q": "À partir de quel âge ?",
-          "a": "Dès l'apparition des premières ridules et des premiers signes de fatigue du regard, en prévention dès 25 ans."
+          "a": "Dès l'apparition des premières ridules et des premiers signes du burn-out cutané du regard, en prévention dès 25 ans."
         },
         {
           "q": "Quelle différence avec nos autres patchs ?",
@@ -6172,7 +6172,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Vous avez des rides, ridules et signes de l'âge apparents, des taches pigmentaires, une peau fatiguée, déshydratée, terne… Notre Peeling visage concentré en AHA est fait pour vous ! Grâce à sa formule concentrée en Acide lactique et Acide hyaluronique, il vous permet d'atténuer efficacement vos rides, ridules, taches pigmentaires, de réhydrater et nettoyer votre peau, de tonifier votre teint, pour un visage éclatant et visiblement plus jeune !",
+      "description": "Vous avez des rides, ridules et signes de l'âge apparents, des taches pigmentaires, une peau mise à rude épreuve, déshydratée, terne… Notre Peeling visage concentré en AHA est fait pour vous ! Grâce à sa formule concentrée en Acide lactique et Acide hyaluronique, il vous permet d'atténuer efficacement vos rides, ridules, taches pigmentaires, de réhydrater et nettoyer votre peau, de tonifier votre teint, pour un visage éclatant et visiblement plus jeune !",
       "how_to_use": [
         {
           "step": 1,
@@ -6398,7 +6398,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Vous avez la peau déshydratée, terne, qui manque de tonus, des ridules, des taches pigmentaires, le teint irrégulier qui vous donne une mine fatiguée… Notre Sérum Visage correcteur à la Niacinamide est fait pour vous ! Grâce à sa formule enrichie en Niacinamide, il vous permet de réhydrater votre peau efficacement, de la repulper, de la lisser et estomper vos ridules et signes de l'âge, de la retonifier et redynamiser votre teint afin de vous redonner un visage éclatant et lumineux !",
+      "description": "Vous avez la peau déshydratée, terne, qui manque de tonus, des ridules, des taches pigmentaires, le teint irrégulier qui vous donne une mine terne… Notre Sérum Visage correcteur à la Niacinamide est fait pour vous ! Grâce à sa formule enrichie en Niacinamide, il vous permet de réhydrater votre peau efficacement, de la repulper, de la lisser et estomper vos ridules et signes de l'âge, de la retonifier et redynamiser votre teint afin de vous redonner un visage éclatant et lumineux !",
       "how_to_use": [
         {
           "step": 1,
@@ -6499,7 +6499,7 @@
           {
             "damage": "Barrière fragilisée",
             "title": "Une peau plus résistante",
-            "text": "Elle aide la peau à renforcer sa barrière naturelle, mise à mal par la fatigue."
+            "text": "Elle aide la peau à renforcer sa barrière naturelle, mise à rude épreuve au quotidien."
           }
         ],
         "feel": "Un teint net, sur lequel on n'a plus besoin de se concentrer."
@@ -6514,7 +6514,7 @@
       "category": "visage",
       "name": "Sérum Visage Hydratant",
       "name_line2": "& Réparateur",
-      "subtitle": "Bisabolol + Mûre arctique + Pivoine. Peau réhydratée en profondeur, nourrie et protégée, teint éclatant et défatigué.",
+      "subtitle": "Bisabolol + Mûre arctique + Pivoine. Peau réhydratée en profondeur, nourrie et protégée, teint éclatant et plus frais.",
       "image": "serum-hydratant-reparateur-principale-v2.jpg",
       "image_alt": "Sérum Visage Hydratant & Réparateur o·répare — Onaé",
       "gallery": [
@@ -6626,7 +6626,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Votre peau est fragile, déshydratée et sèche, vous avez une mine fatiguée, marquée, votre visage manque de tonus, de fermeté… Notre Sérum Visage Hydratant & Réparateur est fait pour vous ! Grâce à sa formule exclusive enrichie en Bisabolol, mûre arctique et pivoine, votre peau est réhydratée en profondeur, nourrie et protégée, elle retrouve sa fermeté, son tonus, et vous, un visage éclatant, défatigué, et radieux !",
+      "description": "Votre peau est fragile, déshydratée et sèche, vous avez une mine terne, marquée, votre visage manque de tonus, de fermeté… Notre Sérum Visage Hydratant & Réparateur est fait pour vous ! Grâce à sa formule exclusive enrichie en Bisabolol, mûre arctique et pivoine, votre peau est réhydratée en profondeur, nourrie et protégée, elle retrouve sa fermeté, son tonus, et vous, un visage éclatant, plus frais, et radieux !",
       "how_to_use": [
         {
           "step": 1,
@@ -6667,7 +6667,7 @@
       "faq": [
         {
           "q": "Pour quels types de peaux ?",
-          "a": "Tous types de peaux, et tout particulièrement les peaux sèches, déshydratées, fragiles ou fatiguées. Sa texture légère comme l'air convient aussi aux peaux mixtes."
+          "a": "Tous types de peaux, et tout particulièrement les peaux sèches, déshydratées, fragiles ou mise à rude épreuves. Sa texture légère comme l'air convient aussi aux peaux mixtes."
         },
         {
           "q": "Matin ou soir ?",
@@ -7081,7 +7081,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Vous avez des rides, des ridules, des signes de l'âge, une peau fragile, voire irritée, le teint terne, fatigué, qui manque d'éclat… Notre Crème Anti-âge & Hydratante alternative au Rétinol est faite pour vous ! Grâce à sa formule enrichie en Bidens Pilosa et Acide hyaluronique, elle permet d'estomper les rides et ridules efficacement, atténuer les signes de l'âge, lisser et repulper la peau tout en la réhydratant, et redonner à votre teint tout son éclat et sa luminosité !",
+      "description": "Vous avez des rides, des ridules, des signes de l'âge, une peau fragile, voire irritée, le teint terne, marqué, qui manque d'éclat… Notre Crème Anti-âge & Hydratante alternative au Rétinol est faite pour vous ! Grâce à sa formule enrichie en Bidens Pilosa et Acide hyaluronique, elle permet d'estomper les rides et ridules efficacement, atténuer les signes de l'âge, lisser et repulper la peau tout en la réhydratant, et redonner à votre teint tout son éclat et sa luminosité !",
       "how_to_use": [
         {
           "step": 1,
@@ -7777,7 +7777,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Vous avez des rides, des ridules, la peau du visage fatiguée, marquée, déshydratée, le teint pâle, terne... Alors notre Crème Visage Anti-rides et Anti-âge à l'acide hyaluronique est exactement celle qu'il vous faut ! Grâce à sa formule enrichie en acide hyaluronique multi-moléculaire, elle réhydrate votre peau en profondeur, atténue les rides, les ridules et les signes de l'âge, vous redonne un teint éclatant, lumineux, et visiblement plus jeune !",
+      "description": "Vous avez des rides, des ridules, la peau du visage mise à rude épreuve, marquée, déshydratée, le teint pâle, terne... Alors notre Crème Visage Anti-rides et Anti-âge à l'acide hyaluronique est exactement celle qu'il vous faut ! Grâce à sa formule enrichie en acide hyaluronique multi-moléculaire, elle réhydrate votre peau en profondeur, atténue les rides, les ridules et les signes de l'âge, vous redonne un teint éclatant, lumineux, et visiblement plus jeune !",
       "how_to_use": [
         {
           "step": 1,
@@ -7818,7 +7818,7 @@
       "faq": [
         {
           "q": "Pour quel type de peau ?",
-          "a": "Elle convient à tous les types de peaux, en particulier aux peaux déshydratées, fatiguées ou marquées par les premiers signes de l'âge."
+          "a": "Elle convient à tous les types de peaux, en particulier aux peaux déshydratées, mise à rude épreuves ou marquées par les premiers signes de l'âge."
         },
         {
           "q": "Matin ou soir ?",
@@ -8003,7 +8003,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Vous avez des rides, des ridules, des signes de l'âge, la peau déshydratée, fatiguée, fragile, moins tonique, moins ferme... Notre Brume Visage Anti-âge aux Prébiotiques & Acide hyaluronique est exactement faite pour vous ! Grâce à sa formule enrichie en Prébiotiques et en Acide hyaluronique, elle protège votre microbiome, votre peau, elle atténue les rides, les ridules, les signes de l'âge, elle tonifie votre peau, ravive votre teint, afin de vous redonner tout votre éclat naturel !",
+      "description": "Vous avez des rides, des ridules, des signes de l'âge, la peau déshydratée, mise à rude épreuve, fragile, moins tonique, moins ferme... Notre Brume Visage Anti-âge aux Prébiotiques & Acide hyaluronique est exactement faite pour vous ! Grâce à sa formule enrichie en Prébiotiques et en Acide hyaluronique, elle protège votre microbiome, votre peau, elle atténue les rides, les ridules, les signes de l'âge, elle tonifie votre peau, ravive votre teint, afin de vous redonner tout votre éclat naturel !",
       "how_to_use": [
         {
           "step": 1,
@@ -8082,7 +8082,7 @@
       "fatigue": {
         "signs": [
           "Peau qui tiraille",
-          "Teint fatigué",
+          "teint terne",
           "Journée sous pression"
         ],
         "text": "Une brume, et la peau respire : fraîcheur, hydratation et une vraie pause dans la journée."
@@ -8100,7 +8100,7 @@
           {
             "damage": "Flore déséquilibrée",
             "title": "Une peau rééquilibrée",
-            "text": "Les prébiotiques nourrissent les bonnes bactéries de la peau, que la fatigue a tendance à bousculer."
+            "text": "Les prébiotiques nourrissent les bonnes bactéries de la peau, que les agressions du quotidien peuvent fragiliser."
           },
           {
             "damage": "Tiraillements",
@@ -8232,7 +8232,7 @@
           "label": "élaborée en France"
         }
       ],
-      "description": "Vous avez des rides, des signes de l'âge apparents, une peau déshydratée, qui manque de tonus, de fermeté, une peau terne, fatiguée... Notre Crème Visage de jour Anti-âge hydratante est faite pour vous ! Grâce à sa formule enrichie en acide hyaluronique, jus d'aloe, et huile de jojoba, votre peau est réhydratée en profondeur, vos rides estompées, les signes de l'âge atténués, et votre visage retrouve son éclat et sa luminosité, et une peau visiblement plus jeune !",
+      "description": "Vous avez des rides, des signes de l'âge apparents, une peau déshydratée, qui manque de tonus, de fermeté, une peau terne, mise à rude épreuve... Notre Crème Visage de jour Anti-âge hydratante est faite pour vous ! Grâce à sa formule enrichie en acide hyaluronique, jus d'aloe, et huile de jojoba, votre peau est réhydratée en profondeur, vos rides estompées, les signes de l'âge atténués, et votre visage retrouve son éclat et sa luminosité, et une peau visiblement plus jeune !",
       "how_to_use": [
         {
           "step": 1,
@@ -8307,7 +8307,7 @@
       "fatigue": {
         "signs": [
           "Peau déshydratée",
-          "Teint fatigué",
+          "teint terne",
           "Premiers signes de l'âge"
         ],
         "text": "Elle hydrate toute la journée : une peau confortable et lumineuse du matin au soir."
@@ -8325,7 +8325,7 @@
           {
             "damage": "Ridules",
             "title": "Des traits défroissés",
-            "text": "Une peau bien hydratée paraît plus lisse : les ridules de fatigue s'estompent visiblement."
+            "text": "Une peau bien hydratée paraît plus lisse : les ridules de déshydratation s'estompent visiblement."
           },
           {
             "damage": "Barrière fragilisée",
