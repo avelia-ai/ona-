@@ -1098,7 +1098,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
           return `<div class="bnf-col l">${L.slice(0, h).map((b, i) => card(b, i, 'l')).join('')}</div>
         <div class="bnf-arch-w rv" style="--d:.2s">
           <div class="bnf-arch"><img src="bar-${esc(p.id)}-hd.jpg?v=9" alt="${esc(p.image_alt || p.name)}" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${esc(p.image)}'}"></div>
-          <div class="bnf-seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="bnfC" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#bnfC">ONAĒ PARIS ✦ RITUEL ANTI-FATIGUE ✦ </textPath></text></svg><b>✦</b></div>
+          <div class="bnf-seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="bnfC" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#bnfC">ONAĒ PARIS ✦ PEAU EN ÉQUILIBRE ✦ </textPath></text></svg><b>✦</b></div>
           ${st ? `<div class="bnf-proof"><b><span data-to="${+st.pct}">${+st.pct}</span><sup>%</sup></b><small>ont constaté une amélioration<em>${esc(st.when)}</em></small></div>` : ''}
         </div>
         <div class="bnf-col r">${L.slice(h).map((b, i) => card(b, i + h, 'r')).join('')}</div>`;
@@ -1786,14 +1786,14 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
     ${p.fatigue_active ? `<section class="psa" aria-labelledby="psaName">
       <div class="psa-in">
         <div class="psa-hd">
-          <p class="psa-ey"><span></span>Face à la fatigue · L'actif star</p>
+          <p class="psa-ey"><span></span>${p.category === 'cheveux' ? 'Le soin ciblé · L’actif star' : 'Face au burn-out cutané · L’actif star'}</p>
           <h2 class="psa-name" id="psaName">${esc(p.fatigue_active.name)}</h2>
           <p class="psa-tag">${esc(p.fatigue_active.tag)}</p>
           <p class="psa-intro">${esc(p.fatigue_active.intro)}</p>
           <svg class="psa-mol" viewBox="0 0 220 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 70 L55 50 L90 70 L125 50 L160 70 L195 50"/><path d="M55 50 L55 18 M125 50 L125 18 M90 70 L90 102 M160 70 L160 102"/></g><g fill="currentColor"><circle cx="20" cy="70" r="5"/><circle cx="55" cy="50" r="6.5"/><circle cx="90" cy="70" r="5"/><circle cx="125" cy="50" r="6.5"/><circle cx="160" cy="70" r="5"/><circle cx="195" cy="50" r="6.5"/><circle cx="55" cy="18" r="3.5"/><circle cx="125" cy="18" r="3.5"/><circle cx="90" cy="102" r="3.5"/><circle cx="160" cy="102" r="3.5"/></g></svg>
         </div>
         <ol class="psa-acts">${p.fatigue_active.actions.map((a, k) => `
-          <li style="--k:${k}"><span class="psa-n">0${k + 1}</span><p class="psa-dmg"><span>La fatigue</span><s>${esc(a.damage)}</s></p><h3>${esc(a.title)}</h3><p class="psa-t">${esc(a.text)}</p></li>`).join('')}
+          <li style="--k:${k}"><span class="psa-n">0${k + 1}</span><p class="psa-dmg"><span>${p.category === 'cheveux' ? 'Le besoin' : 'Le burn-out cutané'}</span><s>${esc(a.damage)}</s></p><h3>${esc(a.title)}</h3><p class="psa-t">${esc(a.text)}</p></li>`).join('')}
         </ol>
         <p class="psa-feel">${esc(p.fatigue_active.feel)}</p>
       </div>
