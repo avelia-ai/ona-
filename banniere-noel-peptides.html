@@ -47,20 +47,6 @@ body{font-family:var(--font-b);-webkit-font-smoothing:antialiased;overflow:hidde
 @keyframes sweep{0%{left:-40%}42%,100%{left:130%}}
 canvas#sp{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
 
-/* sceau doré relié au sérum */
-.seal{position:absolute;z-index:6;width:118px;height:118px;display:grid;place-items:center;border-radius:50%;
-  background:radial-gradient(circle at 34% 28%,#9d3652,#5e1730 70%);
-  box-shadow:0 0 0 1px rgba(232,203,160,.85),0 0 0 6px rgba(255,255,255,.18),0 20px 44px rgba(90,15,45,.45);
-  opacity:0;animation:pop 1s 1.2s var(--ease) forwards}
-@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
-.seal .ring{position:absolute;inset:0;animation:spin 26s linear infinite}
-.seal .ring text{font:600 7.8px/1 var(--font-b);letter-spacing:.24em;fill:var(--gold);text-transform:uppercase}
-@keyframes spin{to{transform:rotate(360deg)}}
-.seal b{font:400 26px/1 var(--font-d);color:var(--gold-hi);text-align:center;display:block}
-.seal span{display:block;text-align:center;font-size:9px;line-height:1.25;letter-spacing:.2em;text-transform:uppercase;color:rgba(248,233,203,.85);margin-top:3px}
-.seal::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:var(--lk,34px);
-  background:linear-gradient(var(--gold),rgba(232,203,160,0))}
-
 /* ── TEXTE ── */
 .copy{position:absolute;left:5.5%;top:calc(50% - 19px);transform:translateY(-50%);width:44%;max-width:600px;z-index:7}
 .kick{display:flex;align-items:center;gap:12px;font-size:10px;font-weight:600;letter-spacing:.36em;text-transform:uppercase;
@@ -122,14 +108,11 @@ h1 .l1{display:block}
     -webkit-mask-composite:source-in;
     mask-image:linear-gradient(180deg,transparent 12%,#000 22%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
     mask-composite:intersect}
-  .ph img{object-position:50% 50%;scale:1.18}
+  .ph img{object-fit:cover;object-position:50% 50%;scale:1.42}
   .copy{position:absolute;inset:0;transform:none;width:100%;max-width:none;padding:3.2% 16px 0;text-align:center;pointer-events:none}
   .kick{justify-content:center;font-size:9px;letter-spacing:.26em;margin-bottom:11px}
-  h1{font-size:clamp(27px,7.3vw,35px);line-height:1.04;text-shadow:0 1px 0 rgba(255,255,255,.25)}
-  .sub{display:block;max-width:30em;margin:12px auto 0;font-size:13px;line-height:1.42;letter-spacing:0;color:#4b172c;font-weight:400;text-shadow:0 1px 3px rgba(255,255,255,.55)}
-  .seal{width:66px;height:66px}
-  .seal b{font-size:17px}.seal span{font-size:6.6px;letter-spacing:.14em}
-  .seal .ring text{font-size:6.3px;letter-spacing:.2em}
+  h1{font-size:clamp(25px,6.7vw,32px);line-height:1.04;color:#31091b;text-shadow:0 1px 3px rgba(255,255,255,.8)}
+  .sub{display:block;max-width:30em;margin:10px auto 0;padding:7px 12px;border-radius:10px;background:rgba(255,245,249,.88);font-size:12.5px;line-height:1.38;letter-spacing:0;color:#32101f;font-weight:500;text-shadow:none;box-shadow:0 2px 12px rgba(93,20,48,.06)}
   .card{pointer-events:auto;position:absolute;left:14px;right:14px;bottom:44px;margin:0;max-width:none;padding:13px 15px 13px;border-radius:18px}
   .card::before{inset:5px;border-radius:14px}
   .card .tg{font-size:8px}
@@ -167,7 +150,7 @@ h1 .l1{display:block}
   .bn{gap:6px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
-  .ph img,.kick,h1,.sub,.card,.seal{opacity:1!important}}
+  .ph img,.kick,h1,.sub,.card{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -183,14 +166,6 @@ h1 .l1{display:block}
   <i class="glow" id="glow"></i>
   <i class="sweep"></i>
   <canvas id="sp"></canvas>
-
-  <div class="seal" id="seal">
-    <svg class="ring" viewBox="0 0 116 116" aria-hidden="true">
-      <defs><path id="cir" d="M58,58 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-      <text><textPath href="#cir" startOffset="0">Le sérum signature ✦ Édition de Noël ✦</textPath></text>
-    </svg>
-    <div><b>✦</b><span>aux<br>peptides</span></div>
-  </div>
 
   <div class="copy">
     <p class="kick">Le burn-out de la peau</p>
@@ -225,7 +200,7 @@ h1 .l1{display:block}
 /* Placement : le sérum est à (52 %, 60 %) du visuel, son bouchon à (52 %, 41 %) */
 (function(){
   const sc = document.getElementById('sc'), ph = document.getElementById('ph'), im = document.getElementById('im');
-  const glow = document.getElementById('glow'), seal = document.getElementById('seal');
+  const glow = document.getElementById('glow');
   const R = 3403/4515;               // largeur / hauteur du visuel
   function box(){                    // rectangle réellement affiché de l'image (object-fit:cover)
     const b = ph.getBoundingClientRect();
@@ -240,8 +215,8 @@ h1 .l1{display:block}
       const sub = document.querySelector('.sub').getBoundingClientRect();
       const top = Math.max(h1.bottom, sub.bottom) + 4, bot = card.top + 16;
       // bande produits + podiums = 23 % → 82 % de la hauteur du visuel
-      let H = (bot - top) / .59, W = H * R;
-      if (W > innerWidth * 1.6){ W = innerWidth * 1.6; H = W / R; }
+      let H = Math.max((bot - top) / .59, innerHeight * .66), W = H * R;
+      if (W > innerWidth * 1.28){ W = innerWidth * 1.28; H = W / R; }
       sc.style.setProperty('--imH', Math.round(H) + 'px');
       sc.style.setProperty('--imW', Math.round(W) + 'px');
       sc.style.setProperty('--imT', Math.round(top - .23 * H) + 'px');
@@ -260,14 +235,7 @@ h1 .l1{display:block}
       const r = box();
       const gx = r.x + r.w * .52, gy = r.y + r.h * .6, gs = r.w * .34;
       Object.assign(glow.style, {left:(gx - gs/2)+'px', top:(gy - gs/2)+'px', width:gs+'px', height:gs+'px'});
-      const s = seal.offsetWidth;
-      const capY = r.y + r.h * .405;               // haut du bouchon du sérum
-      let sy = r.y + r.h * (mob ? .245 : .225);
-      if (!mob) sy = Math.max(26, sy);
-      if (mob){ sy = capY - s - 8; seal.style.left = (r.x + r.w * .52 - s/2) + 'px'; }
-      seal.style.left = (r.x + r.w * .52 - s/2) + 'px';
-      seal.style.top = sy + 'px';
-      seal.style.setProperty('--lk', Math.max(8, capY - (sy + s) - 6) + 'px');
+
     });
   }
   addEventListener('resize', fit); addEventListener('load', fit); im.addEventListener('load', fit); fit();
