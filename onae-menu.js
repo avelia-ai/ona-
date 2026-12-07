@@ -30,7 +30,6 @@
         { t: 'Routine Hydratation', s: 'Désaltérer la peau', img: 'routine-hydratation-apres.jpg', bg: G.hydra, href: 'routine.html?r=hydratation' },
         { t: 'Routine Protection', s: 'Apaiser & protéger', img: 'routine-protection-apres.jpg', bg: G.care, href: 'routine.html?r=protection' },
         { t: 'Routine Répare', s: 'Réparer & raffermir', img: 'routine-repare-apres.jpg', bg: G.repare, href: 'routine.html?r=repare' } ] },
-      { t: 'Nouveautés', img: 'cart-huile-fortifiante-romarin.jpg', bg: G.boost, href: 'nouveautes.html', badge: 'New', hot: 1 },
       { t: 'Nos Box', s: 'Coffrets prêts à offrir', img: 'cart-box-anti-age-peptides.jpg', bg: G.rose, href: 'box.html', badge: 'Coffrets' },
       { t: 'Carte cadeau', s: 'Offrir l’éclat, laisser choisir', img: 'cart-carte-cadeau-75.jpg', bg: G.rose, href: 'carte-cadeau.html', badge: 'Idée cadeau', hot: 1 },
       { t: 'Nos ingrédients', img: 'drop3d-front.jpg', bg: G.ivory, href: 'nos-ingredients.html' } ] },
@@ -331,7 +330,7 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
       <div class="dk-i" data-m="coffrets"><button class="dk-a${isCur(/coffrets|^box/)}" type="button" aria-expanded="false">Coffrets &amp; Duos ${CH}</button></div>
       <div class="dk-i"><a class="dk-a${isCur(/bar-a-routines/)}" href="bar-a-routines.html">Bar à routines</a></div>
       <div class="dk-i"><a class="dk-a${isCur(/^homme/)}" href="homme.html">Homme</a></div>
-      <div class="dk-i dk-hide-n"><a class="dk-a${isCur(/nouveautes/)}" href="nouveautes.html"><span class="dk-new"></span>Nouveautés</a></div>`;
+`;
     const R = document.createElement('nav'); R.className = 'dk-r'; R.setAttribute('aria-label', 'Navigation secondaire');
     R.innerHTML = `
       <div class="dk-i"><a class="dk-a${isCur(/diagnostic/)}" href="diagnostic.html">Diagnostic</a></div>
@@ -351,14 +350,12 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
       visage: ['creme-anti-age-peptides-6.jpg', 'Soins visage', 'Sérums & crèmes pour une peau éclatante'],
       yeux: ['patchs-yeux-hydrogel-2.jpg', 'Soins yeux', 'Un regard reposé, défatigué'],
       cheveux: ['apres-shampoing-agrumes-4.jpg', 'Soins cheveux', 'Force, brillance & cuir chevelu sain'],
-      nouveautes: ['serum-gelee-prebiotiques-4.jpg', 'Nouveautés', 'Les derniers soins de la maison'],
       coffrets: ['serum-anti-age-peptides-4.jpg', 'Coffrets & duos', 'Des rituels pensés pour se répondre'],
       homme: ['homme-contour-yeux-1.jpg', 'Onaé Homme', 'Reposé, même quand vous ne l’êtes pas']
     };
     function build(cat) {
       const P0 = cat.filter(p => p.category !== 'box' && p.category !== 'cadeau');
       const count = c => P0.filter(p => (p.category || 'visage') === c).length;
-      const nNew = P0.filter(p => /nouv/i.test(p.badge || '') || p.nouveaute).length;
       const best = P0.filter(p => p.bundles && p.bundles[0]).sort((a, b) => (a.bestseller_rank || 99) - (b.bestseller_rank || 99))[0];
       const byId = {}; cat.forEach(p => byId[p.id] = p);
       const price = p => p && p.bundles && p.bundles[0] ? p.bundles[0].price_raw : 0;
@@ -385,7 +382,6 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
           ${r8(2, li('yeux', 'soins-yeux.html', 'Regard', 'Contour des yeux & patchs', count('yeux') + ' soins'), 'div')}
           ${r8(3, li('cheveux', 'soins-cheveux.html', 'Cheveux', 'Shampoings, soins & cuir chevelu', count('cheveux') + ' soins'), 'div')}
           ${r8(4, li('homme', 'homme.html', 'Onaé Homme', 'La collection homme arrive', 'Bientôt'), 'div')}
-          ${r8(5, li('nouveautes', 'nouveautes.html', 'Nouveautés', 'Les derniers nés de la maison', nNew ? nNew + ' nouveautés' : ''), 'div')}
           ${r8(6, li('coffrets', 'coffrets-duos.html', 'Coffrets & Duos', 'Rituels de 2 ou 3 soins', offers.length + 1 + ' offres'), 'div')}
         </div></div>
         ${r8(2, `<div class="dk-vis">${Object.keys(VIS).map(fig).join('')}</div>`, 'div', 'dk-visw')}
