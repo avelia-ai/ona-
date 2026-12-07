@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Onaé — Le rituel aux peptides · Édition de Noël</title>
+<title>Onaé — Le burn-out de la peau · Soins ciblés</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap">
 <link rel="preload" as="image" href="hero-noel-peptides.jpg" media="(min-aspect-ratio:1/1)">
@@ -126,7 +126,7 @@ h1 .l1{display:block}
   .copy{position:absolute;inset:0;transform:none;width:100%;max-width:none;padding:3.4% 18px 0;text-align:center;pointer-events:none}
   .kick{justify-content:center;font-size:8.5px;letter-spacing:.28em;margin-bottom:9px}
   h1{font-size:clamp(26px,7.6vw,37px);line-height:1.05}
-  .sub{display:none}
+  .sub{display:block;max-width:29em;margin:9px auto 0;font-size:11.5px;line-height:1.35;letter-spacing:0;color:rgba(58,10,29,.82)}
   .seal{width:66px;height:66px}
   .seal b{font-size:17px}.seal span{font-size:6.6px;letter-spacing:.14em}
   .seal .ring text{font-size:6.3px;letter-spacing:.2em}
@@ -193,9 +193,9 @@ h1 .l1{display:block}
   </div>
 
   <div class="copy">
-    <p class="kick">Édition de Noël</p>
-    <h1><span class="l1">La fatigue marque</span> votre peau.<em>Les peptides l'apaisent.</em></h1>
-    <p class="sub">Fin d'année, nuits courtes : ça se lit sur le visage. Retrouvez un visage reposé, et la confiance qui va avec.</p>
+    <p class="kick">Le burn-out de la peau</p>
+    <h1><span class="l1">Stress, fatigue,</span> pollution, agressions : votre peau est en<em>burn-out.</em></h1>
+    <p class="sub">Onaé lui redonne son éclat avec des soins ciblés pour aider à préserver son équilibre face aux agressions du quotidien.</p>
 
     <div class="card">
       <p class="tg">Le sérum signature</p>
@@ -237,7 +237,8 @@ h1 .l1{display:block}
     if (mob){
       const h1 = document.querySelector('h1').getBoundingClientRect();
       const card = document.querySelector('.card').getBoundingClientRect();
-      const top = h1.bottom + 4, bot = card.top + 16;
+      const sub = document.querySelector('.sub').getBoundingClientRect();
+      const top = Math.max(h1.bottom, sub.bottom) + 4, bot = card.top + 16;
       // bande produits + podiums = 23 % → 82 % de la hauteur du visuel
       let H = (bot - top) / .59, W = H * R;
       if (W > innerWidth * 1.6){ W = innerWidth * 1.6; H = W / R; }
