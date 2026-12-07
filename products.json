@@ -180,7 +180,7 @@
           {
             "damage": "Regard éteint",
             "title": "Un regard qui s'ouvre",
-            "text": "Le contour des yeux aux peptides cible la zone la plus fine, celle qui trahit la fatigue en premier."
+            "text": "Le contour des yeux aux peptides cible la zone la plus fine, celle qui trahit les premiers signes du burn-out cutané."
           },
           {
             "damage": "Teint terne",
@@ -3827,7 +3827,7 @@
           {
             "damage": "Teint terne",
             "title": "Une lumière retrouvée",
-            "text": "La vitamine C ravive l'éclat d'un teint éteint par la fatigue et la pression."
+            "text": "La vitamine C ravive l'éclat d'un teint éteint par le stress et les agressions du quotidien."
           },
           {
             "damage": "Peau qui s'use",
@@ -3837,7 +3837,7 @@
           {
             "damage": "Teint irrégulier",
             "title": "Un teint plus uniforme",
-            "text": "Jour après jour, le teint paraît plus homogène et les marques de fatigue moins visibles."
+            "text": "Jour après jour, le teint paraît plus homogène et les signes du burn-out cutané moins visibles."
           }
         ],
         "feel": "Ce teint lumineux qu'on remarque, et qui fait du bien à soi avant tout."
@@ -4292,7 +4292,7 @@
           {
             "damage": "Peau sensibilisée",
             "title": "Une douceur respectée",
-            "text": "Une approche délicate, pensée pour les peaux que la fatigue rend plus réactives."
+            "text": "Une approche délicate, pensée pour les peaux déjà mises à rude épreuve."
           },
           {
             "damage": "Éclat terni",
@@ -4519,7 +4519,7 @@
           {
             "damage": "Ridules de déshydratation",
             "title": "Un contour repulpé",
-            "text": "L'acide hyaluronique hydrate la surface : les ridules de fatigue paraissent visiblement lissées."
+            "text": "L'acide hyaluronique hydrate la surface : les ridules de déshydratation paraissent visiblement lissées."
           },
           {
             "damage": "Poches",
@@ -4986,7 +4986,7 @@
           {
             "damage": "Ridules du regard",
             "title": "Un contour visiblement lissé",
-            "text": "Le peptide aide la peau du contour à paraître plus ferme : les ridules creusées par la fatigue s'estompent visiblement."
+            "text": "Le peptide aide la peau du contour à paraître plus ferme : les ridules marqués par le stress et les agressions du quotidien s'estompent visiblement."
           },
           {
             "damage": "Cernes",
@@ -6499,7 +6499,7 @@
           {
             "damage": "Barrière fragilisée",
             "title": "Une peau plus résistante",
-            "text": "Elle aide la peau à renforcer sa barrière naturelle, mise à mal par la fatigue."
+            "text": "Elle aide la peau à renforcer sa barrière naturelle, mise à rude épreuve au quotidien."
           }
         ],
         "feel": "Un teint net, sur lequel on n'a plus besoin de se concentrer."
@@ -8100,7 +8100,7 @@
           {
             "damage": "Flore déséquilibrée",
             "title": "Une peau rééquilibrée",
-            "text": "Les prébiotiques nourrissent les bonnes bactéries de la peau, que la fatigue a tendance à bousculer."
+            "text": "Les prébiotiques nourrissent les bonnes bactéries de la peau, que les agressions du quotidien peuvent fragiliser."
           },
           {
             "damage": "Tiraillements",
@@ -8325,7 +8325,7 @@
           {
             "damage": "Ridules",
             "title": "Des traits défroissés",
-            "text": "Une peau bien hydratée paraît plus lisse : les ridules de fatigue s'estompent visiblement."
+            "text": "Une peau bien hydratée paraît plus lisse : les ridules de déshydratation s'estompent visiblement."
           },
           {
             "damage": "Barrière fragilisée",
