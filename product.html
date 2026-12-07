@@ -468,7 +468,7 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
 
 .loading{display:flex;align-items:center;justify-content:center;height:50vh;font-size:13px;color:var(--ink-light)}
 
-/* ═══ BIENFAITS — écrin sombre façon « Pourquoi Onaé », fusionné avec « Face à la fatigue » (24/11) ═══ */
+/* ═══ BIENFAITS — écrin sombre façon « Pourquoi Onaé », relié au positionnement « burn-out cutané » (24/11) ═══ */
 .bx-fatigue{margin:9px 0 13px;padding-top:9px;border-top:1px solid rgba(255,255,255,.14)}
 .bx-fatigue-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-bottom:6px}
 .bx-fatigue-k{flex-basis:100%;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:0 0 1px}
@@ -486,7 +486,7 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
   .bx-signs li{font-size:11.5px;padding:3px 9px}
   .bx-fatigue-t{font-size:15.5px;line-height:1.4}
 }
-/* Section « Face à la fatigue · L'actif star » (sous l'avant/après) */
+/* Section « Face au burn-out cutané · L'actif star » (sous l'avant/après) */
 .psa{background:linear-gradient(160deg,#fbf3f0 0%,#f6e4e2 55%,#f1d9dc 100%);padding:56px 20px;position:relative;overflow:hidden;border-top:1px solid rgba(122,36,67,.08)}
 .psa::before{content:"FATIGUE";position:absolute;right:-.06em;top:-.18em;font-family:var(--font-d);font-size:clamp(90px,17vw,230px);color:rgba(122,36,67,.045);letter-spacing:.02em;pointer-events:none;line-height:1}
 .psa-in{max-width:1180px;margin:0 auto;position:relative}
@@ -764,7 +764,7 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
   .pd-rit-w .pd-ritual-b{border-left:1px solid rgba(201,164,106,.35);padding-left:64px}
 }
 
-/* ═══ Preuve scientifique + CTA dans « Face à la fatigue » (05/12) ═══ */
+/* ═══ Preuve + CTA dans « Face au burn-out cutané » (05/12) ═══ */
 .eff-sci{display:flex;gap:12px;align-items:flex-start;max-width:640px;margin:34px auto 0;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
 .eff-sci svg{flex:none;width:20px;height:20px;color:#e6c79c;margin-top:1px}
 .eff-sci p{margin:0;font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.72)}
@@ -902,7 +902,7 @@ function render(p) {
   }).join('');
 
   // Bienfaits (02/12) : liste à coches, claire et premium — remplace l'écrin sombre à colonne.
-  // Le volet « fatigue » (marques barrées) reste porté par la section « Face à la fatigue · L'actif star ».
+  // Le volet éditorial est porté par la section « Face au burn-out cutané · L'actif star ».
   const blNeed = p.category === 'cheveux' ? 'Ce que vos cheveux <em>vont ressentir.</em>' : p.category === 'yeux' ? 'Ce que votre regard <em>va ressentir.</em>' : 'Ce que votre peau <em>va ressentir.</em>';
   const benefitsHTML = `<p class="bl-h"><span class="bl-ey">Ses bienfaits</span>${blNeed}</p>
       <ul class="bl-list">${p.benefits.map((b, i) => {
@@ -1835,7 +1835,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
         </div>
         `}
         ${p._eff.source ? `<p class="eff-src">${esc(p._eff.source)}</p>` : ''}
-        ${p.fatigue_active ? `<div class="eff-sci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6.3L4.2 18a2 2 0 0 0 1.8 2.9h12a2 2 0 0 0 1.8-2.9L15 8.3V2M9 2h6M7 15h10" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><p>${esc(p.fatigue_active.name)} fait partie des actifs les plus étudiés de la cosmétique active, régulièrement cité dans la littérature scientifique indépendante pour son rôle sur les signes du temps et de la fatigue. Associé à notre test d'usage réel mené auprès de nos clientes, c'est la garantie d'une formule pensée sur des bases sérieuses — jamais sur une promesse en l'air.</p></div>` : ''}
+        ${p.fatigue_active ? `<div class="eff-sci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6.3L4.2 18a2 2 0 0 0 1.8 2.9h12a2 2 0 0 0 1.8-2.9L15 8.3V2M9 2h6M7 15h10" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><p>${esc(p.fatigue_active.name)} est un actif cosmétique étudié pour ses propriétés. Associé aux autres ingrédients de la formule, il contribue aux bénéfices décrits pour ce soin. Nos allégations doivent toujours correspondre aux données disponibles sur le produit.</p></div>` : ''}
         ${!p.virtual ? `<button type="button" class="eff-add" id="eff-add-btn" onclick="addToCart()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/><path d="M6 6L5 3H2" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>J'ajoute au panier — <span id="eff-price">${esc(defaultBundle.price)}</span></button>` : ''}
       </div>
     </section>` : ''}
