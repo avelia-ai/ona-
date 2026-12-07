@@ -794,6 +794,17 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .mx-act > :nth-child(2){transition-delay:.15s}
 .mx-act.on > *{opacity:1;transform:none}
 
+/* Grand écran : la section « Notre conviction » utilise la largeur des autres sections. */
+@media(min-width:1024px){
+  .mx-in{width:min(1680px,calc(100% - 80px))}
+  .mx-head{max-width:1120px}
+  .mx-act{grid-template-columns:minmax(360px,.72fr) minmax(0,1.5fr);gap:clamp(48px,5vw,96px);max-width:none}
+  .mx-vis{max-width:500px;justify-self:center}
+  .mx-rit{padding-left:max(40px,calc((100vw - 1600px)/2));padding-right:max(40px,calc((100vw - 1600px)/2))}
+  .mx-rit::before{left:max(20px,calc((100vw - 1680px)/2));right:max(20px,calc((100vw - 1680px)/2))}
+  .mx-steps,.mx-cta{max-width:1400px}
+}
+
 @media(max-width:1023px){
   .mx-act{grid-template-columns:230px minmax(0,1fr);gap:32px}
   .mx-cta{grid-template-columns:170px minmax(0,1fr);gap:0 28px}
