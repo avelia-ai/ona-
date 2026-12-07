@@ -108,12 +108,13 @@ h1 .l1{display:block}
     -webkit-mask-composite:source-in;
     mask-image:linear-gradient(180deg,transparent 12%,#000 22%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
     mask-composite:intersect}
-  .ph img{object-fit:cover;object-position:50% 50%;scale:1.42}
+  .ph img{object-fit:cover;object-position:50% 50%;scale:1}
   .copy{position:absolute;inset:0;transform:none;width:100%;max-width:none;padding:3.2% 16px 0;text-align:center;pointer-events:none}
   .kick{justify-content:center;font-size:9px;letter-spacing:.26em;margin-bottom:11px}
   h1{font-size:clamp(25px,6.7vw,32px);line-height:1.04;color:#31091b;text-shadow:0 1px 3px rgba(255,255,255,.8)}
+  h1 em{background:linear-gradient(100deg,#70203e 0%,#a83f61 55%,#70203e 100%);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:none;font-style:italic}
   .sub{display:block;max-width:30em;margin:10px auto 0;padding:7px 12px;border-radius:10px;background:rgba(255,245,249,.88);font-size:12.5px;line-height:1.38;letter-spacing:0;color:#32101f;font-weight:500;text-shadow:none;box-shadow:0 2px 12px rgba(93,20,48,.06)}
-  .card{pointer-events:auto;position:absolute;left:14px;right:14px;bottom:44px;margin:0;max-width:none;padding:13px 15px 13px;border-radius:18px}
+  .card{display:none!important}
   .card::before{inset:5px;border-radius:14px}
   .card .tg{font-size:8px}
   .card .nm{font-size:16.5px;margin:3px 0 9px}
@@ -128,6 +129,8 @@ h1 .l1{display:block}
   .bn span{font-size:11px;line-height:1.3}
   .bn b{font-size:12.5px;display:inline;margin-right:6px}
   .cta{padding:15px 16px;font-size:11.5px;letter-spacing:.11em}
+  .mobile-cta{display:flex;position:absolute;z-index:9;left:50%;bottom:48px;transform:translateX(-50%);align-items:center;justify-content:center;gap:14px;width:min(78%,360px);padding:15px 22px;border:1px solid rgba(112,32,62,.45);border-radius:999px;background:rgba(248,190,211,.92);color:#4b1730;text-decoration:none;font:700 12px/1 var(--font-b);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 22px rgba(93,20,48,.12);pointer-events:auto}
+  .mobile-cta span{font-size:18px;line-height:10px}
   .band{padding:9px 0}.run span{font-size:9px}
   /* écrin compact : titres des bénéfices seuls, bouton plus fin */
   .card{bottom:42px;left:12px;right:12px;padding:14px 16px 14px;border-radius:17px}
@@ -150,7 +153,7 @@ h1 .l1{display:block}
   .bn{gap:6px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
-  .ph img,.kick,h1,.sub,.card{opacity:1!important}}
+  .ph img,.kick,h1,.sub,.card,.mobile-cta{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -187,6 +190,8 @@ h1 .l1{display:block}
     </div>
   </div>
 
+  <a class="mobile-cta" href="/produits/serum-anti-age-peptides" target="_top">Je veux voir <span aria-hidden="true">→</span></a>
+
   <div class="band"><div class="run" id="run"></div></div>
 </div>
 
@@ -211,15 +216,15 @@ h1 .l1{display:block}
     const mob = innerWidth <= innerHeight;
     if (mob){
       const h1 = document.querySelector('h1').getBoundingClientRect();
-      const card = document.querySelector('.card').getBoundingClientRect();
+      const cta = document.querySelector('.mobile-cta').getBoundingClientRect();
       const sub = document.querySelector('.sub').getBoundingClientRect();
-      const top = Math.max(h1.bottom, sub.bottom) + 4, bot = card.top + 16;
-      // bande produits + podiums = 23 % → 82 % de la hauteur du visuel
-      let H = Math.max((bot - top) / .59, innerHeight * .66), W = H * R;
-      if (W > innerWidth * 1.28){ W = innerWidth * 1.28; H = W / R; }
+      const top = Math.max(h1.bottom, sub.bottom) + 8, bot = cta.top - 10;
+      // Le visuel occupe l'espace libre entre le texte et le bouton, sans être recouvert.
+      let H = Math.max((bot - top) / .66, innerHeight * .48), W = H * R;
+      if (W > innerWidth * 1.02){ W = innerWidth * 1.02; H = W / R; }
       sc.style.setProperty('--imH', Math.round(H) + 'px');
       sc.style.setProperty('--imW', Math.round(W) + 'px');
-      sc.style.setProperty('--imT', Math.round(top - .23 * H) + 'px');
+      sc.style.setProperty('--imT', Math.round(top - .16 * H) + 'px');
     }
     else {
       // bande 14 % → 88 % du visuel sur la hauteur (au-dessus du bandeau)
