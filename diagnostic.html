@@ -660,7 +660,7 @@ body{background:#fff}
       { key:'imperfections', label:'Imperfections', score: sc(90, (has(c,'imperfection') ? 28 : 0) + (sk.includes('grasse') ? 8 : 0)), note: has(c,'imperfection') ? 'Quelques imperfections à apaiser et à prévenir.' : 'Très peu d’imperfections.' },
       { key:'rougeurs', label:'Rougeurs', score: sc(88, (has(c,'rougeur') ? 26 : 0) + (sk.includes('sensible') ? 12 : 0)), note: has(c,'rougeur') || sk.includes('sensible') ? 'Une peau réactive, qui a besoin d’être apaisée et protégée.' : 'Peu de rougeurs.' },
       { key:'fermete', label:'Fermeté', score: sc(85, has(c,'rides') ? 22 : 0), note: has(c,'rides') ? 'Des ridules et une fermeté à soutenir.' : 'Une peau plutôt ferme.' },
-      { key:'regard', label:'Regard', score: sc(84, (has(c,'cernes') ? 22 : 0) + (has(a.life,'nuits') ? 6 : 0) + (has(a.life,'écrans') ? 4 : 0)), note: has(c,'cernes') ? 'Cernes et poches trahissent la fatigue.' : 'Un regard reposé.' } ] };
+      { key:'regard', label:'Regard', score: sc(84, (has(c,'cernes') ? 22 : 0) + (has(a.life,'nuits') ? 6 : 0) + (has(a.life,'écrans') ? 4 : 0)), note: has(c,'cernes') ? 'Cernes et poches peuvent donner au regard un air marqué.' : 'Un regard reposé.' } ] };
     if(peau.visible) peau.score = Math.round(peau.metriques.reduce((s, m) => s + m.score, 0) / peau.metriques.length);
     const hv = focus !== 'visage';
     const cheveux = !hv ? { visible:false } : { visible:true, metriques: [
@@ -675,8 +675,8 @@ body{background:#fff}
       if(has(c,'imperfection') || has(c,'rougeur') || sk.includes('sensible')) add('serum-gelee-prebiotiques', 'Pour rééquilibrer et apaiser une peau sujette aux imperfections et aux rougeurs.', 'matin et soir');
       if(has(c,'rides')) add('serum-anti-age-peptides', 'Les peptides accompagnent la fermeté et lissent les ridules.', 'soir');
       if(has(c,'taches')) add('serum-correcteur-pigmentation', 'Pour unifier le teint et estomper les taches.', 'soir');
-      if(has(c,'terne') || has(a.life,'nuits') || has(a.life,'stress')) add('serum-booster-cafeine', 'Pour réveiller l’éclat d’une peau fatiguée.', 'matin');
-      if(has(c,'cernes')) add('gel-contour-yeux-hydratation-booster', 'Pour défatiguer le regard et atténuer cernes et poches.', 'matin');
+      if(has(c,'terne') || has(a.life,'nuits') || has(a.life,'stress')) add('serum-booster-cafeine', 'Pour raviver l’éclat d’une peau mise à rude épreuve.', 'matin');
+      if(has(c,'cernes')) add('gel-contour-yeux-hydratation-booster', 'Pour hydrater le contour des yeux et raviver le regard.', 'matin');
       if(has(c,'rides') || sk.includes('sèche') || has(c,'déshydrat')) add('creme-anti-age-peptides', 'Pour nourrir, raffermir et hydrater votre peau.', 'matin et soir');
       if(!P.length) add('serum-booster-cafeine', 'Pour entretenir l’éclat de votre peau au quotidien.', 'matin');
     }
@@ -687,7 +687,7 @@ body{background:#fff}
     const low = [].concat(peau.metriques || [], cheveux.metriques || []).sort((x, y) => x.score - y.score)[0];
     const tips = ['Buvez régulièrement dans la journée : l’hydratation commence de l’intérieur.', 'Démaquillez-vous chaque soir, même après une journée sans maquillage.'];
     if(has(a.life,'soleil')) tips.push('Protégez votre peau du soleil chaque jour, même en ville.');
-    if(has(a.life,'nuits') || has(a.life,'stress')) tips.push('Offrez-vous des nuits régulières : c’est pendant le sommeil que la peau se régénère.');
+    if(has(a.life,'nuits') || has(a.life,'stress')) tips.push('Le stress, le sommeil et l’environnement peuvent influencer l’aspect de la peau : privilégiez une routine régulière et adaptée.');
     if(cheveux.visible) tips.push('Massez votre cuir chevelu quelques minutes par semaine pour le stimuler.');
 
     /* Rituel recommandé : à partir du 1er soin prioritaire, propose Solo / Duo / Routine
