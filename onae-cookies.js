@@ -6,7 +6,6 @@
 (function () {
   if (window.top !== window.self) return;
 
-  var NOTICE_KEY = 'onae_cookie_notice_v2';
   var GA_KEY = 'onae_ga4_consent';
   var GA_ID = 'G-48VWE09DFC';
   var gaLoaded = false;
@@ -23,15 +22,20 @@
   function storageRemove(key) {
     try { localStorage.removeItem(key); } catch (_) {}
   }
-  function hasConsent() {
-    return storageGet(GA_KEY) === 'granted';
+  function getChoice() {
+    try {
+      var choice = JSON.parse(storageGet(GA_KEY) || 'null');
+      if (!choice || (choice.state !== 'granted' && choice.state !== 'denied')) return null;
+      if (!choice.at || Date.now() - Number(choice.at) >= 180 * 864e5) return null;
+      return choice;
+    } catch (_) { return null; }
   }
-  function markChoice() {
-    storageSet(NOTICE_KEY, String(Date.now()));
+  function hasConsent() {
+    var choice = getChoice();
+    return !!choice && choice.state === 'granted';
   }
   function hasRecentChoice() {
-    var value = Number(storageGet(NOTICE_KEY) || 0);
-    return value > 0 && Date.now() - value < 180 * 864e5;
+    return !!getChoice();
   }
 
   function loadGoogleAnalytics() {
@@ -45,7 +49,8 @@
       send_page_view: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      cookie_expires: 34128000
+      cookie_expires: 34128000,
+      cookie_update: false
     });
 
     var script = document.createElement('script');
@@ -68,7 +73,7 @@
   }
 
   function saveConsent(accepted) {
-    storageSet(GA_KEY, accepted ? 'granted' : 'denied');
+    storageSet(GA_KEY, JSON.stringify({ state: accepted ? 'granted' : 'denied', at: Date.now() }));
     if (accepted) {
       /* Le bouton Accepter couvre les deux mesures présentées dans le bandeau. */
       storageRemove('onae_nostat');
@@ -79,7 +84,6 @@
       window['ga-disable-' + GA_ID] = true;
       clearGoogleAnalyticsCookies();
     }
-    markChoice();
   }
 
   function ready(fn) {
@@ -165,7 +169,10 @@
   });
 
   if (hasConsent()) loadGoogleAnalytics();
-  else window['ga-disable-' + GA_ID] = true;
+  else {
+    window['ga-disable-' + GA_ID] = true;
+    clearGoogleAnalyticsCookies();
+  }
 
   if (!hasRecentChoice()) setTimeout(openBanner, 900);
 })();
