@@ -383,7 +383,7 @@ async function handleSessionGet(req, res) {
   const id = new URL(req.url, 'http://x').searchParams.get('id');
   if (!id || !id.startsWith('cs_')) return send(400, { error: 'invalid_id' });
   try {
-    const session = await stripeGet(`checkout/sessions/${encodeURIComponent(id)}?expand[]=line_items`);
+    const session = await stripeGet(`checkout/sessions/${encodeURIComponent(id)}?expand[]=line_items&expand[]=line_items.data.price.product`);
     send(200, {
       id: session.id,
       status: session.status,
@@ -391,12 +391,19 @@ async function handleSessionGet(req, res) {
       customer_email: session.customer_details?.email || session.customer_email || '',
       customer_name:  session.customer_details?.name  || '',
       amount_total:   session.amount_total,
+      currency:       session.currency || 'eur',
       shipping:       session.shipping_details || null,
-      line_items:     (session.line_items?.data || []).map(li => ({
-        description: li.description,
-        quantity:    li.quantity,
-        amount:      li.amount_total,
-      })),
+      line_items:     (session.line_items?.data || []).map(li => {
+        const product = li.price && li.price.product && typeof li.price.product === 'object' ? li.price.product : null;
+        const md = product && product.metadata ? product.metadata : {};
+        return {
+          description: li.description,
+          quantity:    li.quantity,
+          amount:      li.amount_total,
+          product_id:  String(md.product_id || ''),
+          bundle:      String(md.bundle || ''),
+        };
+      }),
     });
   } catch(err) {
     console.error('Stripe session fetch error:', err);

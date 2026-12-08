@@ -84,6 +84,7 @@
       window['ga-disable-' + GA_ID] = true;
       clearGoogleAnalyticsCookies();
     }
+    try { window.dispatchEvent(new CustomEvent('onae:ga-consent-updated', { detail: { accepted: !!accepted } })); } catch (_) {}
   }
 
   function ready(fn) {

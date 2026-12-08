@@ -39,6 +39,87 @@
   /* contenu du panier : « id*quantité » séparés par | (sert à retrouver le panier d'une visite abandonnée) */
   function lines() { try { var C = window.OnaeCart; var l = C ? C.lines() : JSON.parse(localStorage.getItem('onae-cart-v1') || '[]'); return (l || []).filter(function (x) { return x && x.id && x.qty > 0; }).slice(0, 25).map(function (x) { return String(x.id).slice(0, 160) + '*' + Math.min(9, x.qty); }).join('|').slice(0, 1500); } catch (_) { return ''; } }
   function cart() { try { var C = window.OnaeCart; if (C) return { cc: C.count(), cv: Math.round(C.subtotal() * 100), ci: lines() }; var l = JSON.parse(localStorage.getItem('onae-cart-v1') || '[]'); return { cc: l.reduce(function (t, x) { return t + (x.qty || 0); }, 0), ci: lines() }; } catch (_) { return {}; } }
+  /* GA4 — aucun événement n'est transmis sans accord explicite. Aucun identifiant personnel n'est inclus. */
+  var GA_ID = 'G-48VWE09DFC';
+  function gaAllowed() {
+    try {
+      var c = JSON.parse(localStorage.getItem('onae_ga4_consent') || 'null');
+      return !!(c && c.state === 'granted' && c.at && Date.now() - Number(c.at) < 180 * 864e5 &&
+        typeof window.gtag === 'function' && window['ga-disable-' + GA_ID] !== true && !navigator.webdriver);
+    } catch (_) { return false; }
+  }
+  var pendingGaEvents = [];
+  function gaChoiceDenied() {
+    try {
+      var c = JSON.parse(localStorage.getItem('onae_ga4_consent') || 'null');
+      return !!(c && c.state === 'denied' && c.at && Date.now() - Number(c.at) < 180 * 864e5);
+    } catch (_) { return false; }
+  }
+  function gaEvent(name, params) {
+    if (!gaAllowed()) {
+      /* En attente du choix : les événements restent uniquement en mémoire et ne sont jamais transmis avant l'accord. */
+      if (!gaChoiceDenied() && pendingGaEvents.length < 40) pendingGaEvents.push({ name: name, params: params || {} });
+      return false;
+    }
+    try { window.gtag('event', name, params || {}); return true; } catch (_) { return false; }
+  }
+  window.addEventListener('onae:ga-consent-updated', function (event) {
+    if (!event.detail || event.detail.accepted !== true) { pendingGaEvents = []; return; }
+    if (!gaAllowed()) return;
+    var queued = pendingGaEvents.slice();
+    pendingGaEvents = [];
+    queued.forEach(function (item) {
+      try { window.gtag('event', item.name, item.params); } catch (_) {}
+    });
+  });
+  function gaItemFromLine(line) {
+    var C = window.OnaeCart, info = line.p || {};
+    try {
+      var fromCart = C && C.info && C.info(line.id);
+      if (fromCart) info = Object.assign({}, info, fromCart);
+    } catch (_) {}
+    var item = {
+      item_id: String(line.id || '').slice(0, 100),
+      item_name: String(info.name || line.id || 'Soin Onaé').slice(0, 150),
+      item_brand: 'Onaé',
+      price: Math.max(0, Number(info.price) || 0),
+      quantity: Math.max(1, Math.min(9, Number(line.qty) || 1))
+    };
+    if (info.sub) item.item_variant = String(info.sub).slice(0, 100);
+    if (info.gamme) item.item_category = String(info.gamme).slice(0, 100);
+    return item;
+  }
+  function gaItemsFromLines(input) {
+    var C = window.OnaeCart;
+    return (input || []).map(function (line) {
+      if (!line || !line.id) return null;
+      var qty = Math.max(1, Math.min(9, Number(line.qty) || 1));
+      return gaItemFromLine({ id: String(line.id), qty: qty, p: line.p });
+    }).filter(function (item) { return item && item.item_id; });
+  }
+  function gaValue(items) {
+    return Math.round((items || []).reduce(function (sum, item) {
+      return sum + (Math.max(0, Number(item.price) || 0) * Math.max(1, Number(item.quantity) || 1));
+    }, 0) * 100) / 100;
+  }
+  function gaProductItem(p, bundleId) {
+    if (!p || !p.id || !Array.isArray(p.bundles)) return null;
+    var b = p.bundles.find(function (x) { return x.id === bundleId; }) || p.bundles.find(function (x) { return x.price_raw > 0; }) || p.bundles[0];
+    if (!b) return null;
+    var solo = b.id === 'solo';
+    var item = {
+      item_id: String(p.id) + (solo ? '' : '--' + String(b.id)),
+      item_name: String(solo ? [p.name, p.name_line2].filter(Boolean).join(' ') : b.name || p.name).slice(0, 150),
+      item_brand: 'Onaé',
+      price: Math.max(0, Number(b.price_raw) || 0),
+      quantity: 1
+    };
+    var category = p.gamme_label || p.gamme || p.category;
+    if (category) item.item_category = String(category).slice(0, 100);
+    if (!solo && b.id) item.item_variant = String(b.id).slice(0, 100);
+    return item;
+  }
+
 
   var m = location.pathname.match(/^\/produits\/([a-z0-9-]+)/), pid = m ? m[1] : (q.get('id') || '');
   var ref = document.referrer || '';
@@ -53,7 +134,28 @@
 
   /* e-mail saisi sur la page de paiement : rattaché à cette visite pour pouvoir rappeler le panier si le paiement n'aboutit pas */
   var lastId = '';
-  window.OnaeStats = { identify: function (em) { em = String(em || '').trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) || em.length > 120 || em === lastId) return; lastId = em; var c = cart(); send({ e: 'id', em: em, cc: c.cc || 0, cv: c.cv || 0, ci: c.ci || '' }); } };
+  window.OnaeStats = {
+    identify: function (em) {
+      em = String(em || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) || em.length > 120 || em === lastId) return;
+      lastId = em;
+      var c = cart(); send({ e: 'id', em: em, cc: c.cc || 0, cv: c.cv || 0, ci: c.ci || '' });
+    },
+    viewItem: function (p, bundleId) {
+      var item = gaProductItem(p, bundleId);
+      if (!item) return false;
+      return gaEvent('view_item', { currency: 'EUR', value: item.price, items: [item] });
+    },
+    beginCheckout: function (input) {
+      var items = gaItemsFromLines(input);
+      if (!items.length) return false;
+      return gaEvent('begin_checkout', { currency: 'EUR', value: gaValue(items), items: items });
+    },
+    purchase: function (payload) {
+      if (!payload || !payload.transaction_id || !Array.isArray(payload.items) || !payload.items.length) return false;
+      return gaEvent('purchase', payload);
+    }
+  };
 
   /* ajouts au panier : on écoute OnaeCart.add (toutes les cartes, fiches, Bar à routines, upsell) */
   var hooked = false;
@@ -62,11 +164,36 @@
     var orig = C.add;
     C.add = function (id, qty, snap) {
       var ok = orig.apply(this, arguments);
-      if (ok) { var i = (C.info && C.info(id)) || {}; touch(); send({ e: 'add', id: String(id).slice(0, 160), q: qty || 1, val: Math.round((i.price || (snap && snap.price) || 0) * 100 * (qty || 1)) }); }
+      if (ok) {
+        var i = (C.info && C.info(id)) || snap || {};
+        var q = Math.max(1, Math.min(9, Number(qty) || 1));
+        touch();
+        send({ e: 'add', id: String(id).slice(0, 160), q: q, val: Math.round((Number(i.price) || 0) * 100 * q) });
+        var item = gaItemFromLine({ id: String(id), qty: q, p: snap });
+        if (!(Number(item.price) > 0)) item.price = Math.max(0, Number(i.price) || 0);
+        gaEvent('add_to_cart', { currency: 'EUR', value: Math.round(item.price * q * 100) / 100, items: [item] });
+      }
       return ok;
     };
   }
   hook(); if (!hooked) { document.addEventListener('DOMContentLoaded', hook); addEventListener('load', hook); setTimeout(hook, 2500); }
+
+  if (/\/panier\.html?$/.test(location.pathname)) {
+    var cartViewSent = false;
+    function sendCartView() {
+      if (cartViewSent) return;
+      var C = window.OnaeCart;
+      if (!C || !C.lines) return;
+      var items = gaItemsFromLines(C.lines());
+      /* Attendre le chargement du catalogue : un événement sans nom ni prix fausserait le rapport. */
+      if (!items.length || items.some(function (item) { return !(item.price > 0) || item.item_name === item.item_id; })) return;
+      cartViewSent = true;
+      gaEvent('view_cart', { currency: 'EUR', value: gaValue(items), items: items });
+    }
+    sendCartView();
+    if (window.OnaeCart && window.OnaeCart.onChange) window.OnaeCart.onChange(sendCartView);
+    setTimeout(sendCartView, 1200);
+  }
 
   /* temps réellement passé sur la page (onglet visible) + profondeur de lecture */
   var shown = document.visibilityState === 'visible' ? Date.now() : 0, active = 0, depth = 0, sent = false;
@@ -86,3 +213,6 @@
   });
   addEventListener('pagehide', flush);
 })();
+
+/* Signale aux pages produit et confirmation que les fonctions de suivi sont prêtes. */
+try { window.dispatchEvent(new Event('onae:stats-ready')); } catch (_) {}

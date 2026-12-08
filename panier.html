@@ -1325,8 +1325,17 @@ body{background:#fbf7f8}
         body: JSON.stringify(Object.assign({ ui: 'elements', country: C.getCountry() }, payBody)),
       });
       const data = await res.json();
-      if (data.client_secret) { try { sessionStorage.setItem('onae_pay', JSON.stringify(Object.assign({}, data, { body: payBody }))); window.location.href = '/paiement.html'; return; } catch(_) {} }
-      if (data.url) { window.location.href = data.url; return; }
+      if (data.client_secret) {
+        try {
+          sessionStorage.setItem('onae_pay', JSON.stringify(Object.assign({}, data, { body: payBody })));
+          if (window.OnaeStats && window.OnaeStats.beginCheckout) window.OnaeStats.beginCheckout(items);
+          window.location.href = '/paiement.html'; return;
+        } catch(_) {}
+      }
+      if (data.url) {
+        if (window.OnaeStats && window.OnaeStats.beginCheckout) window.OnaeStats.beginCheckout(items);
+        window.location.href = data.url; return;
+      }
       if (/^welcome_/.test(data.error || '')) { if (data.error !== 'welcome_not_on_bar' && data.error !== 'welcome_pending') { WC = null; try { localStorage.removeItem('onae_welcome'); } catch(_) {} } renderSummary(); $('promoMsg').textContent = data.error === 'welcome_used' ? 'Ce code a déjà été utilisé.' : data.error === 'welcome_not_on_bar' ? 'Votre routine sur mesure bénéficie déjà de −20 % : le code ne s\'y ajoute pas.' : data.error === 'welcome_pending' ? 'Ce code est déjà en cours d\'utilisation dans un autre paiement. Réessayez dans 30 minutes si ce paiement n\'a pas abouti.' : data.error === 'welcome_not_first' ? 'Le code de bienvenue est réservé à la première commande.' : data.error === 'welcome_expired' ? 'Ce code a expiré.' : 'Ce code n\'est pas valide.'; spans[0].textContent = 'Passer au paiement'; btn.disabled = false; return; }
       if (/^giftcard_/.test(data.error || '')) { if (data.error !== 'giftcard_not_on_bar' && data.error !== 'giftcard_pending') { GC = null; try { localStorage.removeItem('onae_giftcard'); } catch(_) {} } renderSummary(); $('promoMsg').textContent = data.error === 'giftcard_expired' ? 'Cette carte cadeau a expiré.' : data.error === 'giftcard_empty' ? 'Le solde de cette carte cadeau est épuisé.' : data.error === 'giftcard_not_on_bar' ? 'Votre routine sur mesure bénéficie déjà de −20 % : la carte cadeau ne s\'y ajoute pas.' : data.error === 'giftcard_pending' ? 'Cette carte cadeau est déjà en cours d\'utilisation dans un autre paiement. Réessayez dans 30 minutes si ce paiement n\'a pas abouti.' : data.error === 'giftcard_too_small' ? 'Le montant restant à régler est trop faible pour appliquer cette carte cadeau.' : 'Ce code n\'est pas valide.'; spans[0].textContent = 'Passer au paiement'; btn.disabled = false; return; }
       if (/^(reward_|not_enough_eclats)/.test(data.error || '')) { $('promoMsg').textContent = data.error === 'not_enough_eclats' ? 'Éclats insuffisants pour cette récompense (une récompense peut déjà être réservée par un paiement en cours, ou votre adresse e-mail doit être confirmée dans votre espace client).' : 'Cette récompense ne peut pas s\'appliquer à ce panier.'; spans[0].textContent = 'Passer au paiement'; btn.disabled = false; return; }
