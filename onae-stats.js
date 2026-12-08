@@ -162,7 +162,8 @@
       var C = window.OnaeCart;
       if (!C || !C.lines) return;
       var items = gaItemsFromLines(C.lines());
-      if (!items.length) return;
+      /* Attendre le chargement du catalogue : un événement sans nom ni prix fausserait le rapport. */
+      if (!items.length || items.some(function (item) { return !(item.price > 0) || item.item_name === item.item_id; })) return;
       cartViewSent = true;
       gaEvent('view_cart', { currency: 'EUR', value: gaValue(items), items: items });
     }
