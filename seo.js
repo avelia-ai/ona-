@@ -119,7 +119,6 @@ module.exports = function (ROOT) {
       image: (p.gallery && p.gallery.length ? p.gallery : [p.image]).slice(0, 6).map(img),
       description: cut(p.description || p.subtitle, 900),
       brand: { '@type': 'Brand', name: BRAND }, category: cat.label,
-      countryOfOrigin: 'FR',
     };
     if (p.volume) product.size = p.volume;
     if (Array.isArray(p.ingredients) && p.ingredients.length) product.additionalProperty = [{ '@type': 'PropertyValue', name: 'Ingrédients clés', value: p.ingredients.join(', ') }];
@@ -210,7 +209,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     const o = mainOffer(p);
     const title = (() => { const n = fullName(p); let s = `${n} — ${BRAND}`; if (s.length <= 60) return s; s = `${n} | Onaé`; if (s.length <= 60) return s;
       const room = 60 - 8, words = n.split(' '); let o = ''; for (const w of words) { if ((o + ' ' + w).trim().length > room) break; o = (o + ' ' + w).trim(); } return `${o.replace(/[\s&,—-]+$/, '').replace(/\s(à|au|aux|de|du|des|la|le|les|et|&|pour|alternatif|alternative)$/i, '')} | Onaé`; })();
-    const description = cut(`${p.subtitle || ''}${o ? ' ' + o.price + '.' : ''} Formule élaborée en France.`, 158);
+    const description = cut(`${p.subtitle || ''}${o ? ' ' + o.price + '.' : ''} Découvrez ce soin Onaé.`, 158);
     const robots = DEMO.has(p.id) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>\n<base href="/">\n<meta name="description" content="${esc(description)}">`);
     html = inject(html, headTags({ title, description, canonical: purl(p), image: ogImg(p), imageAlt: fullName(p) + ' — Onaé', type: 'product', robots,
