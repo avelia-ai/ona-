@@ -226,7 +226,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
 
   function enhancePage(html, urlPath) {
     // La page Box a été retirée de la boutique : supprimer les anciens liens de navigation sur toutes les pages.
-    html = html.replace(/<a\\b(?=[^>]*href=[\"']\\/?box(?:\\.html)?(?:[?#][^\"']*)?[\"'])[^>]*>[\\s\\S]*?<\\/a>/gi, '');
+    html = html.replace(/<a\b(?=[^>]*href=["']\/?box(?:\.html)?(?:[?#][^"']*)?["'])[^>]*>[\s\S]*?<\/a>/gi, '');
     if (html.includes('rel="canonical"') && html.includes('og:title')) return html;   // page déjà complète (concours)
     const page = urlPath === '/' ? '/index.html' : (path.extname(urlPath) ? urlPath : urlPath + '.html');
     // Si le fichier porte déjà sa propre balise robots (noindex codé en dur sur une page légale/privée),
