@@ -2237,6 +2237,10 @@ function init() {
           source: "Aperçu privé — source du test d'usage à confirmer avant publication." };
       }
       render(product);
+      /* GA4 : fiche produit et formule effectivement présélectionnée (sans donnée personnelle). */
+      const trackProductView = () => { try { if (window.OnaeStats && window.OnaeStats.viewItem) window.OnaeStats.viewItem(product, currentBundle); } catch (_) {} };
+      if (window.OnaeStats && window.OnaeStats.viewItem) trackProductView();
+      else window.addEventListener('onae:stats-ready', trackProductView, { once: true });
       try { window.renderAccord && renderAccord(product, data.products); } catch (e) { console.error('accord', e); }
       pageBg(product);
       updateShipGift(false);
