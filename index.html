@@ -684,10 +684,10 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   <div class="sec-inner">
     <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:44px;">
       <div>
-        <p class="sec-label">Bestsellers</p>
+        <p class="sec-label">Sélection Onaé</p>
         <h2 class="sec-title">Nos soins <em>incontournables</em><br>pour prendre soin de vous<span class="bs-x">, jour après&nbsp;jour</span></h2><style>@media(max-width:699px){.bs-x{display:none}}</style>
       </div>
-      <a href="/soins-visage.html" class="btn-ghost">Voir tous les soins</a>
+      <a href="/nos-gammes.html" class="btn-ghost">Explorer nos gammes</a>
     </div>
       <div class="products-grid" id="js-bestsellers-grid">
         <!-- chargé depuis products.json -->
@@ -2338,8 +2338,7 @@ html body :is(#products,#nouveautes) .pg-arr{display:none!important}
 
       const bestsellers = document.getElementById('js-bestsellers-grid');
       if(bestsellers){
-        /* Bestsellers de l'accueil : sélection fixe de 8 soins choisie par Guillaume (02/12), dans cet ordre.
-           Pour en changer, modifier cette liste (les badges « Bestseller » des fiches ne décident plus de l'accueil). */
+        /* Sélection de l'accueil : six soins choisis manuellement, sans classement de ventes. Modifier cette liste pour changer l'ordre d'affichage. */
         const BEST_HOME = ['serum-anti-age-peptides','serum-gelee-prebiotiques','creme-contour-yeux-lissante','creme-alternative-retinol','creme-contour-yeux-peptides','creme-contour-cannabidiol'];
         const cards = BEST_HOME.map(id => all.find(p => p.id === id)).filter(Boolean);
         bestsellers.innerHTML = cards.map(buildCard).join('\n');
