@@ -115,7 +115,7 @@ module.exports = function (ROOT) {
     const o = mainOffer(p), cat = CAT[p.category || 'visage'] || CAT.visage;
     const product = {
       '@context': 'https://schema.org', '@type': 'Product', '@id': purl(p) + '#product',
-      name: fullName(p), sku: p.id, mpn: p.id, url: purl(p),
+      name: p.seo_h1 || fullName(p), sku: p.id, mpn: p.id, url: purl(p),
       image: (p.gallery && p.gallery.length ? p.gallery : [p.image]).slice(0, 6).map(img),
       description: cut(p.description || p.subtitle, 900),
       brand: { '@type': 'Brand', name: BRAND }, category: cat.label,
@@ -132,7 +132,7 @@ module.exports = function (ROOT) {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE + '/' },
         { '@type': 'ListItem', position: 2, name: cat.label, item: SITE + cat.url },
-        { '@type': 'ListItem', position: 3, name: fullName(p), item: purl(p) },
+        { '@type': 'ListItem', position: 3, name: p.seo_h1 || fullName(p), item: purl(p) },
       ] }];
     if (Array.isArray(p.faq) && p.faq.length) out.push({ '@context': 'https://schema.org', '@type': 'FAQPage',
       mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
@@ -148,7 +148,7 @@ module.exports = function (ROOT) {
 <nav style="font-size:12px;color:#888"><a href="/" style="color:inherit">Accueil</a> › <a href="${cat.url}" style="color:inherit">${esc(cat.label)}</a></nav>
 <img src="${esc(p.image)}" alt="${esc(p.image_alt || fullName(p))}" width="560" height="700" style="width:100%;max-width:420px;height:auto;margin:18px 0;border-radius:16px">
 <p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#888">${esc(p.gamme_label || '')}${p.volume ? ' · ' + esc(p.volume) : ''}</p>
-<h1 style="font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:32px;line-height:1.15">${esc(fullName(p))}</h1>
+<h1 style="font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:32px;line-height:1.15">${esc(p.seo_h1 || fullName(p))}</h1>
 <p>${esc(p.subtitle || '')}</p>
 ${o ? `<p style="font-size:22px;margin:10px 0">${esc(o.price)}</p>` : ''}
 ${p.description ? `<h2 style="font-size:18px;margin-top:22px">Description</h2><p>${esc(p.description)}</p>` : ''}
@@ -207,9 +207,9 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
 
   function renderProduct(html, p) {
     const o = mainOffer(p);
-    const title = (() => { const n = fullName(p); let s = `${n} — ${BRAND}`; if (s.length <= 60) return s; s = `${n} | Onaé`; if (s.length <= 60) return s;
+    const title = p.seo_title || (() => { const n = fullName(p); let s = `${n} — ${BRAND}`; if (s.length <= 60) return s; s = `${n} | Onaé`; if (s.length <= 60) return s;
       const room = 60 - 8, words = n.split(' '); let o = ''; for (const w of words) { if ((o + ' ' + w).trim().length > room) break; o = (o + ' ' + w).trim(); } return `${o.replace(/[\s&,—-]+$/, '').replace(/\s(à|au|aux|de|du|des|la|le|les|et|&|pour|alternatif|alternative)$/i, '')} | Onaé`; })();
-    const description = cut(`${p.subtitle || ''}${o ? ' ' + o.price + '.' : ''} Découvrez ce soin Onaé.`, 158);
+    const description = cut(p.seo_description || `${p.subtitle || ''}${o ? ' ' + o.price + '.' : ''} Découvrez ce soin Onaé.`, 158);
     const robots = DEMO.has(p.id) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>\n<base href="/">\n<meta name="description" content="${esc(description)}">`);
     html = inject(html, headTags({ title, description, canonical: purl(p), image: ogImg(p), imageAlt: fullName(p) + ' — Onaé', type: 'product', robots,
