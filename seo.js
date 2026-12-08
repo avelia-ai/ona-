@@ -25,7 +25,7 @@ const RETIRED = {
   'huile-nuit-reparatrice': 'creme-onctueuse-nourrissante',
 };
 // Pages privées ou transactionnelles : jamais indexées
-const NOINDEX = new Set(['/banniere-peptides.html', '/banniere-retinol.html', '/banniere-routine.html', '/banniere-noel.html', '/banniere-antistress.html', '/banniere-stress.html', '/banniere-noel-peptides.html', '/banniere-peptides-fatigue.html', '/banniere-eclat.html', '/banniere-fatigue.html', '/banniere-nuit.html', '/makeup.html', '/banniere-bar.html', '/apercu-banniere-serum.html', '/apercu-banniere-routine.html', '/panier.html', '/checkout.html', '/paiement.html', '/compte.html', '/mon-compte.html', '/suivi-commande.html', '/product.html', '/mentions-legales-concours.html', '/reglement-concours.html', '/reglement-concours', '/cgv.html', '/mentions-legales.html']);
+const NOINDEX = new Set(['/box.html', '/banniere-peptides.html', '/banniere-retinol.html', '/banniere-routine.html', '/banniere-noel.html', '/banniere-antistress.html', '/banniere-stress.html', '/banniere-noel-peptides.html', '/banniere-peptides-fatigue.html', '/banniere-eclat.html', '/banniere-fatigue.html', '/banniere-nuit.html', '/makeup.html', '/banniere-bar.html', '/apercu-banniere-serum.html', '/apercu-banniere-routine.html', '/panier.html', '/checkout.html', '/paiement.html', '/compte.html', '/mon-compte.html', '/suivi-commande.html', '/product.html', '/mentions-legales-concours.html', '/reglement-concours.html', '/reglement-concours', '/cgv.html', '/mentions-legales.html']);
 /* 05/12/2026 : banniere-eclat/fatigue/nuit + cgv + mentions-legales avaient un <meta robots noindex> codé en dur dans leur HTML
    mais manquaient de cette liste → enhancePage() leur ajoutait EN PLUS un 2e <meta robots content="index, follow"> contradictoire,
    et les 3 bannières se retrouvaient quand même listées dans le sitemap. Corrigé ici ; garde-fou générique ci-dessous (hardNoindex)
@@ -34,7 +34,6 @@ const CAT = {
   visage:  { label: 'Soins visage',  url: '/soins-visage.html' },
   yeux:    { label: 'Soins yeux',    url: '/soins-yeux.html' },
   cheveux: { label: 'Soins cheveux', url: '/soins-cheveux.html' },
-  box:     { label: 'Les Box',       url: '/box.html' },
 };
 
 const GAMME = g => p => p.gamme === g;
@@ -43,7 +42,6 @@ const COLLECTIONS = {
   '/soins-yeux.html':      { label: 'Soins yeux', filter: p => p.category === 'yeux', grid: 'catalog-grid' },
   '/soins-cheveux.html':   { label: 'Soins cheveux', filter: p => p.category === 'cheveux' },
   '/nouveautes.html':      { label: 'Nouveautés', filter: p => /^Nouv/.test(p.badge || '') || /^Nouv/.test(p.badge2 || '') },
-  '/box.html':             { label: 'Les Box', filter: p => p.category === 'box' },
   '/gamme-boost.html':     { label: 'Gamme o·boost', filter: GAMME('o·boost'), grid: 'gmGrid' },
   '/gamme-care.html':      { label: 'Gamme o·care', filter: GAMME('o·care'), grid: 'gmGrid' },
   '/gamme-hydraline.html': { label: 'Gamme o·hydraline', filter: GAMME('o·hydraline'), grid: 'gmGrid' },
@@ -227,6 +225,8 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
   const hasHardNoindex = html => /<meta\s+name=["']robots["'][^>]*noindex/i.test(html);
 
   function enhancePage(html, urlPath) {
+    // La page Box a été retirée de la boutique : supprimer les anciens liens de navigation sur toutes les pages.
+    html = html.replace(/<a\b(?=[^>]*href=["']\/?box(?:\.html)?(?:[?#][^"']*)?["'])[^>]*>[\s\S]*?<\/a>/gi, '');
     if (html.includes('rel="canonical"') && html.includes('og:title')) return html;   // page déjà complète (concours)
     const page = urlPath === '/' ? '/index.html' : (path.extname(urlPath) ? urlPath : urlPath + '.html');
     // Si le fichier porte déjà sa propre balise robots (noindex codé en dur sur une page légale/privée),
@@ -440,6 +440,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     return null;
   }
   const route = function seo(req, res, urlPath) {
+    if (urlPath === '/box.html' || urlPath === '/box') { res.writeHead(301, { Location: '/nos-gammes.html', 'Cache-Control': 'public, max-age=86400' }); res.end(); return true; }
     const send = (type, body, cc = 'public, max-age=3600') => { res.writeHead(200, { 'Content-Type': type, 'Cache-Control': cc }); res.end(body); };
     { const to = legacy(urlPath, req); if (to) { res.writeHead(301, { Location: to, 'Cache-Control': 'public, max-age=86400' }); res.end(); return true; } }
     if (urlPath === '/robots.txt') { send('text/plain; charset=utf-8', robotsTxt()); return true; }
