@@ -1002,7 +1002,7 @@ function render(p) {
     </nav>
 
     <!-- Buy box -->
-    <p class="pd-crumb"><a href="index.html">Accueil</a> · <a href="${p.category === 'cheveux' ? 'soins-cheveux.html' : p.category === 'yeux' ? 'soins-yeux.html' : p.category === 'box' ? 'box.html' : 'soins-visage.html'}">${p.category === 'cheveux' ? 'Soins cheveux' : p.category === 'yeux' ? 'Soins yeux' : p.category === 'box' ? 'Les Box' : 'Soins visage'}</a> · <span>${esc(p.name)} ${esc(p.name_line2)}</span></p>
+    <p class="pd-crumb"><a href="index.html">Accueil</a> · <a href="${p.category === 'cheveux' ? 'soins-cheveux.html' : p.category === 'yeux' ? 'soins-yeux.html' : p.category === 'box' ? 'box.html' : 'soins-visage.html'}">${p.category === 'cheveux' ? 'Soins cheveux' : p.category === 'yeux' ? 'Soins yeux' : p.category === 'box' ? 'Les Box' : 'Soins visage'}</a> · <span>${esc(p.seo_h1 || (p.name + " " + (p.name_line2 || "")).trim())}</span></p>
     <div class="buybox" id="buy-box">
       <div class="pd-media">
       ${(() => { const imgs = (p.gallery && p.gallery.length) ? p.gallery : (p.image ? [p.image] : []);
@@ -1023,7 +1023,7 @@ function render(p) {
       <div class="pd-info">
 
       <p class="prod-label">${esc(p.gamme)} — ${esc(p.gamme_label)}</p>
-      <h1 class="prod-title">${esc(p.name)} <span>${esc(p.name_line2)}</span></h1>
+      <h1 class="prod-title">${esc(p.seo_h1 || (p.name + " " + (p.name_line2 || "")).trim())}</h1>
 
       <div class="stars-row">
         ${Array.isArray(p.reviews) && p.reviews.length > 0 && Number(p.review_count) > 0 && Number(p.rating) > 0
