@@ -341,6 +341,40 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     .then(data => {
       show('success');
 
+      /* GA4 purchase : uniquement après confirmation Stripe "paid", avec des données produit non personnelles. */
+      const trackPurchase = () => {
+        if (data.payment_status !== 'paid' || !data.id || !window.OnaeStats || !window.OnaeStats.purchase) return;
+        const purchaseKey = 'onae_ga4_purchase_' + data.id;
+        try { if (sessionStorage.getItem(purchaseKey) === '1') return; } catch (_) {}
+        const purchasedLines = (data.line_items || []).filter(li => !li.description?.startsWith('Livraison'));
+        const items = purchasedLines.map(li => {
+          const quantity = Math.max(1, Number(li.quantity) || 1);
+          const amount = Math.max(0, Number(li.amount) || 0) / 100;
+          const item = {
+            item_id: li.product_id ? li.product_id + (li.bundle && li.bundle !== 'solo' ? '--' + li.bundle : '') : String(li.description || 'article').slice(0, 100),
+            item_name: String(li.description || 'Soin Onaé').slice(0, 150),
+            item_brand: 'Onaé',
+            price: Math.round((amount / quantity) * 10000) / 10000,
+            quantity
+          };
+          if (li.bundle && li.bundle !== 'solo') item.item_variant = String(li.bundle).slice(0, 100);
+          return item;
+        }).filter(item => item.item_id);
+        if (!items.length) return;
+        const shippingLine = (data.line_items || []).find(li => li.description?.startsWith('Livraison'));
+        const value = Math.round(items.reduce((sum, item) => sum + item.price * item.quantity, 0) * 100) / 100;
+        const sent = window.OnaeStats.purchase({
+          transaction_id: String(data.id),
+          currency: String(data.currency || 'eur').toUpperCase(),
+          value,
+          shipping: shippingLine ? Math.max(0, Number(shippingLine.amount) || 0) / 100 : 0,
+          items
+        });
+        if (sent) { try { sessionStorage.setItem(purchaseKey, '1'); } catch (_) {} }
+      };
+      if (window.OnaeStats && window.OnaeStats.purchase) trackPurchase();
+      else window.addEventListener('onae:stats-ready', trackPurchase, { once: true });
+
       /* email confirmation */
       if(data.customer_email){
         $('successSub').textContent = `Un e-mail de confirmation a été envoyé à ${data.customer_email}.`;
