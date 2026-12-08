@@ -1033,7 +1033,11 @@ function filterCards(btn, gamme) {
   fetch('/products.json?v=273').then(r => r.json()).then(data => {
     const DEMO = new Set(['serum-eclat-peptides','creme-reparatrice-intense','essence-hydratante-pro','huile-nuit-reparatrice']);
     const list = (data.products || []).filter(p => (p.category || 'visage') === 'visage' && !DEMO.has(p.id))
-      .sort((a, b) => (a.badge === 'Bestseller' ? (a.bestseller_rank || 50) : 99) - (b.badge === 'Bestseller' ? (b.bestseller_rank || 50) : 99));
+      .sort((a, b) => {
+        if (a.id === 'serum-anti-age-peptides') return -1;
+        if (b.id === 'serum-anti-age-peptides') return 1;
+        return (a.badge === 'Bestseller' ? (a.bestseller_rank || 50) : 99) - (b.badge === 'Bestseller' ? (b.bestseller_rank || 50) : 99);
+      });
     grid.innerHTML = list.map(card).join('');
     const active = document.querySelector('.filter-btn.active');
     if (active && typeof filterCards === 'function') filterCards(active, active.dataset.filter);
