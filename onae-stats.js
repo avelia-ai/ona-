@@ -48,10 +48,30 @@
         typeof window.gtag === 'function' && window['ga-disable-' + GA_ID] !== true && !navigator.webdriver);
     } catch (_) { return false; }
   }
+  var pendingGaEvents = [];
+  function gaChoiceDenied() {
+    try {
+      var c = JSON.parse(localStorage.getItem('onae_ga4_consent') || 'null');
+      return !!(c && c.state === 'denied' && c.at && Date.now() - Number(c.at) < 180 * 864e5);
+    } catch (_) { return false; }
+  }
   function gaEvent(name, params) {
-    if (!gaAllowed()) return false;
+    if (!gaAllowed()) {
+      /* En attente du choix : les événements restent uniquement en mémoire et ne sont jamais transmis avant l'accord. */
+      if (!gaChoiceDenied() && pendingGaEvents.length < 40) pendingGaEvents.push({ name: name, params: params || {} });
+      return false;
+    }
     try { window.gtag('event', name, params || {}); return true; } catch (_) { return false; }
   }
+  window.addEventListener('onae:ga-consent-updated', function (event) {
+    if (!event.detail || event.detail.accepted !== true) { pendingGaEvents = []; return; }
+    if (!gaAllowed()) return;
+    var queued = pendingGaEvents.slice();
+    pendingGaEvents = [];
+    queued.forEach(function (item) {
+      try { window.gtag('event', item.name, item.params); } catch (_) {}
+    });
+  });
   function gaItemFromLine(line) {
     var C = window.OnaeCart, info = line.p || {};
     try {
