@@ -53,8 +53,11 @@
     try { window.gtag('event', name, params || {}); return true; } catch (_) { return false; }
   }
   function gaItemFromLine(line) {
-    var C = window.OnaeCart, info = {};
-    try { info = (C && C.info && C.info(line.id)) || line.p || {}; } catch (_) {}
+    var C = window.OnaeCart, info = line.p || {};
+    try {
+      var fromCart = C && C.info && C.info(line.id);
+      if (fromCart) info = Object.assign({}, info, fromCart);
+    } catch (_) {}
     var item = {
       item_id: String(line.id || '').slice(0, 100),
       item_name: String(info.name || line.id || 'Soin Onaé').slice(0, 150),
