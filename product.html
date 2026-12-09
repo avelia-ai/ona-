@@ -737,86 +737,6 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
   .bnf-foot{margin-top:60px;font-size:10.5px}
 }
 @media(max-width:380px){.bnf-proof{left:-14px}.bnf-seal{right:-12px}}
-
-/* ═══ « Vos bénéfices » en motion design : le soin se découpe au défilement (09/12) ═══
-   Calques générés par scratchpad/gen-explode.py (bnf/<id>-s*.webp tranches, -d*.webp décors).
-   --e = degré d'ouverture (0 assemblé → 1 découpé), piloté par le JS « bnfX ». */
-.bnf.bnf--x{overflow:clip;padding-bottom:40px}
-.bnf-track{position:relative;height:calc(100svh * (1.35 + var(--n,4) * .62))}
-.bnf-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:64px 16px 96px}
-.bnf-x{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;max-width:1240px;width:100%;margin:0 auto}
-.bnf-xw{position:relative;flex:1;min-height:0;display:grid;place-items:center}
-.bnf-xp{position:relative;--e:0}
-.bnf-xglow{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(.85 + var(--e) * .3));border-radius:50%;
-  background:radial-gradient(circle,rgba(255,240,222,.95) 0%,color-mix(in srgb,var(--aura) 55%,transparent) 36%,transparent 64%);pointer-events:none}
-.bnf-xfloor{position:absolute;left:50%;bottom:-3%;width:78%;height:7%;transform:translateX(-50%) scaleX(calc(1 - var(--e) * .35));border-radius:50%;
-  background:radial-gradient(closest-side,rgba(74,22,40,.32),transparent);filter:blur(4px);opacity:calc(1 - var(--e) * .55);pointer-events:none}
-.bnf-s,.bnf-d{position:absolute;will-change:transform}
-.bnf-s img,.bnf-d img{display:block;width:100%;height:100%;pointer-events:none;user-select:none}
-.bnf-s img{filter:drop-shadow(0 calc(var(--e) * 22px) calc(var(--e) * 22px) rgba(74,22,40,calc(var(--e) * .28)))}
-.bnf-d{transition:opacity .6s}
-/* filets dorés sur les faces de coupe */
-.bnf-s::before,.bnf-s::after{content:"";position:absolute;left:8%;right:8%;height:2px;border-radius:2px;opacity:var(--e);pointer-events:none;
-  background:linear-gradient(90deg,transparent,#f3dcae 18%,#fff6e2 50%,#f3dcae 82%,transparent);box-shadow:0 0 14px 2px rgba(232,203,160,.75)}
-.bnf-s::before{top:-1px}.bnf-s::after{bottom:-1px}
-.bnf-s:first-of-type::before,.bnf-s.last::after{display:none}
-/* étiquette numérotée accrochée à chaque tranche */
-.bnf-tag{position:absolute;top:50%;display:flex;align-items:center;gap:0;opacity:var(--e);transform:translateY(-50%);pointer-events:none;white-space:nowrap}
-.bnf-tag b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:italic 400 15px/1 var(--font-d);color:#7a2443;
-  background:rgba(255,252,248,.92);border:1px solid rgba(201,164,106,.7);box-shadow:0 8px 18px -8px rgba(74,22,40,.5);transition:background .45s,color .45s,transform .45s}
-.bnf-tag i{display:block;width:clamp(14px,2.2vw,40px);height:1px;background:linear-gradient(90deg,rgba(201,164,106,.9),rgba(201,164,106,0))}
-.bnf-tag.r{left:100%}.bnf-tag.l{right:100%;flex-direction:row-reverse}.bnf-tag.l i{transform:scaleX(-1)}
-.bnf-s.on .bnf-tag b{background:linear-gradient(135deg,#e8cba0,#b4845a);color:#fff;transform:scale(1.14);border-color:transparent}
-/* cartes : en veille, puis allumées une à une */
-.bnf--x .bnf-c{transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s,border-color .55s}
-.bnf--x .bnf-c.on{border-color:rgba(201,164,106,.85);box-shadow:0 30px 50px -30px rgba(90,28,48,.55),0 0 0 4px rgba(232,203,160,.22)}
-.bnf--x .bnf-c.on .bnf-n{background:linear-gradient(180deg,#c9556e,#7a2443);-webkit-background-clip:text;background-clip:text}
-.bnf-hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font:600 9.5px var(--font-b);letter-spacing:.28em;text-transform:uppercase;color:#a8794a;transition:opacity .5s;pointer-events:none}
-.bnf-hint i{width:1px;height:30px;background:linear-gradient(#c9a46a,transparent);animation:bnfHint 1.8s ease-in-out infinite;transform-origin:top}
-@keyframes bnfHint{0%{transform:scaleY(0);opacity:1}70%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
-.bnf-prog{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
-.bnf-prog span{width:6px;height:6px;border-radius:50%;background:rgba(122,36,67,.2);transition:background .4s,transform .4s}
-.bnf-prog span.on{background:#c9556e;transform:scale(1.5)}
-.bnf--x .bnf-seal{top:-6%;right:-16%;width:84px;height:84px}
-.bnf--x .bnf-proof{left:-14%;bottom:2%;transition:opacity .6s,transform .6s}
-
-/* téléphone : le soin en haut, une carte de bienfait à la fois en bas */
-@media(max-width:1023px){
-  .bnf-pin{padding:58px 14px 92px}
-  .bnf-x .bnf-col{position:relative;flex:0 0 auto;height:var(--deck,150px);display:block}
-  .bnf-x .bnf-col.r{position:absolute;left:0;right:0;bottom:0}
-  .bnf-x .bnf-c{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(18px);pointer-events:none}
-  .bnf-x .bnf-c.on{opacity:1;transform:none;pointer-events:auto}
-  .bnf-x .bnf-col.l{order:2}.bnf-x .bnf-col.r{order:3}
-  .bnf-tag.l,.bnf-tag.r{left:auto;right:-6px;flex-direction:row}.bnf-tag i{display:none}
-  .bnf-tag b{width:28px;height:28px;font-size:13px}
-  .bnf--x .bnf-seal{width:66px;height:66px;right:-2%}
-  .bnf--x .bnf-seal text{font-size:8.6px}
-  .bnf--x .bnf-proof{left:-2%;padding:9px 12px 9px 10px}
-  .bnf--x .bnf-proof b{font-size:28px}
-  .bnf-prog{right:6px}
-  .bnf-hint{display:none}
-  .bnf--x .bnf-proof{bottom:-4%}
-}
-@media(min-width:1024px){
-  .bnf-pin{padding:110px max(40px,calc((100vw - 1440px)/2)) 60px}
-  .bnf-x{display:grid;grid-template-columns:minmax(250px,.9fr) minmax(420px,1.6fr) minmax(250px,.9fr);gap:40px;align-items:center}
-  .bnf-xw{height:100%}
-  .bnf--x .bnf-col{gap:20px}
-  .bnf--x.seq .bnf-c{opacity:.42;filter:saturate(.6)}
-  .bnf--x.seq .bnf-c.on{opacity:1;filter:none}
-  .bnf-hint{bottom:88px}
-  .bnf--x .bnf-col.l .bnf-c.on{transform:translateX(10px)}
-  .bnf--x .bnf-col.r .bnf-c.on{transform:translateX(-10px)}
-  .bnf--x .bnf-seal{width:108px;height:108px}
-  .bnf-prog{right:max(18px,calc((100vw - 1440px)/2))}
-}
-/* sans animation : le soin s'affiche entrouvert, tous les bienfaits visibles */
-.bnf--x.still .bnf-track{height:auto}
-.bnf--x.still .bnf-pin{position:relative;height:auto;min-height:0;padding-top:10px}
-.bnf--x.still .bnf-xw{min-height:420px}
-.bnf--x.still .bnf-hint,.bnf--x.still .bnf-prog{display:none}
-@media(max-width:1023px){.bnf--x.still .bnf-x .bnf-col,.bnf--x.still .bnf-x .bnf-col.r{position:static;height:auto;display:flex}.bnf--x.still .bnf-x .bnf-c{position:relative;opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
   .bnf *,.bnf *::before,.bnf *::after{animation:none!important}
   .bnf .rv{opacity:1;transform:none;transition:none}
@@ -1146,7 +1066,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       <div class="rv-nav"><div class="rv-bar" aria-hidden="true"><i></i></div><div class="rv-arw"><button type="button" data-dir="-1" aria-label="Avis précédents">←</button><button type="button" data-dir="1" aria-label="Avis suivants">→</button></div></div>
     </section>
 
-    <section class="bnf${p.explode && p.explode.s && p.explode.s.length ? ' bnf--x' : ''}" id="bienfaits" style="--aura:${/^#[0-9a-f]{6}$/i.test(p.page_bg || '') ? p.page_bg : '#f3dfe6'}" aria-labelledby="bnfT">
+    <section class="bnf" id="bienfaits" style="--aura:${/^#[0-9a-f]{6}$/i.test(p.page_bg || '') ? p.page_bg : '#f3dfe6'}" aria-labelledby="bnfT">
       <div class="bnf-bg" aria-hidden="true"><i class="bnf-aura"></i><i class="bnf-orb o1"></i><i class="bnf-orb o2"></i><i class="bnf-dust d1"></i><i class="bnf-dust d2"></i><i class="bnf-grain"></i><span class="bnf-ghost">Bienfaits</span></div>
       <header class="bnf-h">
         <p class="bnf-ey rv"><span>✦</span>Vos bénéfices<span>✦</span></p>
@@ -1154,36 +1074,21 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
         <p class="bnf-name rv" style="--d:.16s">${esc(p.name)} ${esc(p.name_line2 || '')}</p>
         ${p.description ? `<div class="bnf-desc rv" style="--d:.24s"><p>${esc(p.description)}</p><button type="button" class="bnf-more" hidden>Lire la suite</button></div>` : ''}
       </header>
-      ${(() => {
+      <div class="bnf-stage">
+        ${(() => {
           const L = (p.benefits || []).map(b => ({ t: typeof b === 'string' ? b : (b.title || b.desc || ''), d: typeof b === 'string' ? '' : (b.title && b.desc ? b.desc : '') })).filter(b => b.t);
           const h = Math.ceil(L.length / 2);
-          const X = p.explode && p.explode.s && p.explode.s.length ? p.explode : null;
-          const card = (b, i, side) => `<article class="bnf-c${X ? '' : ' rv'} ${side}" data-i="${i}"${X ? '' : ` style="--d:${.35 + i * .12}s"`}><span class="bnf-n">${String(i + 1).padStart(2, '0')}</span><div class="bnf-ct"><h3>${esc(b.t)}</h3>${b.d ? `<p>${esc(b.d)}</p>` : ''}</div></article>`;
+          const card = (b, i, side) => `<article class="bnf-c rv ${side}" style="--d:${.35 + i * .12}s"><span class="bnf-n">${String(i + 1).padStart(2, '0')}</span><div class="bnf-ct"><h3>${esc(b.t)}</h3>${b.d ? `<p>${esc(b.d)}</p>` : ''}</div></article>`;
           const st = p.efficacy && p.efficacy.source && p.efficacy.stats && p.efficacy.stats[0] && p.efficacy.stats[0].pct ? p.efficacy.stats[0] : null;
-          const seal = `<div class="bnf-seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="bnfC" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#bnfC">ONAĒ PARIS ✦ PEAU EN ÉQUILIBRE ✦ </textPath></text></svg><b>✦</b></div>`;
-          const proof = st ? `<div class="bnf-proof"><b><span data-to="${+st.pct}">${+st.pct}</span><sup>%</sup></b><small>ont constaté une amélioration<em>${esc(st.when)}</em></small></div>` : '';
-          const cols = `<div class="bnf-col l">${L.slice(0, h).map((b, i) => card(b, i, 'l')).join('')}</div>`;
-          const colsR = `<div class="bnf-col r">${L.slice(h).map((b, i) => card(b, i + h, 'r')).join('')}</div>`;
-          if (X) {
-            const n = X.s.length, v = X.v || 1, pc = x => (x * 100).toFixed(2) + '%';
-            const box = r => `left:${pc(r[0])};top:${pc(r[1])};width:${pc(r[2])};height:${pc(r[3])}`;
-            /* tranche k ↔ bienfait(s) dont l'index tombe dans sa part ; côté de l'étiquette = colonne de sa 1re carte */
-            const firstOf = k => L.findIndex((_, i) => Math.floor(i * n / L.length) === k);
-            const slices = X.s.map((r, k) => { const bi = Math.max(0, firstOf(k)); return `<div class="bnf-s${k === n - 1 ? ' last' : ''}" data-k="${k}" style="${box(r)}"><img src="bnf/${esc(p.id)}-s${k}.webp?v=${v}" alt="" decoding="async"><span class="bnf-tag ${bi < h ? 'l' : 'r'}"><i></i><b>${String(bi + 1).padStart(2, '0')}</b></span></div>`; }).join('');
-            const decos = (X.d || []).map((r, j) => `<div class="bnf-d" data-cx="${(r[0] + r[2] / 2 - .5).toFixed(3)}" data-cy="${(r[1] + r[3] / 2 - .5).toFixed(3)}" style="${box(r)}"><img src="bnf/${esc(p.id)}-d${j}.webp?v=${v}" alt="" decoding="async"></div>`).join('');
-            return `<div class="bnf-track" style="--n:${L.length}"><div class="bnf-pin"><div class="bnf-x">
-        ${cols}
-        <div class="bnf-xw"><div class="bnf-xp" data-ar="${X.ar}" role="img" aria-label="${esc(p.image_alt || p.name)}, chaque partie illustre un bienfait"><i class="bnf-xglow" aria-hidden="true"></i><i class="bnf-xfloor" aria-hidden="true"></i>${decos}${slices}${seal}${proof}</div></div>
-        ${colsR}
-      </div><div class="bnf-prog" aria-hidden="true">${L.map(() => '<span></span>').join('')}</div><p class="bnf-hint" aria-hidden="true">Faites défiler<i></i></p></div></div>`;
-          }
-          return `<div class="bnf-stage">${cols}
+          return `<div class="bnf-col l">${L.slice(0, h).map((b, i) => card(b, i, 'l')).join('')}</div>
         <div class="bnf-arch-w rv" style="--d:.2s">
           <div class="bnf-arch"><img src="bar-${esc(p.id)}-hd.jpg?v=9" alt="${esc(p.image_alt || p.name)}" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${esc(p.image)}'}"></div>
-          ${seal}${proof}
+          <div class="bnf-seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="bnfC" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#bnfC">ONAĒ PARIS ✦ PEAU EN ÉQUILIBRE ✦ </textPath></text></svg><b>✦</b></div>
+          ${st ? `<div class="bnf-proof"><b><span data-to="${+st.pct}">${+st.pct}</span><sup>%</sup></b><small>ont constaté une amélioration<em>${esc(st.when)}</em></small></div>` : ''}
         </div>
-        ${colsR}</div>`;
+        <div class="bnf-col r">${L.slice(h).map((b, i) => card(b, i + h, 'r')).join('')}</div>`;
         })()}
+      </div>
       <div class="bnf-foot rv" style="--d:.5s">
         ${p.gamme_label ? `<span>${esc(p.gamme_label)}</span><i>✦</i>` : ''}${p.volume ? `<span>${esc(p.volume)}</span><i>✦</i>` : ''}<span>Marque élaborée en France</span>
       </div>
@@ -2011,98 +1916,6 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
     }
   }
 
-  // « Vos bénéfices » en motion design : le soin se découpe au défilement (09/12)
-  const bx = document.querySelector('.bnf--x');
-  if (bx) (function bnfX() {
-    const track = bx.querySelector('.bnf-track'), xp = bx.querySelector('.bnf-xp'), xw = bx.querySelector('.bnf-xw');
-    const S = [...bx.querySelectorAll('.bnf-s')], D = [...bx.querySelectorAll('.bnf-d')];
-    const C = [...bx.querySelectorAll('.bnf-c')].sort((a, b) => a.dataset.i - b.dataset.i);
-    const dots = [...bx.querySelectorAll('.bnf-prog span')], hint = bx.querySelector('.bnf-hint');
-    const proofEl = bx.querySelector('.bnf-proof'), sealEl = bx.querySelector('.bnf-seal');
-    const n = S.length, NB = C.length, ar = +xp.dataset.ar || .8;
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const desk = matchMedia('(min-width:1024px)');
-    const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    let W = 0, H = 0, xwW = 0, last = -1, act = '';
-    // taille du soin : tient dans la zone dispo en gardant ses proportions + l'air pour s'ouvrir
-    const fit = () => {
-      const deck = bx.querySelector('.bnf-col.l');
-      if (!desk.matches && deck) {
-        const hs = C.map(c => c.offsetHeight);
-        bx.style.setProperty('--deck', Math.max(120, ...hs) + 'px');
-      } else bx.style.removeProperty('--deck');
-      const r = xw.getBoundingClientRect();
-      const room = desk.matches ? .74 : .7; // place gardée pour l'écartement des tranches
-      let h = Math.max(160, r.height * room), w = h * ar;
-      const maxW = r.width * (desk.matches ? (innerWidth < 1400 ? .7 : .78) : .84);
-      if (w > maxW) { w = maxW; h = w / ar; }
-      W = w; H = h; xwW = r.width;
-      xp.style.width = w + 'px'; xp.style.height = h + 'px';
-      last = -1; if (!still) frame();
-    };
-    const setAct = (i, ci) => {
-      const key = i + ':' + ci; if (key === act) return; act = key;
-      C.forEach((c, k) => c.classList.toggle('on', desk.matches ? k === i : k === ci));
-      const sk = i >= 0 ? Math.floor(i * n / NB) : -1;
-      S.forEach((s, k) => s.classList.toggle('on', k === sk));
-      dots.forEach((d, k) => d.classList.toggle('on', k === i));
-    };
-    const draw = (e, i) => {
-      xp.style.setProperty('--e', e.toFixed(3));
-      const sk = i >= 0 ? Math.floor(i * n / NB) : -1;
-      const gap = H * (desk.matches ? .105 : .09);
-      S.forEach((s, k) => {
-        const side = k % 2 ? 1 : -1, focus = k === sk;
-        const ty = (k - (n - 1) / 2) * gap * e;
-        const tx = side * W * .045 * e + (focus ? side * W * .03 * e : 0);
-        const rot = side * 2.2 * e * (focus ? .4 : 1);
-        const sc = 1 + (focus ? .045 * e : 0);
-        s.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-        s.style.opacity = (sk >= 0 && !focus ? 1 - .28 * e : 1).toFixed(3);
-        s.style.zIndex = focus ? 5 : 2;
-      });
-      D.forEach((d, k) => {
-        const cx = +d.dataset.cx, cy = +d.dataset.cy, len = Math.hypot(cx, cy) || .1;
-        const push = (desk.matches ? .3 : .26) * e;
-        const lim = Math.max(0, (xwW - W) / 2 + W * .08);
-        const tx = cl((cx / len) * W * push * (.6 + len), -lim, lim), ty = (cy / len) * H * push * (.5 + len);
-        d.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotate(${(cx * 34 * e).toFixed(2)}deg) scale(${(1 - .08 * e).toFixed(3)})`;
-        d.style.opacity = (1 - .25 * e).toFixed(3);
-      });
-      if (proofEl) { proofEl.style.opacity = cl(1 - e * 1.6).toFixed(3); }
-      if (sealEl) { sealEl.style.opacity = cl(1 - e * 1.6).toFixed(3); sealEl.style.transform = `scale(${(1 - e * .25).toFixed(3)})`; }
-    };
-    function frame() {
-      const r = track.getBoundingClientRect(), vh = innerHeight;
-      const P = cl(-r.top / Math.max(1, r.height - vh));
-      if (Math.abs(P - last) < .0004) return; last = P;
-      // 0 → .2 : le soin s'ouvre · .2 → .86 : un bienfait après l'autre · .86 → 1 : il se referme
-      const open = ease(cl((P - .03) / .2)), close = ease(cl((P - .86) / .12));
-      const e = open * (1 - close);
-      const i = P < .17 ? -1 : P >= .86 ? -1 : Math.min(NB - 1, Math.floor((P - .17) / (.69 / NB)));
-      bx.classList.toggle('seq', i >= 0);
-      setAct(i, i >= 0 ? i : P >= .86 ? NB - 1 : 0);
-      draw(e, i);
-      if (hint) hint.style.opacity = P > .04 ? 0 : 1;
-    }
-    if (still) {
-      bx.classList.add('still');
-      C.forEach(c => c.classList.add('on'));
-      requestAnimationFrame(() => { fit(); draw(.55, -1); });
-      addEventListener('resize', () => { fit(); draw(.55, -1); });
-      return;
-    }
-    let raf = 0;
-    const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; frame(); }); };
-    document.addEventListener('scroll', req, { passive: true, capture: true });
-    addEventListener('resize', () => requestAnimationFrame(fit));
-    desk.addEventListener && desk.addEventListener('change', fit);
-    requestAnimationFrame(fit);
-    // les images arrivent après : recaler une fois chargées
-    S.concat(D).forEach(el => { const im = el.querySelector('img'); if (im && !im.complete) im.addEventListener('load', req, { once: true }); });
-  })();
-
   // Section actif star face à la fatigue : cartes en cascade à l'apparition
   const psa = document.querySelector('.psa');
   if (psa) { if (!('IntersectionObserver' in window)) psa.classList.add('in'); else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { psa.classList.add('in'); o.disconnect(); } }, { threshold: .2 }).observe(psa); }
@@ -2412,7 +2225,7 @@ function init() {
   const params = new URLSearchParams(window.location.search);
   const fromPath = (location.pathname.match(/^\/produits\/([^/]+)/) || [])[1];
   const id = params.get('id') || (fromPath && decodeURIComponent(fromPath)) || 'serum-anti-age-peptides';
-  fetch('/products.json?v=274')
+  fetch('/products.json?v=273')
     .then(r => r.json())
     .then(data => {
       product = data.products.find(p => p.id === id || p.slug === id)
