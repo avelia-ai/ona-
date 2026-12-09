@@ -948,13 +948,13 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 }
 
 /* ═══ Le rituel en 3 gestes, salon ivoire (09/12) ═══ */
-.rt{--ink:#2a0f18;position:relative;margin:70px calc(50% - 50vw) 0;padding:96px max(24px,calc((100vw - 1240px)/2)) 100px;color:var(--ink);overflow:hidden;isolation:isolate;
+.rt{--ink:#2a0f18;position:relative;margin:70px calc(50% - 50vw) 0;padding:96px max(24px,calc((100vw - 1240px)/2)) 100px;color:var(--ink);overflow:visible;isolation:isolate;
   background:radial-gradient(50% 380px at 50% 0%,rgba(255,255,255,.95),transparent 70%),radial-gradient(38% 420px at 6% 55%,rgba(232,190,190,.28),transparent 70%),radial-gradient(38% 420px at 96% 60%,rgba(226,196,150,.25),transparent 70%),linear-gradient(180deg,#fcf8f4 0%,#f6ede6 100%);
   border-radius:56% 56% 0 0 / 80px 80px 0 0;margin-bottom:-3px;box-shadow:inset 0 1px 0 rgba(217,180,124,.6)}
 .rt::before{content:"";position:absolute;left:max(16px,calc((100vw - 1300px)/2));right:max(16px,calc((100vw - 1300px)/2));top:18px;height:70px;border-top:1px solid rgba(201,160,100,.55);border-radius:50% 50% 0 0 / 70px 70px 0 0;pointer-events:none}
 .rt>*{position:relative;z-index:1}
 .rt-seal{position:absolute!important;left:50%;top:18px;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:15px;color:#3b1420;background:radial-gradient(circle at 35% 30%,#f7dfb2 0%,#d6a866 55%,#a97a3d 100%);box-shadow:0 0 0 6px #fcf8f4,0 0 0 7px rgba(201,160,100,.55),0 14px 30px -12px rgba(122,36,67,.45)}
-.rt-dust{position:absolute!important;inset:0;z-index:0!important;pointer-events:none;opacity:.6;background-image:radial-gradient(circle at 12% 18%,#d9b47c 0 1px,transparent 1.8px),radial-gradient(circle at 78% 26%,#e6c79a 0 .9px,transparent 1.6px),radial-gradient(circle at 36% 74%,#d9b47c 0 .9px,transparent 1.7px),radial-gradient(circle at 88% 82%,#c9a46a 0 1.1px,transparent 1.9px);background-size:320px 360px;animation:rtTw 7s ease-in-out infinite}
+.rt-dust{position:absolute!important;inset:0;border-radius:inherit;overflow:hidden;z-index:0!important;pointer-events:none;opacity:.6;background-image:radial-gradient(circle at 12% 18%,#d9b47c 0 1px,transparent 1.8px),radial-gradient(circle at 78% 26%,#e6c79a 0 .9px,transparent 1.6px),radial-gradient(circle at 36% 74%,#d9b47c 0 .9px,transparent 1.7px),radial-gradient(circle at 88% 82%,#c9a46a 0 1.1px,transparent 1.9px);background-size:320px 360px;animation:rtTw 7s ease-in-out infinite}
 @keyframes rtTw{0%,100%{opacity:.25}50%{opacity:.65}}
 .rt-ghost{position:absolute!important;left:50%;top:48px;transform:translateX(-50%);z-index:0!important;font:italic 400 clamp(110px,15vw,230px)/1 var(--font-d);color:transparent;-webkit-text-stroke:1px rgba(201,160,100,.22);white-space:nowrap;pointer-events:none;letter-spacing:-.02em}
 .rt-head{text-align:center;max-width:720px;margin:0 auto}
@@ -1048,24 +1048,26 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   .rt-k::before,.rt-k::after{width:18px}
   .rt-h{font-size:38px}
   .rt-sub{font-size:13.5px}
-  .rt-steps{--stage:220px;grid-template-columns:1fr;gap:14px;margin-top:34px}
+  .rt-steps{--stage:250px;display:flex;gap:12px;margin:30px -16px 0;padding:6px 16px 8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .rt-steps::-webkit-scrollbar{display:none}
   .rt-line{display:none}
-  .rt-st{display:grid;grid-template-columns:44% minmax(0,1fr);align-items:center;gap:14px;text-align:left}
-  .rt-stage{height:var(--stage);padding-bottom:22px}
+  .rt-st{flex:0 0 76%;scroll-snap-align:center}
+  .rt-stage{max-width:none;height:var(--stage);padding-bottom:26px}
   .rt-alc{border-radius:999px 999px 18px 18px}
-  .rt-alc::before{inset:6px;border-radius:999px 999px 13px 13px}
-  .rt-gh{top:16px;font-size:64px}
-  .rt-pod{bottom:12px;height:20px}
-  .rt-stage picture{height:calc((var(--stage) - 44px)*var(--h)*.86)}
-  .rt-txt{align-items:flex-start;margin:0;max-width:none}
+  .rt-alc::before{inset:7px;border-radius:999px 999px 13px 13px}
+  .rt-gh{top:22px;font-size:72px}
+  .rt-pod{bottom:14px;height:22px}
+  .rt-stage picture{height:calc((var(--stage) - 50px)*var(--h)*.86)}
+  .rt-txt{margin-top:14px}
   .rt-n{display:none}
   .rt-txt small{font-size:8.5px;letter-spacing:.18em}
-  .rt-v{font-size:32px;margin:5px 0 7px}
-  .rt-txt p{font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .rt-v{font-size:34px;margin:5px 0 6px}
+  .rt-txt p{font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .rt-foot{margin-top:10px;padding-top:9px;gap:12px}
   .rt-pr{font-size:17px}
   .rt-see{font-size:10px}
-  .rt-offer{grid-template-columns:1fr;gap:16px;margin-top:38px;padding:26px 18px 22px;text-align:center}
+  #rituel .rnav{margin-top:14px}
+  .rt-offer{grid-template-columns:1fr;gap:16px;margin-top:30px;padding:26px 18px 22px;text-align:center}
   .rt-trio{margin:0 auto;width:236px;height:176px}
   .rt-trio .t1{width:58px;left:22px}.rt-trio .t2{width:56px;left:90px}.rt-trio .t3{width:68px;right:20px}
   .rt-ob .rt-k{justify-content:center}
@@ -2403,6 +2405,7 @@ html body :is(#products,#nouveautes) .pg-arr{display:none!important}
     railify(document.querySelector('#gammes .gam-rail'));
     railify(document.getElementById('tcarousel'), {after: document.getElementById('tcarousel')});
     railify(document.querySelector('#pourquoi .zn-grid'));
+    railify(document.querySelector('#rituel .rt-steps'));
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
