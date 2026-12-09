@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="/onae-desk.css?v=6">
 <link rel="stylesheet" href="/onae-cards.css?v=5">
-<link rel="stylesheet" href="/onae-noel.css?v=2"><script src="/onae-noel.js?v=8" defer></script><!-- noel --><script src="/onae-cookies.js?v=3" defer></script><!-- cookies -->
+<link rel="stylesheet" href="/onae-noel.css?v=2"><script src="/onae-noel.js?v=8" defer></script><!-- noel --><script src="/onae-cookies.js?v=4" defer></script><!-- cookies -->
 <link rel="stylesheet" href="/onae-tiers.css?v=1">
 <title>Produit — Onaé Paris</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
@@ -68,6 +68,12 @@ body{font-family:var(--font-b);background:var(--bg);color:var(--ink);font-size:1
 .prod-title{font-family:var(--font-d);font-size:26px;font-weight:400;line-height:1.15;color:var(--ink);margin-bottom:6px}
 .prod-title span{color:var(--accent)}
 .prod-subtitle{font-size:13px;color:var(--ink-mid);margin-bottom:14px;line-height:1.5}
+.pd-top-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:4px 0 10px}
+.pd-top-price b{font-family:var(--font-d);font-size:26px;font-weight:400;color:var(--ink)}
+.pd-top-price s{font-size:15px;color:var(--ink-light)}
+.pd-top-price i{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#c9556e;padding:3px 8px;border-radius:999px}
+.pd-top-price .ptp-ship{flex-basis:100%;font-size:12px;color:var(--ink-light);letter-spacing:.02em}
+.stars-count.st-eff b{color:#c9556e}
 .stars-row{display:flex;align-items:center;gap:8px;margin-bottom:18px}
 .stars{color:var(--accent);font-size:14px;letter-spacing:2px}
 .stars-count{font-size:12px;color:var(--ink-mid);text-decoration:underline;cursor:pointer}
@@ -1025,10 +1031,13 @@ function render(p) {
       <p class="prod-label">${esc(p.gamme)} — ${esc(p.gamme_label)}</p>
       <h1 class="prod-title">${esc(p.seo_h1 || (p.name + " " + (p.name_line2 || "")).trim())}</h1>
 
+      <div class="pd-top-price" id="pdTopPrice">${(() => { const b0 = defaultBundle || {}; const o = Number(b0.original_price_raw), v = Number(b0.price_raw); const pc = o > v ? Math.floor((1 - v / o) * 100) : 0; return `<b id="ptpNow">${esc(b0.price || '')}</b>${pc ? `<s id="ptpWas">${esc(b0.original_price)}</s><i id="ptpPct">−${pc} %</i>` : '<s id="ptpWas" hidden></s><i id="ptpPct" hidden></i>'}<span class="ptp-ship">${p.virtual ? 'Envoyée par e-mail' : 'Livraison offerte en France &amp; Europe · Expédition sous 24 h'}</span>`; })()}</div>
       <div class="stars-row">
         ${Array.isArray(p.reviews) && p.reviews.length > 0 && Number(p.review_count) > 0 && Number(p.rating) > 0
           ? `<span class="stars">${stars(p.rating)}</span><span class="stars-count" onclick="document.getElementById('reviews').scrollIntoView({behavior:'smooth'})">${p.rating} / 5 · ${p.review_count} avis</span>`
-          : `<span class="stars-count" onclick="document.getElementById('reviews').scrollIntoView({behavior:'smooth'})">Aucun avis pour le moment · Soyez le premier à partager votre expérience</span>`}
+          : (p.efficacy && p.efficacy.stats && p.efficacy.stats[0]
+              ? `<span class="stars-count st-eff" onclick="(document.querySelector('.pd-eff,.eff,#efficacy')||document.getElementById('reviews')).scrollIntoView({behavior:'smooth'})"><b>${p.efficacy.stats[0].pct} %</b> constatent une amélioration ${esc(String(p.efficacy.stats[0].when || '').toLowerCase())} · test d'usage</span>`
+              : `<span class="stars-count" hidden></span>`)}
       </div>
 
       <div class="benefits bl b-mob">${benefitsHTML}</div>
@@ -1989,13 +1998,16 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
   }
 
   // Scroll spy for sticky
-  const buyBox = document.getElementById('buy-box');
+  /* barre d'achat collante : visible dès l'arrivée tant que le bouton principal n'est pas à l'écran */
+  const addBtn = document.getElementById('add-btn');
   function checkScroll() {
-    if (!buyBox) return;
-    const rect = buyBox.getBoundingClientRect();
-    document.getElementById('sticky').classList.toggle('visible', rect.bottom < 0);
+    if (!addBtn) return;
+    const r = addBtn.getBoundingClientRect();
+    document.getElementById('sticky').classList.toggle('visible', r.bottom < 0 || r.top > innerHeight - 70);
   }
   window.addEventListener('scroll', checkScroll, { passive: true });
+  window.addEventListener('resize', checkScroll, { passive: true });
+  setTimeout(checkScroll, 400);
 }
 
 // ─── Bundle selector ──────────────────────────────────
@@ -2095,6 +2107,8 @@ function selectBundle(id) {
   if (pd2) pd2.textContent = b.price;
   document.getElementById('sticky-price').textContent = b.price;
   document.getElementById('sticky-label').textContent = b.name;
+  { const n = document.getElementById('ptpNow'), w = document.getElementById('ptpWas'), c = document.getElementById('ptpPct'); const o = Number(b.original_price_raw), v = Number(b.price_raw); const pc = o > v ? Math.floor((1 - v / o) * 100) : 0;
+    if (n) n.textContent = b.price; if (w) { w.hidden = !pc; w.textContent = b.original_price || ''; } if (c) { c.hidden = !pc; c.textContent = '−' + pc + ' %'; } }
   updateShipGift(true);
   updatePrivilege(true);
 }
@@ -2474,7 +2488,9 @@ init();
       rail.insertAdjacentHTML('beforeend', html);
       syncRv();
       const sc = document.querySelector('.stars-count'); if(sc){ sc.dataset.count = d.count; sc.textContent = `${String(d.avg).replace('.', ',')} / 5 · ${d.count} avis`; }
-      const st = document.querySelector('.stars-row .stars'); if(st) st.textContent = stars(d.avg);
+      let st = document.querySelector('.stars-row .stars'); if(!st && sc){ st = document.createElement('span'); st.className = 'stars'; sc.parentNode.insertBefore(st, sc); }
+      if(sc){ sc.hidden = false; sc.classList.remove('st-eff'); }
+      if(st) st.textContent = stars(d.avg);
     }).catch(() => {});
     if(location.hash === '#avis') setTimeout(open, 600);
   }

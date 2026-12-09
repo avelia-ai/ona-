@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/onae-desk.css?v=6">
 <link rel="stylesheet" href="/onae-cards.css?v=5">
-<link rel="stylesheet" href="/onae-noel.css?v=2"><script src="/onae-noel.js?v=8" defer></script><!-- noel --><script src="/onae-cookies.js?v=3" defer></script><!-- cookies -->
+<link rel="stylesheet" href="/onae-noel.css?v=2"><script src="/onae-noel.js?v=8" defer></script><!-- noel --><script src="/onae-cookies.js?v=4" defer></script><!-- cookies -->
 <title>Votre panier — Onaé Paris</title>
 <meta name="description" content="Votre panier Onaé Paris.">
 <meta name="robots" content="noindex">
@@ -1372,3 +1372,21 @@ body{background:#fbf7f8}
   <p>© 2026 Onaé Paris · Tous droits réservés · <a href="mentions-legales.html" style="color:var(--accent)">Mentions légales</a></p>
 </div>
 <script src="onae-menu.js?v=46" defer></script>
+<!-- barre de paiement collante (mobile) -->
+<style>
+#payDock{position:fixed;left:0;right:0;bottom:0;z-index:9960;display:none;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #ecd9dd;box-shadow:0 -10px 30px -18px rgba(42,15,24,.35);transform:translateY(110%);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+#payDock.on{transform:none}
+#payDock .pd-t{display:flex;flex-direction:column;line-height:1.15}
+#payDock .pd-t small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a6b72}
+#payDock .pd-t b{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:22px;color:#1b0b10}
+#payDock button{flex:1;border:0;border-radius:14px;background:#2a0f18;color:#fff;font:600 13px/1 inherit;letter-spacing:.08em;text-transform:uppercase;padding:15px 12px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+#payDock button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+@media(max-width:860px){#payDock{display:flex}}
+</style>
+<div id="payDock" aria-hidden="true"><div class="pd-t"><small>Total</small><b id="pdTot">0,00 €</b></div><button type="button" id="pdGo"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Paiement sécurisé</button></div>
+<script>
+(function(){var d=document.getElementById('payDock'),pb=document.getElementById('payBtn'),t=document.getElementById('sumTotal'),o=document.getElementById('pdTot');if(!d||!pb||!t)return;
+document.getElementById('pdGo').addEventListener('click',function(){pb.click()});
+function sync(){o.textContent=t.textContent;var r=pb.getBoundingClientRect(),has=window.OnaeCart&&OnaeCart.lines&&OnaeCart.lines().length>0,show=has&&(r.top>innerHeight-20||r.bottom<0);d.classList.toggle('on',!!show);d.setAttribute('aria-hidden',show?'false':'true');document.documentElement.classList.toggle('pay-dock-on',!!show)}
+addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);setInterval(sync,700);sync();})();
+</script>

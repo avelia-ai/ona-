@@ -100,7 +100,7 @@
 .ox-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
 .ox-conf i{position:absolute;top:-12px;width:7px;height:11px;opacity:.95}
 /* pastille de rappel */
-.oxt{position:fixed;left:20px;bottom:20px;z-index:9990;display:flex;align-items:center;background:#160f13;color:#fbf6f3;box-shadow:0 14px 40px -10px rgba(10,4,8,.55);font-family:'DM Sans',system-ui,sans-serif;transform:translateY(140%);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.oxt{position:fixed;left:20px;bottom:20px;z-index:9990;display:flex;align-items:center;background:#160f13;color:#fbf6f3;box-shadow:0 14px 40px -10px rgba(10,4,8,.55);font-family:'DM Sans',system-ui,sans-serif;transform:translateY(calc(100% + 130px));transition:transform .7s cubic-bezier(.16,1,.3,1)}
 .oxt.on{transform:none}
 .oxt-b{display:flex;align-items:center;gap:12px;border:0;background:none;color:inherit;cursor:pointer;padding:13px 6px 13px 18px;font:13px 'DM Sans',system-ui,sans-serif}
 .oxt-b b{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:21px;color:#e6c79c}
@@ -126,7 +126,7 @@
  .ox.done .ox-vis{display:none}
  .ox-code{font-size:28px;min-width:0;width:100%;padding:16px 10px}
  .oxt{left:12px;bottom:12px}
- html:has(.sticky-cta.visible) .oxt,html.bar-mob-on .oxt{bottom:84px}
+ html:has(.sticky-cta.visible) .oxt,html.bar-mob-on .oxt,html.pay-dock-on .oxt{bottom:84px}
 }
 /* variante BIENVENUE : visuel à droite, cartes cadeaux */
 .ox--w .ox-box{grid-template-columns:1.12fr 1fr;width:min(980px,100%);min-height:600px}

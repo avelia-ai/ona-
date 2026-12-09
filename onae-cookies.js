@@ -105,7 +105,8 @@
       '#oc button{border:0;cursor:pointer;font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.01em;padding:11px 15px;white-space:nowrap}' +
       '#oc [data-oc="accept"]{background:#f3e9e4;color:#2a0f18}#oc [data-oc="accept"]:hover{background:#fff}' +
       '#oc [data-oc="refuse"]{background:transparent;color:#f3e9e4;border:1px solid rgba(243,195,207,.4)}#oc [data-oc="refuse"]:hover{border-color:rgba(243,195,207,.75)}' +
-      '@media(max-width:620px){#oc{left:10px;right:10px;bottom:10px}#oc .oc-in{flex-direction:column;align-items:stretch;gap:12px;padding:15px}#oc .oc-b{flex-direction:column}#oc button{width:100%;padding:12px}}' +
+      '@media(max-width:620px){#oc{left:8px;right:8px;bottom:8px}#oc .oc-in{flex-direction:column;align-items:stretch;gap:9px;padding:11px 13px}#oc p{font-size:12px;line-height:1.4}#oc .oc-b{flex-direction:row}#oc button{flex:1;padding:10px 8px}}' +
+      '@media(max-width:760px){html:has(.sticky-cta.visible) #oc,html.pay-dock-on #oc{bottom:86px}}' +
       '@media(prefers-reduced-motion:reduce){#oc{transition:none}}';
 
     banner = document.createElement('div');
@@ -114,10 +115,10 @@
     banner.setAttribute('aria-label', 'Choix de mesure d’audience');
     banner.innerHTML =
       '<div class="oc-in">' +
-        '<p>Onaé utilise une mesure d’audience interne et propose Google Analytics pour mieux comprendre la fréquentation du site. Google Analytics ne sera activé qu’avec votre accord. Vous pouvez modifier votre choix à tout moment. <a href="/mentions-legales.html#cookies">En savoir plus</a></p>' +
+        '<p>Mesure d’audience (Google Analytics) activée uniquement avec votre accord, modifiable à tout moment. <a href="/mentions-legales.html#cookies">En savoir plus</a></p>' +
         '<div class="oc-b">' +
           '<button type="button" data-oc="refuse">Refuser</button>' +
-          '<button type="button" data-oc="accept">Accepter la mesure d’audience</button>' +
+          '<button type="button" data-oc="accept">Accepter</button>' +
         '</div>' +
       '</div>';
 
@@ -149,7 +150,7 @@
         if (document.querySelector('.ox.on')) return true;
         if (document.querySelector('.oe-cc.on, .rvm.on')) return true;
         if (innerWidth > 760) return false;
-        return !!(document.querySelector('.sticky-cta.visible') || document.querySelector('.bar-mob.on'));
+        return !!document.querySelector('.bar-mob.on');
       }
       function place() { banner.classList.toggle('held', blocked()); }
       if (interval) clearInterval(interval);
