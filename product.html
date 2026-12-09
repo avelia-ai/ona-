@@ -742,6 +742,8 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
    Calques générés par scratchpad/gen-explode.py (bnf/<id>-s*.webp tranches, -d*.webp décors).
    --e = degré d'ouverture (0 assemblé → 1 découpé), piloté par le JS « bnfX ». */
 .bnf.bnf--x{overflow:clip;padding-bottom:40px}
+.bnf--x .bnf-grain{display:none}
+.bnf--x .bnf-c::after{display:none}
 .bnf-track{position:relative;height:calc(100svh * (1.35 + var(--n,4) * .62))}
 .bnf-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:64px 16px 96px}
 .bnf-x{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;max-width:1240px;width:100%;margin:0 auto}
@@ -811,6 +813,12 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
   .bnf--x .bnf-seal{width:108px;height:108px}
   .bnf-prog{right:max(18px,calc((100vw - 1440px)/2))}
 }
+.bnf-3dc{position:absolute;left:-18%;top:-8%;width:136%;height:116%;pointer-events:none;z-index:4;opacity:0;transition:opacity .8s}
+.bnf--x.is3d .bnf-3dc{opacity:1}
+.bnf--x.is3d .bnf-d,.bnf--x.is3d .bnf-s img,.bnf--x.is3d .bnf-s::before,.bnf--x.is3d .bnf-s::after{display:none}
+.bnf--x.is3d .bnf-s{will-change:auto}
+.bnf--x.is3d .bnf-tag{visibility:visible;z-index:6}
+.bnf--x .bnf-seal,.bnf--x .bnf-proof{z-index:7}
 /* sans animation : le soin s'affiche entrouvert, tous les bienfaits visibles */
 .bnf--x.still .bnf-track{height:auto}
 .bnf--x.still .bnf-pin{position:relative;height:auto;min-height:0;padding-top:10px}
@@ -1173,7 +1181,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
             const decos = (X.d || []).map((r, j) => `<div class="bnf-d" data-cx="${(r[0] + r[2] / 2 - .5).toFixed(3)}" data-cy="${(r[1] + r[3] / 2 - .5).toFixed(3)}" style="${box(r)}"><img src="bnf/${esc(p.id)}-d${j}.webp?v=${v}" alt="" decoding="async"></div>`).join('');
             return `<div class="bnf-track" style="--n:${L.length}"><div class="bnf-pin"><div class="bnf-x">
         ${cols}
-        <div class="bnf-xw"><div class="bnf-xp" data-ar="${X.ar}" role="img" aria-label="${esc(p.image_alt || p.name)}, chaque partie illustre un bienfait"><i class="bnf-xglow" aria-hidden="true"></i><i class="bnf-xfloor" aria-hidden="true"></i>${decos}${slices}${seal}${proof}</div></div>
+        <div class="bnf-xw"><canvas class="bnf-3dc" aria-hidden="true"></canvas><div class="bnf-xp" data-ar="${X.ar}" data-form="${esc(X.f || '')}" role="img" aria-label="${esc(p.image_alt || p.name)}, chaque partie illustre un bienfait"><i class="bnf-xglow" aria-hidden="true"></i><i class="bnf-xfloor" aria-hidden="true"></i>${decos}${slices}${seal}${proof}</div></div>
         ${colsR}
       </div><div class="bnf-prog" aria-hidden="true">${L.map(() => '<span></span>').join('')}</div><p class="bnf-hint" aria-hidden="true">Faites défiler<i></i></p></div></div>`;
           }
@@ -2038,6 +2046,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       const maxW = r.width * (desk.matches ? (innerWidth < 1400 ? .7 : .78) : .84);
       if (w > maxW) { w = maxW; h = w / ar; }
       W = w; H = h; xwW = r.width;
+      if (x3d) { const c = cv3.getBoundingClientRect(); x3d.size(w, h, Math.round(c.width), Math.round(c.height)); }
       xp.style.width = w + 'px'; xp.style.height = h + 'px';
       last = -1; if (!still) frame();
     };
@@ -2048,8 +2057,10 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       S.forEach((s, k) => s.classList.toggle('on', k === sk));
       dots.forEach((d, k) => d.classList.toggle('on', k === i));
     };
+    let x3d = null, st3 = null;
     const draw = (e, i) => {
       xp.style.setProperty('--e', e.toFixed(3));
+      st3 = { e, focus: -1, S: [], D: [] };
       const sk = i >= 0 ? Math.floor(i * n / NB) : -1;
       const gap = H * (desk.matches ? .105 : .09);
       S.forEach((s, k) => {
@@ -2061,6 +2072,8 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
         s.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
         s.style.opacity = (sk >= 0 && !focus ? 1 - .28 * e : 1).toFixed(3);
         s.style.zIndex = focus ? 5 : 2;
+        st3.S[k] = { tx, ty, rot, sc, op: sk >= 0 && !focus ? 1 - .28 * e : 1, side };
+        if (focus) st3.focus = k;
       });
       D.forEach((d, k) => {
         const cx = +d.dataset.cx, cy = +d.dataset.cy, len = Math.hypot(cx, cy) || .1;
@@ -2069,7 +2082,9 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
         const tx = cl((cx / len) * W * push * (.6 + len), -lim, lim), ty = (cy / len) * H * push * (.5 + len);
         d.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotate(${(cx * 34 * e).toFixed(2)}deg) scale(${(1 - .08 * e).toFixed(3)})`;
         d.style.opacity = (1 - .25 * e).toFixed(3);
+        st3.D[k] = { tx, ty, rot: cx * 34 * e, sc: 1 - .08 * e, op: 1 - .25 * e };
       });
+      if (x3d) x3d.set(Object.assign({ t: performance.now() / 1000 }, st3));
       if (proofEl) { proofEl.style.opacity = cl(1 - e * 1.6).toFixed(3); }
       if (sealEl) { sealEl.style.opacity = cl(1 - e * 1.6).toFixed(3); sealEl.style.transform = `scale(${(1 - e * .25).toFixed(3)})`; }
     };
@@ -2086,11 +2101,34 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       draw(e, i);
       if (hint) hint.style.opacity = P > .04 ? 0 : 1;
     }
+    /* 3D : three.js + bnf3d.js chargés à l'approche de la section ; en cas d'échec la version 2D reste */
+    const cv3 = bx.querySelector('.bnf-3dc');
+    const addJs = src => new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); });
+    let vis = false, loop = 0;
+    const spin = () => { loop = 0; if (!vis || !x3d || !st3) return; x3d.set(Object.assign({}, st3, { t: performance.now() / 1000 })); if (!still) loop = requestAnimationFrame(spin); };
+    function boot3d() {
+      if (!cv3 || !('IntersectionObserver' in window)) return;
+      let started = false;
+      new IntersectionObserver(es => {
+        vis = es[0].isIntersecting;
+        if (vis && x3d && !loop) loop = requestAnimationFrame(spin);
+        if (!vis || started) return; started = true;
+        (window.THREE ? Promise.resolve() : addJs('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'))
+          .then(() => window.OnaeBnf3D ? 0 : addJs('/bnf3d.js?v=3'))
+          .then(() => window.OnaeBnf3D(cv3, { form: xp.dataset.form || '',
+            slices: S.map(el => ({ src: el.querySelector('img').src, r: [parseFloat(el.style.left) / 100, parseFloat(el.style.top) / 100, parseFloat(el.style.width) / 100, parseFloat(el.style.height) / 100] })),
+            decos: D.map(el => ({ src: el.querySelector('img').src, r: [parseFloat(el.style.left) / 100, parseFloat(el.style.top) / 100, parseFloat(el.style.width) / 100, parseFloat(el.style.height) / 100] }))
+          }))
+          .then(api => { x3d = api; fit(); if (still) draw(.55, -1); bx.classList.add('is3d'); if (vis && !loop) loop = requestAnimationFrame(spin); })
+          .catch(err => { x3d = null; console.warn('bnf3d', err && err.message); });
+      }, { rootMargin: '900px 0px' }).observe(bx);
+    }
     if (still) {
       bx.classList.add('still');
       C.forEach(c => c.classList.add('on'));
       requestAnimationFrame(() => { fit(); draw(.55, -1); });
       addEventListener('resize', () => { fit(); draw(.55, -1); });
+      boot3d();
       return;
     }
     let raf = 0;
@@ -2101,6 +2139,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
     requestAnimationFrame(fit);
     // les images arrivent après : recaler une fois chargées
     S.concat(D).forEach(el => { const im = el.querySelector('img'); if (im && !im.complete) im.addEventListener('load', req, { once: true }); });
+    boot3d();
   })();
 
   // Section actif star face à la fatigue : cartes en cascade à l'apparition
@@ -2412,7 +2451,7 @@ function init() {
   const params = new URLSearchParams(window.location.search);
   const fromPath = (location.pathname.match(/^\/produits\/([^/]+)/) || [])[1];
   const id = params.get('id') || (fromPath && decodeURIComponent(fromPath)) || 'serum-anti-age-peptides';
-  fetch('/products.json?v=274')
+  fetch('/products.json?v=275')
     .then(r => r.json())
     .then(data => {
       product = data.products.find(p => p.id === id || p.slug === id)

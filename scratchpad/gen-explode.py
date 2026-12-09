@@ -23,6 +23,12 @@ ROOT = os.getcwd()
 OUT = os.path.join(ROOT, 'bnf')
 EXPLODE_V = 1
 MAXH = 1100           # hauteur max du cadre détouré exporté
+# forme du volume 3D (bnf3d.js) : défaut = sections rondes (flacons, pots) ;
+# 'flat' = sachet fin, 'box' = étui à faces planes, 'mix' = étui + flacon dans la même silhouette
+FORMS = {'patchs-yeux-hydrogel-anti-fatigue': 'flat', 'patchs-yeux-cafeine-vitamine-c': 'flat',
+         'patchs-yeux-niacinamide-acide-hyaluronique': 'flat', 'creme-contour-yeux-peptides': 'box',
+         'serum-cuir-chevelu-revitalisant': 'mix', 'creme-anti-age-peptides': 'mix', 'serum-niacinamide': 'mix',
+         'creme-onctueuse-nourrissante': 'mix', 'creme-alternative-retinol': 'mix'}
 os.makedirs(OUT, exist_ok=True)
 
 P = json.load(open('products.json'))
@@ -151,6 +157,8 @@ for p in prods:
         if os.path.exists(f):
             os.remove(f)
     p['explode'] = {'v': EXPLODE_V, 'ar': round(W / H, 4), 's': S, 'd': D}
+    if pid in FORMS:
+        p['explode']['f'] = FORMS[pid]
     done += 1
     print(pid, 'tranches', n, 'décors', len(D), flush=True)
 
