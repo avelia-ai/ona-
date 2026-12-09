@@ -1322,7 +1322,7 @@ body{background:#fbf7f8}
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'same-origin',
-        body: JSON.stringify(Object.assign({ ui: 'elements', country: C.getCountry() }, payBody)),
+        body: JSON.stringify(Object.assign({ country: C.getCountry() }, payBody) /* page Stripe hébergée (éprouvée) ; pour revenir à paiement.html : remettre ui: 'elements' */),
       });
       const data = await res.json();
       if (data.client_secret) {
