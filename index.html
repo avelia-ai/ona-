@@ -868,12 +868,12 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .mxs-frame::after{content:"";position:absolute;inset:6px;border:1px solid rgba(217,180,124,.2);border-radius:inherit}
 .mxs-ghost{position:absolute;left:50%;top:16%;transform:translateX(-50%);font:italic 400 clamp(54px,7vw,104px)/1 var(--font-d);color:transparent;-webkit-text-stroke:1px rgba(240,217,176,.28);white-space:nowrap;letter-spacing:-.01em}
 .mxs-velvet::after{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,236,220,.14),transparent);transform:skewX(-14deg);animation:mxSweep 10s ease-in-out infinite 2s}
-.mxs-halo{position:absolute;left:14%;right:14%;bottom:6%;height:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,160,.55),transparent);filter:blur(14px);z-index:1}
-.mxs-prod{position:absolute;z-index:2;left:13%;top:-3%;width:74%;height:auto;filter:drop-shadow(0 40px 40px rgba(20,4,10,.55)) drop-shadow(0 6px 10px rgba(20,4,10,.35));animation:mxsFloat 8s ease-in-out infinite}
+.mxs-halo{position:absolute;left:16%;right:16%;bottom:8%;height:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(120,50,60,.14),transparent);filter:blur(10px);z-index:1}
+.mxs-prod{position:absolute;z-index:2;left:13%;top:2%;width:74%;height:auto;filter:drop-shadow(0 30px 34px rgba(60,20,30,.16)) drop-shadow(0 6px 10px rgba(60,20,30,.10))}
 @keyframes mxsFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-.6deg)}}
 .mxs-seal{position:absolute;z-index:3;top:44%;right:0;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,#f7dfb2 0%,#d6a866 55%,#a97a3d 100%);box-shadow:0 22px 40px -18px rgba(42,15,24,.7),inset 0 0 0 1px rgba(255,255,255,.45)}
-.mxs-seal svg{position:absolute;inset:0;width:100%;height:100%;animation:mxsSpin 28s linear infinite}
+.mxs-seal svg{position:absolute;inset:0;width:100%;height:100%}
 @keyframes mxsSpin{to{transform:rotate(360deg)}}
 .mxs-seal text{font:700 9.2px var(--font-b,sans-serif);letter-spacing:.22em;fill:#3b1420}
 .mxs-seal b{font-size:20px;color:#3b1420;font-weight:400}
@@ -957,7 +957,6 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   <!-- 1 · l'intervention Onaé : écrin produit (09/12) -->
   <div class="mxs" data-rv>
     <div class="mxs-stage" aria-hidden="true">
-      <div class="mxs-velvet"><i class="mxs-glow"></i><i class="mxs-dust"></i><i class="mxs-frame"></i><span class="mxs-ghost">Peptides</span></div>
       <i class="mxs-halo"></i>
       <picture><source media="(max-width:760px)" srcset="serum-peptides-coule-m.webp"><img class="mxs-prod" src="serum-peptides-coule.webp" alt="" width="882" height="1300" loading="lazy" decoding="async"></picture>
       <div class="mxs-seal"><svg viewBox="0 0 120 120"><defs><path id="mxsC" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#mxsC">SÉRUM SIGNATURE ✦ AUX PEPTIDES ✦ </textPath></text></svg><b>✦</b></div>
