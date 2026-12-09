@@ -1708,7 +1708,7 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 </div>
 <script>
 /* Nombre de soins par univers, relu dans le catalogue (jamais écrit en dur) */
-(function(){ fetch('/products.json?v=273').then(r => r.json()).then(d => {
+(function(){ fetch('/products.json?v=274').then(r => r.json()).then(d => {
   const P = Array.isArray(d) ? d : (d.products || []), c = {};
   P.forEach(p => { if (/^carte-cadeau/.test(p.id)) return; const k = p.category || 'visage'; c[k] = (c[k] || 0) + 1; });
   document.querySelectorAll('#pourquoi .zn-n').forEach(el => { const n = c[el.dataset.cat]; if (n) el.textContent = n + ' soins'; });
@@ -2330,7 +2330,7 @@ html body :is(#products,#nouveautes) .pg-arr{display:none!important}
     </div>`;
   }
 
-  fetch('/products.json?v=273')
+  fetch('/products.json?v=274')
     .then(r => r.json())
     .then(data => {
       const DEMO = new Set(['serum-eclat-peptides','creme-reparatrice-intense','essence-hydratante-pro','huile-nuit-reparatrice']);
