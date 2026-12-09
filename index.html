@@ -698,7 +698,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 <!-- MANIFESTE BURN-OUT CUTANÉ : section éditoriale « Notre conviction » -->
 <section class="mx" id="manifeste" aria-labelledby="mfT">
 <style>
-.mx{--bd:#2a0f18;--rose:#c9556e;--gold:#d9b47c;--gold2:#f0d9b0;position:relative;z-index:3;padding:40px 0 0;background:linear-gradient(180deg,#fff 0%,#fff8f7 100%);overflow:hidden}
+.mx{--bd:#2a0f18;--rose:#c9556e;--gold:#d9b47c;--gold2:#f0d9b0;position:relative;z-index:3;padding:40px 0 0;background:#fff;overflow:hidden}
 .mx-in{width:min(1180px,calc(100% - 40px));margin:0 auto;position:relative}
 .mx-head{text-align:center;max-width:860px;margin:0 auto}
 .mx-eye{display:inline-flex;align-items:center;gap:14px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);margin:0 0 14px}
@@ -873,7 +873,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 @keyframes mxsFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-.6deg)}}
 .mxs-seal{position:absolute;z-index:3;top:44%;right:0;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;
   background:radial-gradient(circle at 35% 30%,#f7dfb2 0%,#d6a866 55%,#a97a3d 100%);box-shadow:0 22px 40px -18px rgba(42,15,24,.7),inset 0 0 0 1px rgba(255,255,255,.45)}
-.mxs-seal svg{position:absolute;inset:0;width:100%;height:100%}
+.mxs-seal svg{position:absolute;inset:0;width:100%;height:100%;animation:mxsSpin 28s linear infinite}
 @keyframes mxsSpin{to{transform:rotate(360deg)}}
 .mxs-seal text{font:700 9.2px var(--font-b,sans-serif);letter-spacing:.22em;fill:#3b1420}
 .mxs-seal b{font-size:20px;color:#3b1420;font-weight:400}
