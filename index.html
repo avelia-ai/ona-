@@ -988,12 +988,17 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .rt-pod{position:absolute;left:50%;bottom:22px;width:66%;height:34px;transform:translateX(-50%);z-index:1;border-radius:50%;
   background:radial-gradient(60% 70% at 50% 35%,#fff 0%,#f6ece6 55%,#e7d6cc 100%);box-shadow:0 10px 18px -8px rgba(122,36,67,.35),inset 0 -3px 6px rgba(168,121,74,.18),0 0 0 1px rgba(201,160,100,.45)}
 .rt-pod::after{content:"";position:absolute;left:8%;right:8%;top:30%;height:2px;border-radius:50%;background:rgba(255,255,255,.9);filter:blur(1px)}
-.rt-txt{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:26px;max-width:340px}
+.rt-txt{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:26px;max-width:340px;flex:1 1 auto;width:100%}
 .rt-n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin-bottom:16px;font:400 16px/1 var(--font-d);color:#2a0f18;background:radial-gradient(circle at 35% 30%,#f7dfb2,#d6a866 60%,#a97a3d);box-shadow:0 0 0 6px #f8f1eb,0 0 0 7px rgba(201,160,100,.5),0 12px 22px -10px rgba(122,36,67,.4)}
 .rt-txt small{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#a8794a}
 .rt-v{display:block;margin:8px 0 10px;font:italic 400 clamp(38px,3.6vw,54px)/1 var(--font-d);color:#7a2443}
 .rt-txt p{margin:0;font-size:14px;line-height:1.65;color:#6d5c63}
-.rt-foot{display:flex;align-items:center;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(201,160,100,.4)}
+.rt-foot{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;margin-top:auto;padding-top:16px;border-top:1px solid rgba(201,160,100,.4);width:100%}
+.rt-txt p{margin-bottom:18px!important}
+.rt-pr{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-height:26px}
+.rt-pr b{font:400 21px/1 var(--font-d);color:var(--ink)}
+.rt-pr s{font-size:13px;color:#a8969c}
+.rt-pr i{font-style:normal;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#c9556e;color:#fff}
 .rt-pr{font:400 21px/1 var(--font-d);color:var(--ink)}
 .rt-see{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7a2443;background:#fff;border:1px solid rgba(122,36,67,.35);box-shadow:0 10px 22px -14px rgba(122,36,67,.55);transition:background .3s,color .3s,border-color .3s}
 .rt-st:hover .rt-see{background:#7a2443;color:#fff;border-color:#7a2443}
@@ -1064,8 +1069,9 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   .rt-txt small{font-size:8.5px;letter-spacing:.18em}
   .rt-v{font-size:34px;margin:5px 0 6px}
   .rt-txt p{font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .rt-foot{margin-top:10px;padding-top:9px;gap:12px}
-  .rt-pr{font-size:17px}
+  .rt-foot{padding-top:9px;gap:9px}
+  .rt-txt p{margin-bottom:10px!important}
+  .rt-pr b{font-size:17px}.rt-pr s{font-size:12px}
   .rt-see{font-size:10px;padding:9px 14px}
   #rituel .rnav{margin-top:14px}
   .rt-offer{grid-template-columns:1fr;gap:16px;margin-top:30px;padding:26px 18px 22px;text-align:center}
@@ -1128,15 +1134,15 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
       <svg class="rt-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20 C160,4 330,36 500,20 C670,4 840,36 1000,20"/></svg>
       <a class="rt-st" href="/produits/serum-anti-age-peptides" style="--d:0;--h:.93">
         <div class="rt-stage"><i class="rt-alc"></i><span class="rt-gh">01</span><i class="rt-halo"></i><picture><source media="(max-width:760px)" srcset="rituel-serum-peptides-m.webp"><img src="rituel-serum-peptides.webp" alt="Sérum Visage Anti-âge aux Peptides" loading="lazy" decoding="async" width="386" height="860"></picture><i class="rt-pod"></i></div>
-        <div class="rt-txt"><span class="rt-n">01</span><small>Geste 1 · Le sérum</small><b class="rt-v">Cibler</b><p>Quelques gouttes concentrées en peptides et antioxydants : les traits paraissent défroissés, le teint ravivé.</p><span class="rt-foot"><span class="rt-pr" data-pid="serum-anti-age-peptides">34,99 €</span><span class="rt-see">Je découvre <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div>
+        <div class="rt-txt"><span class="rt-n">01</span><small>Geste 1 · Le sérum</small><b class="rt-v">Cibler</b><p>Quelques gouttes concentrées en peptides et antioxydants : les traits paraissent défroissés, le teint ravivé.</p><span class="rt-foot"><span class="rt-pr" data-pid="serum-anti-age-peptides"><b>34,99 €</b></span><span class="rt-see">Je découvre <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div>
       </a>
       <a class="rt-st" href="/produits/creme-anti-age-peptides" style="--d:1;--h:1">
         <div class="rt-stage"><i class="rt-alc"></i><span class="rt-gh">02</span><i class="rt-halo"></i><picture><source media="(max-width:760px)" srcset="rituel-creme-peptides-m.webp"><img src="rituel-creme-peptides.webp" alt="Crème Anti-âge Raffermissante aux Peptides" loading="lazy" decoding="async" width="346" height="860"></picture><i class="rt-pod"></i></div>
-        <div class="rt-txt"><span class="rt-n">02</span><small>Geste 2 · La crème</small><b class="rt-v">Nourrir</b><p>Une texture fondante qui enveloppe la peau de confort et d'hydratation, pour une peau qui paraît plus ferme.</p><span class="rt-foot"><span class="rt-pr" data-pid="creme-anti-age-peptides">29,99 €</span><span class="rt-see">Je découvre <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div>
+        <div class="rt-txt"><span class="rt-n">02</span><small>Geste 2 · La crème</small><b class="rt-v">Nourrir</b><p>Une texture fondante qui enveloppe la peau de confort et d'hydratation, pour une peau qui paraît plus ferme.</p><span class="rt-foot"><span class="rt-pr" data-pid="creme-anti-age-peptides"><b>29,99 €</b></span><span class="rt-see">Je découvre <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div>
       </a>
       <a class="rt-st" href="/produits/creme-contour-yeux-peptides" style="--d:2;--h:.84">
         <div class="rt-stage"><i class="rt-alc"></i><span class="rt-gh">03</span><i class="rt-halo"></i><picture><source media="(max-width:760px)" srcset="rituel-contour-peptides-m.webp"><img src="rituel-contour-peptides.webp" alt="Crème Contour des Yeux Anti-âge aux Peptides" loading="lazy" decoding="async" width="435" height="860"></picture><i class="rt-pod"></i></div>
-        <div class="rt-txt"><span class="rt-n">03</span><small>Geste 3 · Le contour des yeux</small><b class="rt-v">Révéler</b><p>Le geste qui rend au regard son air reposé : ridules visiblement lissées, contour de l'œil raffermi.</p><span class="rt-foot"><span class="rt-pr" data-pid="creme-contour-yeux-peptides">27,99 €</span><span class="rt-see">Je découvre <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div>
+        <div class="rt-txt"><span class="rt-n">03</span><small>Geste 3 · Le contour des yeux</small><b class="rt-v">Révéler</b><p>Le geste qui rend au regard son air reposé : ridules visiblement lissées, contour de l'œil raffermi.</p><span class="rt-foot"><span class="rt-pr" data-pid="creme-contour-yeux-peptides"><b>27,99 €</b></span><span class="rt-see">Je découvre <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></div>
       </a>
     </div>
 
@@ -1173,12 +1179,9 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   els.forEach(e=>io.observe(e));
   /* prix de la routine relus dans le catalogue */
   const eur=v=>v.toFixed(2).replace('.',',')+' €';let tries=0;
-  (function paint(){const C=window.OnaeCart&&OnaeCart.CATALOG,e=C&&C['box-anti-age-peptides'];
+  (function paint(){const C=window.OnaeCart&&OnaeCart.CATALOG,e=C&&C['serum-anti-age-peptides'];
     if(!e||!(e.price>0)){if(tries++<40)setTimeout(paint,250);return}
-    document.getElementById('mxP').textContent=eur(e.price);
-    if(e.ref>e.price){document.getElementById('mxR').textContent=eur(e.ref);document.getElementById('mxO').textContent='−'+OnaeCart.pct(e.ref,e.price)+' %';var sv=document.getElementById('rtSave');if(sv)sv.textContent='Vous économisez '+eur(e.ref-e.price)}
-    else{document.getElementById('mxR').remove();document.getElementById('mxO').remove()}
-    document.querySelectorAll('.rt-pr[data-pid]').forEach(el=>{const c=C[el.dataset.pid];if(c&&c.price>0)el.textContent=eur(c.price)});})();
+    document.querySelectorAll('.rt-pr[data-pid]').forEach(el=>{const c=C[el.dataset.pid];if(!c||!(c.price>0))return;el.innerHTML='<b>'+eur(c.price)+'</b>'+(c.ref>c.price?'<s>'+eur(c.ref)+'</s><i>−'+OnaeCart.pct(c.ref,c.price)+' %</i>':'')});})();
   /* sérum signature : prix et résultat du test d'usage relus dans le catalogue */
   fetch('products.json?v=273').then(r=>r.json()).then(d=>{
     const bx=(d.products||d).find(x=>x.id==='serum-anti-age-peptides'),bb=bx&&(bx.bundles||[]).find(z=>z.id==='routine');
