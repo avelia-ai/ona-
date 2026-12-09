@@ -10,7 +10,7 @@ ARTICLES = [
 "desc": "Que sont les peptides, comment agissent-ils sur la peau, à quel âge les utiliser et avec quels actifs les associer ? Le guide complet de l’actif anti-âge le mieux toléré.",
 "keywords": ["peptides", "peptides anti-âge", "sérum peptides", "rides", "fermeté de la peau", "collagène"],
 "hero": "serum-anti-age-peptides-5.jpg", "hero_alt": "Sérum anti-âge aux peptides Onaé posé près d’une bougie dans une salle de bain lumineuse",
-"products": ["serum-anti-age-peptides", "creme-anti-age-peptides", "creme-contour-yeux-peptides", "box-anti-age-peptides"],
+"products": ["serum-anti-age-peptides", "creme-anti-age-peptides", "creme-contour-yeux-peptides"],
 "related": ["alternative-retinol", "acide-hyaluronique-guide"],
 "intro": [
  "Ils sont devenus l’actif signature de nombreuses marques, dont Onaé. Mais que sont exactement les **peptides**, et pourquoi ont-ils une si bonne réputation dans les soins anti-âge ?",
@@ -54,9 +54,8 @@ ARTICLES = [
   "tip:Le bon ordre || Nettoyez, appliquez votre sérum aux peptides sur peau légèrement humide, puis votre crème. Le matin, terminez par une protection solaire : c’est elle qui protège le travail de vos soins."
  ]},
  {"h2": "La routine peptides complète", "body": [
-  "Pour celles qui veulent une action complète, la logique est simple : un sérum concentré, une crème qui prolonge l’action et un soin pour le regard. C’est exactement la composition de notre [Box anti-âge aux peptides](p:box-anti-age-peptides), et de notre [routine peptides](/routine-peptides.html).",
+  "Pour celles qui veulent une action complète, la logique est simple : un sérum concentré, une crème qui prolonge l’action et un soin pour le regard. C’est exactement la composition de notre [Routine Anti-âge aux peptides](/routine-peptides.html).",
   "Comptez **quatre à huit semaines** d’utilisation régulière, matin et soir, pour observer une peau plus lisse et plus souple. Les peptides travaillent dans la durée : c’est la régularité qui fait la différence.",
-  "prod:box-anti-age-peptides",
   "cta:bar"
  ]}
 ],
