@@ -69,7 +69,7 @@ META = {
  'faq.html': ("FAQ : livraison, retours, soins et routines | Onaé",
    "Livraison, retours, formules, peaux sensibles, routines, programme fidélité : toutes les réponses à vos questions sur les soins Onaé."),
  'livraison-retours.html': ("Livraison et retours : délais, tarifs, pays | Onaé",
-   "Livraison en France, dans toute l'UE, en Suisse, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège. Offerte en France et en Europe. Retours 14 jours."),
+   "Livraison en France, dans toute l'UE, en Suisse, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège. Offerte en France et en Europe. Satisfait ou remboursé 30 jours."),
  'contact.html': ("Contactez Onaé : service client et conseils beauté",
    "Une question sur une commande, un soin ou votre routine ? Contactez le service client Onaé par formulaire ou à contact@onaecosmetics.fr."),
  'cgv.html': ("Conditions générales de vente | Onaé", None),

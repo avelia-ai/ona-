@@ -679,6 +679,38 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 </script>
 </section>
 
+<!-- RÉASSURANCE (sous la bannière) -->
+<style>
+.rsr{background:#fff;border-bottom:1px solid rgba(122,36,67,.08);position:relative;z-index:2}
+.rsr ul{list-style:none;margin:0 auto;padding:22px 24px;max-width:1240px;display:grid;grid-template-columns:repeat(4,1fr)}
+.rsr li{display:flex;align-items:center;gap:12px;justify-content:center;padding:0 14px;position:relative}
+.rsr li+li::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:1px;background:linear-gradient(180deg,transparent,rgba(184,146,90,.45),transparent)}
+.rsr svg{flex:0 0 30px;width:30px;height:30px;stroke:#b8925a;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rsr b{display:block;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:16.5px;line-height:1.15;color:#2a0f18}
+.rsr span{display:block;font-size:12px;line-height:1.35;color:#7d6168;margin-top:2px}
+.rsr a{color:inherit;text-decoration:none}
+@media(max-width:899px){
+  .rsr ul{grid-template-columns:1fr 1fr;padding:14px 12px;row-gap:12px}
+  .rsr li{justify-content:flex-start;gap:9px;padding:0 8px}
+  .rsr li+li::before{display:none}
+  .rsr li:nth-child(even){border-left:1px solid rgba(184,146,90,.3);padding-left:12px}
+  .rsr svg{flex-basis:24px;width:24px;height:24px}
+  .rsr b{font-size:14px}
+  .rsr span{font-size:10.5px}
+  .rsr li:nth-child(3) span{font-size:0}.rsr li:nth-child(3) span::after{content:'Carte, Apple Pay';font-size:10.5px}
+  html body #products{padding-top:30px!important}
+}
+@media(min-width:900px){html body #products{padding-top:54px}}
+</style>
+<section class="rsr" aria-label="Nos engagements">
+  <ul>
+    <li><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3zM20 13h5l4 4.5V22h-9"/><circle cx="9" cy="23.5" r="2.4"/><circle cx="23.5" cy="23.5" r="2.4"/></svg><div><b>Livraison offerte</b><span>en France et en Europe</span></div></li>
+    <li><a href="/livraison-retours.html#garantie" style="display:flex;align-items:center;gap:inherit"><svg viewBox="0 0 32 32"><path d="M16 3l10 4v8c0 7-4.6 11.6-10 14-5.4-2.4-10-7-10-14V7z"/><path d="M11.5 16l3.2 3.2 6-6.4"/></svg><div><b>Satisfait ou remboursé</b><span>30 jours, même ouvert</span></div></a></li>
+    <li><svg viewBox="0 0 32 32"><rect x="6" y="14" width="20" height="14" rx="2.5"/><path d="M10.5 14v-3.5a5.5 5.5 0 0 1 11 0V14"/><circle cx="16" cy="21" r="1.6"/></svg><div><b>Paiement sécurisé</b><span>Carte, Apple Pay, Google Pay</span></div></li>
+    <li><svg viewBox="0 0 32 32"><path d="M16 28c-6-3-10-8-10-14a10 10 0 0 1 20 0c0 6-4 11-10 14z"/><path d="M16 9v14M11 14l5 4 5-4"/></svg><div><b>Élaborée en France</b><span>Expédiée en 24 h</span></div></li>
+  </ul>
+</section>
+
 <!-- PRODUCTS / BESTSELLERS -->
 <section class="section products-section" style="margin-top:0" id="products">
   <div class="sec-inner">
