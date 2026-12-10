@@ -1275,7 +1275,8 @@ html body section.testi-section::after{height:120px}
 
   <!-- 2 · le rituel : 3 gestes en écrin nuit (09/12) -->
   <div class="rt" id="rituel">
-    <span class="rt-seal" aria-hidden="true">✦</span>
+    <span class="rt-seal rt-or" aria-hidden="true"><em>ou</em></span>
+    <p class="rt-orl" data-rv>Pour aller plus loin, <em>le rituel complet.</em></p>
     <i class="rt-dust" aria-hidden="true"></i>
     <div class="rt-head" data-rv>
       <p class="rt-k">Le rituel peau en burn-out</p>
@@ -1290,7 +1291,7 @@ html body section.testi-section::after{height:120px}
         <img src="rituel-contour-peptides-m.webp" alt="" loading="lazy" decoding="async" class="t3">
       </div>
       <div class="rt-ob">
-        <p class="rt-k">Le rituel complet</p>
+        <p class="rt-k">Sérum + crème + contour des yeux</p>
         <h3>Les 3 gestes, <em>réunis.</em></h3>
         <p class="rt-ob-p">Sérum, crème et contour des yeux aux peptides, pensés pour agir ensemble. Le plus bel écrin pour une peau qui se repose enfin.</p>
         <ul class="rt-perks"><li>Livraison offerte en France et en Europe</li><li>Guide Beauté offert</li><li>Bombe de bain offerte</li></ul>
@@ -2222,6 +2223,12 @@ html body #rituel .rt-head{display:none}
 html body #rituel{margin-top:44px;padding-top:70px;padding-bottom:64px}
 html body #rituel .rt-offer{margin-top:0}
 @media(max-width:760px){html body #rituel{margin-top:30px;padding-top:48px;padding-bottom:44px}}
+/* LIAISON « OU » sérum seul / rituel complet (10/12) */
+html body #rituel .rt-or{width:66px;height:66px;font-size:0}
+html body #rituel .rt-or em{font:italic 400 26px/1 var(--font-d,'DM Serif Display',serif);color:#3b1420;margin-top:-4px}
+html body #rituel .rt-orl{text-align:center;margin:0 auto 28px;font-family:var(--font-d,'DM Serif Display',serif);font-size:clamp(22px,2.3vw,30px);line-height:1.2;color:#2a0f18}
+html body #rituel .rt-orl em{font-style:italic;color:#a8324f}
+@media(max-width:760px){html body #rituel .rt-or{width:52px;height:52px}html body #rituel .rt-or em{font-size:21px}html body #rituel .rt-orl{font-size:21px;margin-bottom:18px;padding:0 10px}}
 /* NOTRE HISTOIRE compacte (10/12) */
 html body #histoire .hs-stats,html body #histoire .hs-q{display:none!important}
 @media(max-width:899px){html body #histoire .hs-p+.hs-p{display:none}html body #histoire{padding-top:46px;padding-bottom:46px}}
