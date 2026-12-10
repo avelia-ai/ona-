@@ -97,16 +97,19 @@
     style = document.createElement('style');
     style.id = 'oc-style';
     style.textContent =
-      '#oc{position:fixed;left:14px;right:14px;bottom:14px;z-index:9970;display:flex;justify-content:center;pointer-events:none;transform:translateY(140%);transition:transform .5s cubic-bezier(.16,1,.3,1)}' +
-      '#oc.on{pointer-events:auto;transform:none}#oc.on.held{transform:translateY(140%)}' +
-      '#oc .oc-in{max-width:680px;width:100%;background:linear-gradient(135deg,#2a0f18,#1b0b10);color:#f3e9e4;border:1px solid rgba(243,195,207,.28);box-shadow:0 20px 50px -14px rgba(0,0,0,.55);border-radius:3px;padding:16px 18px;display:flex;align-items:center;gap:16px;font-family:inherit}' +
-      '#oc p{margin:0;flex:1;font-size:13px;line-height:1.5;color:#f3e9e4}#oc a{color:#e9b7c6;text-decoration:underline}' +
-      '#oc .oc-b{display:flex;gap:8px;flex-shrink:0}' +
-      '#oc button{border:0;cursor:pointer;font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.01em;padding:11px 15px;white-space:nowrap}' +
+      /* 10/12/2026 (Guillaume) : bandeau sur UNE seule ligne, discret, sur ordinateur comme sur téléphone */
+      '#oc{position:fixed;left:10px;right:10px;bottom:10px;z-index:9970;display:flex;justify-content:center;pointer-events:none;transform:translateY(160%);transition:transform .5s cubic-bezier(.16,1,.3,1)}' +
+      '#oc.on{pointer-events:auto;transform:none}#oc.on.held{transform:translateY(160%)}' +
+      '#oc .oc-in{max-width:640px;width:100%;background:linear-gradient(135deg,#2a0f18,#1b0b10);color:#f3e9e4;border:1px solid rgba(243,195,207,.28);box-shadow:0 14px 34px -14px rgba(0,0,0,.55);border-radius:12px;padding:7px 7px 7px 14px;display:flex;flex-wrap:nowrap;align-items:center;gap:10px;font-family:inherit}' +
+      '#oc p{margin:0;flex:1;min-width:0;font-size:12.5px;line-height:1.3;color:#f3e9e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#oc a{color:#e9b7c6;text-decoration:underline}' +
+      '#oc .oc-s{display:none}' +
+      '#oc .oc-b{display:flex;gap:6px;flex-shrink:0}' +
+      '#oc button{border:0;cursor:pointer;font:600 12px/1 system-ui,sans-serif;letter-spacing:.01em;padding:9px 13px;white-space:nowrap;border-radius:8px}' +
       '#oc [data-oc="accept"]{background:#f3e9e4;color:#2a0f18}#oc [data-oc="accept"]:hover{background:#fff}' +
       '#oc [data-oc="refuse"]{background:transparent;color:#f3e9e4;border:1px solid rgba(243,195,207,.4)}#oc [data-oc="refuse"]:hover{border-color:rgba(243,195,207,.75)}' +
-      '@media(max-width:620px){#oc{left:8px;right:8px;bottom:8px}#oc .oc-in{flex-direction:column;align-items:stretch;gap:9px;padding:11px 13px}#oc p{font-size:12px;line-height:1.4}#oc .oc-b{flex-direction:row}#oc button{flex:1;padding:10px 8px}}' +
-      '@media(max-width:760px){html:has(.sticky-cta.visible) #oc,html.pay-dock-on #oc{bottom:86px}}' +
+      '@media(max-width:620px){#oc{left:6px;right:6px;bottom:6px}#oc .oc-in{padding:5px 5px 5px 11px;gap:8px}#oc .oc-l{display:none}#oc .oc-s{display:inline}#oc p{font-size:12px}#oc button{padding:8px 10px;font-size:11.5px}}' +
+      '@media(max-width:340px){#oc button{padding:8px 8px}}' +
+      '@media(max-width:760px){html:has(.sticky-cta.visible) #oc,html.pay-dock-on #oc{bottom:80px}}' +
       '@media(prefers-reduced-motion:reduce){#oc{transition:none}}';
 
     banner = document.createElement('div');
@@ -115,7 +118,7 @@
     banner.setAttribute('aria-label', 'Choix de mesure d’audience');
     banner.innerHTML =
       '<div class="oc-in">' +
-        '<p>Mesure d’audience (Google Analytics) activée uniquement avec votre accord, modifiable à tout moment. <a href="/mentions-legales.html#cookies">En savoir plus</a></p>' +
+        '<p><span class="oc-l">Mesure d’audience (Google Analytics) uniquement avec votre accord. </span><span class="oc-s">Cookies d’audience ? </span><a href="/mentions-legales.html#cookies"><span class="oc-l">En savoir plus</span><span class="oc-s">Infos</span></a></p>' +
         '<div class="oc-b">' +
           '<button type="button" data-oc="refuse">Refuser</button>' +
           '<button type="button" data-oc="accept">Accepter</button>' +

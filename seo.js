@@ -197,7 +197,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
   // Insère dans le <head> juste après </title> (plusieurs pages omettent </head>, ce qui est valide en HTML5)
   // et garantit lang="fr" sur la page.
   function inject(html, tags) {
-    if (!html.includes('onae-cookies.js')) tags += '\n<script src="/onae-cookies.js?v=4" defer></script>';
+    if (!html.includes('onae-cookies.js')) tags += '\n<script src="/onae-cookies.js?v=5" defer></script>';
     if (!html.includes('onae-stats.js')) tags += '\n<script src="/onae-stats.js?v=3" defer></script>';
     if (!html.includes('onae-round.css')) tags += '\n<link rel="stylesheet" href="/onae-round.css?v=1">';   /* arrondis de tout le site (scratchpad/round) */
     html = html.replace('</title>', '</title>\n' + tags);

@@ -1,5 +1,6 @@
 /* ═══════════ ONAÉ — POP-UPS « BIENVENUE » (ARRIVÉE) ET « UN CADEAU AVANT DE PARTIR » (SORTIE) ═══════════
-   BIENVENUE : 1re visite, après 6 s sur le site (3 s sur la page), jamais sur panier/paiement.
+   10/12/2026 : BIENVENUE À L'ARRIVÉE DÉSACTIVÉE et PASTILLE DE RAPPEL SUPPRIMÉE ; rien sur fiches produits, panier, paiement.
+   (ancien) BIENVENUE : 1re visite, après 6 s sur le site (3 s sur la page), jamais sur panier/paiement.
    Inscription Onaé Privilège + newsletter → code −10 % + 50 éclats. « Non merci » → plus pendant 30 jours.
    Si elle a été vue dans la session, la pop-up de sortie attend 90 s après sa fermeture.
    SORTIE :
@@ -14,6 +15,8 @@
   if (window.__onaeExit) return; window.__onaeExit = 1;
   const path = location.pathname.toLowerCase();
   if (/checkout|admin|concours|reglement|compte|cgv|mentions/.test(path)) return;
+  /* 10/12 (Guillaume) : jamais sur une fiche produit, le panier ou le paiement — on ne détourne pas une cliente qui achète */
+  if (/^\/produits\/|product|panier|paiement/.test(path)) return;
 
   const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} } };
   const SS = { get(k) { try { return sessionStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (_) {} } };
@@ -22,7 +25,8 @@
   const have = LS.get('onae_welcome');
   if (!test && have && have.code) return;               /* code déjà obtenu : le panier s'en charge */
   const exitOk = test || Date.now() >= (LS.get('onae_exit_snooze') || 0);
-  const wlOk = (test || Date.now() >= (LS.get('onae_wl_snooze') || 0)) && !/panier/.test(path) && !SS.get('onae_wl_seen');
+  /* 10/12 (Guillaume) : plus aucune pop-up à l'arrivée — le −10 % ne s'affiche qu'en intention de sortie */
+  const wlOk = false;
   if (!exitOk && !wlOk) return;
   if (!SS.get('onae_t0')) SS.set('onae_t0', String(Date.now()));
   const t0 = +SS.get('onae_t0') || Date.now(), start = Date.now();
@@ -295,7 +299,7 @@
   const oxt = document.createElement('div');
   oxt.className = 'oxt';
   oxt.innerHTML = `<button class="oxt-b" type="button"><b>−${PCT} %</b><span>Votre cadeau vous attend</span></button><button class="oxt-x" type="button" aria-label="Masquer">×</button>`;
-  document.body.appendChild(oxt);
+  /* 10/12 (Guillaume) : pastille « −10 % Votre cadeau vous attend » supprimée (elle encombrait le bas de l'écran) — l'élément n'est plus ajouté à la page */
   oxt.querySelector('.oxt-b').onclick = () => { oxt.classList.remove('on'); (M[lastClosed] || M.exit || M.welcome).open(true); };
   oxt.querySelector('.oxt-x').onclick = () => { oxt.classList.remove('on'); SS.set('onae_exit_teaser', '0'); };
 
