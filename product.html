@@ -1116,7 +1116,8 @@ function render(p) {
               : `<span class="stars-count" hidden></span>`)}
       </div>
 
-      <ul class="pd-quick">${(p.benefits || []).slice(0, 3).map(b => `<li><span class="oe-q" aria-hidden="true"></span>${esc(typeof b === 'string' ? b : (b.title || b.desc || ''))}</li>`).join('')}</ul>
+      <div class="benefits bl b-mob">${benefitsHTML}</div>
+      <div class="benefits bl b-desk">${benefitsHTML}</div>
 
       <p class="bundle-label">Choisissez votre formule</p>
       <div class="bundle-options" role="radiogroup" aria-label="Choisissez votre formule">${bundleCards}</div>
