@@ -1,6 +1,8 @@
 /* Onaé — choix de mesure d'audience.
    - Les statistiques internes Onaé restent distinctes et peuvent être refusées.
-   - Google Analytics 4 n'est chargé qu'après un accord explicite.
+   - Google Analytics 4, le pixel TikTok et le pixel Meta ne sont chargés qu'après un accord explicite.
+     (10/12/2026 : pixels publicitaires ajoutés ; identifiants dans window.ONAE_PX, injecté par seo.js
+     depuis les variables TIKTOK_PIXEL_ID / META_PIXEL_ID. Consentement versionné : v2.)
    - Le choix est mémorisé 180 jours et peut être modifié depuis la politique cookies.
 */
 (function () {
@@ -9,6 +11,10 @@
   var GA_KEY = 'onae_ga4_consent';
   var GA_ID = 'G-48VWE09DFC';
   var gaLoaded = false;
+  var CONSENT_V = 2;   /* un accord donné avant l'ajout des pixels publicitaires ne vaut pas pour eux : on redemande */
+  var PX = window.ONAE_PX || {};
+  var HAS_ADS = !!(PX.tt || PX.fb);
+  var adsLoaded = false;
   var banner = null;
   var style = null;
   var interval = null;
@@ -26,6 +32,7 @@
     try {
       var choice = JSON.parse(storageGet(GA_KEY) || 'null');
       if (!choice || (choice.state !== 'granted' && choice.state !== 'denied')) return null;
+      if (HAS_ADS && choice.v !== CONSENT_V) return null;
       if (!choice.at || Date.now() - Number(choice.at) >= 180 * 864e5) return null;
       return choice;
     } catch (_) { return null; }
@@ -60,6 +67,48 @@
     document.head.appendChild(script);
   }
 
+  /* Pixels publicitaires TikTok et Meta : chargés uniquement après « Accepter ». */
+  function loadAdPixels() {
+    if (adsLoaded || !hasConsent() || navigator.webdriver || !HAS_ADS) return;
+    adsLoaded = true;
+    if (PX.tt) {
+      !function (w, d, t) {
+        w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || [];
+        ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent'];
+        ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }; };
+        for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+        ttq.instance = function (t) { for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]); return e; };
+        ttq.load = function (e, n) {
+          var r = 'https://analytics.tiktok.com/i18n/pixel/events.js';
+          ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = r; ttq._t = ttq._t || {}; ttq._t[e] = +new Date; ttq._o = ttq._o || {}; ttq._o[e] = n || {};
+          var s = d.createElement('script'); s.type = 'text/javascript'; s.async = !0; s.src = r + '?sdkid=' + e + '&lib=' + t;
+          var f = d.getElementsByTagName('script')[0]; f.parentNode.insertBefore(s, f);
+        };
+        ttq.load(PX.tt); ttq.page();
+      }(window, document, 'ttq');
+    }
+    if (PX.fb) {
+      !function (f, b, e, v, n, t, s) {
+        if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+        t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+      }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', PX.fb);
+      window.fbq('track', 'PageView');
+    }
+  }
+  function clearAdCookies() {
+    try {
+      document.cookie.split(';').forEach(function (part) {
+        var name = part.split('=')[0].trim();
+        if (/^_fb[pc]$/.test(name) || /^_tt(p|_)/.test(name) || name === 'ttcsid' || /^ttcsid_/.test(name)) {
+          document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax';
+          document.cookie = name + '=; Max-Age=0; Path=/; Domain=.onaecosmetics.fr; SameSite=Lax';
+        }
+      });
+    } catch (_) {}
+  }
+
   function clearGoogleAnalyticsCookies() {
     try {
       document.cookie.split(';').forEach(function (part) {
@@ -73,16 +122,18 @@
   }
 
   function saveConsent(accepted) {
-    storageSet(GA_KEY, JSON.stringify({ state: accepted ? 'granted' : 'denied', at: Date.now() }));
+    storageSet(GA_KEY, JSON.stringify({ state: accepted ? 'granted' : 'denied', at: Date.now(), v: CONSENT_V }));
     if (accepted) {
       /* Le bouton Accepter couvre les deux mesures présentées dans le bandeau. */
       storageRemove('onae_nostat');
       window['ga-disable-' + GA_ID] = false;
       loadGoogleAnalytics();
+      loadAdPixels();
     } else {
       storageSet('onae_nostat', '1');
       window['ga-disable-' + GA_ID] = true;
       clearGoogleAnalyticsCookies();
+      clearAdCookies();
     }
     try { window.dispatchEvent(new CustomEvent('onae:ga-consent-updated', { detail: { accepted: !!accepted } })); } catch (_) {}
   }
@@ -118,7 +169,10 @@
     banner.setAttribute('aria-label', 'Choix de mesure d’audience');
     banner.innerHTML =
       '<div class="oc-in">' +
-        '<p><span class="oc-l">Mesure d’audience (Google Analytics) uniquement avec votre accord. </span><span class="oc-s">Cookies d’audience ? </span><a href="/mentions-legales.html#cookies"><span class="oc-l">En savoir plus</span><span class="oc-s">Infos</span></a></p>' +
+        (HAS_ADS
+          ? '<p><span class="oc-l">Mesure d’audience et publicité (Google, TikTok, Meta) uniquement avec votre accord. </span><span class="oc-s">Cookies audience et pub ? </span>'
+          : '<p><span class="oc-l">Mesure d’audience (Google Analytics) uniquement avec votre accord. </span><span class="oc-s">Cookies d’audience ? </span>') +
+        '<a href="/mentions-legales.html#cookies"><span class="oc-l">En savoir plus</span><span class="oc-s">Infos</span></a></p>' +
         '<div class="oc-b">' +
           '<button type="button" data-oc="refuse">Refuser</button>' +
           '<button type="button" data-oc="accept">Accepter</button>' +
@@ -173,10 +227,11 @@
     openBanner();
   });
 
-  if (hasConsent()) loadGoogleAnalytics();
+  if (hasConsent()) { loadGoogleAnalytics(); loadAdPixels(); }
   else {
     window['ga-disable-' + GA_ID] = true;
     clearGoogleAnalyticsCookies();
+    clearAdCookies();
   }
 
   if (!hasRecentChoice()) setTimeout(openBanner, 900);

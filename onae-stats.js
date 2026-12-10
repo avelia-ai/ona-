@@ -41,35 +41,64 @@
   function cart() { try { var C = window.OnaeCart; if (C) return { cc: C.count(), cv: Math.round(C.subtotal() * 100), ci: lines() }; var l = JSON.parse(localStorage.getItem('onae-cart-v1') || '[]'); return { cc: l.reduce(function (t, x) { return t + (x.qty || 0); }, 0), ci: lines() }; } catch (_) { return {}; } }
   /* GA4 — aucun événement n'est transmis sans accord explicite. Aucun identifiant personnel n'est inclus. */
   var GA_ID = 'G-48VWE09DFC';
-  function gaAllowed() {
+  var PX = window.ONAE_PX || {}, HAS_ADS = !!(PX.tt || PX.fb);
+  function consentOk() {
     try {
       var c = JSON.parse(localStorage.getItem('onae_ga4_consent') || 'null');
       return !!(c && c.state === 'granted' && c.at && Date.now() - Number(c.at) < 180 * 864e5 &&
-        typeof window.gtag === 'function' && window['ga-disable-' + GA_ID] !== true && !navigator.webdriver);
+        (!HAS_ADS || c.v === 2) && !navigator.webdriver);
     } catch (_) { return false; }
+  }
+  function gaAllowed() {
+    return consentOk() && typeof window.gtag === 'function' && window['ga-disable-' + GA_ID] !== true;
+  }
+  /* Pixels TikTok / Meta : mêmes événements que GA4, traduits en événements standard. Jamais sans accord. */
+  var AD_MAP = { view_item: ['ViewContent', 'ViewContent'], add_to_cart: ['AddToCart', 'AddToCart'],
+    begin_checkout: ['InitiateCheckout', 'InitiateCheckout'], purchase: ['Purchase', 'Purchase'] };
+  function adEvent(name, params) {
+    var m = AD_MAP[name]; if (!m || !consentOk()) return;
+    params = params || {};
+    var items = params.items || [], value = Number(params.value) || 0, cur = params.currency || 'EUR';
+    var eid = params.transaction_id ? String(params.transaction_id) : name + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    try {
+      if (window.ttq && PX.tt) window.ttq.track(m[0], {
+        contents: items.map(function (i) { return { content_id: i.item_id, content_name: i.item_name, content_type: 'product', quantity: i.quantity || 1, price: i.price }; }),
+        content_type: 'product', value: value, currency: cur }, { event_id: eid });
+    } catch (_) {}
+    try {
+      if (window.fbq && PX.fb) {
+        var fp = { content_ids: items.map(function (i) { return i.item_id; }), content_type: 'product',
+          contents: items.map(function (i) { return { id: i.item_id, quantity: i.quantity || 1, item_price: i.price }; }), value: value, currency: cur };
+        if (name === 'begin_checkout' || name === 'purchase') fp.num_items = items.reduce(function (t, i) { return t + (i.quantity || 1); }, 0);
+        window.fbq('track', m[1], fp, { eventID: eid });
+      }
+    } catch (_) {}
   }
   var pendingGaEvents = [];
   function gaChoiceDenied() {
     try {
       var c = JSON.parse(localStorage.getItem('onae_ga4_consent') || 'null');
-      return !!(c && c.state === 'denied' && c.at && Date.now() - Number(c.at) < 180 * 864e5);
+      return !!(c && c.state === 'denied' && c.at && Date.now() - Number(c.at) < 180 * 864e5 && (!HAS_ADS || c.v === 2));
     } catch (_) { return false; }
   }
   function gaEvent(name, params) {
-    if (!gaAllowed()) {
+    if (!consentOk()) {
       /* En attente du choix : les événements restent uniquement en mémoire et ne sont jamais transmis avant l'accord. */
       if (!gaChoiceDenied() && pendingGaEvents.length < 40) pendingGaEvents.push({ name: name, params: params || {} });
       return false;
     }
+    adEvent(name, params);
+    if (!gaAllowed()) return HAS_ADS;
     try { window.gtag('event', name, params || {}); return true; } catch (_) { return false; }
   }
   window.addEventListener('onae:ga-consent-updated', function (event) {
     if (!event.detail || event.detail.accepted !== true) { pendingGaEvents = []; return; }
-    if (!gaAllowed()) return;
+    if (!consentOk()) return;
     var queued = pendingGaEvents.slice();
     pendingGaEvents = [];
     queued.forEach(function (item) {
-      try { window.gtag('event', item.name, item.params); } catch (_) {}
+      adEvent(item.name, item.params);
+      if (gaAllowed()) { try { window.gtag('event', item.name, item.params); } catch (_) {} }
     });
   });
   function gaItemFromLine(line) {

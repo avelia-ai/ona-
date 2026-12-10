@@ -196,9 +196,16 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
 
   // Insère dans le <head> juste après </title> (plusieurs pages omettent </head>, ce qui est valide en HTML5)
   // et garantit lang="fr" sur la page.
+  /* Pixels publicitaires (chargés par onae-cookies.js uniquement après accord) : TIKTOK_PIXEL_ID, META_PIXEL_ID */
+  function pixelTag() {
+    const ok = v => /^[A-Za-z0-9]{6,40}$/.test(String(v || '').trim()) ? String(v).trim() : '';
+    const tt = ok(process.env.TIKTOK_PIXEL_ID), fb = ok(process.env.META_PIXEL_ID);
+    return (tt || fb) ? `<script>window.ONAE_PX=${JSON.stringify({ tt, fb })}</script>` : '';
+  }
   function inject(html, tags) {
-    if (!html.includes('onae-cookies.js')) tags += '\n<script src="/onae-cookies.js?v=5" defer></script>';
-    if (!html.includes('onae-stats.js')) tags += '\n<script src="/onae-stats.js?v=3" defer></script>';
+    const px = pixelTag(); if (px && !html.includes('window.ONAE_PX')) tags = px + '\n' + tags;
+    if (!html.includes('onae-cookies.js')) tags += '\n<script src="/onae-cookies.js?v=6" defer></script>';
+    if (!html.includes('onae-stats.js')) tags += '\n<script src="/onae-stats.js?v=4" defer></script>';
     if (!html.includes('onae-round.css')) tags += '\n<link rel="stylesheet" href="/onae-round.css?v=1">';   /* arrondis de tout le site (scratchpad/round) */
     html = html.replace('</title>', '</title>\n' + tags);
     if (/<html(?![^>]*\blang=)/i.test(html)) html = html.replace(/<html/i, '<html lang="fr"');
