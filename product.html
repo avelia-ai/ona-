@@ -794,6 +794,81 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
   .pd-trust-c svg{width:34px;height:34px}
   .pd-trust-c h3{font-size:18px}
 }
+
+/* ═══ FICHE CONVERSION (10/12) : achat plus haut, preuve sous le bouton, page allégée ═══ */
+.pd-quick{list-style:none;margin:4px 0 18px;padding:0;display:grid;gap:7px}
+.pd-quick li{display:flex;align-items:center;gap:10px;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.pd-quick .oe-q{flex:0 0 18px;height:18px;border-radius:50%;background:#c9556e radial-gradient(circle at 35% 30%,rgba(255,255,255,.45),transparent 60%);position:relative;box-shadow:0 3px 8px -3px rgba(201,85,110,.7)}
+.pd-quick .oe-q::after{content:"";position:absolute;left:6px;top:3.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.bundle-label{margin-top:4px}
+html body .trust-row{display:none}
+html body .btn-secondary{display:none}
+.pd-perks{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:12px 14px;border:1px solid rgba(201,164,106,.45);border-radius:14px;background:linear-gradient(135deg,#fffaf3,#fbf0ec);font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.pd-perks .pk-ico{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(201,164,106,.45)}
+.pd-perks .pk-ico svg{width:17px;height:17px;fill:none;stroke:#a8792f;stroke-width:1.4}
+.pd-perks .pk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pd-perks .pk-t b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a8792f;font-weight:600}
+.pd-perks .pk-t span{font-size:12.5px;color:var(--ink-mid);line-height:1.35}
+.pd-perks .pk-t em{font-style:normal;color:#7a2443;font-weight:600}
+.pd-perks .pk-more{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(20,20,20,.15);font-size:16px;line-height:1;transition:transform .3s}
+.pd-perks.open .pk-more{transform:rotate(45deg)}
+html body .pd-perks~.gifts,html body .pd-perks~.prv{display:none}
+html body .pd-perks.open~.gifts{display:block}
+html body .pd-perks.open~.prv{display:block}
+.stock-line:empty,.stock-line:not(:has(strong)){display:none}
+/* L'avant/après juste sous le bloc d'achat */
+html body .buybox+.before-after-section{padding-top:18px}
+/* La confiance est déjà dans le bloc d'achat et le bandeau final */
+html body .pd-trust{display:none}
+@media(max-width:1023px){
+  .bundle-options{gap:10px;margin-bottom:16px}
+  .bundle-card{padding:13px 13px 12px;row-gap:6px;border-radius:14px}
+  .bundle-card .bc-desc{font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .bundle-card .bc-imgs img{width:34px!important;height:42px!important;border-radius:7px}
+  .bundle-card .bc-name{font-size:17px!important}
+  .bundle-card .bc-price{font-size:21px!important}
+  .bundle-card .bc-eco{margin-top:3px}
+  .pd-proof{margin:8px 0 4px}
+  .stars-row{margin-bottom:10px}
+  /* Bienfaits détaillés : cartes plus serrées */
+  .bnf{padding:46px 16px 34px}
+  .bnf-desc{display:none}
+  /* Actif star : intro et molécule retirées, 3 cartes en rail */
+  .psa{padding:40px 0 34px}
+  .psa-hd{padding:0 20px}
+  .psa-intro,.psa-mol{display:none}
+  .psa-acts{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 10px;margin-top:18px;scrollbar-width:none}
+  .psa-acts::-webkit-scrollbar{display:none}
+  .psa-acts li{flex:0 0 78%;scroll-snap-align:start;padding:18px 16px 16px 56px}
+  .psa-feel{padding:0 20px}
+  /* Mode d'emploi */
+  .pd-rit-w .pd-ritual{padding:24px 16px 20px!important}
+  /* Journal : 3 lignes compactes */
+  .pj-grid{display:grid;gap:10px}
+  .pj-card{display:grid!important;grid-template-columns:86px 1fr;gap:12px;align-items:center}
+  .pj-card .pj-img{aspect-ratio:1!important;height:auto}
+  .pd-final{padding:34px 20px!important}
+  .bnf-h{margin-bottom:18px}
+  .bnf-arch-w{width:min(56%,230px);margin:0 auto 26px}
+  .bnf-c{padding:14px 14px 14px 12px}
+  .pd-rit-w .ingredients .ingr-tag:nth-child(n+7){display:none}
+  .eff{padding:52px 20px 40px}
+}
+
+/* ═══ FICHE CONVERSION v2 (10/12) : date de livraison, objections ═══ */
+.pd-day{margin:-4px 0 10px;font-size:12.5px;color:var(--ink-mid)}.pd-day b{color:#7a2443;font-weight:600}
+.pd-deliv{display:flex;align-items:flex-start;gap:9px;margin:-6px 0 12px;font-size:12.5px;line-height:1.45;color:var(--ink-mid)}
+.pd-deliv svg{flex:0 0 18px;height:18px;margin-top:1px;fill:none;stroke:#2f7a52;stroke-width:1.5;stroke-linejoin:round}
+.pd-deliv b{color:var(--ink);font-weight:600}
+.pd-deliv em{font-style:normal;color:#b0263f;font-weight:600}
+.pd-deliv i{font-style:normal;color:var(--ink-light)}
+.pd-obj{list-style:none;margin:0 0 14px;padding:4px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pd-obj li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:9px 0;font-size:12.5px;line-height:1.45}
+.pd-obj li+li{border-top:1px dashed rgba(20,20,20,.1)}
+.pd-obj span{font-family:var(--font-d);font-size:14px;color:#7a2443;line-height:1.3}
+.pd-obj p{margin:0;color:var(--ink-mid)}
+.pd-obj b{color:var(--ink);font-weight:600}
+@media(min-width:1024px){.pd-obj li{grid-template-columns:150px minmax(0,1fr);font-size:13px}.pd-obj span{font-size:15px}}
 </style>
 </head>
 <body>
@@ -875,7 +950,7 @@ function render(p) {
      Pour revenir au duo par défaut : remettre
      `p.bundles.find(b => b.popular && b.price_raw > 0) ||` avant le find suivant. */
   const wantF = new URLSearchParams(location.search).get('formule');
-  const defaultBundle = (wantF && p.bundles.find(b => b.id === wantF && b.price_raw > 0)) || p.bundles.find(b => b.price_raw > 0) || p.bundles[0];
+  const defaultBundle = (wantF && p.bundles.find(b => b.id === wantF && b.price_raw > 0)) || p.bundles.find(b => b.popular && b.price_raw > 0) || p.bundles.find(b => b.price_raw > 0) || p.bundles[0];
   currentBundle = defaultBundle.id;
 
   // Build bundle cards HTML
@@ -1031,7 +1106,8 @@ function render(p) {
       <p class="prod-label">${esc(p.gamme)} — ${esc(p.gamme_label)}</p>
       <h1 class="prod-title">${esc(p.seo_h1 || (p.name + " " + (p.name_line2 || "")).trim())}</h1>
 
-      <div class="pd-top-price" id="pdTopPrice">${(() => { const b0 = defaultBundle || {}; const o = Number(b0.original_price_raw), v = Number(b0.price_raw); const pc = o > v ? Math.floor((1 - v / o) * 100) : 0; return `<b id="ptpNow">${esc(b0.price || '')}</b>${pc ? `<s id="ptpWas">${esc(b0.original_price)}</s><i id="ptpPct">−${pc} %</i>` : '<s id="ptpWas" hidden></s><i id="ptpPct" hidden></i>'}<span class="ptp-ship">${p.virtual ? 'Envoyée par e-mail' : 'Livraison offerte en France &amp; Europe · Satisfait ou remboursé 30 jours'}</span>`; })()}</div>
+      <div class="pd-top-price" id="pdTopPrice">${(() => { const b0 = p.bundles.find(b => b.price_raw > 0) || defaultBundle || {}; const o = Number(b0.original_price_raw), v = Number(b0.price_raw); const pc = o > v ? Math.floor((1 - v / o) * 100) : 0; return `<b id="ptpNow">${esc(b0.price || '')}</b>${pc ? `<s id="ptpWas">${esc(b0.original_price)}</s><i id="ptpPct">−${pc} %</i>` : '<s id="ptpWas" hidden></s><i id="ptpPct" hidden></i>'}<span class="ptp-ship">${p.virtual ? 'Envoyée par e-mail' : 'Livraison offerte en France &amp; Europe · Satisfait ou remboursé 30 jours'}</span>`; })()}</div>
+      ${p.days ? (() => { const sb = p.bundles.find(b => b.price_raw > 0); const d = Math.ceil(sb.price_raw / p.days * 100) / 100; return `<p class="pd-day">Le soin seul revient à <b>${d.toFixed(2).replace('.', ',')}&nbsp;€ par jour</b> : un flacon dure environ ${Math.round(p.days / 30)} mois.</p>`; })() : ''}
       <div class="stars-row">
         ${Array.isArray(p.reviews) && p.reviews.length > 0 && Number(p.review_count) > 0 && Number(p.rating) > 0
           ? `<span class="stars">${stars(p.rating)}</span><span class="stars-count" onclick="document.getElementById('reviews').scrollIntoView({behavior:'smooth'})">${p.rating} / 5 · ${p.review_count} avis</span>`
@@ -1040,15 +1116,25 @@ function render(p) {
               : `<span class="stars-count" hidden></span>`)}
       </div>
 
-      <div class="benefits bl b-mob">${benefitsHTML}</div>
-      <div class="benefits bl b-desk">${benefitsHTML}</div>
+      <ul class="pd-quick">${(p.benefits || []).slice(0, 3).map(b => `<li><span class="oe-q" aria-hidden="true"></span>${esc(typeof b === 'string' ? b : (b.title || b.desc || ''))}</li>`).join('')}</ul>
 
       <p class="bundle-label">Choisissez votre formule</p>
       <div class="bundle-options" role="radiogroup" aria-label="Choisissez votre formule">${bundleCards}</div>
       <button class="btn-add" id="add-btn" onclick="addToCart()">J'ajoute au panier — <span id="price-display">${esc(defaultBundle.price)}</span></button>
+      ${p.virtual ? '' : `<p class="pd-deliv" id="pdDeliv"></p>`}
+      ${(() => {
+        const L = [];
+        const st = p.efficacy && p.efficacy.source && p.efficacy.stats && p.efficacy.stats[0] && p.efficacy.stats[0].pct ? p.efficacy.stats[0] : null;
+        if (st) { const z = p.efficacy.stats[p.efficacy.stats.length - 1]; L.push(['Des résultats ?', `<b>${+st.pct} %</b> voient une amélioration ${esc(String(st.when || '').toLowerCase())}${z !== st && z.pct ? `, <b>${+z.pct} %</b> ${esc(String(z.when || '').toLowerCase())}` : ''} (test d'usage, 50 volontaires)`]); }
+        const fq = (p.faq || []).find(f => /type de peau|types de peau|peaux? sensible|cheveux|âge|convient/i.test(f.q + ' ' + f.a) && /convient|adapté|tous types|toutes/i.test(f.a));
+        if (fq) { const m = String(fq.a).match(/[^.]*(convient|adapté|tous types|toutes)[^.]*\./i); if (m) L.push(['Pour qui ?', esc(m[0].trim().replace(/^(Oui, |Il |Elle |Ce soin |Ce sérum |Cette crème )/, '').replace(/^./, c => c.toUpperCase()))]); }
+        if (!p.virtual) L.push(['Changer d\'avis ?', '30 jours pour nous renvoyer un soin non ouvert, frais de retour remboursés']);
+        return L.length ? `<ul class="pd-obj">${L.slice(0, 3).map(x => `<li><span>${x[0]}</span><p>${x[1]}</p></li>`).join('')}</ul>` : '';
+      })()}
 
       <div class="trust-row">
       </div>
+${p.virtual ? '' : `<button type="button" class="pd-perks" onclick="this.setAttribute('aria-expanded', this.classList.toggle('open'))" aria-expanded="false"><span class="pk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8C10 4 6 4 6.5 6.5 7 8 12 8 12 8zm0 0c2-4 6-4 5.5-1.5C17 8 12 8 12 8z"/></svg></span><span class="pk-t"><b>Offerts avec votre commande</b><span>Bombe de bain · Guide Beauté · Livraison · <em id="pkE">+0 éclats</em></span></span><span class="pk-more" aria-hidden="true">+</span></button>`}
 
 ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8C10 4 6 4 6.5 6.5 7 8 12 8 12 8zm0 0c2-4 6-4 5.5-1.5C17 8 12 8 12 8z"/></svg>Vos cadeaux Onaé</p><div class="gift-row"><img src="cart-bombe-bain-menthe-eucalyptus.jpg?v=10" alt="Bombe de bain Menthe &amp; Eucalyptus Onaé" loading="lazy"><div><span class="gift-k">Offert avec votre commande</span><b>Bombe de bain Menthe &amp; Eucalyptus</b><small>Esprit SPA · d'une valeur de <s>12,99 €</s></small></div><span class="gift-p">Offerte</span></div><div class="gift-row gift-guide"><img src="cadeau-guide-beaute.jpg" alt="Le Guide Beauté Onaé, PDF de 30 pages" loading="lazy"><div><span class="gift-k">Offert avec votre commande · par e-mail</span><b>Le Guide Beauté Onaé</b><small>30 pages de rituels et conseils d'experts · PDF</small></div><span class="gift-p">Offert</span></div><div class="gift-row gift-ship" id="giftShip"><span class="gift-ico" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M8 16l12-6 12 6v13l-12 6-12-6z" fill="#fff" stroke="#a8792f" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 16l12 6 12-6M20 22v13" stroke="#a8792f" stroke-width="1.4" stroke-linejoin="round"/><path d="M14 13l12 6v5" stroke="#d99aab" stroke-width="2.4" stroke-linecap="round"/><path d="M20 10c-3-4.5-7.5-2.5-5.2 0 1 1 3.2 1 5.2 0zm0 0c3-4.5 7.5-2.5 5.2 0-1 1-3.2 1-5.2 0z" fill="#f2c9d3" stroke="#c9556e" stroke-width="1"/></svg></span><div><span class="gift-k" id="giftShipK">Offerte avec cette formule</span><b>Livraison à domicile</b><small id="giftShipS">En France et partout en Europe · d'une valeur de <s>4,90 €</s></small><span class="gift-bar"><i id="giftShipBar"></i></span></div><span class="gift-p" id="giftShipP">Offerte</span></div></div>`}
       ${p.virtual ? '' : `<a class="prv" id="prv" href="/fidelite.html" aria-label="Onaé Privilège : éclats gagnés avec cet achat"><span class="prv-dust" aria-hidden="true"></span><div class="prv-top"><span class="prv-k"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.6l-5.6 4.8 1.8 7.4L12 17.9l-6.2 3.9 1.8-7.4L2 9.6l7.4-.7z" fill="url(#prvG)"/><defs><linearGradient id="prvG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3dd"/><stop offset="1" stop-color="#b88a5a"/></linearGradient></defs></svg>Onaé Privilège</span><span class="prv-tier" id="prvTier">Programme fidélité</span></div><div class="prv-main"><span class="prv-n" id="prvN">+0</span><span class="prv-u">éclats</span><span class="prv-sub" id="prvSub">cumulés avec cet achat</span></div><div class="prv-bar" aria-hidden="true"><s id="prvBase"></s><i id="prvBar"></i></div><p class="prv-msg"><span id="prvMsg"></span><span class="prv-cta" id="prvCta">Découvrir</span></p></a>`}
@@ -1057,52 +1143,6 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       <div class="pd-proof">${proofHTML}</div>
       </div>
     </div>
-
-    <section class="rv-car" id="reviews">
-      <p class="sec-eyebrow">Avis clients</p>
-      <h2 class="sec-h2" style="margin-bottom:20px">Ce qu'elles <span>disent</span></h2>
-      <div class="review-summary"${p.review_count ? '' : ' hidden'}>
-        <div>
-          <div class="review-big-num">${p.rating}</div>
-          <div style="color:var(--accent);font-size:18px;margin-top:4px">${stars(p.rating)}</div>
-          <div style="font-size:11px;color:var(--ink-light);margin-top:2px">${p.review_count} avis</div>
-        </div>
-        <div class="review-bars">${rbarsHTML}</div>
-      </div>
-      <div class="rv-rail-wrap">
-        <div class="rv-rail" id="rvRail">${fullReviewsHTML || '<p class="pd-noreview">Ce soin vient d\'arriver : partagez le premier avis après l\'avoir essayé.</p>'}</div>
-      </div>
-      <div class="rv-nav"><div class="rv-bar" aria-hidden="true"><i></i></div><div class="rv-arw"><button type="button" data-dir="-1" aria-label="Avis précédents">←</button><button type="button" data-dir="1" aria-label="Avis suivants">→</button></div></div>
-    </section>
-
-    <section class="bnf" id="bienfaits" style="--aura:${/^#[0-9a-f]{6}$/i.test(p.page_bg || '') ? p.page_bg : '#f3dfe6'}" aria-labelledby="bnfT">
-      <div class="bnf-bg" aria-hidden="true"><i class="bnf-aura"></i><i class="bnf-orb o1"></i><i class="bnf-orb o2"></i><i class="bnf-dust d1"></i><i class="bnf-dust d2"></i><i class="bnf-grain"></i><span class="bnf-ghost">Bienfaits</span></div>
-      <header class="bnf-h">
-        <p class="bnf-ey rv"><span>✦</span>Vos bénéfices<span>✦</span></p>
-        <h2 class="bnf-t rv" id="bnfT" style="--d:.08s">${p.category === 'cheveux' ? 'Ce que vos cheveux <em>vont ressentir.</em>' : p.category === 'yeux' ? 'Ce que votre regard <em>va ressentir.</em>' : 'Ce que votre peau <em>va ressentir.</em>'}</h2>
-        <p class="bnf-name rv" style="--d:.16s">${esc(p.name)} ${esc(p.name_line2 || '')}</p>
-        ${p.description ? `<div class="bnf-desc rv" style="--d:.24s"><p>${esc(p.description)}</p><button type="button" class="bnf-more" hidden>Lire la suite</button></div>` : ''}
-      </header>
-      <div class="bnf-stage">
-        ${(() => {
-          const L = (p.benefits || []).map(b => ({ t: typeof b === 'string' ? b : (b.title || b.desc || ''), d: typeof b === 'string' ? '' : (b.title && b.desc ? b.desc : '') })).filter(b => b.t);
-          const h = Math.ceil(L.length / 2);
-          const card = (b, i, side) => `<article class="bnf-c rv ${side}" style="--d:${.35 + i * .12}s"><span class="bnf-n">${String(i + 1).padStart(2, '0')}</span><div class="bnf-ct"><h3>${esc(b.t)}</h3>${b.d ? `<p>${esc(b.d)}</p>` : ''}</div></article>`;
-          const st = p.efficacy && p.efficacy.source && p.efficacy.stats && p.efficacy.stats[0] && p.efficacy.stats[0].pct ? p.efficacy.stats[0] : null;
-          return `<div class="bnf-col l">${L.slice(0, h).map((b, i) => card(b, i, 'l')).join('')}</div>
-        <div class="bnf-arch-w rv" style="--d:.2s">
-          <div class="bnf-arch"><img src="bar-${esc(p.id)}-hd.jpg?v=9" alt="${esc(p.image_alt || p.name)}" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${esc(p.image)}'}"></div>
-          <div class="bnf-seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="bnfC" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#bnfC">ONAĒ PARIS ✦ PEAU EN ÉQUILIBRE ✦ </textPath></text></svg><b>✦</b></div>
-          ${st ? `<div class="bnf-proof"><b><span data-to="${+st.pct}">${+st.pct}</span><sup>%</sup></b><small>ont constaté une amélioration<em>${esc(st.when)} · 50 volontaires</em></small></div>` : ''}
-        </div>
-        <div class="bnf-col r">${L.slice(h).map((b, i) => card(b, i + h, 'r')).join('')}</div>`;
-        })()}
-      </div>
-      <div class="bnf-foot rv" style="--d:.5s">
-        ${p.gamme_label ? `<span>${esc(p.gamme_label)}</span><i>✦</i>` : ''}${p.volume ? `<span>${esc(p.volume)}</span><i>✦</i>` : ''}<span>Marque élaborée en France</span>
-      </div>
-      ${p.efficacy && p.efficacy.source ? '<p class="bnf-note">Test d\'usage sur 50 volontaires, auto-évaluation. Résultats individuels, pouvant varier.</p>' : ''}
-    </section>
 
     <!-- SECTION AVANT/APRÈS : uniquement les vraies photos de clientes -->
     ${p.id === 'serum-anti-age-peptides' ? `<div class="before-after-section">
@@ -1764,6 +1804,52 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       </div>
     </div>` : ''}
 
+    <section class="rv-car" id="reviews">
+      <p class="sec-eyebrow">Avis clients</p>
+      <h2 class="sec-h2" style="margin-bottom:20px">Ce qu'elles <span>disent</span></h2>
+      <div class="review-summary"${p.review_count ? '' : ' hidden'}>
+        <div>
+          <div class="review-big-num">${p.rating}</div>
+          <div style="color:var(--accent);font-size:18px;margin-top:4px">${stars(p.rating)}</div>
+          <div style="font-size:11px;color:var(--ink-light);margin-top:2px">${p.review_count} avis</div>
+        </div>
+        <div class="review-bars">${rbarsHTML}</div>
+      </div>
+      <div class="rv-rail-wrap">
+        <div class="rv-rail" id="rvRail">${fullReviewsHTML || '<p class="pd-noreview">Ce soin vient d\'arriver : partagez le premier avis après l\'avoir essayé.</p>'}</div>
+      </div>
+      <div class="rv-nav"><div class="rv-bar" aria-hidden="true"><i></i></div><div class="rv-arw"><button type="button" data-dir="-1" aria-label="Avis précédents">←</button><button type="button" data-dir="1" aria-label="Avis suivants">→</button></div></div>
+    </section>
+
+    <section class="bnf" id="bienfaits" style="--aura:${/^#[0-9a-f]{6}$/i.test(p.page_bg || '') ? p.page_bg : '#f3dfe6'}" aria-labelledby="bnfT">
+      <div class="bnf-bg" aria-hidden="true"><i class="bnf-aura"></i><i class="bnf-orb o1"></i><i class="bnf-orb o2"></i><i class="bnf-dust d1"></i><i class="bnf-dust d2"></i><i class="bnf-grain"></i><span class="bnf-ghost">Bienfaits</span></div>
+      <header class="bnf-h">
+        <p class="bnf-ey rv"><span>✦</span>Vos bénéfices<span>✦</span></p>
+        <h2 class="bnf-t rv" id="bnfT" style="--d:.08s">${p.category === 'cheveux' ? 'Ce que vos cheveux <em>vont ressentir.</em>' : p.category === 'yeux' ? 'Ce que votre regard <em>va ressentir.</em>' : 'Ce que votre peau <em>va ressentir.</em>'}</h2>
+        <p class="bnf-name rv" style="--d:.16s">${esc(p.name)} ${esc(p.name_line2 || '')}</p>
+        ${p.description ? `<div class="bnf-desc rv" style="--d:.24s"><p>${esc(p.description)}</p><button type="button" class="bnf-more" hidden>Lire la suite</button></div>` : ''}
+      </header>
+      <div class="bnf-stage">
+        ${(() => {
+          const L = (p.benefits || []).map(b => ({ t: typeof b === 'string' ? b : (b.title || b.desc || ''), d: typeof b === 'string' ? '' : (b.title && b.desc ? b.desc : '') })).filter(b => b.t);
+          const h = Math.ceil(L.length / 2);
+          const card = (b, i, side) => `<article class="bnf-c rv ${side}" style="--d:${.35 + i * .12}s"><span class="bnf-n">${String(i + 1).padStart(2, '0')}</span><div class="bnf-ct"><h3>${esc(b.t)}</h3>${b.d ? `<p>${esc(b.d)}</p>` : ''}</div></article>`;
+          const st = p.efficacy && p.efficacy.source && p.efficacy.stats && p.efficacy.stats[0] && p.efficacy.stats[0].pct ? p.efficacy.stats[0] : null;
+          return `<div class="bnf-col l">${L.slice(0, h).map((b, i) => card(b, i, 'l')).join('')}</div>
+        <div class="bnf-arch-w rv" style="--d:.2s">
+          <div class="bnf-arch"><img src="bar-${esc(p.id)}-hd.jpg?v=9" alt="${esc(p.image_alt || p.name)}" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${esc(p.image)}'}"></div>
+          <div class="bnf-seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="bnfC" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#bnfC">ONAĒ PARIS ✦ PEAU EN ÉQUILIBRE ✦ </textPath></text></svg><b>✦</b></div>
+          ${st ? `<div class="bnf-proof"><b><span data-to="${+st.pct}">${+st.pct}</span><sup>%</sup></b><small>ont constaté une amélioration<em>${esc(st.when)} · 50 volontaires</em></small></div>` : ''}
+        </div>
+        <div class="bnf-col r">${L.slice(h).map((b, i) => card(b, i + h, 'r')).join('')}</div>`;
+        })()}
+      </div>
+      <div class="bnf-foot rv" style="--d:.5s">
+        ${p.gamme_label ? `<span>${esc(p.gamme_label)}</span><i>✦</i>` : ''}${p.volume ? `<span>${esc(p.volume)}</span><i>✦</i>` : ''}<span>Marque élaborée en France</span>
+      </div>
+      ${p.efficacy && p.efficacy.source ? '<p class="bnf-note">Test d\'usage sur 50 volontaires, auto-évaluation. Résultats individuels, pouvant varier.</p>' : ''}
+    </section>
+
     <div class="pd-rit-w"><div class="desc-section pd-ritual">
       <div class="pd-ritual-a">
       <p class="sec-eyebrow" style="margin-top:0">Comment l'utiliser</p>
@@ -1864,6 +1950,18 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
 
     <div id="pdJournal" class="pd-jbot"></div>
   `;
+
+  // Date de livraison estimée (France : expédition sous 24 h, livraison 3 à 4 jours ouvrés après la commande)
+  (function () {
+    const el = document.getElementById('pdDeliv'); if (!el) return;
+    const P = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Paris' }));
+    const work = d => d.getDay() !== 0 && d.getDay() !== 6;
+    const add = (d, n) => { const x = new Date(d); while (n > 0) { x.setDate(x.getDate() + 1); if (work(x)) n--; } return x; };
+    const a = add(P, 3), b = add(P, 4);
+    const J = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'], f = d => J[d.getDay()] + ' ' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+    const xmas = b.getFullYear() === 2026 && b.getMonth() === 11 && b.getDate() <= 24;
+    el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg><span>Expédié sous 24 h, chez vous <b>entre le ' + f(a) + ' et le ' + f(b) + '</b>' + (xmas ? ' · <em>livré avant Noël</em>' : '') + ' <i>(France)</i></span>';
+  })();
 
   // Init sticky
   document.getElementById('sticky-price').textContent = defaultBundle.price;
@@ -2067,6 +2165,7 @@ function updatePrivilege(anim) {
   const from = prvLast == null ? 0 : prvLast; prvLast = gain;
   const t0 = performance.now(), dur = anim === false && from === gain ? 0 : 700;
   const step = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1; nEl.textContent = '+' + Math.round(from + (gain - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  const pkE = document.getElementById('pkE'); if (pkE) pkE.textContent = '+' + (gain + (m ? 0 : 50)) + ' éclats';
   requestAnimationFrame(step);
   if (anim) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
   document.getElementById('prvTier').textContent = m ? 'Palier ' + (m.tier || 'Rose') : 'Inscription offerte';
@@ -2107,7 +2206,7 @@ function selectBundle(id) {
   if (pd2) pd2.textContent = b.price;
   document.getElementById('sticky-price').textContent = b.price;
   document.getElementById('sticky-label').textContent = b.name;
-  { const n = document.getElementById('ptpNow'), w = document.getElementById('ptpWas'), c = document.getElementById('ptpPct'); const o = Number(b.original_price_raw), v = Number(b.price_raw); const pc = o > v ? Math.floor((1 - v / o) * 100) : 0;
+  if (false) { const n = document.getElementById('ptpNow'), w = document.getElementById('ptpWas'), c = document.getElementById('ptpPct'); const o = Number(b.original_price_raw), v = Number(b.price_raw); const pc = o > v ? Math.floor((1 - v / o) * 100) : 0;
     if (n) n.textContent = b.price; if (w) { w.hidden = !pc; w.textContent = b.original_price || ''; } if (c) { c.hidden = !pc; c.textContent = '−' + pc + ' %'; } }
   updateShipGift(true);
   updatePrivilege(true);
@@ -2239,7 +2338,7 @@ function init() {
   const params = new URLSearchParams(window.location.search);
   const fromPath = (location.pathname.match(/^\/produits\/([^/]+)/) || [])[1];
   const id = params.get('id') || (fromPath && decodeURIComponent(fromPath)) || 'serum-anti-age-peptides';
-  fetch('/products.json?v=274')
+  fetch('/products.json?v=275')
     .then(r => r.json())
     .then(data => {
       product = data.products.find(p => p.id === id || p.slug === id)

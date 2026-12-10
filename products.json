@@ -106,16 +106,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "100%",
-          "label": "Naturel"
-        },
-        {
           "value": "Vegan",
-          "label": "& Cruelty-free"
+          "label": "& cruelty-free"
         },
         {
-          "value": "Bio",
-          "label": "Ingrédients certifiés"
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
+          "value": "24 h",
+          "label": "Expédition"
         },
         {
           "value": "Marque",
@@ -346,20 +346,20 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "100%",
-          "label": "Origine naturelle"
-        },
-        {
-          "value": "69%",
-          "label": "Bio"
-        },
-        {
           "value": "Vegan",
-          "label": "& Cruelty-free"
+          "label": "& cruelty-free"
         },
         {
-          "value": "Cosmos",
-          "label": "Organic"
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
+          "value": "24 h",
+          "label": "Expédition"
+        },
+        {
+          "value": "Marque",
+          "label": "élaborée en France"
         }
       ],
       "description": "Vos cheveux sont secs, cassants, ternes, ou vous les trouvez plus fragiles qu'avant ? Notre huile fortifiante au romarin est formulée pour nourrir le cuir chevelu, renforcer la fibre et redonner de la brillance. Un sérum huileux riche en romarin, menthe poivrée, ortie et huiles végétales bio, 100 % d'origine naturelle, certifié Cosmos Organic. Pour tous types de cheveux.",
@@ -577,16 +577,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "100%",
-          "label": "Naturel"
-        },
-        {
           "value": "Vegan",
-          "label": "Formule"
+          "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
+          "value": "24 h",
+          "label": "Expédition"
         },
         {
           "value": "Marque",
@@ -800,20 +800,20 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "100%",
-          "label": "Naturel"
-        },
-        {
           "value": "Vegan",
-          "label": "Formule"
+          "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
-          "value": "France",
-          "label": "Marque élaborée en"
+          "value": "24 h",
+          "label": "Expédition"
+        },
+        {
+          "value": "Marque",
+          "label": "élaborée en France"
         }
       ],
       "description": "Vos cheveux sont fragiles, cassants ou abîmés, vos pointes sont fragiles, votre chevelure manque de volume, elle est terne... Notre Shampoing nourrissant & volumateur à la Kératine est fait pour vous ! Grâce à sa formule enrichie en kératine hydrolysée et en un complexe hydratant unique, votre chevelure est plus dense, plus forte, vos cheveux sont lisses, doux, et protégés. Votre chevelure retrouve son volume et son éclat naturel !",
@@ -1032,15 +1032,19 @@
       "proof": [
         {
           "value": "Vegan",
-          "label": "Formule"
+          "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
-          "value": "France",
-          "label": "Marque élaborée en"
+          "value": "24 h",
+          "label": "Expédition"
+        },
+        {
+          "value": "Marque",
+          "label": "élaborée en France"
         }
       ],
       "description": "Vos cheveux bouclés sont déshydratés, secs, vos boucles sont ternes, moins définies, moins éclatantes, fragiles et cassantes... Notre Shampoing hydratant Cheveux bouclés est celui qu'il vous faut ! Grâce à sa formule naturelle enrichie en Aloe Vera et en Huile d'argan, vos boucles retrouvent toute leur splendeur ! Vos cheveux sont réhydratés, fortifiés, vos boucles sont redéfinies, protégées, et votre crinière bouclée redevient éclatante !",
@@ -1258,15 +1262,19 @@
       "proof": [
         {
           "value": "Vegan",
-          "label": "Formule"
+          "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
-          "value": "France",
-          "label": "Marque élaborée en"
+          "value": "24 h",
+          "label": "Expédition"
+        },
+        {
+          "value": "Marque",
+          "label": "élaborée en France"
         }
       ],
       "description": "Vous avez les cheveux fragiles, déshydratés, les pointes sèches et cassantes, une chevelure terne, qui manque de volume, d'éclat... Notre Après-shampoing hydratant est fait pour vous ! Grâce à sa formule naturelle enrichie en huile d'argan et protéines de blé, il vous permet de réhydrater et fortifier vos cheveux, réparer les pointes abîmées, et redonner à votre chevelure son volume, son éclat et sa luminosité !",
@@ -1487,15 +1495,19 @@
       "proof": [
         {
           "value": "Vegan",
-          "label": "Formule"
+          "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
-          "value": "France",
-          "label": "Marque élaborée en"
+          "value": "24 h",
+          "label": "Expédition"
+        },
+        {
+          "value": "Marque",
+          "label": "élaborée en France"
         }
       ],
       "description": "Vous avez les cheveux ternes, des pellicules, des démangeaisons, une chevelure qui manque de volume, d'éclat, les cheveux plats... Notre Shampoing Sec Quick Refresh est ce qu'il vous faut ! Grâce à sa formule naturelle et exclusive enrichie en amidon de riz et extraits botaniques, il permet à vos cheveux de retrouver leur éclat et leur volume, nettoie efficacement votre chevelure et votre cuir chevelu, lutte contre les pellicules et les démangeaisons, et redonne à votre chevelure sa beauté naturelle.",
@@ -1708,15 +1720,19 @@
       "proof": [
         {
           "value": "Vegan",
-          "label": "Formule"
+          "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
-          "value": "France",
-          "label": "Marque élaborée en"
+          "value": "24 h",
+          "label": "Expédition"
+        },
+        {
+          "value": "Marque",
+          "label": "élaborée en France"
         }
       ],
       "description": "Vous avez les cheveux ternes, fragiles, cassants et abîmés, des fourches qui résistent, une chevelure difficile à coiffer... Notre Après-Shampoing rafraîchissant aux agrumes est fait pour vous ! Grâce à sa formule naturelle à base d'extraits d'agrumes, vos cheveux sont réhydratés, fortifiés et nourris, les pointes et les fourches réparées, vos cheveux lisses et plus faciles à coiffer, pour une chevelure enfin lumineuse et éclatante !",
@@ -1926,15 +1942,19 @@
       "proof": [
         {
           "value": "Vegan",
-          "label": "Formule"
+          "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
-          "value": "France",
-          "label": "Marque élaborée en"
+          "value": "24 h",
+          "label": "Expédition"
+        },
+        {
+          "value": "Marque",
+          "label": "élaborée en France"
         }
       ],
       "description": "Vous avez les cheveux ternes, déshydratés, fragiles et cassants, qui manquent de tonus, de luminosité et d'éclat... Notre Shampoing Doux & Hydratant est fait pour vous ! Grâce à sa formule enrichie en jus d'aloès et en extraits végétaux, il vous permet de réhydrater vos cheveux et vos pointes, de les nourrir en profondeur, et de retrouver une chevelure éclatante et naturelle !",
@@ -2142,16 +2162,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "100%",
-          "label": "Naturel"
-        },
-        {
           "value": "Vegan",
-          "label": "Formule"
+          "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
+          "value": "24 h",
+          "label": "Expédition"
         },
         {
           "value": "Marque",
@@ -2366,16 +2386,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "100%",
-          "label": "Naturel"
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
           "value": "Sans rinçage",
           "label": "Brume légère"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "24 h",
+          "label": "Expédition"
         },
         {
           "value": "Marque",
@@ -2599,16 +2619,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "100%",
-          "label": "Origine naturelle"
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
           "value": "COSMOS",
           "label": "Natural · Ecocert"
-        },
-        {
-          "value": "Vegan",
-          "label": "Non testé sur les animaux"
         },
         {
           "value": "Marque",
@@ -2834,16 +2854,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "99%",
-          "label": "Origine naturelle"
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
           "value": "COSMOS",
           "label": "Natural · Ecocert"
-        },
-        {
-          "value": "Vegan",
-          "label": "Non testé sur les animaux"
         },
         {
           "value": "Marque",
@@ -3060,16 +3080,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "Naturelle",
-          "label": "Formule"
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
           "value": "Prébiotiques",
           "label": "naturels"
         },
         {
-          "value": "Tous types",
-          "label": "de peaux"
+          "value": "24 h",
+          "label": "Expédition"
         },
         {
           "value": "Marque",
@@ -3316,16 +3336,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "99%",
-          "label": "Origine naturelle"
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
           "value": "COSMOS",
           "label": "Natural · Ecocert"
-        },
-        {
-          "value": "Vegan",
-          "label": "Non testé sur les animaux"
         },
         {
           "value": "Marque",
@@ -3532,16 +3552,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "99 %",
-          "label": "d'origine naturelle"
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
           "value": "COSMOS",
           "label": "Natural · Ecocert"
-        },
-        {
-          "value": "Vegan",
-          "label": "& cruelty-free"
         },
         {
           "value": "Marque",
@@ -3762,16 +3782,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "100%",
-          "label": "Origine naturelle"
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
           "value": "COSMOS",
           "label": "Natural · Ecocert"
-        },
-        {
-          "value": "Vegan",
-          "label": "Non testé sur les animaux"
         },
         {
           "value": "Marque",
@@ -3989,16 +4009,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "99%",
-          "label": "Origine naturelle"
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
           "value": "COSMOS",
           "label": "Natural · Ecocert"
-        },
-        {
-          "value": "Vegan",
-          "label": "Non testé sur les animaux"
         },
         {
           "value": "Marque",
@@ -4222,16 +4242,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "100%",
-          "label": "Naturel"
-        },
-        {
           "value": "Vegan",
-          "label": "Formule"
+          "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
+          "value": "24 h",
+          "label": "Expédition"
         },
         {
           "value": "Marque",
@@ -4454,16 +4474,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "99%",
-          "label": "Origine naturelle"
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
           "value": "COSMOS",
           "label": "Natural · Ecocert"
-        },
-        {
-          "value": "Vegan",
-          "label": "Non testé sur les animaux"
         },
         {
           "value": "Marque",
@@ -4684,16 +4704,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "99%",
-          "label": "Origine naturelle"
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
           "value": "COSMOS",
           "label": "Natural · Ecocert"
-        },
-        {
-          "value": "Vegan",
-          "label": "Non testé sur les animaux"
         },
         {
           "value": "Marque",
@@ -4921,16 +4941,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "100%",
-          "label": "Origine naturelle"
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
           "value": "COSMOS",
           "label": "Natural · Ecocert"
-        },
-        {
-          "value": "Vegan",
-          "label": "Non testé sur les animaux"
         },
         {
           "value": "Marque",
@@ -5155,16 +5175,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "100%",
-          "label": "Naturelle"
-        },
-        {
           "value": "Vegan",
-          "label": "Formule"
+          "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
+          "value": "24 h",
+          "label": "Expédition"
         },
         {
           "value": "Marque",
@@ -5350,16 +5370,16 @@
       "stock_urgent": false,
       "proof": [
         {
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
           "value": "7 paires",
           "label": "par boîte"
-        },
-        {
-          "value": "Vegan",
-          "label": "Formule"
-        },
-        {
-          "value": "Non testé",
-          "label": "sur les animaux"
         },
         {
           "value": "Marque",
@@ -5544,16 +5564,16 @@
       "stock_urgent": false,
       "proof": [
         {
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
           "value": "7 paires",
           "label": "par boîte"
-        },
-        {
-          "value": "Vegan",
-          "label": "Formule"
-        },
-        {
-          "value": "Non testé",
-          "label": "sur les animaux"
         },
         {
           "value": "Marque",
@@ -5741,16 +5761,16 @@
       "stock_urgent": false,
       "proof": [
         {
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
           "value": "7 paires",
           "label": "par boîte"
-        },
-        {
-          "value": "Vegan",
-          "label": "Formule"
-        },
-        {
-          "value": "Non testé",
-          "label": "sur les animaux"
         },
         {
           "value": "Marque",
@@ -5971,16 +5991,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "COSMOS",
-          "label": "Natural"
-        },
-        {
           "value": "Vegan",
-          "label": "Formule"
+          "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
+          "value": "COSMOS",
+          "label": "Natural · Ecocert"
         },
         {
           "value": "Marque",
@@ -6197,16 +6217,16 @@
       "stock_urgent": false,
       "proof": [
         {
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
           "value": "5 %",
           "label": "Niacinamide"
-        },
-        {
-          "value": "Vegan",
-          "label": "Formule"
-        },
-        {
-          "value": "Non testé",
-          "label": "sur les animaux"
         },
         {
           "value": "Marque",
@@ -6425,16 +6445,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "99 %",
-          "label": "d'origine naturelle"
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
           "value": "COSMOS",
           "label": "Natural · Ecocert"
-        },
-        {
-          "value": "Vegan",
-          "label": "Non testé sur les animaux"
         },
         {
           "value": "Marque",
@@ -6648,16 +6668,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "COSMOS",
-          "label": "Natural"
-        },
-        {
           "value": "Vegan",
-          "label": "Formule"
+          "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
+          "value": "COSMOS",
+          "label": "Natural · Ecocert"
         },
         {
           "value": "Marque",
@@ -6880,16 +6900,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "99%",
-          "label": "Origine naturelle"
+          "value": "Vegan",
+          "label": "& cruelty-free"
+        },
+        {
+          "value": "50",
+          "label": "volontaires · test d'usage"
         },
         {
           "value": "COSMOS",
           "label": "Natural · Ecocert"
-        },
-        {
-          "value": "Vegan",
-          "label": "Non testé sur les animaux"
         },
         {
           "value": "Marque",
@@ -7111,16 +7131,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "100%",
-          "label": "Naturel"
-        },
-        {
           "value": "Vegan",
           "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
+          "value": "24 h",
+          "label": "Expédition"
         },
         {
           "value": "Marque",
@@ -7344,16 +7364,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "100%",
-          "label": "Naturel"
-        },
-        {
           "value": "Vegan",
           "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
+          "value": "24 h",
+          "label": "Expédition"
         },
         {
           "value": "Marque",
@@ -7576,16 +7596,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "Origine",
-          "label": "naturelle"
-        },
-        {
           "value": "Vegan",
           "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
+          "value": "24 h",
+          "label": "Expédition"
         },
         {
           "value": "Marque",
@@ -7802,16 +7822,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "99%",
-          "label": "d'origine naturelle"
-        },
-        {
           "value": "Vegan",
           "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
+          "value": "99%",
+          "label": "d'origine naturelle"
         },
         {
           "value": "Marque",
@@ -8031,16 +8051,16 @@
       "stock_urgent": false,
       "proof": [
         {
-          "value": "Origine",
-          "label": "naturelle"
-        },
-        {
           "value": "Vegan",
           "label": "& cruelty-free"
         },
         {
-          "value": "Non testé",
-          "label": "sur les animaux"
+          "value": "50",
+          "label": "volontaires · test d'usage"
+        },
+        {
+          "value": "24 h",
+          "label": "Expédition"
         },
         {
           "value": "Marque",
