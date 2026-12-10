@@ -329,7 +329,7 @@ body{background:#fff}
     <div class="bs-grid">
       <article class="bs-c"><b>01</b><h3>Vous choisissez</h3><p>Explorez la collection par besoin : rides, éclat, hydratation, imperfections, regard ou cheveux. Chaque soin dévoile ses bienfaits, ses actifs et ses résultats.</p></article>
       <article class="bs-c" style="transition-delay:.12s"><b>02</b><h3>Nous ordonnons</h3><p>Votre rituel se range tout seul dans le bon ordre d'application, du plus léger au plus riche, pour que chaque soin donne le meilleur de lui-même.</p></article>
-      <article class="bs-c" style="transition-delay:.24s"><b>03</b><h3>Vous économisez</h3><p>Au troisième soin, votre routine complète passe à −20&nbsp;%, en plus des remises déjà affichées. La livraison est offerte en France et en Europe.</p></article>
+      <article class="bs-c" style="transition-delay:.24s"><b>03</b><h3>Vous économisez</h3><p>Au troisième soin, votre routine complète coûte au moins 20&nbsp;% de moins que les mêmes soins achetés séparément. La livraison est offerte en France et en Europe.</p></article>
     </div>
   </div>
 </section>
@@ -398,7 +398,7 @@ body{background:#fff}
     <h2 class="bp-h">Le sur-mesure,<br><em>sans compromis.</em></h2>
     <div class="ba2-grid">
       <div class="ba2-c"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg><h3>Le bon ordre, toujours</h3><p>Exfoliant, sérum, contour, crème, puis brume de finition : chaque soin trouve sa place pour une efficacité optimale.</p></div>
-      <div class="ba2-c"><svg viewBox="0 0 24 24"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8" cy="8" r="1.4"/></svg><h3>−20 % en plus</h3><p>La remise de la routine s'ajoute aux prix déjà réduits de chaque soin. Le détail de vos économies s'affiche en direct.</p></div>
+      <div class="ba2-c"><svg viewBox="0 0 24 24"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8" cy="8" r="1.4"/></svg><h3>−20 % sur la routine</h3><p>Une économie réelle : la routine complète coûte au moins 20 % de moins que les mêmes soins achetés séparément. Le montant s'affiche en direct.</p></div>
       <div class="ba2-c"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.5L12 15.6 7 18.2l1-5.5-4-3.9 5.6-.8z"/></svg><h3>Des éclats fidélité</h3><p>Chaque euro de votre routine vous rapporte des éclats Onaé Privilège, à transformer en réductions.</p></div>
       <div class="ba2-c"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5 11 15l4.5-5"/></svg><h3>Un doute ?</h3><p>Faites votre <a href="diagnostic.html">diagnostic</a> en 2 minutes : nous vous suggérons les soins adaptés à votre peau.</p></div>
     </div>
@@ -462,7 +462,7 @@ body{background:#fff}
   fetch('/products.json?v=274').then(r => r.json()).then(d => {
     const by = {}; (d.products || []).forEach(p => by[p.id] = p);
     document.getElementById('biGrid').innerHTML = TRIOS.map((T, k) => { const ps = T.ids.map(i => by[i]).filter(Boolean); if(ps.length !== 3) return '';
-      const sum = ps.reduce((s,p) => s + p.bundles[0].price_raw, 0), ref = ps.reduce((s,p) => s + (p.bundles[0].original_price_raw || p.bundles[0].price_raw), 0), pr = barP(sum);
+      const sum = ps.reduce((s,p) => s + p.bundles[0].price_raw, 0), ref = sum, pr = barP(sum);
       return `<article class="bi-c" style="--bg:${T.bg};transition-delay:${(k%3)*.1}s"><div class="bi-fan"><span class="bi-tag">${T.t}</span>${ps.map(p => `<img src="bar-${p.id}-v2.jpg?v=8" alt="" loading="lazy">`).join('')}</div>
         <div class="bi-b"><h3>${T.n}</h3><p>${T.d}</p><ol>${ps.map((p, i) => `<li><i>${i+1}</i>${p.name} ${p.name_line2 || ''}</li>`).join('')}</ol>
         <div class="bi-pr"><s>${fmt(ref)}</s><b>${fmt(pr)}</b><em>−${pct(ref, pr)}&nbsp;%</em><span>Vous gagnez ${fmt(ref - pr)}</span></div>
@@ -473,7 +473,7 @@ body{background:#fff}
 })();
 </script>
 
-<script src="cart.js?v=13"></script>
-<script src="/bar.js?v=7" defer></script>
+<script src="cart.js?v=14"></script>
+<script src="/bar.js?v=8" defer></script>
 <script src="perf.js?v=1" defer></script>
 <script src="onae-menu.js?v=51" defer></script>

@@ -438,11 +438,11 @@ http.createServer((req, res) => {
   }
 
   if (urlPath === '/google5cae758b4448656d.html') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }); res.end('google-site-verification: google5cae758b4448656d.html'); return; }
-  /* Liens courts réseaux sociaux : /tiktok, /tiktok/<video>, /geeyom → accueil + suivi utm + code créateur appliqué */
+  /* Liens courts réseaux sociaux : /tiktok, /tiktok/<video>, /geeyom → accueil + suivi utm (code créateur seulement si SOCIAL_CODE est défini) */
   { const m = urlPath.toLowerCase().match(/^\/(tiktok|geeyom|insta|instagram)(?:\/([a-z0-9_-]{1,40}))?\/?$/);
     if (m) { const src = m[1] === 'insta' || m[1] === 'instagram' ? 'instagram' : 'tiktok';
       const qs = new URLSearchParams({ utm_source: src, utm_medium: m[2] ? 'video' : 'bio', utm_campaign: 'lancement' }); if (m[2]) qs.set('utm_content', m[2]);
-      const code = (process.env.SOCIAL_CODE || 'GEEYOM').toUpperCase(); if (code && code !== '0') qs.set('code', code);
+      const code = (process.env.SOCIAL_CODE || '').toUpperCase(); if (code && code !== '0') qs.set('code', code);
       res.writeHead(302, { Location: '/?' + qs.toString(), 'Cache-Control': 'no-store' }); res.end(); return; } }
   /* Visites envoyées par un assistant IA (ChatGPT, Perplexity, Gemini…) sur la page Presse & partenariats :
      ce sont des prospects, pas des journalistes → accueil (utm conservés pour /admin/stats). ?pro=1 pour y accéder quand même. */

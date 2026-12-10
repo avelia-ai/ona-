@@ -594,7 +594,7 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
   })();
 
 
-  /* Code créateur dans l'adresse (lien /tiktok → ?code=GEEYOM) : appliqué automatiquement au panier + bandeau de confirmation */
+  /* Code créateur dans l'adresse (?code=… ; plus de code créateur par défaut depuis le 10/12) : appliqué automatiquement au panier + bandeau de confirmation */
   (function () {
     let q; try { q = new URLSearchParams(location.search); } catch (_) { return; }
     const raw = (q.get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 30);

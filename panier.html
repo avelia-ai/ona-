@@ -935,7 +935,7 @@ body{background:#fbf7f8}
   </div>
 </div>
 
-<script src="cart.js?v=13"></script>
+<script src="cart.js?v=14"></script>
 <script src="perf.js?v=1" defer></script>
 <script>
 (function(){
@@ -952,7 +952,7 @@ body{background:#fbf7f8}
     /* prix de base barré + % de remise ; pour une routine sur mesure, détail de tout ce que la cliente gagne */
     const pc = C.pct ? C.pct(p.ref, p.price) : 0;
     const gain = l.id.includes('--bar-') && p.ref > p.price
-      ? `<p class="item-gain">Remises sur les soins <b>−${fmt(p.ref - p.was)}</b> · Routine complète −20&nbsp;% <b>−${fmt(p.was - p.price)}</b><br>Vous gagnez <b>${fmt(p.ref - p.price)}</b> sur cette routine</p>`
+      ? `<p class="item-gain">Vs les 3 soins achetés séparément : vous gagnez <b>${fmt(p.ref - p.price)}</b></p>`
       : (pc ? `<p class="item-gain">Vous économisez <b>${fmt(p.ref - p.price)}</b></p>` : '');
     return `<article class="item" data-id="${l.id}" style="--i:${i};--c:${p.color};--d:${p.deep}">
       <a class="item-img" href="${href}"><img src="${p.img}" alt="${p.name} ${p.sub}"></a>

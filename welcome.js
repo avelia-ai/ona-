@@ -9,10 +9,10 @@ const crypto = require('crypto');
 const PERCENT = 10;
 const VALID_DAYS = 7;
 /* Codes créateur (réseaux sociaux) : réutilisables, sans e-mail, sans date de fin.
-   Variable CREATOR_CODES = "GEEYOM:15,AUTRE:10" (défaut : GEEYOM à −15 %). */
+   Variable CREATOR_CODES = "CODE:15,AUTRE:10" (défaut : aucun code ; GEEYOM retiré le 10/12/2026). */
 const CREATORS = (() => {
   const m = {};
-  String(process.env.CREATOR_CODES || 'GEEYOM:15').split(',').forEach(x => {
+  String(process.env.CREATOR_CODES || '').split(',').forEach(x => {
     const [c, p] = x.split(':'); const code = String(c || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
     const pct = Math.min(40, Math.max(1, parseInt(p, 10) || 10));
     if (code.length >= 3 && !/^(ONAE|CADEAU)-/.test(code)) m[code] = pct;

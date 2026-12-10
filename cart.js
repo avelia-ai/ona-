@@ -26,7 +26,7 @@
     const sumC = ps.reduce((s,p) => s + Math.round(p.bundles[0].price_raw * 100), 0), gc = gammeColors(ps[0].gamme);
     const refC = ps.reduce((s,p) => s + Math.round((p.bundles[0].original_price_raw || p.bundles[0].price_raw) * 100), 0);
     return { name:'Ma routine sur mesure', sub:'−20\u00a0% · ' + ps.map(p => p.name).join(' + '), gamme:'Bar à routines', color:gc.color, deep:gc.deep,
-      price: barPriceCents(sumC) / 100, was: sumC / 100, ref: refC / 100, vol:'3 soins choisis au Bar à routines', img:'bar-' + ps[0].id + '-v2.jpg', items: ids, virtual:false };
+      price: barPriceCents(sumC) / 100, was: sumC / 100, ref: sumC / 100, vol:'3 soins choisis au Bar à routines', img:'bar-' + ps[0].id + '-v2.jpg', items: ids, virtual:false };
   }
 
   /* File d'attente : ajouts demandés avant que le catalogue soit prêt */

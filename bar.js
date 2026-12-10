@@ -94,19 +94,19 @@
   }
 
   function renderSum(){
-    const list = ordered(), n = list.length, sumP = list.reduce((s,p) => s + p.price, 0), sumR = list.reduce((s,p) => s + refOf(p), 0), tot = n >= MAX ? barPrice(sumP) : sumP, eco = sumP - tot, gainP = sumR - sumP, gainT = sumR - tot;
+    const list = ordered(), n = list.length, sumP = list.reduce((s,p) => s + p.price, 0), sumR = sumP, tot = n >= MAX ? barPrice(sumP) : sumP, eco = sumP - tot, gainP = sumR - sumP, gainT = sumR - tot;
     bar.classList.toggle('full', n >= MAX);
     sum.querySelectorAll('.bar-prog span').forEach((s,i) => s.classList.toggle('on', i < n));
     sum.querySelector('.bar-prog-t').textContent = n + ' / 3 soins';
     sum.querySelector('.bar-tot').textContent = fmt(tot);
     const was = sum.querySelector('.bar-was'), off = sum.querySelector('.bar-off'), pc = pct(sumR, tot);
     was.hidden = !(sumR > tot); was.textContent = fmt(sumR); off.hidden = !pc; off.innerHTML = `−${pc}&nbsp;%`;
-    /* tout ce que la cliente gagne : remises des soins + −20 % routine complète */
-    const sv = sum.querySelector('.bar-perk-save'); sv.hidden = !n; sv.classList.add('ok');
-    sv.innerHTML = `<span class="bar-ln"><span>Remises sur vos soins</span><b>−${fmt(gainP)}</b></span>` + (n >= MAX
-      ? `<span class="bar-ln"><span>Routine complète −20&nbsp;%</span><b>−${fmt(eco)}</b></span>`
-      : `<span class="bar-ln bar-ln-next"><span>Encore ${MAX - n} soin${MAX - n > 1 ? 's' : ''} : −20&nbsp;% en plus sur toute votre routine</span></span>`);
-    const gn = sum.querySelector('.bar-perk-gain'); gn.hidden = !(n && gainT > 0); gn.innerHTML = `Vous gagnez <b>${fmt(gainT)}</b>${pc ? ` <em>soit −${pc}&nbsp;%</em>` : ''}`;
+    /* économie réelle : routine complète vs les 3 soins achetés séparément */
+    const sv = sum.querySelector('.bar-perk-save'); sv.hidden = !n || n >= MAX; sv.classList.add('ok');
+    sv.innerHTML = (n >= MAX
+      ? ''
+      : `<span class="bar-ln bar-ln-next"><span>Encore ${MAX - n} soin${MAX - n > 1 ? 's' : ''} : −20&nbsp;% sur toute votre routine</span></span>`);
+    const gn = sum.querySelector('.bar-perk-gain'); gn.hidden = !(n && gainT > 0); gn.innerHTML = `Vous gagnez <b>${fmt(gainT)}</b>${pc ? ` <em>−${pc}&nbsp;%</em>` : ''} par rapport aux soins achetés séparément`;
     const sh = sum.querySelector('.bar-perk-ship'), free = (window.OnaeCart && OnaeCart.FREE_SHIPPING) || 49;
     sh.classList.toggle('ok', tot >= free);
     sh.textContent = tot >= free ? 'Livraison offerte' : (n ? `Plus que ${fmt(free - tot)} pour la livraison offerte` : 'Livraison offerte en France et en Europe');
@@ -191,7 +191,7 @@
       card.querySelectorAll('.rtc-steps li').forEach((li, i) => { const p = ps[i], b = li.querySelector('b'); if(!p || !b || !(p.orig > p.price) || b.dataset.ref) return;
         b.dataset.ref = 1; b.innerHTML = `<s>${fmt(p.orig)}</s>${fmt(p.price)}<em>−${pct(p.orig, p.price)}&nbsp;%</em>`; });
       const buy = card.querySelector('.rtc-buy > span'), tb = buy && buy.querySelector('b'); if(!tb || buy.dataset.ref) return;
-      const price = parseFloat(tb.textContent.replace(/[^\d,]/g, '').replace(',', '.')), ref = ps.reduce((s,p) => s + refOf(p), 0), pc = pct(ref, price);
+      const price = parseFloat(tb.textContent.replace(/[^\d,]/g, '').replace(',', '.')), ref = ps.reduce((s,p) => s + p.price, 0), pc = pct(ref, price);
       if(!(ref > price)) return; buy.dataset.ref = 1;
       tb.insertAdjacentHTML('beforebegin', `<s class="rtc-was">${fmt(ref)}</s>`); tb.insertAdjacentHTML('afterend', `<em class="rtc-pct">−${pc}&nbsp;%</em>`);
       const sv = buy.querySelector('.rtc-save'); const gain = `Vous gagnez ${fmt(ref - price)}`;
