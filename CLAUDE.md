@@ -43,7 +43,7 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
-**10/12/2026 (14 h 25) — « Là où Onaé intervient » : numéros 01/02/03 retirés (Guillaume)** : les 3 actifs (`.mxs-acts`) n'ont plus de `<span class="n">` ; `li` en `display:block` (plus de colonne de 52/40 px).
+**10/12/2026 (14 h 35) — « Là où Onaé intervient » : liste des 3 actifs supprimée (Guillaume)** : le bloc `<ol class="mxs-acts">` (peptides / acide hyaluronique / antioxydants) est retiré du HTML ; le texte d'intro est directement suivi de l'encart d'achat. Les styles `.mxs-acts` restent dans la feuille (inutilisés).
 
 **10/12/2026 (14 h 20) — « Notre histoire » de l'accueil compactée (Guillaume)** : bloc `<style>` « NOTRE HISTOIRE compacte » juste avant `<!-- CARTES COMPACTES` dans index.html : chiffres (`.hs-stats`) et citation (`.hs-q`) masqués partout ; sur téléphone (≤ 899 px), 2e paragraphe masqué et padding 46 px. 1 160 → 800 px mobile, 931 → 716 px PC. Proposé mais **refusé pour l'instant** : retirer « Là où Onaé intervient » (`.mxs`) et réduire « La beauté en 3 gestes » à son encart d'achat (−2 200 px au total) — Guillaume n'a validé que l'histoire.
 
