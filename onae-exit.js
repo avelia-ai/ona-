@@ -1,5 +1,5 @@
 /* ═══════════ ONAÉ — POP-UPS « BIENVENUE » (ARRIVÉE) ET « UN CADEAU AVANT DE PARTIR » (SORTIE) ═══════════
-   10/12/2026 : BIENVENUE À L'ARRIVÉE DÉSACTIVÉE et PASTILLE DE RAPPEL SUPPRIMÉE ; rien sur fiches produits, panier, paiement.
+   10/12/2026 : BIENVENUE DIFFÉRÉE (40 s sur le site + 2 pages vues ou mi-page), PASTILLE SUPPRIMÉE ; rien sur fiches produits, panier, paiement.
    (ancien) BIENVENUE : 1re visite, après 6 s sur le site (3 s sur la page), jamais sur panier/paiement.
    Inscription Onaé Privilège + newsletter → code −10 % + 50 éclats. « Non merci » → plus pendant 30 jours.
    Si elle a été vue dans la session, la pop-up de sortie attend 90 s après sa fermeture.
@@ -14,6 +14,8 @@
 (function () {
   if (window.__onaeExit) return; window.__onaeExit = 1;
   const path = location.pathname.toLowerCase();
+  /* pages vues dans la visite (fiches produits comprises) : sert au déclenchement différé de la bienvenue */
+  try { sessionStorage.setItem('onae_pv', String((+sessionStorage.getItem('onae_pv') || 0) + 1)); } catch (_) {}
   if (/checkout|admin|concours|reglement|compte|cgv|mentions/.test(path)) return;
   /* 10/12 (Guillaume) : jamais sur une fiche produit, le panier ou le paiement — on ne détourne pas une cliente qui achète */
   if (/^\/produits\/|product|panier|paiement/.test(path)) return;
@@ -25,8 +27,8 @@
   const have = LS.get('onae_welcome');
   if (!test && have && have.code) return;               /* code déjà obtenu : le panier s'en charge */
   const exitOk = test || Date.now() >= (LS.get('onae_exit_snooze') || 0);
-  /* 10/12 (Guillaume) : plus aucune pop-up à l'arrivée — le −10 % ne s'affiche qu'en intention de sortie */
-  const wlOk = false;
+  /* 10/12 (Guillaume) : la bienvenue revient, mais DIFFÉRÉE (voir le déclencheur plus bas) */
+  const wlOk = (test || Date.now() >= (LS.get('onae_wl_snooze') || 0)) && !SS.get('onae_wl_seen');
   if (!exitOk && !wlOk) return;
   if (!SS.get('onae_t0')) SS.set('onae_t0', String(Date.now()));
   const t0 = +SS.get('onae_t0') || Date.now(), start = Date.now();
@@ -431,12 +433,19 @@
   /* 02/12 — sur téléphone la fenêtre est de retour, mais en version compacte (voir le CSS mobile ci-dessus,
      ~55 % de l'écran au lieu du plein écran), un peu plus tard, et jamais tant que le bandeau cookies est ouvert. */
   const MOBILE = matchMedia('(max-width:760px), (pointer:coarse)').matches;
+  /* 10/12 (Guillaume) : plus jamais à l'arrivée. Elle s'ouvre seulement quand la personne s'intéresse vraiment :
+     40 s sur le site, 8 s sur la page, ET (2 pages vues dans la visite OU la moitié de la page parcourue).
+     Jamais sur fiches produits / panier / paiement (le script s'arrête avant), jamais par-dessus le bandeau cookies sur mobile. */
   if (wlOk && M.welcome) {
-    const WL_SITE = MOBILE ? 9000 : 6000, WL_PAGE = MOBILE ? 4000 : 3000;
+    const WL_SITE = 40000, WL_PAGE = 8000;
+    let deep = false;
+    const depth = () => { const h = document.documentElement.scrollHeight - innerHeight; if (h > 0 && (scrollY || document.body.scrollTop || 0) / h >= 0.5) deep = true; };
+    addEventListener('scroll', depth, { passive: true }); document.body.addEventListener('scroll', depth, { passive: true });
     const tick = setInterval(() => {
       if (document.visibilityState !== 'visible' || anyOpen) return;
       if (MOBILE && document.querySelector('#oc.on')) return;   /* bandeau cookies encore à l'écran */
-      if (Date.now() - t0 >= WL_SITE && Date.now() - start >= WL_PAGE) { clearInterval(tick); M.welcome.open(); }
+      const engaged = deep || (+SS.get('onae_pv') || 0) >= 2;
+      if (engaged && Date.now() - t0 >= WL_SITE && Date.now() - start >= WL_PAGE) { clearInterval(tick); M.welcome.open(); }
     }, 500);
   }
 
