@@ -43,6 +43,8 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
+**10/12/2026 (15 h 40) — Moins d'espace au-dessus de « Nos soins » (Guillaume)** : `#routines` padding-bas = arc + 40 px PC (avant + 96) / 38 + 22 px mobile (avant 102) ; `#pourquoi.cmp` padding-top 8 px PC / 14 px mobile (avant 56 / 36). Bloc « moins d'espace au-dessus de Nos soins » avant « NOTRE HISTOIRE compacte ».
+
 **10/12/2026 (15 h 35) — Fondu sans délimitation entre le rituel et « Nos routines » (Guillaume)** : `#rituel` finit maintenant en blanc pur (dégradé #fefcfa → #faf5f1 → #fff), padding-bottom 84 px PC / 64 px mobile, ombre de `.rt-offer` raccourcie (0 28px 56px -34px) pour qu'elle s'éteigne avant le haut de `#routines` (qui la coupait net). Bloc « fondu sans délimitation » avant « NOTRE HISTOIRE compacte ».
 
 **10/12/2026 (15 h 05) — Liaison « OU » sérum seul / rituel complet (Guillaume)** : entre « Là où Onaé intervient » (le sérum seul) et l'encart du rituel (`#rituel`), le sceau doré de l'arche affiche « ou » (`.rt-seal.rt-or`, 66 px PC / 52 px mobile, DM Serif italique) suivi de la ligne `.rt-orl` « Pour aller plus loin, *le rituel complet.* » ; le sur-titre de l'encart devient « Sérum + crème + contour des yeux ». Styles dans le bloc « LIAISON OU » avant « NOTRE HISTOIRE compacte ».

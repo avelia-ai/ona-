@@ -2233,6 +2233,9 @@ html body #rituel .rt-orl em{font-style:italic;color:#a8324f}
 html body #rituel{background:radial-gradient(50% 380px at 50% 0%,rgba(255,255,255,.95),transparent 70%),radial-gradient(38% 420px at 6% 40%,rgba(232,190,190,.12),transparent 70%),radial-gradient(38% 420px at 96% 45%,rgba(226,196,150,.1),transparent 70%),linear-gradient(180deg,#fefcfa 0%,#faf5f1 45%,#fff 100%);margin-bottom:0;padding-bottom:84px}
 html body #rituel .rt-offer{box-shadow:0 0 0 1px rgba(201,160,100,.5),0 28px 56px -34px rgba(122,36,67,.38),inset 0 1px 0 #fff}
 @media(max-width:760px){html body #rituel{padding-bottom:64px}}
+/* moins d'espace au-dessus de « Nos soins » (10/12) */
+@media(min-width:700px){html body #routines.rtc{padding-bottom:calc(var(--arc,92px) + 40px)!important}html body #pourquoi.cmp{padding-top:8px}}
+@media(max-width:699px){html body #routines.rtc{padding-bottom:calc(38px + 22px)!important}html body #pourquoi.cmp{padding-top:14px}}
 /* NOTRE HISTOIRE compacte (10/12) */
 html body #histoire .hs-stats,html body #histoire .hs-q{display:none!important}
 @media(max-width:899px){html body #histoire .hs-p+.hs-p{display:none}html body #histoire{padding-top:46px;padding-bottom:46px}}
