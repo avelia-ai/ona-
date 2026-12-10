@@ -2166,7 +2166,7 @@ function updatePrivilege(anim) {
   const from = prvLast == null ? 0 : prvLast; prvLast = gain;
   const t0 = performance.now(), dur = anim === false && from === gain ? 0 : 700;
   const step = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1; nEl.textContent = '+' + Math.round(from + (gain - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
-  const pkE = document.getElementById('pkE'); if (pkE) pkE.textContent = '+' + (gain + (m ? 0 : 50)) + ' éclats';
+  const pkE = document.getElementById('pkE'); if (pkE) pkE.textContent = '+' + gain + ' éclats';
   requestAnimationFrame(step);
   if (anim) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
   document.getElementById('prvTier').textContent = m ? 'Palier ' + (m.tier || 'Rose') : 'Inscription offerte';
