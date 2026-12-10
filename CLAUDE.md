@@ -43,6 +43,8 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
+**10/12/2026 (14 h 25) — « Là où Onaé intervient » : numéros 01/02/03 retirés (Guillaume)** : les 3 actifs (`.mxs-acts`) n'ont plus de `<span class="n">` ; `li` en `display:block` (plus de colonne de 52/40 px).
+
 **10/12/2026 (14 h 20) — « Notre histoire » de l'accueil compactée (Guillaume)** : bloc `<style>` « NOTRE HISTOIRE compacte » juste avant `<!-- CARTES COMPACTES` dans index.html : chiffres (`.hs-stats`) et citation (`.hs-q`) masqués partout ; sur téléphone (≤ 899 px), 2e paragraphe masqué et padding 46 px. 1 160 → 800 px mobile, 931 → 716 px PC. Proposé mais **refusé pour l'instant** : retirer « Là où Onaé intervient » (`.mxs`) et réduire « La beauté en 3 gestes » à son encart d'achat (−2 200 px au total) — Guillaume n'a validé que l'histoire.
 
 **10/12/2026 (14 h 05) — Fidélité de l'accueil réduite à une bande claire (Guillaume)** : la grande section `#fidelite` (`.lp`, carte animée Rose/Nacre/Écrin, ~1 000 px mobile) est **retirée de l'accueil** ; remplacée par une bande `.lpb` placée **sous la lettre Onaé** (`#newsletter-home`), juste avant le pied de page : carte ivoire/champagne à double filet doré, reflet qui balaie, sceau doré tournant « Onaé Privilège ✦ Éclats » (`textLength` sur le cercle), « Le cercle Onaé Privilège · Chaque soin vous fait *briller deux fois.* », +50 éclats offerts, pastilles Rose/Nacre/Écrin, bouton « Découvrir » → /fidelite.html. 133 px mobile / 145 px PC (la version claire un peu plus haute). Pour remettre l'ancienne section : récupérer le bloc `<!-- FIDÉLITÉ -->` dans l'historique git (commit 1bdde76).
