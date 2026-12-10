@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="/onae-desk.css?v=6">
 <link rel="stylesheet" href="/onae-cards.css?v=5">
-<link rel="stylesheet" href="/onae-noel.css?v=2"><script src="/onae-noel.js?v=9" defer></script><!-- noel --><script src="/onae-cookies.js?v=5" defer></script><!-- cookies -->
+<link rel="stylesheet" href="/onae-noel.css?v=2"><script src="/onae-noel.js?v=10" defer></script><!-- noel --><script src="/onae-cookies.js?v=5" defer></script><!-- cookies -->
 <link rel="stylesheet" href="/onae-tiers.css?v=1">
 <title>Produit — Onaé Paris</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
@@ -1036,7 +1036,7 @@ function render(p) {
         ${Array.isArray(p.reviews) && p.reviews.length > 0 && Number(p.review_count) > 0 && Number(p.rating) > 0
           ? `<span class="stars">${stars(p.rating)}</span><span class="stars-count" onclick="document.getElementById('reviews').scrollIntoView({behavior:'smooth'})">${p.rating} / 5 · ${p.review_count} avis</span>`
           : (p.efficacy && p.efficacy.stats && p.efficacy.stats[0]
-              ? `<span class="stars-count st-eff" onclick="(document.querySelector('.pd-eff,.eff,#efficacy')||document.getElementById('reviews')).scrollIntoView({behavior:'smooth'})"><b>${p.efficacy.stats[0].pct} %</b> constatent une amélioration ${esc(String(p.efficacy.stats[0].when || '').toLowerCase())} · test d'usage</span>`
+              ? `<span class="stars-count st-eff" onclick="(document.querySelector('.pd-eff,.eff,#efficacy')||document.getElementById('reviews')).scrollIntoView({behavior:'smooth'})"><b>${p.efficacy.stats[0].pct} %</b> constatent une amélioration ${esc(String(p.efficacy.stats[0].when || '').toLowerCase())} · test d'usage sur 50 volontaires</span>`
               : `<span class="stars-count" hidden></span>`)}
       </div>
 
@@ -1093,7 +1093,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
         <div class="bnf-arch-w rv" style="--d:.2s">
           <div class="bnf-arch"><img src="bar-${esc(p.id)}-hd.jpg?v=9" alt="${esc(p.image_alt || p.name)}" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${esc(p.image)}'}"></div>
           <div class="bnf-seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="bnfC" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#bnfC">ONAĒ PARIS ✦ PEAU EN ÉQUILIBRE ✦ </textPath></text></svg><b>✦</b></div>
-          ${st ? `<div class="bnf-proof"><b><span data-to="${+st.pct}">${+st.pct}</span><sup>%</sup></b><small>ont constaté une amélioration<em>${esc(st.when)}</em></small></div>` : ''}
+          ${st ? `<div class="bnf-proof"><b><span data-to="${+st.pct}">${+st.pct}</span><sup>%</sup></b><small>ont constaté une amélioration<em>${esc(st.when)} · 50 volontaires</em></small></div>` : ''}
         </div>
         <div class="bnf-col r">${L.slice(h).map((b, i) => card(b, i + h, 'r')).join('')}</div>`;
         })()}
@@ -1101,7 +1101,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       <div class="bnf-foot rv" style="--d:.5s">
         ${p.gamme_label ? `<span>${esc(p.gamme_label)}</span><i>✦</i>` : ''}${p.volume ? `<span>${esc(p.volume)}</span><i>✦</i>` : ''}<span>Marque élaborée en France</span>
       </div>
-      ${p.efficacy && p.efficacy.source ? '<p class="bnf-note">Test d\'usage, auto-évaluation. Résultats individuels, pouvant varier.</p>' : ''}
+      ${p.efficacy && p.efficacy.source ? '<p class="bnf-note">Test d\'usage sur 50 volontaires, auto-évaluation. Résultats individuels, pouvant varier.</p>' : ''}
     </section>
 
     <!-- SECTION AVANT/APRÈS : uniquement les vraies photos de clientes -->
@@ -2239,7 +2239,7 @@ function init() {
   const params = new URLSearchParams(window.location.search);
   const fromPath = (location.pathname.match(/^\/produits\/([^/]+)/) || [])[1];
   const id = params.get('id') || (fromPath && decodeURIComponent(fromPath)) || 'serum-anti-age-peptides';
-  fetch('/products.json?v=273')
+  fetch('/products.json?v=274')
     .then(r => r.json())
     .then(data => {
       product = data.products.find(p => p.id === id || p.slug === id)

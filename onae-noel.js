@@ -53,13 +53,19 @@
     ['coffrets-duos.html', '<i>✦</i> <b>Bombe de bain offerte</b> avec chaque commande <i>✦</i> livraison offerte en France et en Europe'],
     ['homme.html', '<i>✦</i> <b>Onaé Homme</b> arrive bientôt <u>Être prévenu</u>']
   ];
+  /* 10/12 (Guillaume) : date limite de Noël, affichée un message sur deux jusqu'au 14/12 inclus, puis retirée automatiquement */
+  const XMAS = Date.now() < Date.parse('2026-12-15T00:00:00+01:00');
+  const DL = ['coffrets-duos.html', '<i>✦</i> <b>Commandé avant le 14/12, livré pour Noël</b> en France <u>Offrir un rituel</u>'];
+  const DLm = ['coffrets-duos.html', '<b>Avant le 14/12, livré pour Noël en France</b>'];
+  const withDL = (arr, m) => XMAS ? arr.reduce((o, x) => o.concat([m, x]), []) : arr;
   function bar() {
     const b = document.createElement('div'); b.className = 'nl-bar'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Édition de Noël');
-    const msgs = mobile ? [
+    let msgs = mobile ? [
       ['coffrets-duos.html', '<i>✦</i> <b>Édition de Noël</b> <i>✦</i>'],
       ['bar-a-routines.html', '<b>−20 %</b> sur toute routine de 3 soins'],
       ['coffrets-duos.html', '<b>Bombe de bain</b> offerte'],
       ['homme.html', '<b>Onaé Homme</b> arrive bientôt']] : MSG;
+    msgs = mobile ? withDL(msgs, DLm) : withDL(msgs, DL);
     b.innerHTML = `<canvas aria-hidden="true"></canvas><div class="nl-bar-in">${msgs.map((m, i) => `<a class="nl-msg${i ? '' : ' on'}" href="/${m[0]}"${i ? ' tabindex="-1"' : ''}>${m[1]}</a>`).join('')}</div>`;
     document.body.insertBefore(b, document.body.firstChild);
     document.documentElement.classList.add('noel-on');

@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/onae-desk.css?v=6">
 <link rel="stylesheet" href="/onae-cards.css?v=5">
-<link rel="stylesheet" href="/onae-noel.css?v=2"><script src="/onae-noel.js?v=9" defer></script><!-- noel --><script src="/onae-cookies.js?v=5" defer></script><!-- cookies -->
+<link rel="stylesheet" href="/onae-noel.css?v=2"><script src="/onae-noel.js?v=10" defer></script><!-- noel --><script src="/onae-cookies.js?v=5" defer></script><!-- cookies -->
 <link rel="stylesheet" href="/onae-tiers.css?v=1">
 <meta name="color-scheme" content="light">
 <title>Soins visage, contour des yeux et cheveux | Onaé</title>
@@ -1130,7 +1130,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
       <i class="mxs-halo"></i>
       <picture><source media="(max-width:760px)" srcset="serum-peptides-coule-m.webp"><img class="mxs-prod" src="serum-peptides-coule.webp" alt="" width="882" height="1300" loading="lazy" decoding="async"></picture>
       <div class="mxs-seal"><svg viewBox="0 0 120 120"><defs><path id="mxsC" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#mxsC">SÉRUM SIGNATURE ✦ AUX PEPTIDES ✦ </textPath></text></svg><b>✦</b></div>
-      <div class="mxs-proof"><b><span id="mxsPct">89</span><sup>%</sup></b><small>ont vu leur peau s'améliorer<em id="mxsWhen">après 3 semaines</em></small></div>
+      <div class="mxs-proof"><b><span id="mxsPct">89</span><sup>%</sup></b><small>ont vu leur peau s'améliorer<em id="mxsWhen">après 3 semaines · 50 volontaires</em></small></div>
     </div>
     <div class="mxs-txt">
       <p class="mx-k">Là où Onaé intervient</p>
@@ -1215,7 +1215,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     if(!e||!(e.price>0)){if(tries++<40)setTimeout(paint,250);return}
     document.querySelectorAll('.rt-pr[data-pid]').forEach(el=>{const c=C[el.dataset.pid];if(!c||!(c.price>0))return;el.innerHTML='<b>'+eur(c.price)+'</b>'+(c.ref>c.price?'<s>'+eur(c.ref)+'</s><i>−'+OnaeCart.pct(c.ref,c.price)+' %</i>':'')});})();
   /* sérum signature : prix et résultat du test d'usage relus dans le catalogue */
-  fetch('products.json?v=273').then(r=>r.json()).then(d=>{
+  fetch('products.json?v=274').then(r=>r.json()).then(d=>{
     const bx=(d.products||d).find(x=>x.id==='serum-anti-age-peptides'),bb=bx&&(bx.bundles||[]).find(z=>z.id==='routine');
     if(bb&&bb.price_raw>0){const P=bb.price_raw,R=bb.original_price_raw;document.getElementById('mxP').textContent=eur(P);
       const r=document.getElementById('mxR'),o=document.getElementById('mxO'),sv=document.getElementById('rtSave');
@@ -1226,7 +1226,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
       if(rf>pr){document.getElementById('mxsR').textContent=eur(rf);document.getElementById('mxsO').textContent='−'+Math.floor((1-pr/rf)*100)+' %'}
       else{document.getElementById('mxsR').remove();document.getElementById('mxsO').remove()}}
     const st=p.efficacy&&p.efficacy.stats&&p.efficacy.stats[0];
-    if(st&&st.pct){document.getElementById('mxsPct').textContent=st.pct;document.getElementById('mxsWhen').textContent=String(st.when||'').toLowerCase()}
+    if(st&&st.pct){document.getElementById('mxsPct').textContent=st.pct;document.getElementById('mxsWhen').textContent=String(st.when||'').toLowerCase()+' · 50 volontaires'}
     else{const e=document.querySelector('.mxs-proof');if(e)e.remove()}
   }).catch(()=>{});
 })();
@@ -2002,7 +2002,7 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 </div>
 <script>
 /* Nombre de soins par univers, relu dans le catalogue (jamais écrit en dur) */
-(function(){ fetch('/products.json?v=273').then(r => r.json()).then(d => {
+(function(){ fetch('/products.json?v=274').then(r => r.json()).then(d => {
   const P = Array.isArray(d) ? d : (d.products || []), c = {};
   P.forEach(p => { if (/^carte-cadeau/.test(p.id)) return; const k = p.category || 'visage'; c[k] = (c[k] || 0) + 1; });
   document.querySelectorAll('#pourquoi .zn-n').forEach(el => { const n = c[el.dataset.cat]; if (n) el.textContent = n + ' soins'; });
@@ -2625,7 +2625,7 @@ html body :is(#products,#nouveautes) .pg-arr{display:none!important}
     </div>`;
   }
 
-  fetch('/products.json?v=273')
+  fetch('/products.json?v=274')
     .then(r => r.json())
     .then(data => {
       const DEMO = new Set(['serum-eclat-peptides','creme-reparatrice-intense','essence-hydratante-pro','huile-nuit-reparatrice']);

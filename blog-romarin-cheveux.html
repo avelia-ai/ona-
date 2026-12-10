@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/onae-desk.css?v=6">
 <link rel="stylesheet" href="/onae-cards.css?v=5">
-<link rel="stylesheet" href="/onae-noel.css?v=2"><script src="/onae-noel.js?v=9" defer></script><!-- noel --><script src="/onae-cookies.js?v=5" defer></script><!-- cookies -->
+<link rel="stylesheet" href="/onae-noel.css?v=2"><script src="/onae-noel.js?v=10" defer></script><!-- noel --><script src="/onae-cookies.js?v=5" defer></script><!-- cookies -->
 <title>Romarin cheveux : bienfaits et précautions | Onaé</title>
 <meta name="description" content="Huile de romarin et cheveux : ce que l’on sait vraiment, comment l’utiliser en massage du cuir chevelu, à quelle fréquence et les précautions à connaître.">
 <meta name="keywords" content="huile de romarin cheveux, romarin cuir chevelu, massage cuir chevelu, cheveux fortifiés, routine cheveux naturelle">
@@ -797,7 +797,7 @@ if(sb) sb.addEventListener('click', async ()=>{ const d = {title: document.title
   try{ if(navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(location.href); sb.querySelector('span').textContent = 'Lien copié ✓'; setTimeout(()=> sb.querySelector('span').textContent = "Partager l'article", 2000); } }catch(_){} });
 </script>
 <script>
-fetch('/products.json?v=273').then(r=>r.json()).then(d=>{const m={};(d.products||[]).forEach(p=>{const s=(p.bundles||[]).find(b=>b.id==='solo');if(s)m[p.id]=s.price;});
+fetch('/products.json?v=274').then(r=>r.json()).then(d=>{const m={};(d.products||[]).forEach(p=>{const s=(p.bundles||[]).find(b=>b.id==='solo');if(s)m[p.id]=s.price;});
 document.querySelectorAll('.pc-price[data-pid]').forEach(el=>{if(m[el.dataset.pid])el.textContent=m[el.dataset.pid];});}).catch(()=>{});
 </script>
 <script src="cart.js?v=13"></script>
