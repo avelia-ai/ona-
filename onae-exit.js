@@ -1,5 +1,5 @@
 /* ═══════════ ONAÉ — POP-UPS « BIENVENUE » (ARRIVÉE) ET « UN CADEAU AVANT DE PARTIR » (SORTIE) ═══════════
-   10/12/2026 : BIENVENUE DIFFÉRÉE (40 s sur le site + 2 pages vues ou mi-page), PASTILLE SUPPRIMÉE ; rien sur fiches produits, panier, paiement.
+   10/12/2026 : BIENVENUE DIFFÉRÉE (20 s sur le site + 2 pages vues ou mi-page), PASTILLE SUPPRIMÉE ; rien sur fiches produits, panier, paiement.
    (ancien) BIENVENUE : 1re visite, après 6 s sur le site (3 s sur la page), jamais sur panier/paiement.
    Inscription Onaé Privilège + newsletter → code −10 % + 50 éclats. « Non merci » → plus pendant 30 jours.
    Si elle a été vue dans la session, la pop-up de sortie attend 90 s après sa fermeture.
@@ -434,10 +434,10 @@
      ~55 % de l'écran au lieu du plein écran), un peu plus tard, et jamais tant que le bandeau cookies est ouvert. */
   const MOBILE = matchMedia('(max-width:760px), (pointer:coarse)').matches;
   /* 10/12 (Guillaume) : plus jamais à l'arrivée. Elle s'ouvre seulement quand la personne s'intéresse vraiment :
-     40 s sur le site, 8 s sur la page, ET (2 pages vues dans la visite OU la moitié de la page parcourue).
+     20 s sur le site, 8 s sur la page, ET (2 pages vues dans la visite OU la moitié de la page parcourue).
      Jamais sur fiches produits / panier / paiement (le script s'arrête avant), jamais par-dessus le bandeau cookies sur mobile. */
   if (wlOk && M.welcome) {
-    const WL_SITE = 40000, WL_PAGE = 8000;
+    const WL_SITE = 20000, WL_PAGE = 8000;
     let deep = false;
     const depth = () => { const h = document.documentElement.scrollHeight - innerHeight; if (h > 0 && (scrollY || document.body.scrollTop || 0) / h >= 0.5) deep = true; };
     addEventListener('scroll', depth, { passive: true }); document.body.addEventListener('scroll', depth, { passive: true });
