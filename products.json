@@ -266,7 +266,28 @@
     ],
     "feel": "Le matin, dans le miroir, on ne lit plus la semaine sur votre visage."
    },
-   "days": 60
+   "days": 60,
+   "fit": {
+    "yes": [
+     "Vos premières rides et ridules commencent à se voir",
+     "Votre peau manque de rebond, l'ovale paraît moins net",
+     "Vous cherchez un geste anti-âge doux, au quotidien"
+    ],
+    "alt": [
+     {
+      "id": "serum-vitamine-c-boost",
+      "if": "Votre souci, c'est surtout un teint terne"
+     },
+     {
+      "id": "serum-niacinamide",
+      "if": "Ce sont surtout des taches ou un teint irrégulier"
+     },
+     {
+      "id": "serum-gelee-prebiotiques",
+      "if": "Votre peau réagit vite ou marque des imperfections"
+     }
+    ]
+   }
   },
   {
    "id": "huile-fortifiante-romarin",
