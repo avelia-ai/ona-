@@ -316,7 +316,9 @@
      "ref": {
       "label": "Sklirou et al., Redox Biology, 2015",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4434199/"
-     }
+     },
+     "short": "Sur des cellules de peau, il renforce leurs défenses face au stress oxydatif ; chez des volontaires, la peau a gagné en élasticité.",
+     "bar": "Peptide"
     },
     {
      "name": "Acide hyaluronique",
@@ -332,7 +334,9 @@
      "ref": {
       "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
       "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
-     }
+     },
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "bar": "Hyaluronique"
     },
     {
      "name": "Aloe vera",
@@ -348,7 +352,9 @@
      "ref": {
       "label": "Dal'Belo et al., Skin Research and Technology, 2006",
       "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
-     }
+     },
+     "short": "Ses sucres naturels captent l'eau : l'hydratation de la peau, mesurée chez des volontaires, s'est améliorée.",
+     "bar": "Aloe vera"
     },
     {
      "name": "Vitamines C & E",
@@ -364,7 +370,9 @@
      "ref": {
       "label": "Thiele et al., Dermatologic Surgery, 2005",
       "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
-     }
+     },
+     "short": "Antioxydants de référence de la peau, elles soutiennent sa barrière face au stress oxydatif.",
+     "bar": "Vit. C & E"
     }
    ]
   },
