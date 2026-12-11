@@ -352,19 +352,42 @@
    "benefits": [
     {
      "title": "Des cheveux plus forts, jour après jour",
-     "desc": "Romarin et ortie accompagnent des cheveux plus résistants."
+     "desc": "Romarin et ortie accompagnent des cheveux plus résistants.",
+     "sci": {
+      "feel": "La chevelure gagne en tenue, les longueurs paraissent plus pleines.",
+      "active": "Romarin · Ortie bio",
+      "how": "L'huile essentielle de romarin et l'extrait d'ortie, utilisés de longue date en soin capillaire, s'appliquent en massage sur le cuir chevelu. Les huiles de ricin et de tournesol bio gainent la fibre, plus résistante à la casse.",
+      "proof": "Cheveux renforcés"
+     }
     },
     {
      "title": "Une brillance de miroir",
-     "desc": "Argan et chanvre gainent la fibre : souplesse et éclat retrouvés."
+     "desc": "Argan et chanvre gainent la fibre : souplesse et éclat retrouvés.",
+     "sci": {
+      "feel": "Sous la lumière, les longueurs renvoient enfin un reflet net.",
+      "active": "Argan · Chanvre bio",
+      "how": "Riches en acides gras, ces huiles déposent un film fin sur la cuticule, la couche extérieure du cheveu : elle se lisse et reflète mieux la lumière.",
+      "proof": "Cheveux plus doux et plus brillants"
+     }
     },
     {
      "title": "Un cuir chevelu nourri et choyé",
-     "desc": "Avocat, olive et amande douce bio nourrissent en profondeur."
+     "desc": "Avocat, olive et amande douce bio nourrissent en profondeur.",
+     "sci": {
+      "feel": "Fini la sensation de cuir chevelu qui tire. Un vrai moment pour soi.",
+      "active": "Avocat · Olive · Amande douce bio",
+      "how": "Trois huiles nourrissantes qui assouplissent le cuir chevelu sec et limitent les tiraillements, en complément du massage.",
+      "proof": "Cuir chevelu nourri"
+     }
     },
     {
      "title": "Un rituel massage revigorant",
-     "desc": "La menthe poivrée diffuse une fraîcheur stimulante."
+     "desc": "La menthe poivrée diffuse une fraîcheur stimulante.",
+     "sci": {
+      "feel": "Quelques minutes du bout des doigts, et la tête se fait plus légère.",
+      "active": "Menthe poivrée bio",
+      "how": "Son menthol procure une sensation de fraîcheur immédiate. Le massage détend le cuir chevelu et répartit l'huile jusqu'aux racines."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -583,19 +606,43 @@
    "benefits": [
     {
      "title": "Des cheveux comme sortis du salon",
-     "desc": "La kératine comble les zones fragilisées : cheveux et pointes réparés."
+     "desc": "La kératine comble les zones fragilisées : cheveux et pointes réparés.",
+     "sci": {
+      "feel": "Des longueurs lisses au toucher, comme après un passage chez le coiffeur.",
+      "active": "Kératine hydrolysée",
+      "how": "La kératine est la protéine qui constitue le cheveu. Découpée en fragments plus petits, elle se fixe sur les zones abîmées de la fibre et les comble.",
+      "proof": "Cheveux réparés"
+     }
     },
     {
      "title": "Moins de casse, plus de longueur",
-     "desc": "Une chevelure plus résistante : moins de casse, moins de fourches."
+     "desc": "Une chevelure plus résistante : moins de casse, moins de fourches.",
+     "sci": {
+      "feel": "Le peigne glisse, les pointes tiennent. La longueur se garde.",
+      "active": "Protéines de blé · Guar",
+      "how": "Les protéines de blé hydrolysées gainent la fibre et le guar conditionneur facilite le démêlage : moins de tension sur le cheveu, donc moins de casse au coiffage.",
+      "proof": "Cheveux plus souples"
+     }
     },
     {
      "title": "Une douceur qu'on ne cesse de toucher",
-     "desc": "Karité, avocat et coco bio nourrissent les cheveux secs."
+     "desc": "Karité, avocat et coco bio nourrissent les cheveux secs.",
+     "sci": {
+      "feel": "On passe la main dans ses cheveux, encore et encore.",
+      "active": "Karité · Avocat · Coco bio",
+      "how": "Beurre et huiles végétales riches en acides gras nourrissent la fibre sèche et l'assouplissent, sans la plomber après rinçage.",
+      "proof": "Cheveux plus doux"
+     }
     },
     {
      "title": "Une brillance éclatante",
-     "desc": "Vitamine E et minéraux : souplesse, brillance et lumière."
+     "desc": "Vitamine E et minéraux : souplesse, brillance et lumière.",
+     "sci": {
+      "feel": "Des reflets qui accrochent la lumière, au soleil comme au bureau.",
+      "active": "Vitamines C & E · Onagre",
+      "how": "La vitamine E et le palmitate d'ascorbyle protègent les huiles de la formule de l'oxydation ; l'huile d'onagre lisse la cuticule, qui renvoie mieux la lumière.",
+      "proof": "Cheveux plus brillants"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -806,19 +853,42 @@
    "benefits": [
     {
      "title": "Du volume dès le premier lavage",
-     "desc": "La kératine gonfle chaque fibre : une chevelure plus dense."
+     "desc": "La kératine gonfle chaque fibre : une chevelure plus dense.",
+     "sci": {
+      "feel": "Des racines qui se relèvent, une chevelure qui a de la tenue.",
+      "active": "Kératine hydrolysée",
+      "how": "Ses fragments se déposent sur la fibre et l'étoffent légèrement : chaque cheveu prend un peu plus de corps, et la chevelure paraît plus dense.",
+      "proof": "Cheveux plus volumineux"
+     }
     },
     {
      "title": "Des cheveux forts, qui résistent",
-     "desc": "La fibre est renforcée de l'intérieur : moins de casse."
+     "desc": "La fibre est renforcée de l'intérieur : moins de casse.",
+     "sci": {
+      "feel": "Des cheveux qui résistent au brossage, au vent, au quotidien.",
+      "active": "Kératine · Caféine",
+      "how": "La kératine gaine la fibre fragilisée. La caféine, appréciée en soin capillaire, tonifie la sensation du cuir chevelu au moment du massage.",
+      "proof": "Cheveux plus nourris"
+     }
     },
     {
      "title": "Des cheveux disciplinés et doux",
-     "desc": "Romarin et menthe bio apaisent et disciplinent."
+     "desc": "Romarin et menthe bio apaisent et disciplinent.",
+     "sci": {
+      "feel": "Un cuir chevelu frais, des longueurs qui se tiennent tranquilles.",
+      "active": "Romarin · Menthe poivrée bio",
+      "how": "Leurs huiles essentielles apportent fraîcheur et confort au cuir chevelu ; la glycérine et le PCA de sodium retiennent l'eau dans la fibre pour un toucher doux."
+     }
     },
     {
      "title": "Une brillance naturelle",
-     "desc": "Des cheveux lisses, doux et lumineux, lavage après lavage."
+     "desc": "Des cheveux lisses, doux et lumineux, lavage après lavage.",
+     "sci": {
+      "feel": "Une chevelure qui brille naturellement, sans produit coiffant.",
+      "active": "Glucosides · Glutamates",
+      "how": "Le lauryl glucoside et le cocoyl glutamate, des agents lavants doux issus du sucre et de la noix de coco, limitent le dessèchement de la fibre : la cuticule reste lisse et reflète la lumière.",
+      "proof": "Cheveux plus brillants"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -1037,19 +1107,42 @@
    "benefits": [
     {
      "title": "Des boucles qui vous ressemblent",
-     "desc": "Argan et aloe vera redessinent chaque boucle dès le 1er lavage."
+     "desc": "Argan et aloe vera redessinent chaque boucle dès le 1er lavage.",
+     "sci": {
+      "feel": "Vos boucles, nettes et rebondies, comme vous les aimez.",
+      "active": "Argan · Aloe vera",
+      "how": "L'aloe vera hydrate la fibre et l'huile d'argan la gaine : la boucle garde son ressort au lieu de se défaire en frisottis.",
+      "proof": "Boucles plus définies"
+     }
     },
     {
      "title": "Des boucles souples, hydratées",
-     "desc": "Glycérine et lin hydratent : des boucles douces et pleines de vie."
+     "desc": "Glycérine et lin hydratent : des boucles douces et pleines de vie.",
+     "sci": {
+      "feel": "Des boucles souples au toucher, qui bougent avec vous.",
+      "active": "Glycérine · Graines de lin",
+      "how": "La glycérine capte l'eau et la retient dans la fibre ; l'extrait de graines de lin forme un voile souple qui aide la boucle à garder sa forme.",
+      "proof": "Cheveux plus hydratés"
+     }
     },
     {
      "title": "Un démêlage sans larmes",
-     "desc": "Il démêle sans alourdir : le coiffage devient un plaisir."
+     "desc": "Il démêle sans alourdir : le coiffage devient un plaisir.",
+     "sci": {
+      "feel": "Plus de bataille au démêlage. Le lavage redevient un plaisir.",
+      "active": "Guar conditionneur",
+      "how": "Ce dérivé de la gomme de guar se dépose sur les zones abîmées : les cheveux glissent les uns sur les autres et se démêlent sans tirer.",
+      "proof": "Moins de frisottis"
+     }
     },
     {
      "title": "Une douceur respectueuse",
-     "desc": "Une base lavante douce au coco-glucoside, vegan."
+     "desc": "Une base lavante douce au coco-glucoside, vegan.",
+     "sci": {
+      "feel": "Laver ses boucles sans les assécher, enfin.",
+      "active": "Coco-glucoside · Inuline",
+      "how": "Une base lavante douce issue du sucre et de la noix de coco, associée à l'inuline, un sucre végétal qui respecte l'équilibre du cuir chevelu."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -1267,19 +1360,42 @@
    "benefits": [
     {
      "title": "Des cheveux doux comme de la soie",
-     "desc": "Argan et coco gainent les pointes : un toucher irrésistible."
+     "desc": "Argan et coco gainent les pointes : un toucher irrésistible.",
+     "sci": {
+      "feel": "Un toucher soyeux qu'on retrouve toute la journée.",
+      "active": "Argan · Coco bio",
+      "how": "Leurs acides gras gainent les pointes et lissent la cuticule : le cheveu devient doux sous les doigts.",
+      "proof": "Cheveux plus doux"
+     }
     },
     {
      "title": "Des cheveux réhydratés et plus forts",
-     "desc": "Aloe vera et protéines de blé redonnent force et hydratation."
+     "desc": "Aloe vera et protéines de blé redonnent force et hydratation.",
+     "sci": {
+      "feel": "Des longueurs désaltérées, qui reprennent vie.",
+      "active": "Aloe vera · Protéines de blé",
+      "how": "Le jus d'aloès, premier ingrédient, apporte l'hydratation ; les protéines de blé se fixent sur la fibre et la renforcent. La bétaïne et le PCA de sodium retiennent l'eau.",
+      "proof": "Cheveux plus hydratés"
+     }
     },
     {
      "title": "Du mouvement et de la lumière",
-     "desc": "Démêlés sans être alourdis : mouvement et brillance."
+     "desc": "Démêlés sans être alourdis : mouvement et brillance.",
+     "sci": {
+      "feel": "Un coup de peigne, et ils retombent, légers et lumineux.",
+      "active": "Agents démêlants · Guar",
+      "how": "Ils se déposent là où le cheveu est abîmé : il se démêle facilement, sans résidu qui alourdit.",
+      "proof": "Cheveux plus faciles à coiffer"
+     }
     },
     {
      "title": "Une formule naturelle vegan",
-     "desc": "Jus d'aloès et ingrédients bio, vegan."
+     "desc": "Jus d'aloès et ingrédients bio, vegan.",
+     "sci": {
+      "feel": "Un soin qui fait du bien aux cheveux, et à la conscience.",
+      "active": "Ginkgo · Bardane bio",
+      "how": "Deux extraits végétaux riches en antioxydants complètent une formule vegan, dont le jus d'aloès bio est le premier ingrédient."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -1500,19 +1616,43 @@
    "benefits": [
     {
      "title": "Des cheveux frais en 30 secondes",
-     "desc": "L'amidon de riz absorbe l'excès de sébum, sans eau ni rinçage."
+     "desc": "L'amidon de riz absorbe l'excès de sébum, sans eau ni rinçage.",
+     "sci": {
+      "feel": "En retard ce matin ? Personne ne le saura.",
+      "active": "Amidon végétal",
+      "how": "Ses fines particules absorbent l'excès de sébum à la racine. Un coup de brosse les retire, et les cheveux paraissent fraîchement lavés.",
+      "proof": "Racines rafraîchies"
+     }
     },
     {
      "title": "Du volume, même en retard",
-     "desc": "Les cheveux plats reprennent du corps dès la racine."
+     "desc": "Les cheveux plats reprennent du corps dès la racine.",
+     "sci": {
+      "feel": "Des cheveux plats qui reprennent du corps en un geste.",
+      "active": "Micro-poudre d'amidon",
+      "how": "En se plaçant entre les cheveux à la racine, les particules les décollent les uns des autres : la chevelure gagne du volume.",
+      "proof": "Chevelure plus volumineuse"
+     }
     },
     {
      "title": "Un cuir chevelu apaisé",
-     "desc": "Échinacée et panthénol aident à limiter les démangeaisons."
+     "desc": "Échinacée et panthénol aident à limiter les démangeaisons.",
+     "sci": {
+      "feel": "La fraîcheur, sans les démangeaisons.",
+      "active": "Échinacée · Panthénol",
+      "how": "Le panthénol (provitamine B5) et l'extrait d'échinacée sont appréciés pour leurs propriétés apaisantes ; la glycérine compense l'effet asséchant de l'alcool.",
+      "proof": "Cheveux plus frais et plus légers"
+     }
     },
     {
      "title": "Votre allié dans le sac",
-     "desc": "Une brume fine, non aérosol, à glisser dans le sac. Vegan."
+     "desc": "Une brume fine, non aérosol, à glisser dans le sac. Vegan.",
+     "sci": {
+      "feel": "Le geste qui sauve une journée chargée.",
+      "active": "Brume non aérosol",
+      "how": "Un spray fin qui dépose la juste dose, sans gaz propulseur. La formule vegan s'enrichit d'extrait de rhodiola.",
+      "proof": "Chevelure plus éclatante"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -1725,19 +1865,42 @@
    "benefits": [
     {
      "title": "Une chevelure pétillante de vitalité",
-     "desc": "Citron et orange douce : un parfum vivifiant, des cheveux lumineux."
+     "desc": "Citron et orange douce : un parfum vivifiant, des cheveux lumineux.",
+     "sci": {
+      "feel": "Une chevelure qui sent le soleil, et qui brille avec.",
+      "active": "Citron · Orange douce",
+      "how": "Leurs huiles essentielles parfument la chevelure d'une note vivifiante ; le mica, un minéral naturel, dépose des reflets qui la rendent plus lumineuse.",
+      "proof": "Cheveux plus lumineux"
+     }
     },
     {
      "title": "Des cheveux doux et souples",
-     "desc": "Bétaïne et panthénol rendent douceur et vitalité aux cheveux secs."
+     "desc": "Bétaïne et panthénol rendent douceur et vitalité aux cheveux secs.",
+     "sci": {
+      "feel": "Des cheveux secs qui retrouvent leur souplesse.",
+      "active": "Bétaïne · Panthénol",
+      "how": "La bétaïne, issue de la betterave, retient l'eau dans la fibre ; le panthénol (provitamine B5) l'assouplit.",
+      "proof": "Cheveux plus doux"
+     }
     },
     {
      "title": "Des pointes lissées",
-     "desc": "La protéine de blé gaine et lisse les pointes abîmées."
+     "desc": "La protéine de blé gaine et lisse les pointes abîmées.",
+     "sci": {
+      "feel": "Des pointes qu'on n'a plus envie de couper.",
+      "active": "Protéine de blé",
+      "how": "Hydrolysée, elle se fixe sur les pointes abîmées et les gaine : elles paraissent plus lisses et moins rêches."
+     }
     },
     {
      "title": "Un démêlage en un geste",
-     "desc": "Une texture onctueuse qui démêle instantanément."
+     "desc": "Une texture onctueuse qui démêle instantanément.",
+     "sci": {
+      "feel": "Un geste, et les nœuds disparaissent.",
+      "active": "Agent démêlant",
+      "how": "Le chlorure de distéaroyléthyl dimonium se dépose sur la fibre et réduit les frottements entre les cheveux : le peigne passe du premier coup.",
+      "proof": "Cheveux plus faciles à démêler"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -1947,19 +2110,42 @@
    "benefits": [
     {
      "title": "Des cheveux désaltérés, de la racine aux pointes",
-     "desc": "Jus d'aloès bio et PCA de sodium réhydratent toute la fibre."
+     "desc": "Jus d'aloès bio et PCA de sodium réhydratent toute la fibre.",
+     "sci": {
+      "feel": "Des longueurs qui ne réclament plus d'eau, de la racine aux pointes.",
+      "active": "Aloès bio · PCA de sodium",
+      "how": "Le jus d'aloès remplace l'eau en premier ingrédient ; le PCA de sodium, un hydratant naturellement présent dans la peau, retient l'eau dans la fibre.",
+      "proof": "Cheveux et pointes réhydratés"
+     }
     },
     {
      "title": "Une douceur à chaque lavage",
-     "desc": "Des bases lavantes douces : cheveux souples et faciles à démêler."
+     "desc": "Des bases lavantes douces : cheveux souples et faciles à démêler.",
+     "sci": {
+      "feel": "Un lavage qui ne laisse plus les cheveux rêches.",
+      "active": "Glucosides · Glutamates",
+      "how": "Des agents lavants doux issus du sucre et de la noix de coco limitent le dessèchement de la fibre ; l'oléate de glycéryle apporte un toucher doux.",
+      "proof": "Chevelure plus douce"
+     }
     },
     {
      "title": "Une chevelure lumineuse",
-     "desc": "Ginkgo, bardane et chou marin pour une chevelure éclatante."
+     "desc": "Ginkgo, bardane et chou marin pour une chevelure éclatante.",
+     "sci": {
+      "feel": "Une chevelure qui a l'air en pleine forme.",
+      "active": "Ginkgo · Bardane · Chou marin",
+      "how": "Trois extraits végétaux, dont deux bio, riches en antioxydants, qui complètent l'hydratation et accompagnent l'éclat des longueurs.",
+      "proof": "Chevelure plus lumineuse"
+     }
     },
     {
      "title": "Une formule naturelle vegan",
-     "desc": "Jus d'aloès et ingrédients bio, vegan."
+     "desc": "Jus d'aloès et ingrédients bio, vegan.",
+     "sci": {
+      "feel": "Un geste simple, chaque jour, en toute confiance.",
+      "active": "Formule vegan",
+      "how": "Le jus d'aloès bio en est le premier ingrédient, et la formule ne contient aucun ingrédient d'origine animale."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -2168,19 +2354,42 @@
    "benefits": [
     {
      "title": "Un cuir chevelu qui respire enfin",
-     "desc": "Libéré de ce qui l'étouffe, le cuir chevelu respire."
+     "desc": "Libéré de ce qui l'étouffe, le cuir chevelu respire.",
+     "sci": {
+      "feel": "Une sensation de légèreté qui dure jusqu'au shampoing suivant.",
+      "active": "Kaolin",
+      "how": "Cette argile blanche absorbe l'excès de sébum et les résidus de produits coiffants qui s'accumulent à la racine.",
+      "proof": "Cuir chevelu purifié"
+     }
     },
     {
      "title": "Adieu pellicules et impuretés",
-     "desc": "Noyau de cerise et kaolin éliminent pellicules et impuretés."
+     "desc": "Noyau de cerise et kaolin éliminent pellicules et impuretés.",
+     "sci": {
+      "feel": "Plus de flocons sur les épaules du pull noir.",
+      "active": "Poudre de coque de cerise",
+      "how": "Des grains fins décollent les squames et les impuretés au moment du massage, puis partent au rinçage.",
+      "proof": "Cuir chevelu équilibré"
+     }
     },
     {
      "title": "Une fraîcheur qui apaise",
-     "desc": "Menthe et karité apaisent irritations et sécheresse."
+     "desc": "Menthe et karité apaisent irritations et sécheresse.",
+     "sci": {
+      "feel": "Un frisson de fraîcheur, puis le calme.",
+      "active": "Menthe poivrée · Karité",
+      "how": "Le menthol procure une fraîcheur immédiate ; le beurre de karité et l'huile de tournesol évitent que le cuir chevelu tiraille après le gommage."
+     }
     },
     {
      "title": "Des racines pleines d'énergie",
-     "desc": "Romarin et menthe poivrée retonifient les racines."
+     "desc": "Romarin et menthe poivrée retonifient les racines.",
+     "sci": {
+      "feel": "Des racines qui respirent, des cheveux qui retrouvent leur légèreté.",
+      "active": "Romarin · Kératine",
+      "how": "L'huile essentielle de romarin réveille la sensation du massage ; la kératine hydrolysée gaine la base des cheveux.",
+      "proof": "Cheveux plus légers et plus éclatants"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -2392,19 +2601,43 @@
    "benefits": [
     {
      "title": "Une brillance qui attire les regards",
-     "desc": "La kératine gaine la fibre : éclat et lumière retrouvés."
+     "desc": "La kératine gaine la fibre : éclat et lumière retrouvés.",
+     "sci": {
+      "feel": "Une chevelure qui capte la lumière à chaque mouvement.",
+      "active": "Kératine hydrolysée",
+      "how": "Vaporisée sur les longueurs, elle se dépose en un voile fin sur la cuticule, qui se lisse et renvoie la lumière.",
+      "proof": "Cheveux plus brillants"
+     }
     },
     {
      "title": "Des cheveux doux, qui glissent",
-     "desc": "Plus lisses, les cheveux se démêlent tout seuls."
+     "desc": "Plus lisses, les cheveux se démêlent tout seuls.",
+     "sci": {
+      "feel": "La brosse glisse, du premier au dernier coup.",
+      "active": "Fibre lissée",
+      "how": "Gainé par la kératine, le cheveu accroche moins : les longueurs glissent les unes sur les autres et se coiffent sans effort.",
+      "proof": "Cheveux plus faciles à coiffer"
+     }
     },
     {
      "title": "Des cheveux fortifiés",
-     "desc": "Kératine et algue Furcellaria renforcent les cheveux fragiles."
+     "desc": "Kératine et algue Furcellaria renforcent les cheveux fragiles.",
+     "sci": {
+      "feel": "Des cheveux qui supportent mieux le brushing et le vent.",
+      "active": "Algue Furcellaria",
+      "how": "Cette algue rouge de la Baltique, riche en polysaccharides, forme un film protecteur sur la fibre ; associée à la kératine, elle renforce les cheveux fragiles.",
+      "proof": "Cheveux fortifiés"
+     }
     },
     {
      "title": "Du corps, sans alourdir",
-     "desc": "Une brume sans rinçage qui donne du volume en un geste."
+     "desc": "Une brume sans rinçage qui donne du volume en un geste.",
+     "sci": {
+      "feel": "Un geste, et la coiffure tient.",
+      "active": "Brume sans rinçage",
+      "how": "Une formule à l'eau, sans huile, qui ne pèse pas sur la racine : les cheveux gardent leur légèreté et leur mouvement.",
+      "proof": "Cheveux lissés"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -2625,19 +2858,43 @@
    "benefits": [
     {
      "title": "Le terrain idéal pour des cheveux forts",
-     "desc": "Un cuir chevelu sain, le meilleur départ pour des cheveux forts."
+     "desc": "Un cuir chevelu sain, le meilleur départ pour des cheveux forts.",
+     "sci": {
+      "feel": "Partir sur de bonnes bases, dès la racine.",
+      "active": "Acide hyaluronique · Glycérine",
+      "how": "Le hyaluronate de sodium et la glycérine retiennent l'eau à la surface du cuir chevelu : bien hydraté, il offre un meilleur terrain aux cheveux.",
+      "proof": "Cuir chevelu hydraté"
+     }
     },
     {
      "title": "Un cuir chevelu apaisé",
-     "desc": "Hyaluronate et ortie bio apaisent tiraillements et démangeaisons."
+     "desc": "Hyaluronate et ortie bio apaisent tiraillements et démangeaisons.",
+     "sci": {
+      "feel": "Plus de démangeaisons qui gâchent la journée.",
+      "active": "Ortie bio",
+      "how": "L'extrait de feuille d'ortie, utilisé de longue date en soin capillaire, accompagne l'apaisement des cuirs chevelus qui tiraillent.",
+      "proof": "Cuir chevelu apaisé"
+     }
     },
     {
      "title": "Un cuir chevelu net, purifié",
-     "desc": "L'acide lactique libère doucement résidus et pellicules."
+     "desc": "L'acide lactique libère doucement résidus et pellicules.",
+     "sci": {
+      "feel": "Un cuir chevelu net, qui respire.",
+      "active": "Acide lactique",
+      "how": "Un acide de fruit doux qui aide à décoller les squames et les résidus à la surface du cuir chevelu, sans le décaper.",
+      "proof": "Cuir chevelu revitalisé"
+     }
     },
     {
      "title": "Une fraîcheur immédiate",
-     "desc": "Texture fluide sans rinçage, qui ne graisse pas les racines."
+     "desc": "Texture fluide sans rinçage, qui ne graisse pas les racines.",
+     "sci": {
+      "feel": "Le soin du soir qui ne ruine pas la coiffure du lendemain.",
+      "active": "Texture sans rinçage",
+      "how": "Une formule fluide, sans huile, 100 % d'origine naturelle, qui s'absorbe vite et ne graisse pas les racines.",
+      "proof": "Cheveux plus résistants et plus forts"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -2856,23 +3113,52 @@
    "benefits": [
     {
      "title": "Des rides qui se font oublier",
-     "desc": "Les peptides lissent visiblement rides et ridules."
+     "desc": "Les peptides lissent visiblement rides et ridules.",
+     "sci": {
+      "feel": "Les petites lignes se font discrètes. Vous vous regardez avec plus de douceur.",
+      "active": "Hexapeptide-11",
+      "how": "Une courte chaîne de six acides aminés, étudiée pour son action sur les cellules qui fabriquent le collagène. Elle aide la peau à paraître plus lisse, ride après ride.",
+      "proof": "Rides et ridules atténuées"
+     }
     },
     {
      "title": "Une peau ferme, qui se tient",
-     "desc": "L'ovale paraît redessiné : vous gagnez en assurance."
+     "desc": "L'ovale paraît redessiné : vous gagnez en assurance.",
+     "sci": {
+      "feel": "Les traits se tiennent, l'ovale paraît plus net.",
+      "active": "Dipalmitoyl hydroxyproline",
+      "how": "Un dérivé de l'hydroxyproline, l'un des acides aminés qui composent le collagène, rendu compatible avec les huiles pour mieux rester sur la peau. Les phytostérols complètent l'action.",
+      "proof": "Peau plus ferme"
+     }
     },
     {
      "title": "L'effet repulpé dès le matin",
-     "desc": "Une peau rebondie et douce, prête pour la journée."
+     "desc": "Une peau rebondie et douce, prête pour la journée.",
+     "sci": {
+      "feel": "Une peau rebondie sous les doigts dès le réveil.",
+      "active": "2 acides hyaluroniques",
+      "how": "Le hyaluronate de sodium forme un voile qui retient l'eau à la surface ; l'acide hyaluronique hydrolysé, plus petit, s'installe dans les couches superficielles de la peau.",
+      "proof": "Peau repulpée"
+     }
     },
     {
      "title": "Le confort d'une peau comblée 24 h",
-     "desc": "Une hydratation équilibrée : plus aucun tiraillement."
+     "desc": "Une hydratation équilibrée : plus aucun tiraillement.",
+     "sci": {
+      "feel": "Plus aucun tiraillement, même en fin de journée.",
+      "active": "Jojoba · Beurre de mangue",
+      "how": "L'huile de jojoba, proche du sébum, et le beurre de mangue nourrissent et limitent la perte d'eau ; la glycérine et le PCA de sodium hydratent."
+     }
     },
     {
      "title": "Une peau qui se renouvelle",
-     "desc": "Le grain s'affine, le teint s'éclaire, jour après jour."
+     "desc": "Le grain s'affine, le teint s'éclaire, jour après jour.",
+     "sci": {
+      "feel": "Un grain plus fin, un teint qui s'éclaire.",
+      "active": "Vitamines C & E · Ginkgo",
+      "how": "Le palmitate d'ascorbyle, une forme stable de vitamine C, et la vitamine E neutralisent les radicaux libres créés par les UV et la pollution, qui ternissent le teint. L'extrait de ginkgo renforce cette protection.",
+      "proof": "Peau éclatante"
+     }
     }
    ],
    "stock_label": "En stock",
@@ -3086,19 +3372,42 @@
    "benefits": [
     {
      "title": "Enfin une peau qui vous laisse tranquille",
-     "desc": "Les prébiotiques rééquilibrent la peau : elle se calme, vous respirez."
+     "desc": "Les prébiotiques rééquilibrent la peau : elle se calme, vous respirez.",
+     "sci": {
+      "feel": "Une peau qui ne réagit plus au moindre écart. Vous respirez.",
+      "active": "Lysat de Lactobacillus",
+      "how": "Issu de la fermentation de bonnes bactéries, il est étudié pour soutenir l'équilibre du microbiome, la flore naturellement présente à la surface de la peau.",
+      "proof": "Microbiome rééquilibré"
+     }
     },
     {
      "title": "Une peau forte, protégée",
-     "desc": "Pollution, froid, stress : votre peau encaisse et reste confortable."
+     "desc": "Pollution, froid, stress : votre peau encaisse et reste confortable.",
+     "sci": {
+      "feel": "Froid, pollution, journées longues : votre peau encaisse et reste confortable.",
+      "active": "Prébiotiques · Glycérine",
+      "how": "Une flore équilibrée aide la peau à défendre sa barrière ; la glycérine et le PCA de sodium maintiennent son hydratation."
+     }
     },
     {
      "title": "Moins d'imperfections, plus d'assurance",
-     "desc": "Boutons et rougeurs s'apaisent : vous osez sortir sans fond de teint."
+     "desc": "Boutons et rougeurs s'apaisent : vous osez sortir sans fond de teint.",
+     "sci": {
+      "feel": "Un visage plus net, et l'envie de sortir sans fond de teint.",
+      "active": "Texture gelée sans huile",
+      "how": "En aidant la peau à retrouver son équilibre, la formule accompagne l'atténuation visible des imperfections, sans laisser de film gras.",
+      "proof": "Imperfections atténuées"
+     }
     },
     {
      "title": "Un teint frais, éclatant de santé",
-     "desc": "L'acide hyaluronique repulpe : une peau nette qui a l'air reposée."
+     "desc": "L'acide hyaluronique repulpe : une peau nette qui a l'air reposée.",
+     "sci": {
+      "feel": "Une peau fraîche qui a l'air reposée.",
+      "active": "2 acides hyaluroniques",
+      "how": "Le hyaluronate de sodium forme un voile qui retient l'eau à la surface ; l'acide hyaluronique hydrolysé, plus petit, s'installe dans les couches superficielles de la peau.",
+      "proof": "Teint plus éclatant et peau repulpée"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -3342,19 +3651,42 @@
    "benefits": [
     {
      "title": "Le teint d'une nuit de 10 heures",
-     "desc": "La caféine réveille le teint, même après une nuit trop courte."
+     "desc": "La caféine réveille le teint, même après une nuit trop courte.",
+     "sci": {
+      "feel": "La mine d'une vraie nuit, même quand elle a été courte.",
+      "active": "Caféine 1 %",
+      "how": "La caféine est étudiée en cosmétique pour son effet tonifiant : appliquée sur la peau, elle aide le teint terne à paraître plus vif.",
+      "proof": "Teint reboosté et plus lumineux"
+     }
     },
     {
      "title": "Un regard éveillé, sans tricher",
-     "desc": "Cernes et poches atténués : vos yeux racontent l'énergie."
+     "desc": "Cernes et poches atténués : vos yeux racontent l'énergie.",
+     "sci": {
+      "feel": "Un regard qui raconte l'énergie, pas la fatigue.",
+      "active": "Caféine",
+      "how": "Sur le contour de l'œil, son effet tonifiant aide à atténuer l'apparence des poches et des cernes du matin.",
+      "proof": "Cernes et poches atténués"
+     }
     },
     {
      "title": "Une peau lisse et tonique",
-     "desc": "Rides et ridules adoucies : un visage net, plein de peps."
+     "desc": "Rides et ridules adoucies : un visage net, plein de peps.",
+     "sci": {
+      "feel": "Une peau nette, tendue juste ce qu'il faut.",
+      "active": "Glycérine · Alginate",
+      "how": "La glycérine hydrate, et l'alginate, issu d'algues brunes, forme un voile léger qui lisse la surface de la peau.",
+      "proof": "Regard défatigué"
+     }
     },
     {
      "title": "Une légèreté qui fait du bien",
-     "desc": "Une texture fluide qui hydrate sans alourdir."
+     "desc": "Une texture fluide qui hydrate sans alourdir.",
+     "sci": {
+      "feel": "Rien qui colle, rien qui pèse.",
+      "active": "Texture fluide",
+      "how": "Un sérum aqueux sans huile, 99 % d'origine naturelle, qui s'absorbe en quelques secondes et se superpose à tous les soins."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -3558,19 +3890,42 @@
    "benefits": [
     {
      "title": "Un teint lumineux, comme après les vacances",
-     "desc": "Le teint terne retrouve éclat et unité : la bonne mine, sans effort."
+     "desc": "Le teint terne retrouve éclat et unité : la bonne mine, sans effort.",
+     "sci": {
+      "feel": "La bonne mine des retours de vacances, sans partir.",
+      "active": "Glucoside d'ascorbyle",
+      "how": "Une forme stable de vitamine C, qui libère la vitamine C au contact de la peau. Elle ravive l'éclat et aide à unifier le teint.",
+      "proof": "Teint plus éclatant et unifié"
+     }
     },
     {
      "title": "Des rides adoucies, un visage reposé",
-     "desc": "L'acide hyaluronique repulpe : rides et ridules visiblement atténuées."
+     "desc": "L'acide hyaluronique repulpe : rides et ridules visiblement atténuées.",
+     "sci": {
+      "feel": "Un visage reposé, des traits plus doux.",
+      "active": "2 acides hyaluroniques",
+      "how": "Le hyaluronate de sodium forme un voile qui retient l'eau à la surface ; l'acide hyaluronique hydrolysé, plus petit, s'installe dans les couches superficielles de la peau.",
+      "proof": "Rides et ridules atténuées"
+     }
     },
     {
      "title": "Une peau protégée du temps",
-     "desc": "Vitamine C et acide férulique accompagnent la peau face au temps."
+     "desc": "Vitamine C et acide férulique accompagnent la peau face au temps.",
+     "sci": {
+      "feel": "Une peau qui traverse les journées sans perdre son éclat.",
+      "active": "Vitamine C · Acide férulique · Vitamine E",
+      "how": "Un trio antioxydant : l'acide férulique renforce la stabilité des vitamines C et E, qui neutralisent les radicaux libres créés par les UV et la pollution."
+     }
     },
     {
      "title": "Une douceur qui réconforte",
-     "desc": "Jojoba, argousier et églantier bio : une peau souple et apaisée."
+     "desc": "Jojoba, argousier et églantier bio : une peau souple et apaisée.",
+     "sci": {
+      "feel": "Une peau souple et confortable, du matin au soir.",
+      "active": "Jojoba · Argousier · Églantier bio",
+      "how": "Trois huiles végétales riches en acides gras et en caroténoïdes, qui nourrissent et assouplissent la peau.",
+      "proof": "Peau réhydratée et plus lisse"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -3788,19 +4143,42 @@
    "benefits": [
     {
      "title": "Les taches s'effacent, la confiance revient",
-     "desc": "Alpha-arbutine et Bidens pilosa atténuent visiblement les taches brunes."
+     "desc": "Alpha-arbutine et Bidens pilosa atténuent visiblement les taches brunes.",
+     "sci": {
+      "feel": "Moins de taches à cacher, plus d'envie de se montrer.",
+      "active": "Alpha-arbutine · Bidens pilosa",
+      "how": "Issue de la busserole, l'alpha-arbutine est étudiée pour aider à réguler la production de mélanine, le pigment des taches brunes. L'extrait de Bidens pilosa complète son action.",
+      "proof": "Taches brunes atténuées"
+     }
     },
     {
      "title": "Un teint unifié, sans maquillage",
-     "desc": "Les irrégularités s'estompent : vous osez la peau nue."
+     "desc": "Les irrégularités s'estompent : vous osez la peau nue.",
+     "sci": {
+      "feel": "La peau nue, sans complexe.",
+      "active": "Acide lactique · Algue Ascophyllum",
+      "how": "L'acide lactique, un acide de fruit doux, affine le grain et atténue les irrégularités ; l'extrait d'algue brune accompagne l'uniformité du teint.",
+      "proof": "Teint plus unifié"
+     }
     },
     {
      "title": "Une lumière qui vient de l'intérieur",
-     "desc": "Vitamines C et E ravivent l'éclat et protègent la peau."
+     "desc": "Vitamines C et E ravivent l'éclat et protègent la peau.",
+     "sci": {
+      "feel": "Un éclat qui ne doit rien au maquillage.",
+      "active": "Vitamines C & E",
+      "how": "Le palmitate d'ascorbyle, une forme stable de vitamine C, et la vitamine E neutralisent les radicaux libres créés par les UV et la pollution, qui ternissent le teint.",
+      "proof": "Teint plus lumineux et éclatant"
+     }
     },
     {
      "title": "Une peau douce, sans effet gras",
-     "desc": "Acide hyaluronique et murumuru : confort pur, sans effet gras."
+     "desc": "Acide hyaluronique et murumuru : confort pur, sans effet gras.",
+     "sci": {
+      "feel": "Le confort, sans effet gras.",
+      "active": "Acide hyaluronique · Murumuru",
+      "how": "Le beurre de murumuru, riche en acides gras, nourrit sans laisser de film gras ; les deux acides hyaluroniques hydratent."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -4015,19 +4393,43 @@
    "benefits": [
     {
      "title": "L'effet rétinol, la douceur en plus",
-     "desc": "Le Bidens Pilosa lisse rides et ridules, sans irriter."
+     "desc": "Le Bidens Pilosa lisse rides et ridules, sans irriter.",
+     "sci": {
+      "feel": "L'efficacité que vous cherchiez, sans renoncer au confort.",
+      "active": "Bidens Pilosa",
+      "how": "Cet extrait de plante tropicale est étudié comme alternative végétale au rétinol : il aide à lisser rides et ridules, avec une tolérance plus douce.",
+      "proof": "Rides et ridules atténuées"
+     }
     },
     {
      "title": "Un teint net, débarrassé des taches",
-     "desc": "Vitamine C et argousier atténuent l'apparence des taches."
+     "desc": "Vitamine C et argousier atténuent l'apparence des taches.",
+     "sci": {
+      "feel": "Un teint net, qui se passe de correcteur.",
+      "active": "Argousier · Myrte rose",
+      "how": "L'argousier, riche en caroténoïdes, et l'extrait de myrte rose accompagnent l'atténuation visible des taches.",
+      "proof": "Taches estompées"
+     }
     },
     {
      "title": "Une peau lisse comme de la soie",
-     "desc": "Acide lactique doux : le grain de peau s'affine, vos doigts glissent."
+     "desc": "Acide lactique doux : le grain de peau s'affine, vos doigts glissent.",
+     "sci": {
+      "feel": "Une peau lisse, sur laquelle les doigts glissent.",
+      "active": "Acide lactique",
+      "how": "Un acide de fruit doux qui décolle les cellules mortes en surface : le grain de peau s'affine.",
+      "proof": "Grain de peau affiné"
+     }
     },
     {
      "title": "La fraîcheur d'une peau reposée",
-     "desc": "Acide hyaluronique et aloe vera bio : un teint frais et apaisé."
+     "desc": "Acide hyaluronique et aloe vera bio : un teint frais et apaisé.",
+     "sci": {
+      "feel": "Un visage frais, qui a l'air reposé.",
+      "active": "Aloe vera bio · 2 acides hyaluroniques",
+      "how": "Le jus d'aloès, premier ingrédient, hydrate et apaise ; le hyaluronate de sodium forme un voile qui retient l'eau à la surface ; l'acide hyaluronique hydrolysé, plus petit, s'installe dans les couches superficielles de la peau.",
+      "proof": "Teint plus lumineux"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -4248,19 +4650,42 @@
    "benefits": [
     {
      "title": "Un regard frais, comme reposé",
-     "desc": "Marron d'Inde et thé noir bio : cernes et poches s'atténuent."
+     "desc": "Marron d'Inde et thé noir bio : cernes et poches s'atténuent.",
+     "sci": {
+      "feel": "Un regard qui a l'air d'avoir bien dormi.",
+      "active": "Marron d'Inde · Thé noir bio",
+      "how": "L'escine, extraite du marron d'Inde, est connue pour tonifier la peau ; le thé noir apporte ses polyphénols. Ensemble, ils aident à atténuer l'apparence des poches et des cernes.",
+      "proof": "Cernes, poches et rides atténués"
+     }
     },
     {
      "title": "Des pattes d'oie adoucies",
-     "desc": "Pattes d'oie adoucies : vous souriez sans y penser."
+     "desc": "Pattes d'oie adoucies : vous souriez sans y penser.",
+     "sci": {
+      "feel": "Vous souriez sans penser aux petites rides.",
+      "active": "Dipalmitoyl hydroxyproline",
+      "how": "Un dérivé de l'hydroxyproline, l'un des acides aminés qui composent le collagène, rendu compatible avec les huiles pour mieux rester sur la peau.",
+      "proof": "Contour de l'œil lissé"
+     }
     },
     {
      "title": "Un contour de l'œil raffermi",
-     "desc": "L'acide hyaluronique raffermit cette peau si fine."
+     "desc": "L'acide hyaluronique raffermit cette peau si fine.",
+     "sci": {
+      "feel": "Une peau fine qui retrouve de la tenue.",
+      "active": "Acides hyaluroniques · Glycosphingolipides",
+      "how": "Les acides hyaluroniques repulpent la peau fine du contour ; les glycosphingolipides, des lipides proches de ceux de la peau, renforcent sa barrière.",
+      "proof": "Contour de l'œil raffermi"
+     }
     },
     {
      "title": "Une douceur infinie",
-     "desc": "Aloe vera, jojoba et karité bio, tout en délicatesse."
+     "desc": "Aloe vera, jojoba et karité bio, tout en délicatesse.",
+     "sci": {
+      "feel": "Une caresse matin et soir.",
+      "active": "Aloe vera · Jojoba · Karité bio",
+      "how": "Trois ingrédients bio, hydratants et nourrissants, pour la zone la plus fine du visage."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -4480,19 +4905,41 @@
    "benefits": [
     {
      "title": "Un regard frais en une seconde",
-     "desc": "Une texture gel fraîche qui réveille instantanément le regard."
+     "desc": "Une texture gel fraîche qui réveille instantanément le regard.",
+     "sci": {
+      "feel": "Un instant de fraîcheur qui réveille.",
+      "active": "Texture gel · Aloe vera",
+      "how": "Le jus d'aloès, premier ingrédient, et la texture gel apportent une sensation de fraîcheur dès la pose."
+     }
     },
     {
      "title": "Une hydratation qui se voit",
-     "desc": "Un acide hyaluronique multi-poids désaltère le contour de l'œil."
+     "desc": "Un acide hyaluronique multi-poids désaltère le contour de l'œil.",
+     "sci": {
+      "feel": "Le contour de l'œil désaltéré, souple sous les doigts.",
+      "active": "2 acides hyaluroniques",
+      "how": "Le hyaluronate de sodium forme un voile qui retient l'eau à la surface ; l'acide hyaluronique hydrolysé, plus petit, s'installe dans les couches superficielles de la peau.",
+      "proof": "Contour de l'œil réhydraté"
+     }
     },
     {
      "title": "Des ridules lissées",
-     "desc": "Le contour paraît plus lisse, plus ferme, plus jeune."
+     "desc": "Le contour paraît plus lisse, plus ferme, plus jeune.",
+     "sci": {
+      "feel": "Des ridules qui se font plus discrètes.",
+      "active": "Thé blanc · Sauge bio",
+      "how": "Riches en polyphénols antioxydants, ils accompagnent une peau plus lisse, tandis que l'hydratation repulpe les ridules de déshydratation.",
+      "proof": "Plus lisse et plus ferme"
+     }
     },
     {
      "title": "Une peau fine, protégée",
-     "desc": "Un film léger retient l'hydratation et protège la peau fine."
+     "desc": "Un film léger retient l'hydratation et protège la peau fine.",
+     "sci": {
+      "feel": "Une hydratation qui tient toute la journée.",
+      "active": "Film de sucres naturels",
+      "how": "Un polysaccharide naturel (rhamnose, glucose, acide glucuronique) forme un film léger qui limite l'évaporation de l'eau."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -4710,19 +5157,42 @@
    "benefits": [
     {
      "title": "Un regard plus jeune, plus vivant",
-     "desc": "Son complexe peptidique lisse les premiers signes de l'âge."
+     "desc": "Son complexe peptidique lisse les premiers signes de l'âge.",
+     "sci": {
+      "feel": "Un regard plus jeune, plus vivant.",
+      "active": "Hexapeptide-11",
+      "how": "Une courte chaîne de six acides aminés, étudiée pour son action sur les cellules qui fabriquent le collagène. Elle aide la peau à paraître plus lisse, ride après ride.",
+      "proof": "Rides et pattes d'oie atténuées"
+     }
     },
     {
      "title": "Des pattes d'oie adoucies",
-     "desc": "Vos sourires restent, les petites rides s'effacent."
+     "desc": "Vos sourires restent, les petites rides s'effacent.",
+     "sci": {
+      "feel": "Vos sourires restent, les petits plis se font discrets.",
+      "active": "Bourrache · Jojoba bio",
+      "how": "L'huile de bourrache, riche en acide gamma-linolénique, assouplit la peau fine : plus souple, elle marque moins les plis du sourire."
+     }
     },
     {
      "title": "Un contour ferme et tonique",
-     "desc": "Jour après jour, le contour paraît plus ferme et tonique."
+     "desc": "Jour après jour, le contour paraît plus ferme et tonique.",
+     "sci": {
+      "feel": "Un contour qui se tient, jour après jour.",
+      "active": "Dipalmitoyl hydroxyproline",
+      "how": "Un dérivé de l'hydroxyproline, l'un des acides aminés qui composent le collagène, rendu compatible avec les huiles pour mieux rester sur la peau.",
+      "proof": "Contour de l'œil raffermi"
+     }
     },
     {
      "title": "La lumière revient dans vos yeux",
-     "desc": "Vitamines C et E, bourrache et myrtille bio : un regard lumineux."
+     "desc": "Vitamines C et E, bourrache et myrtille bio : un regard lumineux.",
+     "sci": {
+      "feel": "La lumière revient dans vos yeux.",
+      "active": "Vitamines C & E · Myrtille bio",
+      "how": "Le palmitate d'ascorbyle et la vitamine E neutralisent les radicaux libres qui ternissent la peau ; l'huile de myrtille bio nourrit.",
+      "proof": "Regard défatigué"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -4947,19 +5417,42 @@
    "benefits": [
     {
      "title": "Un regard lissé, en douceur",
-     "desc": "Le Bidens Pilosa lisse rides et pattes d'oie, sans irriter."
+     "desc": "Le Bidens Pilosa lisse rides et pattes d'oie, sans irriter.",
+     "sci": {
+      "feel": "Un regard lissé, en douceur.",
+      "active": "Bidens Pilosa",
+      "how": "Cet extrait de plante tropicale est étudié comme alternative végétale au rétinol : il aide à lisser rides et ridules, avec une tolérance plus douce.",
+      "proof": "Rides du contour de l'œil atténuées"
+     }
     },
     {
      "title": "Les cernes et poches s'estompent",
-     "desc": "Marron d'Inde et escine : un regard reposé, des poches moins marquées."
+     "desc": "Marron d'Inde et escine : un regard reposé, des poches moins marquées.",
+     "sci": {
+      "feel": "Un regard reposé, même après une nuit courte.",
+      "active": "Marron d'Inde · Escine",
+      "how": "L'escine, extraite du marron d'Inde, est connue pour tonifier la peau : elle aide à atténuer l'apparence des poches et des cernes.",
+      "proof": "Cernes et poches atténués"
+     }
     },
     {
      "title": "Des yeux lumineux",
-     "desc": "Acide hyaluronique et vitamines C & E illuminent le regard."
+     "desc": "Acide hyaluronique et vitamines C & E illuminent le regard.",
+     "sci": {
+      "feel": "Des yeux qui retrouvent leur éclat.",
+      "active": "Vitamines C & E · Acide hyaluronique",
+      "how": "Les vitamines C et E protègent la peau fine, l'acide hyaluronique la repulpe, et un minéral nacré apporte un reflet lumineux immédiat.",
+      "proof": "Regard défatigué"
+     }
     },
     {
      "title": "Une fraîcheur qui apaise",
-     "desc": "Sa texture légère rafraîchit : un moment de calme, matin et soir."
+     "desc": "Sa texture légère rafraîchit : un moment de calme, matin et soir.",
+     "sci": {
+      "feel": "Un moment de calme, matin et soir.",
+      "active": "Aloe vera bio",
+      "how": "Le jus d'aloès, premier ingrédient, hydrate et rafraîchit le contour de l'œil."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -5181,19 +5674,42 @@
    "benefits": [
     {
      "title": "Un regard apaisé, enfin reposé",
-     "desc": "Le cannabidiol apaise l'inconfort : moins de rougeurs dès l'application."
+     "desc": "Le cannabidiol apaise l'inconfort : moins de rougeurs dès l'application.",
+     "sci": {
+      "feel": "Un regard apaisé, enfin reposé.",
+      "active": "Cannabidiol · Chanvre bio",
+      "how": "Le cannabidiol (CBD), issu du chanvre, est étudié en cosmétique pour ses propriétés apaisantes ; l'huile de graines de chanvre bio nourrit la peau fine.",
+      "proof": "Contour de l'œil apaisé"
+     }
     },
     {
      "title": "Cernes et poches atténués",
-     "desc": "Marron d'Inde et ginkgo atténuent visiblement les cernes."
+     "desc": "Marron d'Inde et ginkgo atténuent visiblement les cernes.",
+     "sci": {
+      "feel": "Des cernes qui ne trahissent plus vos nuits.",
+      "active": "Marron d'Inde · Ginkgo",
+      "how": "L'extrait de marron d'Inde tonifie la peau et le ginkgo apporte ses antioxydants : l'apparence des cernes et des poches s'atténue.",
+      "proof": "Cernes et poches atténués"
+     }
     },
     {
      "title": "Des ridules adoucies",
-     "desc": "L'acide hyaluronique réhydrate et atténue les ridules."
+     "desc": "L'acide hyaluronique réhydrate et atténue les ridules.",
+     "sci": {
+      "feel": "Des ridules adoucies, un regard frais.",
+      "active": "2 acides hyaluroniques",
+      "how": "Le hyaluronate de sodium forme un voile qui retient l'eau à la surface ; l'acide hyaluronique hydrolysé, plus petit, s'installe dans les couches superficielles de la peau.",
+      "proof": "Regard frais et reposé"
+     }
     },
     {
      "title": "Une peau protégée des agressions",
-     "desc": "Vitamine E et vigne protègent la peau fine du regard."
+     "desc": "Vitamine E et vigne protègent la peau fine du regard.",
+     "sci": {
+      "feel": "La peau fine du regard, protégée au quotidien.",
+      "active": "Vitamines C & E · Vigne bio",
+      "how": "Le palmitate d'ascorbyle, la vitamine E et l'extrait de feuille de vigne forment un bouclier antioxydant contre les agressions extérieures."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -5376,19 +5892,40 @@
    "benefits": [
     {
      "title": "15 minutes pour effacer la fatigue",
-     "desc": "Posés le regard las, retirés le regard prêt à briller."
+     "desc": "Posés le regard las, retirés le regard prêt à briller.",
+     "sci": {
+      "feel": "Posés le regard las, retirés le regard prêt à briller.",
+      "active": "Hydrogel · Chérimole",
+      "how": "Le gel de carraghénane et de konjac, gorgé d'eau, épouse le contour de l'œil et y maintient les actifs pendant 15 minutes ; l'extrait de chérimole apporte ses antioxydants.",
+      "proof": "Regard plus frais et reposé"
+     }
     },
     {
      "title": "Cernes et poches estompés",
-     "desc": "Cernes et poches visiblement atténués, en quelques minutes."
+     "desc": "Cernes et poches visiblement atténués, en quelques minutes.",
+     "sci": {
+      "feel": "Le matin difficile ne se lit plus sous vos yeux.",
+      "active": "Rooibos",
+      "how": "Riche en polyphénols antioxydants, le rooibos, associé à la fraîcheur de l'hydrogel, aide à atténuer l'apparence des cernes et des poches."
+     }
     },
     {
      "title": "Une fraîcheur qui fait du bien",
-     "desc": "L'hydrogel rafraîchit et apaise : un moment spa à la maison."
+     "desc": "L'hydrogel rafraîchit et apaise : un moment spa à la maison.",
+     "sci": {
+      "feel": "Un moment spa à la maison, rien qu'à vous.",
+      "active": "Fraîcheur de l'hydrogel",
+      "how": "Gorgé d'eau, l'hydrogel diffuse une sensation de froid qui détend immédiatement le contour de l'œil."
+     }
     },
     {
      "title": "Une peau désaltérée",
-     "desc": "Glycérine, panthénol et hyaluronate rendent confort et souplesse."
+     "desc": "Glycérine, panthénol et hyaluronate rendent confort et souplesse.",
+     "sci": {
+      "feel": "Une peau souple et confortable au retrait.",
+      "active": "Glycérine · Panthénol · Hyaluronate",
+      "how": "Trois hydratants qui retiennent l'eau dans la peau fine du regard et l'assouplissent."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -5570,19 +6107,42 @@
    "benefits": [
     {
      "title": "Un coup d'éclat avant de sortir",
-     "desc": "La caféine décongestionne : cernes et poches atténués dès la 1re pose."
+     "desc": "La caféine décongestionne : cernes et poches atténués dès la 1re pose.",
+     "sci": {
+      "feel": "Prête à sortir, même après une journée longue.",
+      "active": "Caféine",
+      "how": "Étudiée en cosmétique pour son effet tonifiant, la caféine aide à atténuer l'apparence des cernes et des poches dès la pose.",
+      "proof": "Regard plus éveillé"
+     }
     },
     {
      "title": "Un regard qui pétille",
-     "desc": "La vitamine C ravive la luminosité sous les yeux."
+     "desc": "La vitamine C ravive la luminosité sous les yeux.",
+     "sci": {
+      "feel": "Un regard qui pétille de nouveau.",
+      "active": "Vitamine C",
+      "how": "Le phosphate d'ascorbyle de sodium, une forme stable de vitamine C, ravive la luminosité sous les yeux.",
+      "proof": "Regard plus lumineux"
+     }
     },
     {
      "title": "Les traits tirés s'effacent",
-     "desc": "L'hydrogel énergisant tonifie le contour de l'œil."
+     "desc": "L'hydrogel énergisant tonifie le contour de l'œil.",
+     "sci": {
+      "feel": "Les traits tirés s'effacent.",
+      "active": "Hydrogel aux algues",
+      "how": "Le gel d'algue rouge et de konjac, gorgé d'eau, épouse le contour de l'œil et le rafraîchit : la zone paraît plus tonique.",
+      "proof": "Regard plus frais"
+     }
     },
     {
      "title": "Une douceur florale",
-     "desc": "Rose et fleur de grenade enveloppent la zone de douceur."
+     "desc": "Rose et fleur de grenade enveloppent la zone de douceur.",
+     "sci": {
+      "feel": "Une parenthèse douce, parfumée de fleurs.",
+      "active": "Rose · Fleur de grenade",
+      "how": "Deux extraits floraux qui enveloppent la peau fine de douceur, avec la glycérine et le panthénol."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -5767,19 +6327,41 @@
    "benefits": [
     {
      "title": "Un regard lissé, rajeuni",
-     "desc": "Le hyaluronate repulpe : rides et pattes d'oie paraissent lissées."
+     "desc": "Le hyaluronate repulpe : rides et pattes d'oie paraissent lissées.",
+     "sci": {
+      "feel": "Un regard lissé, comme rajeuni.",
+      "active": "Hyaluronate de sodium",
+      "how": "Il retient l'eau à la surface de la peau fine : repulpée, elle laisse moins voir rides et pattes d'oie.",
+      "proof": "Regard plus lisse et plus repulpé"
+     }
     },
     {
      "title": "Des yeux lumineux",
-     "desc": "La niacinamide ravive l'éclat et atténue l'aspect des cernes."
+     "desc": "La niacinamide ravive l'éclat et atténue l'aspect des cernes.",
+     "sci": {
+      "feel": "Des yeux plus lumineux, sans correcteur.",
+      "active": "Niacinamide",
+      "how": "La vitamine B3, appréciée pour raviver et unifier le teint, aide à atténuer l'aspect terne des cernes.",
+      "proof": "Regard plus lumineux"
+     }
     },
     {
      "title": "Un regard tonique dès le retrait",
-     "desc": "Le contour paraît plus tonique et plus ferme dès le retrait."
+     "desc": "Le contour paraît plus tonique et plus ferme dès le retrait.",
+     "sci": {
+      "feel": "Un regard tonique dès le retrait.",
+      "active": "Hydrogel · Konjac",
+      "how": "Le gel de carraghénane et de konjac épouse le contour de l'œil et maintient les actifs au contact de la peau pendant 15 minutes."
+     }
     },
     {
      "title": "Le confort d'une peau désaltérée",
-     "desc": "Glycérine, panthénol et aloe vera désaltèrent la zone."
+     "desc": "Glycérine, panthénol et aloe vera désaltèrent la zone.",
+     "sci": {
+      "feel": "La zone la plus fine du visage, enfin désaltérée.",
+      "active": "Glycérine · Panthénol · Aloe vera",
+      "how": "Trois hydratants qui assouplissent la peau fine du regard."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -5997,19 +6579,42 @@
    "benefits": [
     {
      "title": "Une peau neuve au réveil",
-     "desc": "L'acide lactique travaille la nuit : au matin, une peau lisse et fraîche."
+     "desc": "L'acide lactique travaille la nuit : au matin, une peau lisse et fraîche.",
+     "sci": {
+      "feel": "Le matin, une peau lisse et fraîche, comme neuve.",
+      "active": "Acide lactique",
+      "how": "Un acide de fruit (AHA) doux, à molécule plus grosse que l'acide glycolique : il décolle les cellules mortes en surface pendant la nuit, en douceur.",
+      "proof": "Peau plus lisse et éclatante"
+     }
     },
     {
      "title": "Des taches qui s'estompent",
-     "desc": "Il élimine les cellules mortes : les taches s'atténuent, le teint s'unifie."
+     "desc": "Il élimine les cellules mortes : les taches s'atténuent, le teint s'unifie.",
+     "sci": {
+      "feel": "Les taches s'estompent, le teint s'unifie.",
+      "active": "Renouvellement de surface",
+      "how": "En éliminant les cellules mortes chargées de pigment, l'acide lactique estompe peu à peu l'aspect des taches et des irrégularités.",
+      "proof": "Teint plus uniforme et lumineux"
+     }
     },
     {
      "title": "L'éclat d'une peau qui respire",
-     "desc": "Grain affiné, teint ravivé : la peau terne devient lumineuse."
+     "desc": "Grain affiné, teint ravivé : la peau terne devient lumineuse.",
+     "sci": {
+      "feel": "Une peau qui respire et capte la lumière.",
+      "active": "AHA · Glycérine",
+      "how": "Débarrassée de sa couche terne, la peau reflète mieux la lumière ; la glycérine compense l'exfoliation en hydratant.",
+      "proof": "Grain de peau affiné"
+     }
     },
     {
      "title": "La douceur, même en exfoliant",
-     "desc": "Thé blanc et sauge bio apaisent : l'efficacité sans l'agression."
+     "desc": "Thé blanc et sauge bio apaisent : l'efficacité sans l'agression.",
+     "sci": {
+      "feel": "L'efficacité, sans l'agression.",
+      "active": "Thé blanc · Sauge bio · Hyaluronate",
+      "how": "Deux extraits bio apaisants et un acide hyaluronique accompagnent l'exfoliation pour garder la peau confortable."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -6223,19 +6828,43 @@
    "benefits": [
     {
      "title": "Un teint parfait, naturellement",
-     "desc": "La niacinamide atténue visiblement taches et irrégularités."
+     "desc": "La niacinamide atténue visiblement taches et irrégularités.",
+     "sci": {
+      "feel": "Un teint net, qui se passe de fond de teint.",
+      "active": "Niacinamide 5 %",
+      "how": "La vitamine B3 est l'un des actifs les plus étudiés en cosmétique : elle aide à atténuer l'aspect des taches et à unifier le teint.",
+      "proof": "Taches atténuées, teint plus unifié"
+     }
     },
     {
      "title": "Une peau rebondie et confortable",
-     "desc": "Texture gel : la peau retient l'eau et retrouve son rebond."
+     "desc": "Texture gel : la peau retient l'eau et retrouve son rebond.",
+     "sci": {
+      "feel": "Une peau rebondie, qui ne tiraille plus.",
+      "active": "Niacinamide · Glycérine",
+      "how": "La niacinamide soutient la barrière cutanée, qui retient mieux l'eau ; la glycérine hydrate.",
+      "proof": "Peau réhydratée et lissée"
+     }
     },
     {
      "title": "Des ridules adoucies",
-     "desc": "La peau paraît plus lisse, les premiers signes de l'âge s'estompent."
+     "desc": "La peau paraît plus lisse, les premiers signes de l'âge s'estompent.",
+     "sci": {
+      "feel": "Des ridules plus discrètes, jour après jour.",
+      "active": "Niacinamide",
+      "how": "Une peau mieux hydratée, à la barrière renforcée, laisse les ridules moins visibles.",
+      "proof": "Ridules atténuées"
+     }
     },
     {
      "title": "Fini la mine fatiguée",
-     "desc": "Le ginkgo bio redynamise : un visage frais qui a l'air reposé."
+     "desc": "Le ginkgo bio redynamise : un visage frais qui a l'air reposé.",
+     "sci": {
+      "feel": "Fini la mine fatiguée.",
+      "active": "Ginkgo bio",
+      "how": "L'extrait de feuille de ginkgo, riche en antioxydants, accompagne un teint plus frais et lumineux.",
+      "proof": "Teint plus lumineux"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -6451,19 +7080,43 @@
    "benefits": [
     {
      "title": "Une peau qui boit enfin à sa soif",
-     "desc": "Aloe vera et acide hyaluronique : souplesse et rebond dès l'application."
+     "desc": "Aloe vera et acide hyaluronique : souplesse et rebond dès l'application.",
+     "sci": {
+      "feel": "Une peau qui boit enfin à sa soif.",
+      "active": "Aloe vera · 2 acides hyaluroniques",
+      "how": "Le jus d'aloès, premier ingrédient, hydrate et apaise ; le hyaluronate de sodium forme un voile qui retient l'eau à la surface ; l'acide hyaluronique hydrolysé, plus petit, s'installe dans les couches superficielles de la peau.",
+      "proof": "Peau réhydratée"
+     }
     },
     {
      "title": "Le réconfort des peaux fragiles",
-     "desc": "Le bisabolol calme les tiraillements : la peau se détend, vous aussi."
+     "desc": "Le bisabolol calme les tiraillements : la peau se détend, vous aussi.",
+     "sci": {
+      "feel": "La peau se détend, vous aussi.",
+      "active": "Bisabolol bio",
+      "how": "Extrait de la camomille, le bisabolol est apprécié pour son action apaisante sur les peaux sensibles.",
+      "proof": "Peau apaisée"
+     }
     },
     {
      "title": "Une peau protégée au quotidien",
-     "desc": "Jojoba bio, vitamines C et E aident la peau à se défendre."
+     "desc": "Jojoba bio, vitamines C et E aident la peau à se défendre.",
+     "sci": {
+      "feel": "Une peau qui se défend mieux au quotidien.",
+      "active": "Jojoba bio · Vitamines C & E",
+      "how": "L'huile de jojoba, proche du sébum, nourrit sans graisser ; les vitamines C et E neutralisent les radicaux libres.",
+      "proof": "Peau nourrie"
+     }
     },
     {
      "title": "Un visage frais et radieux",
-     "desc": "Mûre arctique et pivoine : un teint tonique et lumineux."
+     "desc": "Mûre arctique et pivoine : un teint tonique et lumineux.",
+     "sci": {
+      "feel": "Un visage frais et radieux.",
+      "active": "Mûre arctique · Pivoine",
+      "how": "Deux extraits végétaux antioxydants qui ravivent le teint terne.",
+      "proof": "Teint plus éclatant et défatigué"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -6674,19 +7327,43 @@
    "benefits": [
     {
      "title": "Un cocon de douceur pour votre peau",
-     "desc": "Beurres de cacao et de karité bio enveloppent les peaux sèches."
+     "desc": "Beurres de cacao et de karité bio enveloppent les peaux sèches.",
+     "sci": {
+      "feel": "Un cocon de douceur dès l'application.",
+      "active": "Cacao · Karité bio",
+      "how": "Deux beurres végétaux riches en acides gras qui nourrissent les peaux sèches et les enveloppent d'un film protecteur.",
+      "proof": "Peau nourrie"
+     }
     },
     {
      "title": "Le confort toute la journée",
-     "desc": "Une barrière cutanée restaurée : plus de tiraillements de la journée."
+     "desc": "Une barrière cutanée restaurée : plus de tiraillements de la journée.",
+     "sci": {
+      "feel": "Plus aucun tiraillement de la journée.",
+      "active": "Insaponifiables d'olive · Argan",
+      "how": "La fraction la plus riche de l'huile d'olive (phytostérols, squalène) aide la peau à reconstituer sa barrière ; l'huile d'argan bio nourrit.",
+      "proof": "Plus souple et confortable"
+     }
     },
     {
      "title": "Une peau douce comme jamais",
-     "desc": "La mûre arctique bio adoucit : une caresse à chaque application."
+     "desc": "La mûre arctique bio adoucit : une caresse à chaque application.",
+     "sci": {
+      "feel": "Une caresse à chaque application.",
+      "active": "Mûre arctique bio",
+      "how": "Riche en antioxydants, cet extrait de baie nordique adoucit et apaise la peau.",
+      "proof": "Peau apaisée"
+     }
     },
     {
      "title": "Un teint lumineux et protégé",
-     "desc": "Vitamine E et vitamine C protègent la peau et ravivent son éclat."
+     "desc": "Vitamine E et vitamine C protègent la peau et ravivent son éclat.",
+     "sci": {
+      "feel": "Un teint protégé, qui garde son éclat.",
+      "active": "Vitamines C & E",
+      "how": "Le palmitate d'ascorbyle, une forme stable de vitamine C, et la vitamine E neutralisent les radicaux libres créés par les UV et la pollution, qui ternissent le teint.",
+      "proof": "Peau éclatante"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -6906,19 +7583,43 @@
    "benefits": [
     {
      "title": "Des rides adoucies, tout en douceur",
-     "desc": "Le Bidens Pilosa lisse rides et ridules, même sur peau sensible."
+     "desc": "Le Bidens Pilosa lisse rides et ridules, même sur peau sensible.",
+     "sci": {
+      "feel": "Des rides adoucies, même sur peau sensible.",
+      "active": "Bidens Pilosa",
+      "how": "Cet extrait de plante tropicale est étudié comme alternative végétale au rétinol : il aide à lisser rides et ridules, avec une tolérance plus douce.",
+      "proof": "Rides estompées"
+     }
     },
     {
      "title": "Une peau rebondie et souple",
-     "desc": "Acide hyaluronique et beurres végétaux : une peau plus pleine."
+     "desc": "Acide hyaluronique et beurres végétaux : une peau plus pleine.",
+     "sci": {
+      "feel": "Une peau plus pleine, qui a du rebond.",
+      "active": "Acides hyaluroniques · Murumuru",
+      "how": "Les deux acides hyaluroniques retiennent l'eau ; le beurre de murumuru et le dipalmitoyl hydroxyproline nourrissent et raffermissent.",
+      "proof": "Peau repulpée"
+     }
     },
     {
      "title": "Les peaux fragiles enfin comblées",
-     "desc": "Aloe vera et jojoba bio : confort retrouvé, même les jours difficiles."
+     "desc": "Aloe vera et jojoba bio : confort retrouvé, même les jours difficiles.",
+     "sci": {
+      "feel": "Le confort retrouvé, même les jours difficiles.",
+      "active": "Aloe vera · Jojoba bio",
+      "how": "Le jus d'aloès, premier ingrédient, hydrate et apaise ; l'huile de jojoba, proche du sébum, nourrit sans graisser.",
+      "proof": "Peau réhydratée"
+     }
     },
     {
      "title": "Un teint qui s'illumine",
-     "desc": "Jour après jour, le teint fatigué retrouve sa lumière."
+     "desc": "Jour après jour, le teint fatigué retrouve sa lumière.",
+     "sci": {
+      "feel": "Un teint fatigué qui retrouve sa lumière.",
+      "active": "Argousier · Vitamines C & E",
+      "how": "L'argousier, riche en caroténoïdes, et les vitamines C et E protègent la peau des radicaux libres qui ternissent le teint.",
+      "proof": "Teint plus lumineux"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -7137,19 +7838,43 @@
    "benefits": [
     {
      "title": "Des boucles parfaitement dessinées",
-     "desc": "Protéine de riz et acide lactique redonnent leur forme aux boucles."
+     "desc": "Protéine de riz et acide lactique redonnent leur forme aux boucles.",
+     "sci": {
+      "feel": "Des boucles nettes, qui gardent leur forme.",
+      "active": "Protéine de riz",
+      "how": "Hydrolysée, elle se fixe sur la fibre et lui redonne du ressort : la boucle se forme et tient.",
+      "proof": "Boucles redéfinies"
+     }
     },
     {
      "title": "Des boucles hydratées, rebondies",
-     "desc": "Glycérine et argan hydratent au cœur de la fibre."
+     "desc": "Glycérine et argan hydratent au cœur de la fibre.",
+     "sci": {
+      "feel": "Des boucles rebondies, souples au toucher.",
+      "active": "Glycérine · Argan bio",
+      "how": "La glycérine capte l'eau et la retient dans la fibre ; l'huile d'argan la gaine pour limiter sa perte.",
+      "proof": "Cheveux hydratés"
+     }
     },
     {
      "title": "Une chevelure forte et tonique",
-     "desc": "Lin et raisin bio renforcent pour des boucles résistantes."
+     "desc": "Lin et raisin bio renforcent pour des boucles résistantes.",
+     "sci": {
+      "feel": "Une chevelure qui a du ressort.",
+      "active": "Lin · Raisin bio",
+      "how": "L'extrait de graines de lin forme un voile souple qui maintient la boucle ; l'extrait de raisin apporte ses antioxydants.",
+      "proof": "Plus souples"
+     }
     },
     {
      "title": "Des pointes qui revivent",
-     "desc": "Protéine de riz et argan ciblent les pointes fourchues."
+     "desc": "Protéine de riz et argan ciblent les pointes fourchues.",
+     "sci": {
+      "feel": "Des pointes qui revivent.",
+      "active": "Protéine de riz · Argan",
+      "how": "La protéine de riz gaine les pointes abîmées et l'argan les nourrit : elles paraissent plus lisses et brillantes.",
+      "proof": "Plus brillants"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -7370,19 +8095,43 @@
    "benefits": [
     {
      "title": "Fini les frisottis, même sous la pluie",
-     "desc": "Glycérine et protéine de riz disciplinent les frisottis rebelles."
+     "desc": "Glycérine et protéine de riz disciplinent les frisottis rebelles.",
+     "sci": {
+      "feel": "Fini les frisottis, même un jour de pluie.",
+      "active": "Glycérine · Protéine de riz",
+      "how": "La glycérine apporte à la fibre l'eau qu'elle irait sinon chercher dans l'air humide, à l'origine des frisottis ; la protéine de riz gaine la cuticule.",
+      "proof": "Frisottis disciplinés"
+     }
     },
     {
      "title": "Des boucles redessinées",
-     "desc": "Lin et raisin bio aident à redéfinir les boucles naturelles."
+     "desc": "Lin et raisin bio aident à redéfinir les boucles naturelles.",
+     "sci": {
+      "feel": "Vos boucles, redessinées en un geste.",
+      "active": "Lin · Raisin bio",
+      "how": "L'extrait de graines de lin forme un voile souple qui aide la boucle à reprendre sa forme.",
+      "proof": "Boucles redessinées"
+     }
     },
     {
      "title": "Souplesse et brillance retrouvées",
-     "desc": "Aloe vera et glycérine restaurent souplesse et brillance."
+     "desc": "Aloe vera et glycérine restaurent souplesse et brillance.",
+     "sci": {
+      "feel": "Souplesse et brillance retrouvées.",
+      "active": "Aloe vera bio",
+      "how": "Le jus d'aloès et la glycérine hydratent la fibre : elle redevient souple et reflète mieux la lumière.",
+      "proof": "Chevelure plus douce et plus brillante"
+     }
     },
     {
      "title": "Légère, au quotidien",
-     "desc": "Sans rinçage, elle s'utilise chaque jour sans graisser."
+     "desc": "Sans rinçage, elle s'utilise chaque jour sans graisser.",
+     "sci": {
+      "feel": "Un geste léger, chaque jour.",
+      "active": "Brume sans rinçage",
+      "how": "Une formule à l'eau, sans huile, qui réhydrate les boucles sans graisser ni alourdir.",
+      "proof": "Boucles réhydratées"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -7602,19 +8351,42 @@
    "benefits": [
     {
      "title": "Une peau gorgée d'eau, rebondie",
-     "desc": "L'acide hyaluronique multi-moléculaire hydrate en profondeur."
+     "desc": "L'acide hyaluronique multi-moléculaire hydrate en profondeur.",
+     "sci": {
+      "feel": "Une peau gorgée d'eau, rebondie.",
+      "active": "Acide hyaluronique multi-moléculaire",
+      "how": "Le hyaluronate de sodium forme un voile qui retient l'eau à la surface ; l'acide hyaluronique hydrolysé, plus petit, s'installe dans les couches superficielles de la peau.",
+      "proof": "Peau réhydratée"
+     }
     },
     {
      "title": "Des traits reposés",
-     "desc": "Bien hydratée, la peau se détend : rides et ridules s'atténuent."
+     "desc": "Bien hydratée, la peau se détend : rides et ridules s'atténuent.",
+     "sci": {
+      "feel": "Des traits détendus, un visage reposé.",
+      "active": "Acide hyaluronique · Bétaïne",
+      "how": "Repulpée d'eau, la peau laisse moins voir rides et ridules ; la bétaïne, issue de la betterave, renforce l'hydratation.",
+      "proof": "Rides et ridules atténuées"
+     }
     },
     {
      "title": "Un teint lumineux, bonne mine",
-     "desc": "Airelle, cassis et sureau bio ravivent le teint terne."
+     "desc": "Airelle, cassis et sureau bio ravivent le teint terne.",
+     "sci": {
+      "feel": "Une bonne mine, sans fard.",
+      "active": "Airelle · Cassis · Sureau bio",
+      "how": "Des baies riches en polyphénols antioxydants, qui ravivent l'éclat du teint terne.",
+      "proof": "Teint plus éclatant"
+     }
     },
     {
      "title": "Le confort du matin au soir",
-     "desc": "Aloe vera, karité et avocat bio : le confort du matin au soir."
+     "desc": "Aloe vera, karité et avocat bio : le confort du matin au soir.",
+     "sci": {
+      "feel": "Le confort du matin au soir.",
+      "active": "Aloe vera · Karité · Avocat bio",
+      "how": "Le jus d'aloès hydrate, le beurre de karité et l'huile d'avocat nourrissent et limitent la perte d'eau."
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -7828,19 +8600,43 @@
    "benefits": [
     {
      "title": "Une bouffée de fraîcheur, à tout moment",
-     "desc": "Une brume fine qui ravive le teint, même sur le maquillage."
+     "desc": "Une brume fine qui ravive le teint, même sur le maquillage.",
+     "sci": {
+      "feel": "Une bouffée de fraîcheur, à tout moment de la journée.",
+      "active": "Bétaïne",
+      "how": "Issue de la betterave, la bétaïne hydrate instantanément ; la brume très fine se pose sans déranger le maquillage.",
+      "proof": "Teint ravivé"
+     }
     },
     {
      "title": "Une peau qui boit instantanément",
-     "desc": "Deux acides hyaluroniques : la peau se désaltère et le reste longtemps."
+     "desc": "Deux acides hyaluroniques : la peau se désaltère et le reste longtemps.",
+     "sci": {
+      "feel": "Une peau qui boit instantanément, et le reste.",
+      "active": "2 acides hyaluroniques",
+      "how": "Le hyaluronate de sodium forme un voile qui retient l'eau à la surface ; l'acide hyaluronique hydrolysé, plus petit, s'installe dans les couches superficielles de la peau.",
+      "proof": "Peau intensément hydratée"
+     }
     },
     {
      "title": "Une peau forte, en équilibre",
-     "desc": "Les prébiotiques nourrissent la peau et renforcent sa barrière."
+     "desc": "Les prébiotiques nourrissent la peau et renforcent sa barrière.",
+     "sci": {
+      "feel": "Une peau forte, en équilibre.",
+      "active": "Lysat de Lactobacillus",
+      "how": "Issu de la fermentation de bonnes bactéries, il est étudié pour soutenir l'équilibre du microbiome et la barrière de la peau.",
+      "proof": "Plus confortable"
+     }
     },
     {
      "title": "Des traits lissés, un visage tonique",
-     "desc": "Repulpée d'eau, la peau paraît plus lisse et plus ferme."
+     "desc": "Repulpée d'eau, la peau paraît plus lisse et plus ferme.",
+     "sci": {
+      "feel": "Des traits lissés, un visage tonique.",
+      "active": "Glycosaminoglycanes",
+      "how": "Des sucres proches de ceux de la peau qui, avec l'acide hyaluronique, la repulpent : elle paraît plus lisse.",
+      "proof": "Peau tonifiée"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
@@ -8057,19 +8853,43 @@
    "benefits": [
     {
      "title": "Une peau souple toute la journée",
-     "desc": "Acide hyaluronique et aloe vera bio : le confort, du matin au soir."
+     "desc": "Acide hyaluronique et aloe vera bio : le confort, du matin au soir.",
+     "sci": {
+      "feel": "Une peau souple, du matin au soir.",
+      "active": "Acide hyaluronique · Aloe vera bio",
+      "how": "Le jus d'aloès, premier ingrédient, hydrate et apaise ; le hyaluronate de sodium forme un voile qui retient l'eau à la surface ; l'acide hyaluronique hydrolysé, plus petit, s'installe dans les couches superficielles de la peau.",
+      "proof": "Peau réhydratée"
+     }
     },
     {
      "title": "Des rides qui s'adoucissent",
-     "desc": "Repulpée d'eau, la peau paraît plus lisse et plus jeune."
+     "desc": "Repulpée d'eau, la peau paraît plus lisse et plus jeune.",
+     "sci": {
+      "feel": "Des rides qui s'adoucissent.",
+      "active": "Acide hyaluronique · Bétaïne",
+      "how": "Repulpée d'eau, la peau paraît plus lisse ; la bétaïne, issue de la betterave, renforce l'hydratation.",
+      "proof": "Rides estompées"
+     }
     },
     {
      "title": "Une peau tonique, pleine d'énergie",
-     "desc": "Jojoba, karité et avocat bio : une peau tonique et confortable."
+     "desc": "Jojoba, karité et avocat bio : une peau tonique et confortable.",
+     "sci": {
+      "feel": "Une peau tonique, pleine d'énergie.",
+      "active": "Jojoba · Karité · Avocat bio",
+      "how": "Huile et beurres végétaux nourrissent la peau et limitent la perte d'eau : elle gagne en tonus et en confort.",
+      "proof": "Teint plus tonique"
+     }
     },
     {
      "title": "Une bonne mine éclatante",
-     "desc": "Airelle, cassis et sureau bio ravivent un teint fatigué."
+     "desc": "Airelle, cassis et sureau bio ravivent un teint fatigué.",
+     "sci": {
+      "feel": "Une bonne mine éclatante.",
+      "active": "Airelle · Cassis · Sureau bio",
+      "how": "Des baies riches en polyphénols antioxydants, qui ravivent un teint fatigué.",
+      "proof": "Teint éclatant"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",

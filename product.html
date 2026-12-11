@@ -1885,7 +1885,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
         <p class="bnf-ey rv"><span>✦</span>Vos bénéfices<span>✦</span></p>
         <h2 class="bnf-t rv" id="bnfT" style="--d:.08s">${p.category === 'cheveux' ? 'Ce que vos cheveux <em>vont ressentir.</em>' : p.category === 'yeux' ? 'Ce que votre regard <em>va ressentir.</em>' : 'Ce que votre peau <em>va ressentir.</em>'}</h2>
         <p class="bnf-name rv" style="--d:.16s">${esc(p.name)} ${esc(p.name_line2 || '')}</p>
-        ${(p.benefits || []).some(b => b && b.sci) ? `<p class="bnf-lead rv" style="--d:.2s">Chaque bénéfice repose sur un actif précis de la formule, et sur ce que nos 50 volontaires ont constaté sur leur peau.</p>` : ''}
+        ${(p.benefits || []).some(b => b && b.sci) ? `<p class="bnf-lead rv" style="--d:.2s">Chaque bénéfice repose sur un actif précis de la formule, et sur ce que nos 50 volontaires ont constaté ${p.category === 'cheveux' ? 'sur leurs cheveux' : p.category === 'yeux' ? 'sur leur regard' : 'sur leur peau'}.</p>` : ''}
         ${p.description ? `<div class="bnf-desc rv" style="--d:.24s"><p>${esc(p.description)}</p><button type="button" class="bnf-more" hidden>Lire la suite</button></div>` : ''}
       </header>
       <div class="bnf-stage">
@@ -2420,7 +2420,7 @@ function init() {
   const params = new URLSearchParams(window.location.search);
   const fromPath = (location.pathname.match(/^\/produits\/([^/]+)/) || [])[1];
   const id = params.get('id') || (fromPath && decodeURIComponent(fromPath)) || 'serum-anti-age-peptides';
-  fetch('/products.json?v=278')
+  fetch('/products.json?v=279')
     .then(r => r.json())
     .then(data => {
       product = data.products.find(p => p.id === id || p.slug === id)
