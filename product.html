@@ -827,7 +827,7 @@ html .benefits.bl .bl-list li{border-bottom-color:rgba(201,164,106,.22)}
 @media(min-width:1024px){html .benefits.bl{padding:28px 30px 14px}}
 @media(prefers-reduced-motion:reduce){html .benefits.bl::after,.bl-seal svg{animation:none}}
 /* ═══ PARFAIT SI / PRÉFÉREZ PLUTÔT (11/12) ═══ */
-.pd-fit{position:relative;margin:0 0 20px;padding:14px 16px 12px;border-radius:18px;
+.pd-fit{position:relative;margin:0 0 20px;padding:12px 16px 10px;border-radius:18px;
   background:linear-gradient(135deg,rgba(255,252,248,.92),rgba(251,241,236,.92));
   box-shadow:0 0 0 1px rgba(201,164,106,.38),0 14px 30px -24px rgba(122,36,67,.45)}
 .fit-k{display:flex;align-items:center;gap:8px;margin:0 0 7px;font-size:9px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#a8835a}
@@ -1220,12 +1220,11 @@ function render(p) {
       <div class="benefits bl b-desk">${benefitsHTML}</div>
 
       ${(() => {
-        const F = p.fit; if (!F || !(F.yes || []).length) return '';
+        const F = p.fit; if (!F || !(F.alt || []).length) return '';
         const PR = window.__PRODS || [];
         const alts = (F.alt || []).map(a => ({ a, q: PR.find(x => x.id === a.id) })).filter(o => o.q && o.q.bundles && o.q.bundles[0]);
         return `<div class="pd-fit">
-          <p class="fit-k">Pensé pour vous si</p><ul class="fit-y">${F.yes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-          ${alts.length ? `<p class="fit-k" style="margin-top:12px">Ou plutôt, selon votre besoin</p><div class="fit-alts" style="margin-top:0">${alts.map(({ a, q }) => `<a class="fit-a" href="/produits/${encodeURIComponent(q.id)}"><img src="cart-${q.id}.jpg?v=8" alt="" loading="lazy" decoding="async"><span><em>${esc(a.if)}</em><b>${esc(a.name || q.name)} · ${esc(q.bundles[0].price)}</b></span><i aria-hidden="true">→</i></a>`).join('')}</div>` : ''}
+          ${alts.length ? `<p class="fit-k">Pensés aussi pour vous</p><div class="fit-alts" style="margin-top:2px">${alts.map(({ a, q }) => `<a class="fit-a" href="/produits/${encodeURIComponent(q.id)}"><img src="cart-${q.id}.jpg?v=8" alt="" loading="lazy" decoding="async"><span><em>${esc(a.if)}</em><b>${esc(a.name || q.name)} · ${esc(q.bundles[0].price)}</b></span><i aria-hidden="true">→</i></a>`).join('')}</div>` : ''}
         </div>`;
       })()}
       <p class="bundle-label">Choisissez votre formule</p>
@@ -1237,7 +1236,7 @@ function render(p) {
         const st = p.efficacy && p.efficacy.source && p.efficacy.stats && p.efficacy.stats[0] && p.efficacy.stats[0].pct ? p.efficacy.stats[0] : null;
         if (st) { const z = p.efficacy.stats[p.efficacy.stats.length - 1]; L.push(['Des résultats ?', `<b>${+st.pct} %</b> voient une amélioration ${esc(String(st.when || '').toLowerCase())}${z !== st && z.pct ? `, <b>${+z.pct} %</b> ${esc(String(z.when || '').toLowerCase())}` : ''} (test d'usage, 50 volontaires)`]); }
         const fq = (p.faq || []).find(f => /type de peau|types de peau|peaux? sensible|cheveux|âge|convient/i.test(f.q + ' ' + f.a) && /convient|adapté|tous types|toutes/i.test(f.a));
-        if (fq && !(p.fit && (p.fit.yes || []).length)) { const m = String(fq.a).match(/[^.]*(convient|adapté|tous types|toutes)[^.]*\./i); if (m) L.push(['Pour qui ?', esc(m[0].trim().replace(/^(Oui, |Il |Elle |Ce soin |Ce sérum |Cette crème )/, '').replace(/^./, c => c.toUpperCase()))]); }
+        if (fq) { const m = String(fq.a).match(/[^.]*(convient|adapté|tous types|toutes)[^.]*\./i); if (m) L.push(['Pour qui ?', esc(m[0].trim().replace(/^(Oui, |Il |Elle |Ce soin |Ce sérum |Cette crème )/, '').replace(/^./, c => c.toUpperCase()))]); }
         if (!p.virtual) L.push(['Changer d\'avis ?', '30 jours pour nous renvoyer un soin non ouvert, frais de retour remboursés']);
         return L.length ? `<ul class="pd-obj">${L.slice(0, 3).map(x => `<li><span>${x[0]}</span><p>${x[1]}</p></li>`).join('')}</ul>` : '';
       })()}
