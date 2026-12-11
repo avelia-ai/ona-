@@ -269,22 +269,25 @@
    "days": 60,
    "fit": {
     "yes": [
-     "Vos premières rides et ridules commencent à se voir",
-     "Votre peau manque de rebond, l'ovale paraît moins net",
-     "Vous cherchez un geste anti-âge doux, au quotidien"
+     "Premières rides et ridules",
+     "Peau qui manque de rebond",
+     "Un geste anti-âge doux"
     ],
     "alt": [
      {
       "id": "serum-vitamine-c-boost",
-      "if": "Votre souci, c'est surtout un teint terne"
+      "if": "Teint terne ?",
+      "name": "Sérum Vitamine C"
      },
      {
       "id": "serum-niacinamide",
-      "if": "Ce sont surtout des taches ou un teint irrégulier"
+      "if": "Taches, teint irrégulier ?",
+      "name": "Sérum Niacinamide"
      },
      {
       "id": "serum-gelee-prebiotiques",
-      "if": "Votre peau réagit vite ou marque des imperfections"
+      "if": "Peau réactive ?",
+      "name": "Sérum Prébiotiques"
      }
     ]
    }

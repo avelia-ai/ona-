@@ -806,23 +806,21 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
 
 
 /* ═══ PARFAIT SI / PRÉFÉREZ PLUTÔT (11/12) ═══ */
-.pd-fit{display:grid;gap:12px;margin:2px 0 22px}
-.pd-fit .fit-h{margin:0 0 9px;font-family:var(--font-d);font-size:17px;color:#2a0f18;line-height:1.2}
-.fit-yes{background:#fff;border:1px solid rgba(122,36,67,.14);border-radius:16px;padding:14px 16px 12px}
-.fit-yes ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-.fit-yes li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;font-size:13px;line-height:1.45;color:var(--ink)}
-.fit-yes svg{width:18px;height:18px;border-radius:50%;background:#c9556e;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;padding:3px;margin-top:1px;box-sizing:border-box}
-.fit-alt{background:#faf5f1;border-radius:16px;padding:14px 12px 8px 16px}
-.fit-a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:11px;align-items:center;padding:8px 0;text-decoration:none;color:inherit;border-top:1px solid rgba(20,20,20,.07)}
-.fit-alt .fit-h+.fit-a{border-top:0;padding-top:2px}
-.fit-a img{width:44px;height:55px;object-fit:cover;border-radius:9px;background:#f1e6e8}
-.fit-t{display:flex;flex-direction:column;gap:2px;min-width:0}
-.fit-t em{font-style:normal;font-size:12px;color:var(--ink-mid);line-height:1.35}
-.fit-t b{font-size:13px;font-weight:600;color:#2a0f18;line-height:1.3}
-.fit-p{display:flex;align-items:center;gap:6px;font-family:var(--font-d);font-size:15px;color:#7a2443;white-space:nowrap}
-.fit-p i{font-style:normal;font-family:var(--font-b,inherit);font-size:13px;transition:transform .2s}
-.fit-a:hover .fit-p i{transform:translateX(3px)}
-@media(min-width:1024px){.fit-yes li{font-size:13.5px}}
+.pd-fit{margin:0 0 18px;padding:12px 0 2px;border-top:1px solid rgba(122,36,67,.12)}
+.fit-r{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+.fit-r::-webkit-scrollbar{display:none}
+.fit-r+.fit-r{margin-top:8px}
+.fit-l{flex:0 0 auto;font-family:var(--font-d);font-size:14px;color:#2a0f18;white-space:nowrap;margin-right:2px}
+.fit-c{display:contents}
+.fit-y{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 6px;border-radius:999px;background:#fbeff1;color:#5a1d33;font-size:12px;white-space:nowrap}
+.fit-y svg{width:14px;height:14px;border-radius:50%;background:#c9556e;stroke:#fff;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;padding:2.5px;box-sizing:border-box}
+.fit-a{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:3px 10px 3px 3px;border-radius:999px;border:1px solid rgba(122,36,67,.16);background:#fff;text-decoration:none;color:inherit;transition:border-color .2s}
+.fit-a:hover{border-color:#c9556e}
+.fit-a img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#f1e6e8}
+.fit-a span{display:flex;flex-direction:column;line-height:1.15;white-space:nowrap}
+.fit-a em{font-style:normal;font-size:10.5px;color:var(--ink-mid)}
+.fit-a b{font-size:12px;font-weight:600;color:#2a0f18}
+@media(min-width:1024px){.fit-r{flex-wrap:wrap;margin-right:0;padding-right:0;overflow:visible;row-gap:6px}}
 /* Liseré rose entre le bloc d'achat et les avis (05/12) */
 .rv-car{position:relative}
 .rv-car::before{content:"";display:block;height:1.5px;margin:0 0 30px;background:linear-gradient(90deg,transparent,#e3a3b3 12%,#c9556e 38%,#c9a46a 50%,#c9556e 62%,#e3a3b3 88%,transparent)}
@@ -1200,8 +1198,8 @@ function render(p) {
         const PR = window.__PRODS || [];
         const alts = (F.alt || []).map(a => ({ a, q: PR.find(x => x.id === a.id) })).filter(o => o.q && o.q.bundles && o.q.bundles[0]);
         return `<div class="pd-fit">
-          <div class="fit-yes"><p class="fit-h">Parfait pour vous si…</p><ul>${F.yes.map(t => `<li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>${esc(t)}</span></li>`).join('')}</ul></div>
-          ${alts.length ? `<div class="fit-alt"><p class="fit-h">Préférez plutôt…</p>${alts.map(({ a, q }) => `<a class="fit-a" href="/produits/${encodeURIComponent(q.id)}"><img src="cart-${q.id}.jpg?v=8" alt="" loading="lazy" decoding="async"><span class="fit-t"><em>${esc(a.if)}</em><b>${esc(q.name)}${q.name_line2 ? ' ' + esc(q.name_line2) : ''}</b></span><span class="fit-p">${esc(q.bundles[0].price)}<i aria-hidden="true">→</i></span></a>`).join('')}</div>` : ''}
+          <div class="fit-r"><span class="fit-l">Pour vous si</span><div class="fit-c">${F.yes.map(t => `<span class="fit-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>${esc(t)}</span>`).join('')}</div></div>
+          ${alts.length ? `<div class="fit-r"><span class="fit-l">Sinon</span><div class="fit-c fit-s">${alts.map(({ a, q }) => `<a class="fit-a" href="/produits/${encodeURIComponent(q.id)}"><img src="cart-${q.id}.jpg?v=8" alt="" loading="lazy" decoding="async"><span><em>${esc(a.if)}</em><b>${esc(a.name || q.name)} · ${esc(q.bundles[0].price)}</b></span></a>`).join('')}</div></div>` : ''}
         </div>`;
       })()}
       <p class="bundle-label">Choisissez votre formule</p>
@@ -2448,7 +2446,7 @@ function init() {
   const params = new URLSearchParams(window.location.search);
   const fromPath = (location.pathname.match(/^\/produits\/([^/]+)/) || [])[1];
   const id = params.get('id') || (fromPath && decodeURIComponent(fromPath)) || 'serum-anti-age-peptides';
-  fetch('/products.json?v=281')
+  fetch('/products.json?v=282')
     .then(r => r.json())
     .then(data => {
       window.__PRODS = data.products;
