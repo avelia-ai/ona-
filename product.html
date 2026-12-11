@@ -760,6 +760,11 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
 .bnf-ok{display:flex;align-items:flex-start;gap:8px;margin:11px 0 0!important;font-size:12.5px!important;line-height:1.45!important;color:#4d3d44!important;text-align:left}
 .bnf-ok svg{flex:none;width:18px;height:18px;margin-top:-1px;padding:2px;border-radius:50%;background:#c9556e;color:#fff}
 .bnf-ok b{font-weight:600;color:#2a0f18}
+@media(min-width:1024px) and (max-width:1279px){
+  .bnf--sci .bnf-stage{grid-template-columns:1fr 1fr;gap:22px 24px;align-items:start}
+  .bnf--sci .bnf-arch-w{grid-column:1/-1;order:-1;width:min(380px,100%);margin:0 auto 18px}
+  .bnf--sci .bnf-col .bnf-c::before{display:none}
+}
 @media(max-width:1023px){
   .bnf-c.sci{display:block;padding:18px 16px 16px}
   .bnf-c.sci .bnf-n{display:block;font-size:26px;min-width:0;margin-bottom:6px}
@@ -1850,7 +1855,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       <div class="rv-nav"><div class="rv-bar" aria-hidden="true"><i></i></div><div class="rv-arw"><button type="button" data-dir="-1" aria-label="Avis précédents">←</button><button type="button" data-dir="1" aria-label="Avis suivants">→</button></div></div>
     </section>
 
-    <section class="bnf" id="bienfaits" style="--aura:${/^#[0-9a-f]{6}$/i.test(p.page_bg || '') ? p.page_bg : '#f3dfe6'}" aria-labelledby="bnfT">
+    <section class="bnf${(p.benefits || []).some(b => b && b.sci) ? ' bnf--sci' : ''}" id="bienfaits" style="--aura:${/^#[0-9a-f]{6}$/i.test(p.page_bg || '') ? p.page_bg : '#f3dfe6'}" aria-labelledby="bnfT">
       <div class="bnf-bg" aria-hidden="true"><i class="bnf-aura"></i><i class="bnf-orb o1"></i><i class="bnf-orb o2"></i><i class="bnf-dust d1"></i><i class="bnf-dust d2"></i><i class="bnf-grain"></i><span class="bnf-ghost">Bienfaits</span></div>
       <header class="bnf-h">
         <p class="bnf-ey rv"><span>✦</span>Vos bénéfices<span>✦</span></p>
