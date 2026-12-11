@@ -867,6 +867,22 @@ html .benefits.bl .bl-list li{border-bottom-color:rgba(201,164,106,.22)}
 }
 
 
+/* « Comment l'utiliser » en carrousel sur mobile (11/12) */
+.steps-dots{display:none}
+@media(max-width:1023px){
+  .pd-rit-w .steps{flex-direction:row;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px 10px;padding:4px 20px 8px;scroll-padding:0 20px}
+  .pd-rit-w .steps::-webkit-scrollbar{display:none}
+  .pd-rit-w .step{flex:0 0 78%;scroll-snap-align:start;display:grid;grid-template-columns:auto 1fr;align-items:center;align-content:start;gap:8px 12px;padding:14px 16px 16px;border-radius:18px;background:#fff;border:1px solid rgba(201,164,106,.35);box-shadow:0 14px 28px -22px rgba(90,28,48,.45)}
+  .pd-rit-w .step-num{width:30px;height:30px;font-size:13px;border-color:#c9a46a;color:#7a2443;background:linear-gradient(160deg,#fff,#fbf1ec)}
+  .pd-rit-w .step-body .step-title{font-family:var(--font-d);font-weight:400;font-size:16px;color:#2a0f18;margin-bottom:4px}
+  .pd-rit-w .step-body{display:contents}
+  .pd-rit-w .step-body .step-title{margin:0}
+  .pd-rit-w .step-body .step-desc{grid-column:1/-1;font-size:12.5px;line-height:1.55}
+  .pd-rit-w .steps-dots{display:flex;justify-content:center;gap:6px;margin:0 0 20px}
+  .pd-rit-w .steps-dots i{width:6px;height:6px;border-radius:999px;background:rgba(122,36,67,.2);transition:width .3s,background .3s}
+  .pd-rit-w .steps-dots i.on{width:18px;background:#c9a46a}
+}
+
 /* ═══ ACTIF STAR : photo de texture, mise en page éditoriale (11/12) ═══ */
 .psa.psa--tx{background:linear-gradient(180deg,#fdf9f6 0%,#faf0ec 48%,#f5e3e1 100%)}
 .psa--tx .psa-mol{display:none!important}
@@ -2158,19 +2174,6 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       ${p.efficacy && p.efficacy.source ? '<p class="bnf-note">Test d\'usage sur 50 volontaires, auto-évaluation. Résultats individuels, pouvant varier.</p>' : ''}
     </section>
 
-    <div class="pd-rit-w"><div class="desc-section pd-ritual">
-      <div class="pd-ritual-a">
-      <p class="sec-eyebrow" style="margin-top:0">Comment l'utiliser</p>
-      <h2 class="sec-h2" style="font-size:20px">${p.how_to_use.length} gestes, <span>tout en douceur</span></h2>
-      <div class="steps">${stepsHTML}</div>
-      </div>
-      <div class="pd-ritual-b">
-      <p class="sec-eyebrow">Ingrédients clés</p>
-      <div class="ingredients">${ingrHTML}</div>
-      ${p.ingredients_full ? `<details class="pd-inci"><summary>Composition complète (INCI)</summary><p>${esc(p.ingredients_full).replace(/\n/g,'<br>')}</p></details>` : ''}
-      </div>
-    </div></div>
-
     ${p.fatigue_active ? `<section class="psa${p.texture ? ' psa--tx' : ''}" aria-labelledby="psaName">
       <div class="psa-in">
         <div class="psa-hd">
@@ -2204,6 +2207,19 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
         <p class="psa-feel">${esc(p.fatigue_active.feel)}</p>
       </div>
     </section>` : ''}
+
+    <div class="pd-rit-w"><div class="desc-section pd-ritual">
+      <div class="pd-ritual-a">
+      <p class="sec-eyebrow" style="margin-top:0">Comment l'utiliser</p>
+      <h2 class="sec-h2" style="font-size:20px">${p.how_to_use.length} gestes, <span>tout en douceur</span></h2>
+      <div class="steps">${stepsHTML}</div><div class="steps-dots" aria-hidden="true">${p.how_to_use.map((s, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
+      </div>
+      <div class="pd-ritual-b">
+      <p class="sec-eyebrow">Ingrédients clés</p>
+      <div class="ingredients">${ingrHTML}</div>
+      ${p.ingredients_full ? `<details class="pd-inci"><summary>Composition complète (INCI)</summary><p>${esc(p.ingredients_full).replace(/\n/g,'<br>')}</p></details>` : ''}
+      </div>
+    </div></div>
 
     <!-- SECTION PREUVES : test d'usage réel + littérature sur l'actif, avec bouton d'ajout au panier -->
     ${(() => { p._eff = (p.efficacy && p.efficacy.stats && p.efficacy.source) ? p.efficacy : { pending:true, claim:"Ce soin fait l'objet d'un test d'usage. Ses résultats seront publiés ici très prochainement.", stats:(p.efficacy_when || ['Après 3 semaines','Après 2 mois','Après 3 mois']).map(w => ({when:w})), source:'' }; return p._eff; })() ? `<section class="eff${p._eff.pending ? ' eff-pending' : ''}" id="efficacy-section">
@@ -2414,6 +2430,13 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       for (let k = 0; k < 7; k++) { const a = k / 7 * 6.283 + Math.random() * .6, d = 26 + Math.random() * 30; mk('psa-tx-tap b', { '--dx': Math.cos(a) * d + 'px', '--dy': Math.sin(a) * d + 'px' }); }
     });
   }
+
+  // « Comment l'utiliser » : points du carrousel mobile
+  document.querySelectorAll('.pd-rit-w .steps').forEach(st => {
+    const dots = [...(st.nextElementSibling ? st.nextElementSibling.children : [])];
+    if (!dots.length) return;
+    st.addEventListener('scroll', () => { const k = st.children[0] ? Math.round(st.scrollLeft / (st.children[0].offsetWidth + 10)) : 0; dots.forEach((d, i) => d.classList.toggle('on', i === Math.min(k, dots.length - 1))); }, { passive: true });
+  });
 
   // Efficacy section : anneaux + compteurs animés à l'apparition
   const eff = document.getElementById('efficacy-section');
