@@ -490,7 +490,21 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 
     /* Hero */
     document.getElementById('stN').textContent = offers.length + 1;
-    const box = P.find(p => p.category === 'box');
+    /* 11/12/2026 : la Box a été retirée du catalogue le 08/12 → le coffret signature vend la Routine Anti-âge
+       (mêmes 3 soins aux peptides, formule « routine » du Sérum Peptides) : avant, le bouton ne faisait rien. */
+    let box = P.find(p => p.category === 'box');
+    if(!box){
+      const sp = byId['serum-anti-age-peptides'], rb = sp && (sp.bundles || []).find(b => b.id === 'routine' && b.price_raw > 0);
+      if(rb){
+        const ids = (rb.product_images || []).map(x => x.replace(/^cart-/, '').replace(/\.jpg$/, '')).filter(id => byId[id]);
+        const STEP = ['Étape 1 · Sérum', 'Étape 2 · Crème', 'Étape 3 · Contour des yeux'];
+        box = { id: 'serum-anti-age-peptides--routine', bundles: [rb],
+          box_items: ids.map((id, i) => ({ id, step: STEP[i] || '', name: byId[id].name, vol: byId[id].volume || '' })) };
+        const h = document.querySelector('#signature .cd-h'); if(h) h.innerHTML = 'La Routine <em>Anti-âge</em><br>aux Peptides';
+        const m = document.querySelector('#signature .cd-more'); if(m){ m.href = '/routine-peptides.html'; m.textContent = 'Découvrir la routine'; }
+        const im = document.querySelector('#signature .cd-sig-media img'); if(im) im.alt = 'Routine Anti-âge aux Peptides Onaé';
+      }
+    }
     let boxSave = 0;
     if(box){
       const items = box.box_items || [], bp = box.bundles[0].price_raw;
@@ -556,4 +570,4 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 
 <script src="cart.js?v=14"></script>
 <script src="perf.js?v=1" defer></script>
-<script src="onae-menu.js?v=51" defer></script>
+<script src="onae-menu.js?v=52" defer></script>

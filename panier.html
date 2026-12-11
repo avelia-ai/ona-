@@ -995,10 +995,10 @@ body{background:#fbf7f8}
   // animated money counter
   const shown = {};
   function countTo(el, to){
-    const from = shown[el.id] ?? 0; shown[el.id] = to;
-    if(reduce || Math.abs(to-from) < .005){ el.textContent = fmt(to); return; }
-    const t0 = performance.now(), d = 700;
-    (function f(now){ const k = Math.min(1,(now-t0)/d), e = 1-Math.pow(1-k,3); el.textContent = fmt(from + (to-from)*e); if(k<1) requestAnimationFrame(f); })(t0);
+    /* 11/12/2026 : plus d'animation de comptage sur les montants. Elle se figeait sur un chiffre intermédiaire
+       (ex. 55,01 € au lieu de 57,99 €) quand le navigateur suspend requestAnimationFrame (onglet en arrière-plan,
+       navigateurs intégrés TikTok/Instagram, mode économie d'énergie) : la cliente voyait un total plus bas que celui facturé. */
+    shown[el.id] = to; el.textContent = fmt(to);
   }
   /* ─── Onaé Privilège : éclats gagnés + récompenses utilisables ─── */
   const RWD = [[100,5],[200,12],[400,30]];
@@ -1371,7 +1371,7 @@ body{background:#fbf7f8}
 <div class="footer-simple">
   <p>© 2026 Onaé Paris · Tous droits réservés · <a href="mentions-legales.html" style="color:var(--accent)">Mentions légales</a></p>
 </div>
-<script src="onae-menu.js?v=51" defer></script>
+<script src="onae-menu.js?v=52" defer></script>
 <!-- barre de paiement collante (mobile) -->
 <style>
 #payDock{position:fixed;left:0;right:0;bottom:0;z-index:9960;display:none;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #ecd9dd;box-shadow:0 -10px 30px -18px rgba(42,15,24,.35);transform:translateY(110%);transition:transform .35s cubic-bezier(.16,1,.3,1)}
@@ -1388,5 +1388,5 @@ body{background:#fbf7f8}
 (function(){var d=document.getElementById('payDock'),pb=document.getElementById('payBtn'),t=document.getElementById('sumTotal'),o=document.getElementById('pdTot');if(!d||!pb||!t)return;
 document.getElementById('pdGo').addEventListener('click',function(){pb.click()});
 function sync(){o.textContent=t.textContent;var r=pb.getBoundingClientRect(),has=window.OnaeCart&&OnaeCart.lines&&OnaeCart.lines().length>0,show=has&&(r.top>innerHeight-20||r.bottom<0);d.classList.toggle('on',!!show);d.setAttribute('aria-hidden',show?'false':'true');document.documentElement.classList.toggle('pay-dock-on',!!show)}
-addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);setInterval(sync,700);sync();})();
+addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);setInterval(sync,700);try{new MutationObserver(sync).observe(t,{childList:true,characterData:true,subtree:true})}catch(_){}sync();})();
 </script>

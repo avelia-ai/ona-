@@ -951,7 +951,8 @@ function render(p) {
      Pour revenir au duo par défaut : remettre
      `p.bundles.find(b => b.popular && b.price_raw > 0) ||` avant le find suivant. */
   const wantF = new URLSearchParams(location.search).get('formule');
-  const defaultBundle = (wantF && p.bundles.find(b => b.id === wantF && b.price_raw > 0)) || p.bundles.find(b => b.popular && b.price_raw > 0) || p.bundles.find(b => b.price_raw > 0) || p.bundles[0];
+  /* 11/12/2026 (Guillaume) : la fiche s'ouvre sur la formule Solo (1re formule en vente) ; le Duo « Le plus populaire » reste affiché mais n'est plus coché d'office. ?formule= garde la priorité. */
+  const defaultBundle = (wantF && p.bundles.find(b => b.id === wantF && b.price_raw > 0)) || p.bundles.find(b => b.price_raw > 0) || p.bundles[0];
   currentBundle = defaultBundle.id;
 
   // Build bundle cards HTML
@@ -2240,13 +2241,15 @@ function addToCart() {
   if (effBtn) {
     const prevHTML = effBtn.innerHTML;
     effBtn.textContent = '✓ Ajouté au panier !';
-    setTimeout(() => { effBtn.innerHTML = prevHTML; }, 2000);
+    setTimeout(() => { effBtn.innerHTML = prevHTML; const cur = product.bundles.find(x => x.id === currentBundle); const e2 = document.getElementById('eff-price'); if (cur && e2) e2.textContent = cur.price; }, 2000);
   }
   if (!btn) return;
   btn.textContent = '✓ Ajouté au panier !';
   btn.style.background = '#2a7a4b';
   setTimeout(() => {
-    btn.innerHTML = `J'ajoute au panier — <span id="price-display">${b ? b.price : ''}</span>`;
+    /* prix de la formule cochée AU MOMENT du retour (la cliente a pu en changer pendant les 2 s) */
+    const cur = product.bundles.find(x => x.id === currentBundle) || b;
+    btn.innerHTML = `J'ajoute au panier — <span id="price-display">${cur ? cur.price : ''}</span>`;
     btn.style.background = '';
   }, 2000);
 }
@@ -2752,4 +2755,4 @@ init();
 </html>
 <script src="cart.js?v=14"></script>
 <script src="perf.js?v=1" defer></script>
-<script src="onae-menu.js?v=51" defer></script>
+<script src="onae-menu.js?v=52" defer></script>
