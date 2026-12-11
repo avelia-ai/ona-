@@ -766,11 +766,35 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
   .bnf--sci .bnf-col .bnf-c::before{display:none}
 }
 @media(max-width:1023px){
-  .bnf-c.sci{display:block;padding:18px 16px 16px}
-  .bnf-c.sci .bnf-n{display:block;font-size:26px;min-width:0;margin-bottom:6px}
-  .bnf-c.sci .bnf-ct h3{font-size:19px}
-  .bnf-sci{padding:12px 13px 11px}
+  .bnf-c.sci{display:block;padding:16px 15px 14px}
+  .bnf-c.sci .bnf-n{display:inline-block;font-size:22px;min-width:0;margin:0 8px 0 0;vertical-align:-2px}
+  .bnf-c.sci .bnf-ct{display:inline}
+  .bnf-c.sci .bnf-ct h3{display:inline;font-size:17px;line-height:1.25}
+  .bnf-c.sci .bnf-feel{font-size:13.5px!important;margin-top:7px!important}
+  .bnf-sci{margin-top:10px;padding:10px 11px 9px}
+  .bnf-act{font-size:11px;padding:3px 9px;margin-top:5px}
+  .bnf-sci p{font-size:12px!important;line-height:1.5!important;margin-top:6px!important}
+  .bnf-ok{font-size:11.5px!important;margin-top:9px!important}
+  .bnf-ok svg{width:16px;height:16px}
+  /* carrousel */
+  .bnf--sci .bnf-col{display:none}
+  .bnf--sci .bnf-stage{gap:0}
+  .bnf--sci .bnf-arch-w{width:min(190px,50vw);margin:0 auto 16px}
+  .bnf--sci .bnf-seal{width:70px;height:70px;top:-10px;right:-18px}
+  .bnf--sci .bnf-seal text{font-size:8.6px}
+  .bnf--sci .bnf-proof{left:-30px;bottom:14px;padding:8px 11px 8px 10px;gap:8px}
+  .bnf--sci .bnf-proof b{font-size:27px}
+  .bnf--sci .bnf-proof small{font-size:9.5px;max-width:92px}
+  .bnf-rail{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -18px;padding:4px 18px 6px;scroll-padding:0 18px}
+  .bnf-rail::-webkit-scrollbar{display:none}
+  .bnf-rail .bnf-c{flex:0 0 min(86%,360px);scroll-snap-align:start;opacity:1!important;transform:none!important}
+  .bnf-dots{display:flex;justify-content:center;gap:7px;margin:12px 0 0}
+  .bnf-dots i{width:6px;height:6px;border-radius:999px;background:rgba(122,36,67,.22);transition:width .3s,background .3s}
+  .bnf-dots i.on{width:20px;background:#7a2443}
+  .bnf--sci .bnf-lead{font-size:13px;margin-top:10px}
+  .bnf--sci .bnf-foot{margin-top:22px}
 }
+@media(min-width:1024px){.bnf-rail,.bnf-dots{display:none}}
 @media(min-width:1024px){
   .bnf-lead{font-size:15px}
   .bnf-col.l .bnf-c.sci{text-align:left;grid-template-columns:auto minmax(0,1fr)}
@@ -1878,7 +1902,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
           <div class="bnf-seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="bnfC" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#bnfC">ONAĒ PARIS ✦ PEAU EN ÉQUILIBRE ✦ </textPath></text></svg><b>✦</b></div>
           ${st ? `<div class="bnf-proof"><b><span data-to="${+st.pct}">${+st.pct}</span><sup>%</sup></b><small>ont constaté une amélioration<em>${esc(st.when)} · 50 volontaires</em></small></div>` : ''}
         </div>
-        <div class="bnf-col r">${L.slice(h).map((b, i) => card(b, i + h, 'r')).join('')}</div>`;
+        <div class="bnf-col r">${L.slice(h).map((b, i) => card(b, i + h, 'r')).join('')}</div>${L.some(b => b.s) ? `<div class="bnf-rail" aria-label="Les bénéfices, un par un"></div><div class="bnf-dots" aria-hidden="true">${L.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}`;
         })()}
       </div>
       <div class="bnf-foot rv" style="--d:.5s">
@@ -2024,6 +2048,21 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
 
   // « Vos bénéfices » : apparition, compteur, « Lire la suite », parallaxe (ordinateur)
   const bnf = document.querySelector('.bnf');
+  /* 11/12 : bénéfices enrichis en carrousel sur mobile (une carte à la fois) */
+  const rail = bnf && bnf.querySelector('.bnf-rail');
+  if (rail) {
+    const cols = [...bnf.querySelectorAll('.bnf-col')], cards = [...bnf.querySelectorAll('.bnf-c')], dots = [...bnf.querySelectorAll('.bnf-dots i')];
+    const half = cols[0] ? cols[0].children.length : 0, mq = matchMedia('(max-width:1023px)');
+    const place = () => {
+      if (mq.matches) cards.forEach(c => rail.appendChild(c));
+      else cards.forEach((c, i) => (i < half ? cols[0] : cols[1]).appendChild(c));
+    };
+    place(); (mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place));
+    let t = 0;
+    rail.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => {
+      const w = rail.firstElementChild ? rail.firstElementChild.offsetWidth + 12 : 1, k = Math.round(rail.scrollLeft / w);
+      dots.forEach((d, i) => d.classList.toggle('on', i === k)); }); }, { passive: true });
+  }
   if (bnf) {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const desc = bnf.querySelector('.bnf-desc'), more = bnf.querySelector('.bnf-more');
