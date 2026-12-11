@@ -88,19 +88,43 @@
    "benefits": [
     {
      "title": "Une peau qui rajeunit à vue d'œil",
-     "desc": "Les peptides lissent rides et ridules : votre reflet vous sourit de nouveau."
+     "desc": "Les peptides lissent rides et ridules : votre reflet vous sourit de nouveau.",
+     "sci": {
+      "feel": "Le matin, les petites lignes se font discrètes. Votre reflet vous sourit de nouveau.",
+      "active": "Hexapeptide-11",
+      "how": "Une courte chaîne de six acides aminés, étudiée pour son action sur les cellules qui fabriquent le collagène. Elle aide la peau à paraître plus lisse, ride après ride.",
+      "proof": "Rides et ridules atténuées"
+     }
     },
     {
      "title": "Un visage repulpé, plein de vie",
-     "desc": "L'acide hyaluronique gorge la peau d'eau : un rebond qu'on croyait perdu."
+     "desc": "L'acide hyaluronique gorge la peau d'eau : un rebond qu'on croyait perdu.",
+     "sci": {
+      "feel": "Ce rebond qu'on croyait perdu revient sous les doigts. La peau est pleine, souple, confortable.",
+      "active": "2 acides hyaluroniques",
+      "how": "Le hyaluronate de sodium forme un voile qui retient l'eau à la surface ; l'acide hyaluronique hydrolysé, plus petit, s'installe dans les couches superficielles de la peau. La glycérine et le PCA de sodium, deux hydratants déjà présents dans la peau, complètent l'action.",
+      "proof": "Peau repulpée"
+     }
     },
     {
      "title": "La fermeté de vos plus belles années",
-     "desc": "Myrtille bio et antioxydants rendent à la peau sa souplesse naturelle."
+     "desc": "Myrtille bio et antioxydants rendent à la peau sa souplesse naturelle.",
+     "sci": {
+      "feel": "Les traits se tiennent, l'ovale paraît plus net. Une peau qui a du ressort.",
+      "active": "Dipalmitoyl hydroxyproline",
+      "how": "Un dérivé de l'hydroxyproline, l'un des acides aminés qui composent le collagène, rendu compatible avec les huiles pour mieux rester sur la peau. Les huiles de myrtille et de jojoba bio et les phytostérols nourrissent et assouplissent.",
+      "proof": "Peau plus ferme"
+     }
     },
     {
      "title": "Un éclat qu'on vous envie",
-     "desc": "Vitamine C et ginkgo illuminent : on vous demandera votre secret."
+     "desc": "Vitamine C et ginkgo illuminent : on vous demandera votre secret.",
+     "sci": {
+      "feel": "Un teint reposé, même après une semaine chargée. On vous demandera votre secret.",
+      "active": "Vitamines C & E · Ginkgo",
+      "how": "Le palmitate d'ascorbyle, une forme stable de vitamine C, et la vitamine E forment un duo antioxydant : ils neutralisent les radicaux libres créés par les UV et la pollution, qui ternissent le teint. L'extrait de ginkgo renforce cette protection.",
+      "proof": "Teint ravivé et plus éclatant"
+     }
     }
    ],
    "stock_label": "En stock — expédition sous 24h",
