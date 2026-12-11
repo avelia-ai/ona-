@@ -30,7 +30,7 @@
         { t: 'Routine Hydratation', s: 'Désaltérer la peau', img: 'routine-hydratation-apres.jpg', bg: G.hydra, href: 'routine.html?r=hydratation' },
         { t: 'Routine Protection', s: 'Apaiser & protéger', img: 'routine-protection-apres.jpg', bg: G.care, href: 'routine.html?r=protection' },
         { t: 'Routine Répare', s: 'Réparer & raffermir', img: 'routine-repare-apres.jpg', bg: G.repare, href: 'routine.html?r=repare' } ] },
-      { t: 'Coffrets & Duos', s: 'Rituels prêts à offrir', img: 'cart-box-anti-age-peptides.jpg', bg: G.rose, href: 'coffrets-duos.html', badge: 'Coffrets' },
+      { t: 'Coffrets & Duos', s: 'Rituels prêts à offrir', img: 'cart-serum-anti-age-peptides.jpg', bg: G.rose, href: 'coffrets-duos.html', badge: 'Coffrets' },
       { t: 'Carte cadeau', s: 'Offrir l’éclat, laisser choisir', img: 'cart-carte-cadeau-75.jpg', bg: G.rose, href: 'carte-cadeau.html', badge: 'Idée cadeau', hot: 1 },
       { t: 'Nos ingrédients', img: 'drop3d-front.jpg', bg: G.ivory, href: 'nos-ingredients.html' } ] },
     { k: 'journal', label: 'Le Journal', rows: [
@@ -327,7 +327,7 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
     L.innerHTML = `
       <div class="dk-i" data-m="soins"><button class="dk-a${isCur(/^soins|product/)}" type="button" aria-expanded="false">Soins ${CH}</button></div>
       <div class="dk-i" data-m="gammes"><button class="dk-a${isCur(/gamme/)}" type="button" aria-expanded="false">Gammes ${CH}</button></div>
-      <div class="dk-i" data-m="coffrets"><button class="dk-a${isCur(/coffrets|^box/)}" type="button" aria-expanded="false">Coffrets &amp; Duos ${CH}</button></div>
+      <div class="dk-i" data-m="coffrets"><button class="dk-a${isCur(/coffrets/)}" type="button" aria-expanded="false">Coffrets &amp; Duos ${CH}</button></div>
       <div class="dk-i"><a class="dk-a${isCur(/bar-a-routines/)}" href="bar-a-routines.html">Bar à routines</a></div>
       <div class="dk-i"><a class="dk-a${isCur(/^homme/)}" href="homme.html">Homme</a></div>
 `;
@@ -366,8 +366,7 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
         if (b.id === 'solo') return; const c = [...new Set((b.product_images || []).map(i => byImg[i] || byImg[String(i).replace(/-v\d+\.jpg$/, '.jpg')]).filter(Boolean))];
         if (c.length < 2 || c.length !== (b.product_images || []).length || seen[b.name + b.price_raw]) return; seen[b.name + b.price_raw] = 1;
         offers.push({ p, b, c, save: Math.max(0, (b.original_price_raw || 0) - b.price_raw) }); }); });
-      const box = cat.find(p => p.category === 'box');
-      const maxSave = Math.floor(Math.max(0, ...offers.map(o => o.save), box ? (box.bundles[0].original_price_raw || 0) - box.bundles[0].price_raw : 0));
+      const maxSave = Math.floor(Math.max(0, ...offers.map(o => o.save)));
       const pick = n => offers.find(o => o.b.name === n);
       const feat = [pick('Routine Cocon'), pick('Duo Prébiotiques')].filter(Boolean);
 
@@ -394,10 +393,9 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
         <div class="dk-gg">${GM.map((g, i) => r8(i + 1, `<a class="dk-g" href="gamme-${g[0]}.html" style="--bg:${g[4]};--dot:${g[3]}"><img src="${g[0] === 'care' ? 'gamme-care.jpg?v=2' : 'gamme-' + g[0] + '.jpg'}" alt="Gamme o·${g[1]}" loading="lazy"><div class="cap"><b><i></i>o·${g[1].toLowerCase()}</b><small>${g[2]} · ${gN(g[0])} soins</small><span>Explorer ${A}</span></div></a>`)).join('')}</div>
       </div>`;
       const fan = o => `<a class="dk-c" href="/produits/${o.p.id}"><div class="fan" data-n="${o.c.length}" style="--bg:linear-gradient(150deg,#fbeef1,#fff)">${o.b.tag ? `<em>${esc(o.b.tag)}</em>` : ''}${o.c.map(id => `<span><img src="cart-${id}.jpg?v=8" alt="" loading="lazy"></span>`).join('')}</div><div class="bd"><b>${esc(o.b.name)}</b><div><strong>${fmt(o.b.price_raw)}</strong>${o.save > 0 ? `<small>Vous économisez ${fmt(o.save)}</small>` : ''}</div></div></a>`;
-      const boxCard = box ? `<a class="dk-c" href="box.html"><div class="fan" style="--bg:#d9a9b5"><em>Coffret signature</em><img class="full" src="${box.image}" alt="" loading="lazy"></div><div class="bd"><b>${esc(box.name)} ${esc(box.name_line2 || '')}</b><div><strong>${fmt(box.bundles[0].price_raw)}</strong>${box.bundles[0].original_price_raw > box.bundles[0].price_raw ? `<small>Vous économisez ${fmt(box.bundles[0].original_price_raw - box.bundles[0].price_raw)}</small>` : ''}</div></div></a>` : '';
       M.coffrets = `<div class="dk-in" style="grid-template-columns:280px 1fr">
-        <div>${r8(0, '<p class="dk-ey">Coffrets &amp; Duos</p>')}${r8(1, '<h3 class="dk-h">L’art du <em>duo</em>,<br>la magie du <em>rituel</em>.</h3>')}${r8(2, `<p class="dk-tx">${offers.length + 1} coffrets et duos pensés pour se compléter, jusqu’à ${maxSave} € d’économie. Livraison offerte en France et en Europe.</p>`)}${r8(3, `<a class="dk-cta" href="coffrets-duos.html">Tous les coffrets ${A}</a>`)}</div>
-        <div class="dk-cg">${[boxCard].concat(feat.map(fan)).map((h, i) => r8(i + 1, h)).join('')}</div>
+        <div>${r8(0, '<p class="dk-ey">Coffrets &amp; Duos</p>')}${r8(1, '<h3 class="dk-h">L’art du <em>duo</em>,<br>la magie du <em>rituel</em>.</h3>')}${r8(2, `<p class="dk-tx">${offers.length} coffrets et duos pensés pour se compléter, jusqu’à ${maxSave} € d’économie. Livraison offerte en France et en Europe.</p>`)}${r8(3, `<a class="dk-cta" href="coffrets-duos.html">Tous les coffrets ${A}</a>`)}</div>
+        <div class="dk-cg">${feat.map(fan).map((h, i) => r8(i + 1, h)).join('')}</div>
       </div>`;
       const J = (TABS.find(t => t.k === 'journal') || { rows: [] }).rows.filter(r => !r.more).slice(0, 3);
       M.journal = `<div class="dk-in" style="grid-template-columns:280px 1fr">

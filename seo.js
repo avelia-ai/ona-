@@ -447,7 +447,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     return null;
   }
   const route = function seo(req, res, urlPath) {
-    if (urlPath === '/box.html' || urlPath === '/box') { res.writeHead(301, { Location: '/nos-gammes.html', 'Cache-Control': 'public, max-age=86400' }); res.end(); return true; }
+    if (urlPath === '/box.html' || urlPath === '/box') { res.writeHead(301, { Location: '/coffrets-duos.html', 'Cache-Control': 'public, max-age=86400' }); res.end(); return true; }
     const send = (type, body, cc = 'public, max-age=3600') => { res.writeHead(200, { 'Content-Type': type, 'Cache-Control': cc }); res.end(body); };
     { const to = legacy(urlPath, req); if (to) { res.writeHead(301, { Location: to, 'Cache-Control': 'public, max-age=86400' }); res.end(); return true; } }
     if (urlPath === '/robots.txt') { send('text/plain; charset=utf-8', robotsTxt()); return true; }

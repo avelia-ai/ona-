@@ -36,8 +36,6 @@ META = {
    "La gamme o·répare nourrit et répare : peeling AHA, niacinamide, crèmes réconfortantes, patchs yeux, masque kératine et gommage cuir chevelu."),
  'nouveautes.html': ("Nouveautés Onaé : les derniers soins visage, yeux, cheveux",
    "Patchs yeux hydrogel, soins cheveux, contour des yeux : découvrez les dernières nouveautés Onaé, des soins naturels élaborés en France."),
- 'box.html': ("Box anti-âge aux peptides : coffret sérum, crème, yeux | Onaé",
-   "La Box Anti-âge aux Peptides réunit sérum, crème visage et contour des yeux dans un écrin prêt à offrir. Le rituel anti-âge complet, à prix doux."),
  'coffrets-duos.html': ("Coffrets et duos de soins visage et cheveux | Onaé",
    "Duos et rituels de soins pensés pour fonctionner ensemble : visage, regard et cheveux, à prix doux. Livraison offerte en France et en Europe. Idéal à offrir."),
  'bar-a-routines.html': ("Bar à routines : composez votre routine sur mesure | Onaé",
@@ -91,7 +89,6 @@ H1K = {
  'gamme-hydraline.html': '— gamme o·hydraline, soins hydratants peau et cheveux',
  'gamme-repare.html': '— gamme o·répare, soins réparateurs peau et cheveux',
  'nouveautes.html': 'soins visage, yeux et cheveux Onaé',
- 'box.html': '— Box anti-âge aux peptides Onaé',
  'coffrets-duos.html': '— coffrets et duos de soins Onaé',
  'bar-a-routines.html': '— composez votre routine de soins sur mesure',
  'carte-cadeau.html': '— la carte cadeau Onaé',
@@ -121,7 +118,6 @@ JBLOCK = {
  'gamme-hydraline.html': ['alternative-retinol', 'routine-cheveux-boucles', 'peau-deshydratee-ou-peau-seche'],
  'gamme-repare.html': ['peeling-aha-exfoliation-douce', 'niacinamide-bienfaits', 'keratine-cheveux-abimes'],
  'nouveautes.html': ['patchs-yeux-mode-emploi', 'cuir-chevelu-gras-pellicules', 'keratine-cheveux-abimes'],
- 'box.html': ['peptides-anti-age', 'routine-matin-soir', 'ordre-application-soins-visage'],
  'coffrets-duos.html': ['ordre-application-soins-visage', 'routine-cheveux-boucles', 'routine-matin-soir'],
  'bar-a-routines.html': ['ordre-application-soins-visage', 'routine-matin-soir', 'peau-deshydratee-ou-peau-seche'],
  'serum-peptides.html': ['peptides-anti-age', 'alternative-retinol', 'lire-une-liste-inci'],
@@ -156,7 +152,7 @@ FOOTER = ('<!-- FOOTER-SEO -->\n<footer class="ofoot" aria-label="Plan du site O
   'pensés en routines simples de trois gestes. Quatre gammes — o·boost, o·care, o·hydraline et o·répare — pour révéler la beauté naturelle de chaque peau.</p>'
   '<p class="of-m"><a href="mailto:contact@onaecosmetics.fr">contact@onaecosmetics.fr</a><br>Livraison dans toute l’Europe, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège · offerte en France et en Europe</p></div>'
   + col('Nos soins', [('Soins visage', '/soins-visage.html'), ('Soins contour des yeux', '/soins-yeux.html'), ('Soins cheveux', '/soins-cheveux.html'), ('Onaé Homme', '/homme.html'),
-                      ('Nouveautés', '/nouveautes.html'), ('Les Box', '/box.html'), ('Coffrets & duos', '/coffrets-duos.html'), ('Bar à routines', '/bar-a-routines.html'), ('Carte cadeau', '/carte-cadeau.html')])
+                      ('Nouveautés', '/nouveautes.html'), ('Coffrets & duos', '/coffrets-duos.html'), ('Bar à routines', '/bar-a-routines.html'), ('Carte cadeau', '/carte-cadeau.html')])
   + col('Nos gammes', [('o·boost — énergie & éclat', '/gamme-boost.html'), ('o·care — équilibre', '/gamme-care.html'), ('o·hydraline — hydratation', '/gamme-hydraline.html'),
                        ('o·répare — réparation', '/gamme-repare.html'), ('Toutes nos gammes', '/nos-gammes.html'), ('Sérum aux peptides', '/serum-peptides.html'),
                        ('Routine anti-âge peptides', '/routine-peptides.html'), ('Alternatives au rétinol', '/alternatives-retinol.html'), ('Nos routines', '/routine.html')])
@@ -171,8 +167,8 @@ FOOTER = ('<!-- FOOTER-SEO -->\n<footer class="ofoot" aria-label="Plan du site O
 # ───────────────── textes alternatifs ─────────────────
 GAMME_ALT = {'gamme-boost': 'Univers de la gamme o·boost Onaé', 'gamme-care': 'Univers de la gamme o·care Onaé', 'gamme-hydraline': 'Univers de la gamme o·hydraline Onaé', 'gamme-repare': 'Univers de la gamme o·répare Onaé'}
 MISC_ALT = {'rituel-visage-poster': 'Rituel visage Onaé : sérum, crème et contour des yeux', 'rituel-cheveux-poster': 'Rituel cheveux Onaé',
-            'rt-serum': 'Sérum visage anti-âge aux peptides de la Box Onaé', 'rt-yeux': 'Crème contour des yeux aux peptides de la Box Onaé', 'rt-creme': 'Crème anti-âge aux peptides de la Box Onaé',
-            'coffret-face': 'Box Anti-âge aux Peptides Onaé, face avant', 'coffret-dos': 'Box Anti-âge aux Peptides Onaé, dos du coffret',
+            'rt-serum': 'Sérum visage anti-âge aux peptides Onaé', 'rt-yeux': 'Crème contour des yeux aux peptides Onaé', 'rt-creme': 'Crème anti-âge aux peptides Onaé',
+            'coffret-face': 'Coffret Onaé aux peptides, face avant', 'coffret-dos': 'Coffret Onaé aux peptides, dos',
             'makeup-bb-05-tube': 'BB crème aux peptides Onaé, tube teinte 05', 'makeup-bb-05-box': 'Étui de la BB crème aux peptides Onaé',
             'homme-contour-yeux-flacon': 'Crème contour des yeux 3 en 1 pour Hommes Onaé', 'homme-contour-yeux-duo': 'Crème contour des yeux 3 en 1 pour Hommes Onaé et son étui',
             'diagnostic-hero': 'Diagnostic peau et cheveux Onaé', 'diagnostic-peau': 'Diagnostic de peau Onaé', 'diagnostic-cheveux': 'Diagnostic cheveux Onaé'}

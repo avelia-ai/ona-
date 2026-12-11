@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/onae-desk.css?v=6">
 <link rel="stylesheet" href="/onae-cards.css?v=5">
-<link rel="stylesheet" href="/onae-noel.css?v=2"><script src="/onae-noel.js?v=10" defer></script><!-- noel --><script src="/onae-cookies.js?v=6" defer></script><!-- cookies -->
+<link rel="stylesheet" href="/onae-noel.css?v=2"><script src="/onae-noel.js?v=11" defer></script><!-- noel --><script src="/onae-cookies.js?v=6" defer></script><!-- cookies -->
 <title>Coffrets et duos de soins visage et cheveux | Onaé</title>
 <meta name="description" content="Duos et rituels de soins pensés pour fonctionner ensemble : visage, regard et cheveux, à prix doux. Livraison offerte en France et en Europe. Idéal à offrir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,7 +78,6 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     </li>
     <li><a href="nos-gammes.html">Gammes</a></li>
     <li><a href="nouveautes.html">Nouveautés</a></li>
-    <li><a href="box.html">Box</a></li>
     <li><a href="carte-cadeau.html">Carte cadeau</a></li>
     <li><a href="blog.html">Blog</a></li>
     <li class="has-sub"><button class="sub-btn" type="button" aria-haspopup="true" aria-expanded="false">La Marque <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></button>
@@ -121,7 +120,6 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   </div>
   <a href="nos-gammes.html">Gammes</a>
   <a href="nouveautes.html">Nouveautés</a>
-  <a href="box.html">Box</a>
   <a href="blog.html">Blog</a>
   <a href="notre-histoire.html">La Marque</a>
 </nav>
@@ -211,20 +209,6 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .cd-trust b{display:block;color:var(--ink);font-weight:500;font-size:13px}
 .cd-trust svg{width:26px;height:26px;flex:none;color:var(--accent)}
 
-/* SIGNATURE (Box) */
-.cd-sig{padding:120px 40px;background:#fff}
-.cd-sig-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden;background:linear-gradient(135deg,#fbeef1 0%,#f4d9e1 100%);box-shadow:0 60px 120px -60px rgba(150,70,100,.45)}
-.cd-sig-media{position:relative;min-height:560px;overflow:hidden}
-.cd-sig-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
-.cd-sig-in:hover .cd-sig-media img{transform:scale(1.05)}
-.cd-sig-body{padding:64px 60px;display:flex;flex-direction:column;justify-content:center}
-.cd-sig-body h2{font-size:clamp(40px,4.4vw,62px);margin:16px 0 18px}
-.cd-sig-body p{color:var(--ink-mid);line-height:1.75;max-width:440px}
-.cd-steps{list-style:none;margin:30px 0 34px;display:grid;gap:12px}
-.cd-steps li{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.7);border-radius:14px;padding:10px 16px 10px 10px}
-.cd-steps img{width:44px;height:55px;object-fit:cover;border-radius:8px}
-.cd-steps small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-.cd-steps span{font-size:13.5px;color:var(--ink)}
 .cd-buy{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .cd-price b{font-family:var(--font-d);font-weight:400;font-size:44px;line-height:1}
 .cd-old{margin-left:10px;font-size:14px;color:rgba(20,20,20,.45);vertical-align:6px}
@@ -376,23 +360,6 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   </ul>
 </section>
 
-<!-- SIGNATURE -->
-<section class="cd-sig" id="signature">
-  <div class="cd-sig-in rv">
-    <div class="cd-sig-media"><img src="box-anti-age-peptides-new.jpg" alt="Box Anti-âge aux Peptides Onaé" loading="lazy"></div>
-    <div class="cd-sig-body">
-      <p class="cd-eyebrow" style="color:var(--accent)">Le coffret signature</p>
-      <h2 class="cd-h">La Box <em>Anti-âge</em><br>aux Peptides</h2>
-      <p>Notre actif signature, décliné en trois gestes qui se complètent matin et soir. Le rituel peptidique complet, réuni dans un seul écrin.</p>
-      <ul class="cd-steps" id="boxSteps"></ul>
-      <div class="cd-buy">
-        <div class="cd-price"><b id="boxPrice">74,99 €</b><span class="cd-save" id="boxSave"></span></div>
-        <button class="btn-ink" type="button" id="boxAdd">Ajouter au panier</button>
-        <a href="box.html" class="cd-more" style="margin-top:0">Découvrir la Box</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- COLLECTION -->
 <section class="cd-col" id="collection">
@@ -452,7 +419,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 <section class="ojr" aria-labelledby="ojr-t"><div class="ojr-in"><p class="ojr-e">Le Journal Onaé</p><h2 id="ojr-t" class="ojr-h">Nos conseils <em>d’expertes</em></h2><div class="ojr-g"><a class="ojr-c" href="/blog-ordre-application-soins-visage.html"><span class="ojr-i"><img src="/journal-ordre-application-soins-visage.jpg" alt="Dans quel ordre appliquer ses soins visage ? La méthode simple" loading="lazy" width="2000" height="860"></span><span class="ojr-t"><small>Rituels · 6 min · 1 sept. 2026</small><b>Dans quel ordre appliquer ses soins visage ? La méthode simple</b><i>Lire l’article →</i></span></a><a class="ojr-c" href="/blog-routine-cheveux-boucles.html"><span class="ojr-i"><img src="/journal-routine-cheveux-boucles.jpg" alt="Cheveux bouclés : la routine complète pour des boucles définies et hydratées" loading="lazy" width="2000" height="860"></span><span class="ojr-t"><small>Cheveux · 6 min · 6 oct. 2026</small><b>Cheveux bouclés : la routine complète pour des boucles définies et hydratées</b><i>Lire l’article →</i></span></a><a class="ojr-c" href="/blog-routine-matin-soir.html"><span class="ojr-i"><img src="/journal-routine-matin-soir.jpg" alt="La routine matin et soir idéale, en quatre gestes seulement" loading="lazy" width="2000" height="860"></span><span class="ojr-t"><small>Rituels · 6 min · 2 oct. 2026</small><b>La routine matin et soir idéale, en quatre gestes seulement</b><i>Lire l’article →</i></span></a></div><a class="ojr-all" href="/blog.html">Tous les articles du Journal →</a></div></section>
 <!-- /JOURNAL-SEO -->
 <!-- FOOTER-SEO -->
-<footer class="ofoot" aria-label="Plan du site Onaé"><div class="of-in"><div class="of-b"><a href="/" class="of-logo" aria-label="Onaé, accueil"><img src="/logo-onae.svg" alt="Onaé Paris" width="200" height="200"></a><p>Onaé est une marque de cosmétiques naturels <strong>élaborée en France</strong> : soins visage, contour des yeux et cheveux aux peptides et actifs végétaux, pensés en routines simples de trois gestes. Quatre gammes — o·boost, o·care, o·hydraline et o·répare — pour révéler la beauté naturelle de chaque peau.</p><p class="of-m"><a href="mailto:contact@onaecosmetics.fr">contact@onaecosmetics.fr</a><br>Livraison dans toute l’Europe, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège · offerte en France et en Europe</p></div><div class="of-c"><p class="of-t">Nos soins</p><ul><li><a href="/soins-visage.html">Soins visage</a></li><li><a href="/soins-yeux.html">Soins contour des yeux</a></li><li><a href="/soins-cheveux.html">Soins cheveux</a></li><li><a href="/homme.html">Onaé Homme</a></li><li><a href="/nouveautes.html">Nouveautés</a></li><li><a href="/box.html">Les Box</a></li><li><a href="/coffrets-duos.html">Coffrets &amp; duos</a></li><li><a href="/bar-a-routines.html">Bar à routines</a></li><li><a href="/carte-cadeau.html">Carte cadeau</a></li></ul></div><div class="of-c"><p class="of-t">Nos gammes</p><ul><li><a href="/gamme-boost.html">o·boost — énergie &amp; éclat</a></li><li><a href="/gamme-care.html">o·care — équilibre</a></li><li><a href="/gamme-hydraline.html">o·hydraline — hydratation</a></li><li><a href="/gamme-repare.html">o·répare — réparation</a></li><li><a href="/nos-gammes.html">Toutes nos gammes</a></li><li><a href="/serum-peptides.html">Sérum aux peptides</a></li><li><a href="/routine-peptides.html">Routine anti-âge peptides</a></li><li><a href="/alternatives-retinol.html">Alternatives au rétinol</a></li><li><a href="/routine.html">Nos routines</a></li></ul></div><div class="of-c"><p class="of-t">Le Journal</p><ul><li><a href="/blog-peptides-anti-age.html">Peptides en cosmétique</a></li><li><a href="/blog-ordre-application-soins-visage.html">Dans quel ordre appliquer ses soins visage</a></li><li><a href="/blog-cernes-et-poches.html">Cernes et poches</a></li><li><a href="/blog-routine-cheveux-boucles.html">Cheveux bouclés</a></li><li><a href="/blog-alternative-retinol.html">Rétinol ou alternative au rétinol</a></li><li><a href="/blog-taches-pigmentaires-teint-unifie.html">Taches pigmentaires</a></li><li><a href="/blog.html">Tous les articles</a></li></ul></div><div class="of-c"><p class="of-t">La Maison</p><ul><li><a href="/notre-histoire.html">Notre histoire</a></li><li><a href="/nos-engagements.html">Nos engagements</a></li><li><a href="/nos-ingredients.html">Nos ingrédients</a></li><li><a href="/diagnostic.html">Diagnostic peau &amp; cheveux</a></li><li><a href="/fidelite.html">Onaé Privilège</a></li><li><a href="/presse-partenariats.html">Presse &amp; partenariats</a></li></ul></div><div class="of-c"><p class="of-t">Aide</p><ul><li><a href="/faq.html">Questions fréquentes</a></li><li><a href="/livraison-retours.html">Livraison &amp; retours</a></li><li><a href="/suivi-commande.html">Suivi de commande</a></li><li><a href="/contact.html">Nous contacter</a></li><li><a href="/cgv.html">Conditions générales de vente</a></li><li><a href="/mentions-legales.html">Mentions légales</a></li></ul></div></div><div class="of-bot"><p>© 2026 Onaé Paris · Marque élaborée en France · <a href="/mentions-legales.html#donnees">Confidentialité</a></p><p class="of-pay"><span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span><span>Bancontact</span></p></div></footer>
+<footer class="ofoot" aria-label="Plan du site Onaé"><div class="of-in"><div class="of-b"><a href="/" class="of-logo" aria-label="Onaé, accueil"><img src="/logo-onae.svg" alt="Onaé Paris" width="200" height="200"></a><p>Onaé est une marque de cosmétiques naturels <strong>élaborée en France</strong> : soins visage, contour des yeux et cheveux aux peptides et actifs végétaux, pensés en routines simples de trois gestes. Quatre gammes — o·boost, o·care, o·hydraline et o·répare — pour révéler la beauté naturelle de chaque peau.</p><p class="of-m"><a href="mailto:contact@onaecosmetics.fr">contact@onaecosmetics.fr</a><br>Livraison dans toute l’Europe, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège · offerte en France et en Europe</p></div><div class="of-c"><p class="of-t">Nos soins</p><ul><li><a href="/soins-visage.html">Soins visage</a></li><li><a href="/soins-yeux.html">Soins contour des yeux</a></li><li><a href="/soins-cheveux.html">Soins cheveux</a></li><li><a href="/homme.html">Onaé Homme</a></li><li><a href="/nouveautes.html">Nouveautés</a></li><li><a href="/coffrets-duos.html">Coffrets &amp; duos</a></li><li><a href="/bar-a-routines.html">Bar à routines</a></li><li><a href="/carte-cadeau.html">Carte cadeau</a></li></ul></div><div class="of-c"><p class="of-t">Nos gammes</p><ul><li><a href="/gamme-boost.html">o·boost — énergie &amp; éclat</a></li><li><a href="/gamme-care.html">o·care — équilibre</a></li><li><a href="/gamme-hydraline.html">o·hydraline — hydratation</a></li><li><a href="/gamme-repare.html">o·répare — réparation</a></li><li><a href="/nos-gammes.html">Toutes nos gammes</a></li><li><a href="/serum-peptides.html">Sérum aux peptides</a></li><li><a href="/routine-peptides.html">Routine anti-âge peptides</a></li><li><a href="/alternatives-retinol.html">Alternatives au rétinol</a></li><li><a href="/routine.html">Nos routines</a></li></ul></div><div class="of-c"><p class="of-t">Le Journal</p><ul><li><a href="/blog-peptides-anti-age.html">Peptides en cosmétique</a></li><li><a href="/blog-ordre-application-soins-visage.html">Dans quel ordre appliquer ses soins visage</a></li><li><a href="/blog-cernes-et-poches.html">Cernes et poches</a></li><li><a href="/blog-routine-cheveux-boucles.html">Cheveux bouclés</a></li><li><a href="/blog-alternative-retinol.html">Rétinol ou alternative au rétinol</a></li><li><a href="/blog-taches-pigmentaires-teint-unifie.html">Taches pigmentaires</a></li><li><a href="/blog.html">Tous les articles</a></li></ul></div><div class="of-c"><p class="of-t">La Maison</p><ul><li><a href="/notre-histoire.html">Notre histoire</a></li><li><a href="/nos-engagements.html">Nos engagements</a></li><li><a href="/nos-ingredients.html">Nos ingrédients</a></li><li><a href="/diagnostic.html">Diagnostic peau &amp; cheveux</a></li><li><a href="/fidelite.html">Onaé Privilège</a></li><li><a href="/presse-partenariats.html">Presse &amp; partenariats</a></li></ul></div><div class="of-c"><p class="of-t">Aide</p><ul><li><a href="/faq.html">Questions fréquentes</a></li><li><a href="/livraison-retours.html">Livraison &amp; retours</a></li><li><a href="/suivi-commande.html">Suivi de commande</a></li><li><a href="/contact.html">Nous contacter</a></li><li><a href="/cgv.html">Conditions générales de vente</a></li><li><a href="/mentions-legales.html">Mentions légales</a></li></ul></div></div><div class="of-bot"><p>© 2026 Onaé Paris · Marque élaborée en France · <a href="/mentions-legales.html#donnees">Confidentialité</a></p><p class="of-pay"><span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span><span>Bancontact</span></p></div></footer>
 <!-- /FOOTER-SEO -->
 <script>
 (function(){
@@ -489,34 +456,8 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     offers.sort((a, z) => (z.comps.length - a.comps.length) || (z.save - a.save));
 
     /* Hero */
-    document.getElementById('stN').textContent = offers.length + 1;
-    /* 11/12/2026 : la Box a été retirée du catalogue le 08/12 → le coffret signature vend la Routine Anti-âge
-       (mêmes 3 soins aux peptides, formule « routine » du Sérum Peptides) : avant, le bouton ne faisait rien. */
-    let box = P.find(p => p.category === 'box');
-    if(!box){
-      const sp = byId['serum-anti-age-peptides'], rb = sp && (sp.bundles || []).find(b => b.id === 'routine' && b.price_raw > 0);
-      if(rb){
-        const ids = (rb.product_images || []).map(x => x.replace(/^cart-/, '').replace(/\.jpg$/, '')).filter(id => byId[id]);
-        const STEP = ['Étape 1 · Sérum', 'Étape 2 · Crème', 'Étape 3 · Contour des yeux'];
-        box = { id: 'serum-anti-age-peptides--routine', bundles: [rb],
-          box_items: ids.map((id, i) => ({ id, step: STEP[i] || '', name: byId[id].name, vol: byId[id].volume || '' })) };
-        const h = document.querySelector('#signature .cd-h'); if(h) h.innerHTML = 'La Routine <em>Anti-âge</em><br>aux Peptides';
-        const m = document.querySelector('#signature .cd-more'); if(m){ m.href = '/routine-peptides.html'; m.textContent = 'Découvrir la routine'; }
-        const im = document.querySelector('#signature .cd-sig-media img'); if(im) im.alt = 'Routine Anti-âge aux Peptides Onaé';
-      }
-    }
-    let boxSave = 0;
-    if(box){
-      const items = box.box_items || [], bp = box.bundles[0].price_raw;
-      const bo = box.bundles[0].original_price_raw; boxSave = Math.max(0, Math.round(((bo > bp ? bo : items.reduce((t, it) => t + solo(byId[it.id]), 0)) - bp) * 100) / 100);
-      document.getElementById('boxPrice').textContent = fmt(bp);
-      if(boxSave > 0) document.getElementById('boxPrice').insertAdjacentHTML('afterend', `<s class="cd-old">${fmt(bp + boxSave)}</s><em class="cd-off">−${Math.floor(boxSave / (bp + boxSave) * 100 + 1e-9)}&nbsp;%</em>`);
-      if(boxSave > 0) document.getElementById('boxSave').textContent = 'Vous économisez ' + fmt(boxSave) + ' · livraison offerte';
-      document.getElementById('boxSteps').innerHTML = items.map(it => `<li><img src="cart-${esc(it.id)}.jpg?v=8" alt="" loading="lazy"><div><small>${esc(it.step || '')}</small><span>${esc(it.name)} · ${esc(it.vol || '')}</span></div></li>`).join('');
-      const btn = document.getElementById('boxAdd');
-      btn.addEventListener('click', () => { if(window.OnaeCart){ OnaeCart.addWithFeedback(box.id); btn.textContent = 'Ajouté ✓'; setTimeout(() => btn.textContent = 'Ajouter au panier', 2200); } });
-    }
-    const maxSave = Math.max(boxSave, ...offers.map(o => o.save));
+    document.getElementById('stN').textContent = offers.length;
+    const maxSave = Math.max(...offers.map(o => o.save));
     document.getElementById('stMax').textContent = Math.floor(maxSave) + ' €';
     document.getElementById('stFrom').textContent = fmt(Math.min(...offers.map(o => o.b.price_raw)));
 
@@ -570,4 +511,4 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 
 <script src="cart.js?v=14"></script>
 <script src="perf.js?v=1" defer></script>
-<script src="onae-menu.js?v=52" defer></script>
+<script src="onae-menu.js?v=53" defer></script>
