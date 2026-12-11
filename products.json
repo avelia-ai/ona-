@@ -265,7 +265,8 @@
      }
     ],
     "feel": "Le matin, dans le miroir, on ne lit plus la semaine sur votre visage."
-   }
+   },
+   "days": 60
   },
   {
    "id": "huile-fortifiante-romarin",
@@ -3026,7 +3027,8 @@
      }
     ],
     "feel": "Prendre soin des racines, c'est prendre soin de soi."
-   }
+   },
+   "days": 60
   },
   {
    "id": "creme-anti-age-peptides",
@@ -3542,7 +3544,8 @@
      }
     ],
     "feel": "Une peau en paix, qui ne réagit plus à chaque coup de pression."
-   }
+   },
+   "days": 60
   },
   {
    "id": "serum-booster-cafeine",
@@ -3801,7 +3804,8 @@
      }
     ],
     "feel": "Le visage suit enfin le rythme : réveillé, frais, prêt."
-   }
+   },
+   "days": 60
   },
   {
    "id": "serum-vitamine-c-boost",
@@ -4056,7 +4060,8 @@
      }
     ],
     "feel": "Ce teint lumineux qu'on remarque, et qui fait du bien à soi avant tout."
-   }
+   },
+   "days": 60
   },
   {
    "id": "serum-correcteur-pigmentation",
@@ -4313,7 +4318,8 @@
      }
     ],
     "feel": "Un teint plus uniforme, et l'envie de sortir sans rien cacher."
-   }
+   },
+   "days": 60
   },
   {
    "id": "serum-alternatif-retinol",
@@ -4563,7 +4569,8 @@
      }
     ],
     "feel": "L'efficacité d'un soin anti-âge, la douceur d'un geste qui ne vous brusque pas."
-   }
+   },
+   "days": 60
   },
   {
    "id": "creme-contour-yeux-lissante",
@@ -5072,7 +5079,8 @@
      }
     ],
     "feel": "Une sensation de fraîcheur qui vous réveille vraiment."
-   }
+   },
+   "days": 60
   },
   {
    "id": "creme-contour-yeux-peptides",
@@ -5586,7 +5594,8 @@
      }
     ],
     "feel": "Un regard qui retrouve sa douceur, même après les semaines les plus longues."
-   }
+   },
+   "days": 60
   },
   {
    "id": "creme-contour-cannabidiol",
@@ -6992,7 +7001,8 @@
      }
     ],
     "feel": "Un teint net, sur lequel on n'a plus besoin de se concentrer."
-   }
+   },
+   "days": 60
   },
   {
    "id": "serum-hydratant-reparateur",
@@ -7245,7 +7255,8 @@
      }
     ],
     "feel": "Une peau qui se détend, et vous avec elle."
-   }
+   },
+   "days": 60
   },
   {
    "id": "creme-onctueuse-nourrissante",
