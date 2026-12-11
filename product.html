@@ -866,6 +866,59 @@ html .benefits.bl .bl-list li{border-bottom-color:rgba(201,164,106,.22)}
   .pd-rit-w .pd-ritual-b{border-left:1px solid rgba(201,164,106,.35);padding-left:64px}
 }
 
+
+/* ═══ ACTIF STAR : photo de texture, mise en page éditoriale (11/12) ═══ */
+.psa.psa--tx{background:linear-gradient(180deg,#fdf9f6 0%,#faf0ec 48%,#f5e3e1 100%)}
+.psa--tx .psa-mol{display:none!important}
+.psa-tx{margin:6px 0 0;position:relative}
+.psa-tx-v{position:relative;width:122%;margin-left:-11%;aspect-ratio:1}
+.psa-tx-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14) rotate(-4deg);transition:opacity 1.4s ease,transform 2.4s cubic-bezier(.16,.84,.2,1)}
+.psa.in .psa-tx-v img{opacity:1;transform:scale(1) rotate(0)}
+.psa-tx-sh{display:none;position:absolute;inset:12% 14%;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.85) 50%,transparent 62%);mix-blend-mode:soft-light;transform:translateX(-140%);opacity:0}
+.psa.in .psa-tx-sh{opacity:1;animation:psaTxS 7s cubic-bezier(.4,0,.2,1) 2.4s infinite}
+@keyframes psaTxS{0%{transform:translateX(-140%)}40%,100%{transform:translateX(140%)}}
+.psa-tx-a{position:absolute;display:flex;align-items:center;gap:0;font:600 9.5px var(--font-b);letter-spacing:.2em;text-transform:uppercase;color:#7a2443;white-space:nowrap;opacity:0;transition:opacity .9s ease calc(1.6s + var(--d,0s))}
+.psa.in .psa-tx-a{opacity:1}
+.psa-tx-a i{position:relative;width:9px;height:9px;flex:none;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #c9a46a,0 0 0 5px rgba(201,164,106,.16)}
+.psa-tx-a i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(201,164,106,.55);animation:psaPing 3.2s ease-out infinite}
+@keyframes psaPing{0%{transform:scale(.5);opacity:1}70%,100%{transform:scale(1.9);opacity:0}}
+.psa-tx-a b{font-weight:600;display:flex;align-items:center;gap:10px}
+.psa-tx-a b::before{content:"";width:0;height:1px;background:linear-gradient(90deg,#c9a46a,rgba(201,164,106,.4));transition:width 1s cubic-bezier(.2,.8,.2,1) calc(1.8s + var(--d,0s))}
+.psa.in .psa-tx-a b::before{width:var(--w,46px)}
+.psa-tx-a.a1{left:66%;top:23%;--d:0s}
+.psa-tx-a.a2{left:62%;top:76%;--d:.35s}
+.psa-tx-a.a3{left:20%;top:9%;--d:.7s;flex-direction:row-reverse}
+.psa-tx-a.a3 b{flex-direction:row-reverse}
+.psa-tx figcaption{display:flex;flex-direction:column;gap:6px;padding:0 20px;margin-top:-6%}
+.psa-tx-k{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#a8792f;font-weight:600}
+.psa-tx-k::after{content:"";flex:0 0 44px;height:1px;background:#c9a46a}
+.psa-tx figcaption strong{font-family:var(--font-d);font-weight:400;font-style:italic;font-size:26px;line-height:1.15;color:#2a0f18}
+.psa-tx figcaption em{font-style:normal;font-size:13px;line-height:1.6;color:#6a4a53;max-width:38ch}
+@media(max-width:1023px){
+  .psa-tx-v{width:128%;margin-left:-14%}
+  .psa-tx-a{font-size:8.5px;letter-spacing:.16em}
+  .psa-tx-a.a1{left:16%;top:13%;--w:22px}
+  .psa-tx-a.a2{left:55%;top:79%;--w:22px}
+  .psa-tx-a.a3{display:none}
+}
+@media(min-width:1024px){
+  .psa.psa--tx{padding:96px 48px 104px}
+  .psa.psa--tx .psa-in{max-width:1240px;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"tx hd" "tx acts" "tx feel";column-gap:72px;align-items:start}
+  .psa--tx .psa-hd{grid-area:hd;grid-row:auto}
+  .psa--tx .psa-tx{grid-area:tx;margin:-40px 0 0;align-self:center}
+  .psa--tx .psa-tx-v{width:128%;margin-left:-24%}
+  .psa--tx .psa-tx figcaption{padding:0;margin:-9% 0 0 6%;max-width:420px}
+  .psa--tx .psa-tx figcaption strong{font-size:30px}
+  .psa--tx .psa-name{font-size:clamp(40px,4vw,58px);white-space:nowrap}
+  .psa--tx .psa-intro{max-width:46ch}
+  .psa--tx .psa-acts{grid-area:acts;grid-template-columns:1fr;gap:0;margin:34px 0 0;border-top:1px solid rgba(201,164,106,.4)}
+  .psa--tx .psa-acts li{background:none;border:0;box-shadow:none;border-bottom:1px solid rgba(201,164,106,.4);border-radius:0!important;padding:22px 0 22px 62px;min-height:0}
+  .psa--tx .psa-n{left:0;top:22px;font-size:28px}
+  .psa--tx .psa-acts h3{font-size:20px}
+  .psa--tx .psa-feel{grid-area:feel;grid-column:auto;margin-top:30px;font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.psa-tx-v img,.psa-tx-a{opacity:1;transform:none;filter:none;transition:none}.psa-tx-sh,.psa-tx-a i::after{animation:none}.psa-tx-a b::before{width:var(--w,46px);transition:none}}
+
 /* ═══ Preuve + CTA dans « Face au burn-out cutané » (05/12) ═══ */
 .eff-sci{display:flex;gap:12px;align-items:flex-start;max-width:640px;margin:34px auto 0;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
 .eff-sci svg{flex:none;width:20px;height:20px;color:#e6c79c;margin-top:1px}
@@ -1973,7 +2026,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       </div>
     </div></div>
 
-    ${p.fatigue_active ? `<section class="psa" aria-labelledby="psaName">
+    ${p.fatigue_active ? `<section class="psa${p.texture ? ' psa--tx' : ''}" aria-labelledby="psaName">
       <div class="psa-in">
         <div class="psa-hd">
           <p class="psa-ey"><span></span>${p.category === 'cheveux' ? 'Le soin ciblé · L’actif star' : 'Face au burn-out cutané · L’actif star'}</p>
@@ -1982,6 +2035,14 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
           <p class="psa-intro">${esc(p.fatigue_active.intro)}</p>
           <svg class="psa-mol" viewBox="0 0 220 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 70 L55 50 L90 70 L125 50 L160 70 L195 50"/><path d="M55 50 L55 18 M125 50 L125 18 M90 70 L90 102 M160 70 L160 102"/></g><g fill="currentColor"><circle cx="20" cy="70" r="5"/><circle cx="55" cy="50" r="6.5"/><circle cx="90" cy="70" r="5"/><circle cx="125" cy="50" r="6.5"/><circle cx="160" cy="70" r="5"/><circle cx="195" cy="50" r="6.5"/><circle cx="55" cy="18" r="3.5"/><circle cx="125" cy="18" r="3.5"/><circle cx="90" cy="102" r="3.5"/><circle cx="160" cy="102" r="3.5"/></g></svg>
         </div>
+        ${p.texture ? `<figure class="psa-tx">
+          <div class="psa-tx-v">
+            <picture><source media="(max-width:1023px)" srcset="/${p.texture.img}-m.webp?v=2"><img src="/${p.texture.img}.webp?v=2" alt="Texture du ${esc(p.name)}" loading="lazy" decoding="async"></picture>
+            <i class="psa-tx-sh" aria-hidden="true"></i>
+            ${(p.texture.chips || []).slice(0, 3).map((c, k) => `<span class="psa-tx-a a${k + 1}" aria-hidden="true"><i></i><b>${esc(c)}</b></span>`).join('')}
+          </div>
+          <figcaption><span class="psa-tx-k">La texture</span><strong>${esc(p.texture.title)}</strong><em>${esc(p.texture.text)}</em></figcaption>
+        </figure>` : ''}
         <ol class="psa-acts">${p.fatigue_active.actions.map((a, k) => `
           <li style="--k:${k}"><span class="psa-n">0${k + 1}</span><p class="psa-dmg"><span>${p.category === 'cheveux' ? 'Le besoin' : 'Le burn-out cutané'}</span><s>${esc(a.damage)}</s></p><h3>${esc(a.title)}</h3><p class="psa-t">${esc(a.text)}</p></li>`).join('')}
         </ol>
@@ -2469,7 +2530,7 @@ function init() {
   const params = new URLSearchParams(window.location.search);
   const fromPath = (location.pathname.match(/^\/produits\/([^/]+)/) || [])[1];
   const id = params.get('id') || (fromPath && decodeURIComponent(fromPath)) || 'serum-anti-age-peptides';
-  fetch('/products.json?v=283')
+  fetch('/products.json?v=284')
     .then(r => r.json())
     .then(data => {
       window.__PRODS = data.products;

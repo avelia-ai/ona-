@@ -290,6 +290,16 @@
       "name": "Sérum Prébiotiques"
      }
     ]
+   },
+   "texture": {
+    "img": "texture-serum-anti-age-peptides",
+    "title": "Un fluide rose, translucide.",
+    "text": "Une goutte qui glisse et se fond sur la peau, pour un geste léger, matin et/ou soir.",
+    "chips": [
+     "Fluide & translucide",
+     "2 à 3 pressions",
+     "Matin et/ou soir"
+    ]
    }
   },
   {
