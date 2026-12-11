@@ -300,7 +300,73 @@
      "2 à 3 pressions",
      "Matin et/ou soir"
     ]
-   }
+   },
+   "science": [
+    {
+     "name": "Hexapeptide-11",
+     "inci": "Hexapeptide-11",
+     "tag": "Le peptide signature",
+     "c": "#c98a3a",
+     "x": 40,
+     "y": 42,
+     "role": "Une courte chaîne de 6 acides aminés, isolée à l'origine dans la levure.",
+     "study": "Sur des cellules de peau humaine, il active les systèmes de nettoyage et de défense antioxydante des fibroblastes, et les protège du vieillissement prématuré lié au stress oxydatif. Chez des volontaires, il a amélioré l'élasticité de la peau.",
+     "kind": "Étude en laboratoire + mesures sur volontaires",
+     "feel": "Une peau qui paraît plus ferme, plus rebondie.",
+     "ref": {
+      "label": "Sklirou et al., Redox Biology, 2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4434199/"
+     }
+    },
+    {
+     "name": "Acide hyaluronique",
+     "inci": "Hyaluronate de sodium + Acide hyaluronique hydrolysé",
+     "tag": "Deux tailles de molécule",
+     "c": "#6f9fd6",
+     "x": 58,
+     "y": 58,
+     "role": "La grande molécule retient l'eau à la surface ; la petite, plus fine, pénètre mieux les couches superficielles de l'épiderme.",
+     "study": "Dans une étude contrôlée contre placebo, des crèmes à 0,1 % d'acide hyaluronique ont amélioré l'hydratation et l'élasticité de la peau ; les formes de petite taille ont aussi réduit la profondeur des rides.",
+     "kind": "Étude sur volontaires contre placebo",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     }
+    },
+    {
+     "name": "Aloe vera",
+     "inci": "Jus de feuille d'Aloe Barbadensis",
+     "tag": "1er ingrédient de la formule",
+     "c": "#7fae7c",
+     "x": 30,
+     "y": 64,
+     "role": "La base du sérum est du jus d'aloès, pas de l'eau : c'est l'ingrédient le plus présent de la formule.",
+     "study": "Des formules contenant de l'aloe vera ont amélioré l'hydratation de la peau mesurée chez des volontaires, grâce à ses polysaccharides qui captent et retiennent l'eau.",
+     "kind": "Étude sur volontaires (mesures instrumentales)",
+     "feel": "Une sensation fraîche et apaisante dès la première goutte.",
+     "ref": {
+      "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+     }
+    },
+    {
+     "name": "Vitamines C & E",
+     "inci": "Palmitate d'ascorbyle + Tocophérol",
+     "tag": "Le duo antioxydant",
+     "c": "#e0a33a",
+     "x": 68,
+     "y": 34,
+     "role": "La vitamine E est le principal antioxydant naturel de la peau ; la vitamine C l'aide à se régénérer, elles travaillent en duo.",
+     "study": "Une revue scientifique rapporte les propriétés antioxydantes de la vitamine E appliquée sur la peau, et son rôle dans le soutien de la barrière cutanée face au stress oxydatif.",
+     "kind": "Revue de la littérature scientifique",
+     "feel": "Un teint plus lumineux, moins terne.",
+     "ref": {
+      "label": "Thiele et al., Dermatologic Surgery, 2005",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
+     }
+    }
+   ]
   },
   {
    "id": "huile-fortifiante-romarin",
