@@ -827,21 +827,26 @@ html .benefits.bl .bl-list li{border-bottom-color:rgba(201,164,106,.22)}
 @media(min-width:1024px){html .benefits.bl{padding:28px 30px 14px}}
 @media(prefers-reduced-motion:reduce){html .benefits.bl::after,.bl-seal svg{animation:none}}
 /* ═══ PARFAIT SI / PRÉFÉREZ PLUTÔT (11/12) ═══ */
-.pd-fit{margin:0 0 18px;padding:12px 0 2px;border-top:1px solid rgba(122,36,67,.12)}
-.fit-r{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
-.fit-r::-webkit-scrollbar{display:none}
-.fit-r+.fit-r{margin-top:8px}
-.fit-l{flex:0 0 auto;font-family:var(--font-d);font-size:14px;color:#2a0f18;white-space:nowrap;margin-right:2px}
-.fit-c{display:contents}
-.fit-y{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 6px;border-radius:999px;background:#fbeff1;color:#5a1d33;font-size:12px;white-space:nowrap}
-.fit-y svg{width:14px;height:14px;border-radius:50%;background:#c9556e;stroke:#fff;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;padding:2.5px;box-sizing:border-box}
-.fit-a{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:3px 10px 3px 3px;border-radius:999px;border:1px solid rgba(122,36,67,.16);background:#fff;text-decoration:none;color:inherit;transition:border-color .2s}
-.fit-a:hover{border-color:#c9556e}
-.fit-a img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#f1e6e8}
-.fit-a span{display:flex;flex-direction:column;line-height:1.15;white-space:nowrap}
-.fit-a em{font-style:normal;font-size:10.5px;color:var(--ink-mid)}
-.fit-a b{font-size:12px;font-weight:600;color:#2a0f18}
-@media(min-width:1024px){.fit-r{flex-wrap:wrap;margin-right:0;padding-right:0;overflow:visible;row-gap:6px}}
+.pd-fit{position:relative;margin:0 0 20px;padding:14px 16px 12px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(255,252,248,.92),rgba(251,241,236,.92));
+  box-shadow:0 0 0 1px rgba(201,164,106,.38),0 14px 30px -24px rgba(122,36,67,.45)}
+.fit-k{display:flex;align-items:center;gap:8px;margin:0 0 7px;font-size:9px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#a8835a}
+.fit-k::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,164,106,.55),rgba(201,164,106,0))}
+.fit-y{display:flex;flex-wrap:wrap;gap:3px 14px;margin:0;padding:0;list-style:none}
+.fit-y li{display:inline-flex;align-items:baseline;gap:6px;font-family:var(--font-d,'DM Serif Display',serif);font-size:15px;line-height:1.3;color:#2a0f18}
+.fit-y li::before{content:"✦";font-size:9px;color:#c9a46a;transform:translateY(-1px)}
+.fit-alts{display:flex;gap:8px;margin:12px -16px 0 0;padding:0 16px 2px 0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.fit-alts::-webkit-scrollbar{display:none}
+.fit-a{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:9px;padding:5px 12px 5px 5px;border-radius:999px;text-decoration:none;color:inherit;
+  background:#fff;box-shadow:0 0 0 1px rgba(122,36,67,.1),0 6px 14px -10px rgba(122,36,67,.5);transition:transform .25s,box-shadow .25s}
+.fit-a:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(201,164,106,.7),0 10px 20px -12px rgba(122,36,67,.55)}
+.fit-a img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#f6ece6;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px rgba(201,164,106,.6)}
+.fit-a span{display:flex;flex-direction:column;line-height:1.2;white-space:nowrap}
+.fit-a em{font-family:var(--font-d,'DM Serif Display',serif);font-size:12.5px;color:#7a2443}
+.fit-a b{font-size:10.5px;font-weight:500;letter-spacing:.02em;color:#6b5a62}
+.fit-a i{font-style:normal;font-size:12px;color:#c9a46a;margin-left:2px;transition:transform .25s}
+.fit-a:hover i{transform:translateX(3px)}
+@media(min-width:1024px){.pd-fit{padding:16px 20px 14px}.fit-y li{font-size:16px}.fit-alts{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0}}
 /* Liseré rose entre le bloc d'achat et les avis (05/12) */
 .rv-car{position:relative}
 .rv-car::before{content:"";display:block;height:1.5px;margin:0 0 30px;background:linear-gradient(90deg,transparent,#e3a3b3 12%,#c9556e 38%,#c9a46a 50%,#c9556e 62%,#e3a3b3 88%,transparent)}
@@ -1219,8 +1224,8 @@ function render(p) {
         const PR = window.__PRODS || [];
         const alts = (F.alt || []).map(a => ({ a, q: PR.find(x => x.id === a.id) })).filter(o => o.q && o.q.bundles && o.q.bundles[0]);
         return `<div class="pd-fit">
-          <div class="fit-r"><span class="fit-l">Pour vous si</span><div class="fit-c">${F.yes.map(t => `<span class="fit-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>${esc(t)}</span>`).join('')}</div></div>
-          ${alts.length ? `<div class="fit-r"><span class="fit-l">Sinon</span><div class="fit-c fit-s">${alts.map(({ a, q }) => `<a class="fit-a" href="/produits/${encodeURIComponent(q.id)}"><img src="cart-${q.id}.jpg?v=8" alt="" loading="lazy" decoding="async"><span><em>${esc(a.if)}</em><b>${esc(a.name || q.name)} · ${esc(q.bundles[0].price)}</b></span></a>`).join('')}</div></div>` : ''}
+          <p class="fit-k">Pensé pour vous si</p><ul class="fit-y">${F.yes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+          ${alts.length ? `<p class="fit-k" style="margin-top:12px">Ou plutôt, selon votre besoin</p><div class="fit-alts" style="margin-top:0">${alts.map(({ a, q }) => `<a class="fit-a" href="/produits/${encodeURIComponent(q.id)}"><img src="cart-${q.id}.jpg?v=8" alt="" loading="lazy" decoding="async"><span><em>${esc(a.if)}</em><b>${esc(a.name || q.name)} · ${esc(q.bundles[0].price)}</b></span><i aria-hidden="true">→</i></a>`).join('')}</div>` : ''}
         </div>`;
       })()}
       <p class="bundle-label">Choisissez votre formule</p>
