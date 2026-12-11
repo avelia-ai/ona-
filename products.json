@@ -548,7 +548,26 @@
    },
    "seo_title": "Huile de romarin pour cheveux | Onaé",
    "seo_h1": "Huile fortifiante au romarin pour cheveux",
-   "seo_description": "Huile de romarin, menthe poivrée et 8 huiles végétales : un soin à masser sur le cuir chevelu et les longueurs avant le shampoing."
+   "seo_description": "Huile de romarin, menthe poivrée et 8 huiles végétales : un soin à masser sur le cuir chevelu et les longueurs avant le shampoing.",
+   "fit": {
+    "alt": [
+     {
+      "id": "serum-cuir-chevelu-revitalisant",
+      "if": "Texture non grasse ?",
+      "name": "Sérum Cuir chevelu"
+     },
+     {
+      "id": "masque-cheveux-keratine",
+      "if": "Longueurs abîmées ?",
+      "name": "Masque Kératine"
+     },
+     {
+      "id": "gommage-cuir-chevelu-romarin-menthe",
+      "if": "Cuir chevelu chargé ?",
+      "name": "Gommage Cuir chevelu"
+     }
+    ]
+   }
   },
   {
    "id": "masque-cheveux-keratine",
@@ -798,6 +817,25 @@
      }
     ],
     "feel": "Une chevelure qui reprend vie, et l'envie de la porter fièrement."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "brume-capillaire-keratine",
+      "if": "Un soin express ?",
+      "name": "Brume Kératine"
+     },
+     {
+      "id": "huile-fortifiante-romarin",
+      "if": "Cuir chevelu à fortifier ?",
+      "name": "Huile Romarin"
+     },
+     {
+      "id": "soin-hydratant-cheveux-boucles",
+      "if": "Cheveux bouclés ?",
+      "name": "Soin Boucles 3 en 1"
+     }
+    ]
    }
   },
   {
@@ -1044,6 +1082,25 @@
      }
     ],
     "feel": "Une douche qui vous redonne de l'élan, des racines aux pointes."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "shampoing-doux-hydratant",
+      "if": "Lavage tout doux ?",
+      "name": "Shampoing Doux"
+     },
+     {
+      "id": "shampoing-boucles",
+      "if": "Cheveux bouclés ?",
+      "name": "Shampoing Boucles"
+     },
+     {
+      "id": "gommage-cuir-chevelu-romarin-menthe",
+      "if": "Cuir chevelu chargé ?",
+      "name": "Gommage Cuir chevelu"
+     }
+    ]
    }
   },
   {
@@ -1301,7 +1358,26 @@
    },
    "seo_title": "Shampoing cheveux bouclés hydratant | Onaé",
    "seo_h1": "Shampoing hydratant pour cheveux bouclés",
-   "seo_description": "Aloe vera, argan et graines de lin : un shampoing doux pour cheveux bouclés, pour hydrater, démêler et aider à redéfinir les boucles."
+   "seo_description": "Aloe vera, argan et graines de lin : un shampoing doux pour cheveux bouclés, pour hydrater, démêler et aider à redéfinir les boucles.",
+   "fit": {
+    "alt": [
+     {
+      "id": "shampoing-doux-hydratant",
+      "if": "Cheveux lisses et secs ?",
+      "name": "Shampoing Doux"
+     },
+     {
+      "id": "shampoing-keratine",
+      "if": "Manque de volume ?",
+      "name": "Shampoing Kératine"
+     },
+     {
+      "id": "soin-hydratant-cheveux-boucles",
+      "if": "Définir vos boucles ?",
+      "name": "Soin Boucles 3 en 1"
+     }
+    ]
+   }
   },
   {
    "id": "apres-shampoing-hydratant",
@@ -1555,6 +1631,25 @@
      }
     ],
     "feel": "Des cheveux doux comme on aime les toucher, du bout des doigts."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "apres-shampoing-agrumes",
+      "if": "Envie de fraîcheur ?",
+      "name": "Après-shampoing Agrumes"
+     },
+     {
+      "id": "masque-cheveux-keratine",
+      "if": "Cheveux très abîmés ?",
+      "name": "Masque Kératine"
+     },
+     {
+      "id": "soin-hydratant-cheveux-boucles",
+      "if": "Cheveux bouclés ?",
+      "name": "Soin Boucles 3 en 1"
+     }
+    ]
    }
   },
   {
@@ -1807,6 +1902,25 @@
      }
     ],
     "feel": "Pas le temps de laver ? Une chevelure fraîche quand même, et une charge mentale en moins."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "gommage-cuir-chevelu-romarin-menthe",
+      "if": "Cuir chevelu chargé ?",
+      "name": "Gommage Cuir chevelu"
+     },
+     {
+      "id": "shampoing-doux-hydratant",
+      "if": "Un lavage doux ?",
+      "name": "Shampoing Doux"
+     },
+     {
+      "id": "serum-cuir-chevelu-revitalisant",
+      "if": "Racines fatiguées ?",
+      "name": "Sérum Cuir chevelu"
+     }
+    ]
    }
   },
   {
@@ -2055,6 +2169,25 @@
      }
     ],
     "feel": "Une bouffée de fraîcheur qui fait du bien au moral."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "apres-shampoing-hydratant",
+      "if": "Cheveux secs ?",
+      "name": "Après-shampoing Hydratant"
+     },
+     {
+      "id": "masque-cheveux-keratine",
+      "if": "Cheveux abîmés ?",
+      "name": "Masque Kératine"
+     },
+     {
+      "id": "brume-capillaire-keratine",
+      "if": "Un soin express ?",
+      "name": "Brume Kératine"
+     }
+    ]
    }
   },
   {
@@ -2296,6 +2429,25 @@
      }
     ],
     "feel": "Un geste quotidien doux, qui commence bien la journée."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "shampoing-keratine",
+      "if": "Manque de volume ?",
+      "name": "Shampoing Kératine"
+     },
+     {
+      "id": "shampoing-boucles",
+      "if": "Cheveux bouclés ?",
+      "name": "Shampoing Boucles"
+     },
+     {
+      "id": "gommage-cuir-chevelu-romarin-menthe",
+      "if": "Cuir chevelu chargé ?",
+      "name": "Gommage Cuir chevelu"
+     }
+    ]
    }
   },
   {
@@ -2544,6 +2696,25 @@
      }
     ],
     "feel": "Une sensation de légèreté, comme une tête enfin libérée."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "serum-cuir-chevelu-revitalisant",
+      "if": "Racines fatiguées ?",
+      "name": "Sérum Cuir chevelu"
+     },
+     {
+      "id": "huile-fortifiante-romarin",
+      "if": "Rituel à l'huile ?",
+      "name": "Huile Romarin"
+     },
+     {
+      "id": "shampoing-sec-quick-refresh",
+      "if": "Entre deux lavages ?",
+      "name": "Shampoing Sec"
+     }
+    ]
    }
   },
   {
@@ -2794,6 +2965,25 @@
      }
     ],
     "feel": "Une chevelure disciplinée en un geste, même les matins pressés."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "brume-capillaire-anti-frisottis",
+      "if": "Frisottis ?",
+      "name": "Brume Anti-frisottis"
+     },
+     {
+      "id": "masque-cheveux-keratine",
+      "if": "Soin intense ?",
+      "name": "Masque Kératine"
+     },
+     {
+      "id": "huile-fortifiante-romarin",
+      "if": "Cuir chevelu à fortifier ?",
+      "name": "Huile Romarin"
+     }
+    ]
    }
   },
   {
@@ -3052,7 +3242,26 @@
     ],
     "feel": "Prendre soin des racines, c'est prendre soin de soi."
    },
-   "days": 60
+   "days": 60,
+   "fit": {
+    "alt": [
+     {
+      "id": "huile-fortifiante-romarin",
+      "if": "Rituel à l'huile ?",
+      "name": "Huile Romarin"
+     },
+     {
+      "id": "gommage-cuir-chevelu-romarin-menthe",
+      "if": "Cuir chevelu chargé ?",
+      "name": "Gommage Cuir chevelu"
+     },
+     {
+      "id": "shampoing-keratine",
+      "if": "Manque de volume ?",
+      "name": "Shampoing Kératine"
+     }
+    ]
+   }
   },
   {
    "id": "creme-anti-age-peptides",
@@ -3309,6 +3518,25 @@
      }
     ],
     "feel": "Une peau qui se sent tenue, enveloppée, comme après une vraie nuit de sommeil."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "creme-alternative-retinol",
+      "if": "Rides marquées ?",
+      "name": "Crème alternative Rétinol"
+     },
+     {
+      "id": "creme-onctueuse-nourrissante",
+      "if": "Peau très sèche ?",
+      "name": "Crème Onctueuse"
+     },
+     {
+      "id": "creme-jour-hydratante-anti-age",
+      "if": "Texture plus légère ?",
+      "name": "Crème de Jour"
+     }
+    ]
    }
   },
   {
@@ -3569,7 +3797,26 @@
     ],
     "feel": "Une peau en paix, qui ne réagit plus à chaque coup de pression."
    },
-   "days": 60
+   "days": 60,
+   "fit": {
+    "alt": [
+     {
+      "id": "serum-hydratant-reparateur",
+      "if": "Peau sèche, tiraillements ?",
+      "name": "Sérum Hydratant"
+     },
+     {
+      "id": "serum-vitamine-c-boost",
+      "if": "Teint terne ?",
+      "name": "Sérum Vitamine C"
+     },
+     {
+      "id": "serum-anti-age-peptides",
+      "if": "Premières rides ?",
+      "name": "Sérum Peptides"
+     }
+    ]
+   }
   },
   {
    "id": "serum-booster-cafeine",
@@ -3829,7 +4076,26 @@
     ],
     "feel": "Le visage suit enfin le rythme : réveillé, frais, prêt."
    },
-   "days": 60
+   "days": 60,
+   "fit": {
+    "alt": [
+     {
+      "id": "serum-vitamine-c-boost",
+      "if": "Envie d'éclat ?",
+      "name": "Sérum Vitamine C"
+     },
+     {
+      "id": "serum-anti-age-peptides",
+      "if": "Rides, fermeté ?",
+      "name": "Sérum Peptides"
+     },
+     {
+      "id": "serum-hydratant-reparateur",
+      "if": "Peau déshydratée ?",
+      "name": "Sérum Hydratant"
+     }
+    ]
+   }
   },
   {
    "id": "serum-vitamine-c-boost",
@@ -4085,7 +4351,26 @@
     ],
     "feel": "Ce teint lumineux qu'on remarque, et qui fait du bien à soi avant tout."
    },
-   "days": 60
+   "days": 60,
+   "fit": {
+    "alt": [
+     {
+      "id": "serum-booster-cafeine",
+      "if": "Traits tirés, mine fatiguée ?",
+      "name": "Sérum Caféine"
+     },
+     {
+      "id": "serum-correcteur-pigmentation",
+      "if": "Taches brunes ?",
+      "name": "Sérum Pigmentation"
+     },
+     {
+      "id": "serum-anti-age-peptides",
+      "if": "Rides, fermeté ?",
+      "name": "Sérum Peptides"
+     }
+    ]
+   }
   },
   {
    "id": "serum-correcteur-pigmentation",
@@ -4343,7 +4628,26 @@
     ],
     "feel": "Un teint plus uniforme, et l'envie de sortir sans rien cacher."
    },
-   "days": 60
+   "days": 60,
+   "fit": {
+    "alt": [
+     {
+      "id": "serum-niacinamide",
+      "if": "Pores, teint irrégulier ?",
+      "name": "Sérum Niacinamide"
+     },
+     {
+      "id": "serum-vitamine-c-boost",
+      "if": "Teint terne ?",
+      "name": "Sérum Vitamine C"
+     },
+     {
+      "id": "peeling-visage-aha",
+      "if": "Grain de peau irrégulier ?",
+      "name": "Peeling AHA"
+     }
+    ]
+   }
   },
   {
    "id": "serum-alternatif-retinol",
@@ -4594,7 +4898,26 @@
     ],
     "feel": "L'efficacité d'un soin anti-âge, la douceur d'un geste qui ne vous brusque pas."
    },
-   "days": 60
+   "days": 60,
+   "fit": {
+    "alt": [
+     {
+      "id": "serum-anti-age-peptides",
+      "if": "Fermeté avant tout ?",
+      "name": "Sérum Peptides"
+     },
+     {
+      "id": "serum-gelee-prebiotiques",
+      "if": "Peau réactive ?",
+      "name": "Sérum Prébiotiques"
+     },
+     {
+      "id": "serum-vitamine-c-boost",
+      "if": "Teint terne ?",
+      "name": "Sérum Vitamine C"
+     }
+    ]
+   }
   },
   {
    "id": "creme-contour-yeux-lissante",
@@ -4849,6 +5172,25 @@
      }
     ],
     "feel": "Un regard reposé qui raconte enfin la personne que vous êtes."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "creme-contour-yeux-peptides",
+      "if": "Rides et fermeté ?",
+      "name": "Contour Peptides"
+     },
+     {
+      "id": "patchs-yeux-hydrogel-anti-fatigue",
+      "if": "Coup de fatigue express ?",
+      "name": "Patchs Anti-fatigue"
+     },
+     {
+      "id": "gel-contour-yeux-hydratation-booster",
+      "if": "Contour déshydraté ?",
+      "name": "Contour Hydratation"
+     }
+    ]
    }
   },
   {
@@ -5104,7 +5446,26 @@
     ],
     "feel": "Une sensation de fraîcheur qui vous réveille vraiment."
    },
-   "days": 60
+   "days": 60,
+   "fit": {
+    "alt": [
+     {
+      "id": "creme-contour-yeux-lissante",
+      "if": "Ridules ?",
+      "name": "Contour Lissant"
+     },
+     {
+      "id": "patchs-yeux-cafeine-vitamine-c",
+      "if": "Cernes du matin ?",
+      "name": "Patchs Caféine"
+     },
+     {
+      "id": "creme-contour-cannabidiol",
+      "if": "Contour sensible ?",
+      "name": "Contour Cannabidiol"
+     }
+    ]
+   }
   },
   {
    "id": "creme-contour-yeux-peptides",
@@ -5362,6 +5723,25 @@
      }
     ],
     "feel": "Le regard ne dit plus « je suis épuisé », il dit « je suis là »."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "serum-contour-yeux-retinol",
+      "if": "Ridules marquées ?",
+      "name": "Contour alternatif Rétinol"
+     },
+     {
+      "id": "gel-contour-yeux-hydratation-booster",
+      "if": "Contour déshydraté ?",
+      "name": "Contour Hydratation"
+     },
+     {
+      "id": "patchs-yeux-niacinamide-acide-hyaluronique",
+      "if": "Coup d'éclat express ?",
+      "name": "Patchs Niacinamide"
+     }
+    ]
    }
   },
   {
@@ -5619,7 +5999,26 @@
     ],
     "feel": "Un regard qui retrouve sa douceur, même après les semaines les plus longues."
    },
-   "days": 60
+   "days": 60,
+   "fit": {
+    "alt": [
+     {
+      "id": "creme-contour-yeux-peptides",
+      "if": "Perte de fermeté ?",
+      "name": "Contour Peptides"
+     },
+     {
+      "id": "creme-contour-cannabidiol",
+      "if": "Contour sensible ?",
+      "name": "Contour Cannabidiol"
+     },
+     {
+      "id": "creme-contour-yeux-lissante",
+      "if": "Poches ?",
+      "name": "Contour Lissant"
+     }
+    ]
+   }
   },
   {
    "id": "creme-contour-cannabidiol",
@@ -5873,6 +6272,25 @@
      }
     ],
     "feel": "Un instant de calme posé du bout des doigts, matin et soir."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "gel-contour-yeux-hydratation-booster",
+      "if": "Contour déshydraté ?",
+      "name": "Contour Hydratation"
+     },
+     {
+      "id": "creme-contour-yeux-peptides",
+      "if": "Rides et fermeté ?",
+      "name": "Contour Peptides"
+     },
+     {
+      "id": "patchs-yeux-hydrogel-anti-fatigue",
+      "if": "Regard fatigué ?",
+      "name": "Patchs Anti-fatigue"
+     }
+    ]
    }
   },
   {
@@ -6088,6 +6506,25 @@
      }
     ],
     "feel": "Quinze minutes les yeux fermés : une vraie pause dans une journée qui n'en laisse pas."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "patchs-yeux-cafeine-vitamine-c",
+      "if": "Cernes du matin ?",
+      "name": "Patchs Caféine"
+     },
+     {
+      "id": "patchs-yeux-niacinamide-acide-hyaluronique",
+      "if": "Ridules ?",
+      "name": "Patchs Niacinamide"
+     },
+     {
+      "id": "creme-contour-yeux-lissante",
+      "if": "Un soin chaque jour ?",
+      "name": "Contour Lissant"
+     }
+    ]
    }
   },
   {
@@ -6308,6 +6745,25 @@
      }
     ],
     "feel": "Le réveil que votre regard attendait, avant même votre café."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "patchs-yeux-hydrogel-anti-fatigue",
+      "if": "Poches, regard fatigué ?",
+      "name": "Patchs Anti-fatigue"
+     },
+     {
+      "id": "patchs-yeux-niacinamide-acide-hyaluronique",
+      "if": "Ridules ?",
+      "name": "Patchs Niacinamide"
+     },
+     {
+      "id": "gel-contour-yeux-hydratation-booster",
+      "if": "Un soin chaque jour ?",
+      "name": "Contour Hydratation"
+     }
+    ]
    }
   },
   {
@@ -6527,6 +6983,25 @@
      }
     ],
     "feel": "Un rituel doux qui vous rend un regard net, lisse et lumineux."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "patchs-yeux-cafeine-vitamine-c",
+      "if": "Cernes du matin ?",
+      "name": "Patchs Caféine"
+     },
+     {
+      "id": "patchs-yeux-hydrogel-anti-fatigue",
+      "if": "Regard fatigué ?",
+      "name": "Patchs Anti-fatigue"
+     },
+     {
+      "id": "creme-contour-yeux-peptides",
+      "if": "Un soin chaque jour ?",
+      "name": "Contour Peptides"
+     }
+    ]
    }
   },
   {
@@ -6780,6 +7255,25 @@
      }
     ],
     "feel": "Le plaisir de se réveiller avec une peau qui semble repartir de zéro."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "serum-niacinamide",
+      "if": "Pores visibles ?",
+      "name": "Sérum Niacinamide"
+     },
+     {
+      "id": "serum-correcteur-pigmentation",
+      "if": "Taches brunes ?",
+      "name": "Sérum Pigmentation"
+     },
+     {
+      "id": "serum-vitamine-c-boost",
+      "if": "Teint terne ?",
+      "name": "Sérum Vitamine C"
+     }
+    ]
    }
   },
   {
@@ -7026,7 +7520,26 @@
     ],
     "feel": "Un teint net, sur lequel on n'a plus besoin de se concentrer."
    },
-   "days": 60
+   "days": 60,
+   "fit": {
+    "alt": [
+     {
+      "id": "serum-correcteur-pigmentation",
+      "if": "Taches marquées ?",
+      "name": "Sérum Pigmentation"
+     },
+     {
+      "id": "serum-gelee-prebiotiques",
+      "if": "Peau réactive ?",
+      "name": "Sérum Prébiotiques"
+     },
+     {
+      "id": "serum-vitamine-c-boost",
+      "if": "Teint terne ?",
+      "name": "Sérum Vitamine C"
+     }
+    ]
+   }
   },
   {
    "id": "serum-hydratant-reparateur",
@@ -7280,7 +7793,26 @@
     ],
     "feel": "Une peau qui se détend, et vous avec elle."
    },
-   "days": 60
+   "days": 60,
+   "fit": {
+    "alt": [
+     {
+      "id": "serum-gelee-prebiotiques",
+      "if": "Imperfections ?",
+      "name": "Sérum Prébiotiques"
+     },
+     {
+      "id": "serum-anti-age-peptides",
+      "if": "Rides, fermeté ?",
+      "name": "Sérum Peptides"
+     },
+     {
+      "id": "serum-booster-cafeine",
+      "if": "Mine fatiguée ?",
+      "name": "Sérum Caféine"
+     }
+    ]
+   }
   },
   {
    "id": "creme-onctueuse-nourrissante",
@@ -7528,6 +8060,25 @@
      }
     ],
     "feel": "Le réconfort d'une crème dans laquelle on aimerait se blottir."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "creme-jour-hydratante-anti-age",
+      "if": "Texture plus légère ?",
+      "name": "Crème de Jour"
+     },
+     {
+      "id": "creme-anti-age-peptides",
+      "if": "Perte de fermeté ?",
+      "name": "Crème Peptides"
+     },
+     {
+      "id": "creme-anti-rides-acide-hyaluronique",
+      "if": "Rides et sécheresse ?",
+      "name": "Crème Acide hyaluronique"
+     }
+    ]
    }
   },
   {
@@ -7785,6 +8336,25 @@
      }
     ],
     "feel": "Une peau plus lisse, sans compromis sur son confort."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "creme-anti-age-peptides",
+      "if": "Fermeté avant tout ?",
+      "name": "Crème Peptides"
+     },
+     {
+      "id": "creme-anti-rides-acide-hyaluronique",
+      "if": "Ridules de déshydratation ?",
+      "name": "Crème Acide hyaluronique"
+     },
+     {
+      "id": "creme-onctueuse-nourrissante",
+      "if": "Peau très sèche ?",
+      "name": "Crème Onctueuse"
+     }
+    ]
    }
   },
   {
@@ -8042,6 +8612,25 @@
      }
     ],
     "feel": "Des boucles qui ont du caractère, sans effort."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "brume-capillaire-anti-frisottis",
+      "if": "Frisottis en journée ?",
+      "name": "Brume Anti-frisottis"
+     },
+     {
+      "id": "shampoing-boucles",
+      "if": "Un lavage dédié ?",
+      "name": "Shampoing Boucles"
+     },
+     {
+      "id": "masque-cheveux-keratine",
+      "if": "Cheveux abîmés ?",
+      "name": "Masque Kératine"
+     }
+    ]
    }
   },
   {
@@ -8299,6 +8888,25 @@
      }
     ],
     "feel": "Une coiffure qui tient, même quand la journée déborde."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "soin-hydratant-cheveux-boucles",
+      "if": "Définir vos boucles ?",
+      "name": "Soin Boucles 3 en 1"
+     },
+     {
+      "id": "brume-capillaire-keratine",
+      "if": "Cheveux lisses ?",
+      "name": "Brume Kératine"
+     },
+     {
+      "id": "apres-shampoing-hydratant",
+      "if": "Cheveux secs ?",
+      "name": "Après-shampoing Hydratant"
+     }
+    ]
    }
   },
   {
@@ -8550,6 +9158,25 @@
      }
     ],
     "feel": "Une peau rebondie, qui retrouve l'air reposé de vos meilleurs jours."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "creme-anti-age-peptides",
+      "if": "Perte de fermeté ?",
+      "name": "Crème Peptides"
+     },
+     {
+      "id": "creme-alternative-retinol",
+      "if": "Rides marquées ?",
+      "name": "Crème alternative Rétinol"
+     },
+     {
+      "id": "creme-onctueuse-nourrissante",
+      "if": "Peau très sèche ?",
+      "name": "Crème Onctueuse"
+     }
+    ]
    }
   },
   {
@@ -8800,6 +9427,25 @@
      }
     ],
     "feel": "Une respiration pour la peau, une pause pour vous, à tout moment de la journée."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "serum-hydratant-reparateur",
+      "if": "Besoin d'un sérum hydratant ?",
+      "name": "Sérum Hydratant"
+     },
+     {
+      "id": "creme-jour-hydratante-anti-age",
+      "if": "Une crème légère le jour ?",
+      "name": "Crème de Jour"
+     },
+     {
+      "id": "serum-gelee-prebiotiques",
+      "if": "Peau réactive ?",
+      "name": "Sérum Prébiotiques"
+     }
+    ]
    }
   },
   {
@@ -9049,6 +9695,25 @@
      }
     ],
     "feel": "Une base de confort qui vous accompagne, quoi que la journée vous réserve."
+   },
+   "fit": {
+    "alt": [
+     {
+      "id": "creme-onctueuse-nourrissante",
+      "if": "Peau très sèche ?",
+      "name": "Crème Onctueuse"
+     },
+     {
+      "id": "creme-anti-rides-acide-hyaluronique",
+      "if": "Rides installées ?",
+      "name": "Crème Acide hyaluronique"
+     },
+     {
+      "id": "creme-anti-age-peptides",
+      "if": "Perte de fermeté ?",
+      "name": "Crème Peptides"
+     }
+    ]
    }
   },
   {
