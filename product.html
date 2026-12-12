@@ -2754,7 +2754,7 @@ function init() {
   const params = new URLSearchParams(window.location.search);
   const fromPath = (location.pathname.match(/^\/produits\/([^/]+)/) || [])[1];
   const id = params.get('id') || (fromPath && decodeURIComponent(fromPath)) || 'serum-anti-age-peptides';
-  fetch('/products.json?v=286')
+  fetch('/products.json?v=287')
     .then(r => r.json())
     .then(data => {
       window.__PRODS = data.products;
