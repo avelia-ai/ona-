@@ -1320,7 +1320,7 @@ html body section.testi-section::after{height:120px}
     if(!e||!(e.price>0)){if(tries++<40)setTimeout(paint,250);return}
     document.querySelectorAll('.rt-pr[data-pid]').forEach(el=>{const c=C[el.dataset.pid];if(!c||!(c.price>0))return;el.innerHTML='<b>'+eur(c.price)+'</b>'+(c.ref>c.price?'<s>'+eur(c.ref)+'</s><i>−'+OnaeCart.pct(c.ref,c.price)+' %</i>':'')});})();
   /* sérum signature : prix et résultat du test d'usage relus dans le catalogue */
-  fetch('products.json?v=287').then(r=>r.json()).then(d=>{
+  fetch('products.json?v=288').then(r=>r.json()).then(d=>{
     const bx=(d.products||d).find(x=>x.id==='serum-anti-age-peptides'),bb=bx&&(bx.bundles||[]).find(z=>z.id==='routine');
     if(bb&&bb.price_raw>0){const P=bb.price_raw,R=bb.original_price_raw;document.getElementById('mxP').textContent=eur(P);
       const r=document.getElementById('mxR'),o=document.getElementById('mxO'),sv=document.getElementById('rtSave');
@@ -2013,7 +2013,7 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 </div>
 <script>
 /* Nombre de soins par univers, relu dans le catalogue (jamais écrit en dur) */
-(function(){ fetch('/products.json?v=287').then(r => r.json()).then(d => {
+(function(){ fetch('/products.json?v=288').then(r => r.json()).then(d => {
   const P = Array.isArray(d) ? d : (d.products || []), c = {};
   P.forEach(p => { if (/^carte-cadeau/.test(p.id)) return; const k = p.category || 'visage'; c[k] = (c[k] || 0) + 1; });
   document.querySelectorAll('#pourquoi .zn-n').forEach(el => { const n = c[el.dataset.cat]; if (n) el.textContent = n + ' soins'; });
@@ -2598,7 +2598,7 @@ html body :is(#products,#nouveautes) .pg-arr{display:none!important}
     </div>`;
   }
 
-  fetch('/products.json?v=287')
+  fetch('/products.json?v=288')
     .then(r => r.json())
     .then(data => {
       const DEMO = new Set(['serum-eclat-peptides','creme-reparatrice-intense','essence-hydratante-pro','huile-nuit-reparatrice']);

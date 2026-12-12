@@ -3901,7 +3901,74 @@
       "name": "Sérum Peptides"
      }
     ]
-   }
+   },
+   "texture": {
+    "img": "texture-serum-gelee-prebiotiques",
+    "title": "Une gelée cristalline, bullée.",
+    "text": "Une gelée fraîche qui fond au contact de la peau et l'enveloppe d'un voile léger, jamais collant.",
+    "chips": [
+     "Gelée fraîche & légère",
+     "3 à 4 gouttes",
+     "Matin et/ou soir"
+    ],
+    "drop": "--dr1:#f1ecfb;--dr2:#cbbbec;--dr3:#a993d8;--drs:rgba(140,110,200,.45);--drr:rgba(155,127,208,.5);--drb:rgba(155,127,208,.25)"
+   },
+   "science": [
+    {
+     "name": "Lysat de Lactobacillus",
+     "inci": "Lysat de ferment de Lactobacillus",
+     "tag": "Le postbiotique signature",
+     "c": "#9b7fd0",
+     "x": 50,
+     "y": 47,
+     "role": "Un ferment issu de bonnes bactéries lactiques : on ne garde pas la bactérie vivante, mais ce qu'elle produit en fermentant.",
+     "study": "Dans une étude sur volontaires à la peau sensible, une lotion dont l'actif principal était un lysat de ferments lactiques a réduit, après 30 jours, la perte d'eau à travers la peau et les rougeurs mesurées.",
+     "kind": "Étude sur volontaires (mesures instrumentales)",
+     "feel": "Une peau qui se calme et se sent protégée.",
+     "ref": {
+      "label": "Cui et al., Scientific Reports, 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10558477/"
+     },
+     "short": "Chez des volontaires à la peau sensible, un lysat de ferments lactiques a réduit en 30 jours la perte d'eau de la peau et les rougeurs mesurées.",
+     "bar": "Ferment"
+    },
+    {
+     "name": "Acide hyaluronique",
+     "inci": "Hyaluronate de sodium + Acide hyaluronique hydrolysé",
+     "tag": "Deux tailles de molécule",
+     "c": "#6f9fd6",
+     "x": 72,
+     "y": 30,
+     "role": "La grande molécule retient l'eau à la surface ; la petite, plus fine, pénètre mieux les couches superficielles de l'épiderme.",
+     "study": "Dans une étude contrôlée contre placebo, des crèmes à 0,1 % d'acide hyaluronique ont amélioré l'hydratation et l'élasticité de la peau ; les formes de petite taille ont aussi réduit la profondeur des rides.",
+     "kind": "Étude sur volontaires contre placebo",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     },
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "bar": "Hyaluronique"
+    },
+    {
+     "name": "Glycérine",
+     "inci": "Glycérine (issue de l'agriculture biologique)",
+     "tag": "L'hydratant de la barrière",
+     "c": "#c98a3a",
+     "x": 31,
+     "y": 66,
+     "role": "Un humectant que la peau produit elle-même : il attire l'eau et la garde dans les couches superficielles.",
+     "study": "Une revue publiée dans le British Journal of Dermatology rapporte que la glycérine appliquée sur la peau améliore l'hydratation de la couche cornée, la fonction barrière et la protection face aux agents irritants.",
+     "kind": "Revue de la littérature scientifique",
+     "feel": "Une peau désaltérée, qui ne tiraille plus.",
+     "ref": {
+      "label": "Fluhr et al., British Journal of Dermatology, 2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+     },
+     "short": "Elle améliore l'hydratation de la couche superficielle de la peau, soutient sa barrière et l'aide à mieux supporter les irritants.",
+     "bar": "Glycérine"
+    }
+   ]
   },
   {
    "id": "serum-booster-cafeine",
