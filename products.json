@@ -4020,7 +4020,7 @@
     "serum-booster-cafeine-8.jpg"
    ],
    "volume": "30 ml",
-   "price_before": 42.99,
+   "price_before": null,
    "origin": "Paris",
    "rating": 0,
    "review_count": 0,
@@ -4031,15 +4031,12 @@
      "id": "solo",
      "name": "Solo",
      "description": "1 × Sérum Booster Caféine 30 ml",
-     "price": "32,99 €",
-     "price_raw": 32.99,
+     "price": "30,99 €",
+     "price_raw": 30.99,
      "popular": false,
      "product_images": [
       "cart-serum-booster-cafeine.jpg"
-     ],
-     "original_price": "42,99 €",
-     "original_price_raw": 42.99,
-     "savings": "-23%"
+     ]
     },
     {
      "id": "duo",
@@ -4053,9 +4050,9 @@
       "cart-serum-vitamine-c-boost.jpg",
       "cart-serum-booster-cafeine.jpg"
      ],
-     "original_price": "74,98 €",
-     "original_price_raw": 74.98,
-     "savings": "-22%"
+     "original_price": "62,98 €",
+     "original_price_raw": 62.98,
+     "savings": "-7%"
     },
     {
      "id": "trio",
@@ -4070,9 +4067,9 @@
       "cart-serum-booster-cafeine.jpg",
       "cart-gel-contour-yeux-hydratation-booster.jpg"
      ],
-     "original_price": "114,97 €",
-     "original_price_raw": 114.97,
-     "savings": "-39%"
+     "original_price": "102,97 €",
+     "original_price_raw": 102.97,
+     "savings": "-32%"
     }
    ],
    "benefits": [
@@ -4312,9 +4309,9 @@
       "cart-serum-vitamine-c-boost.jpg",
       "cart-serum-booster-cafeine.jpg"
      ],
-     "original_price": "74,98 €",
-     "original_price_raw": 74.98,
-     "savings": "-22%"
+     "original_price": "62,98 €",
+     "original_price_raw": 62.98,
+     "savings": "-7%"
     },
     {
      "id": "trio",
@@ -4329,9 +4326,9 @@
       "cart-serum-booster-cafeine.jpg",
       "cart-gel-contour-yeux-hydratation-booster.jpg"
      ],
-     "original_price": "114,97 €",
-     "original_price_raw": 114.97,
-     "savings": "-39%"
+     "original_price": "102,97 €",
+     "original_price_raw": 102.97,
+     "savings": "-32%"
     }
    ],
    "benefits": [
@@ -5406,9 +5403,9 @@
       "cart-gel-contour-yeux-hydratation-booster.jpg",
       "cart-serum-booster-cafeine.jpg"
      ],
-     "original_price": "82,98 €",
-     "original_price_raw": 82.98,
-     "savings": "-33%"
+     "original_price": "70,98 €",
+     "original_price_raw": 70.98,
+     "savings": "-22%"
     },
     {
      "id": "trio",
@@ -5423,9 +5420,9 @@
       "cart-serum-booster-cafeine.jpg",
       "cart-gel-contour-yeux-hydratation-booster.jpg"
      ],
-     "original_price": "114,97 €",
-     "original_price_raw": 114.97,
-     "savings": "-39%"
+     "original_price": "102,97 €",
+     "original_price_raw": 102.97,
+     "savings": "-32%"
     }
    ],
    "benefits": [
