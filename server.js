@@ -148,6 +148,8 @@ const welcome = require('./welcome')(DATA_DIR);
 const giftcards = require('./giftcards')(DATA_DIR);
 const whatsapp = require('./whatsapp')(DATA_DIR, __dirname);
 const mailing = require('./mailing')(DATA_DIR, __dirname);
+/* campagnes : code −10 % personnel pour qui n'a pas encore commandé (même code que la pop-up, 7 jours, usage unique) */
+mailing.setCoder(email => { email = String(email || '').trim().toLowerCase(); return hasOrdered(email) ? null : welcome.issue(email, 'lettre'); });
 const stats = require('./stats');
 /* Pop-up de sortie : code de bienvenue −10 % (1 par e-mail, 7 jours, usage unique) + inscription newsletter */
 function handleWelcome(req, res){

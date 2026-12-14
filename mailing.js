@@ -86,6 +86,19 @@ module.exports = function (DATA_DIR, ROOT) {
     return { id, name: p.name, line2: p.name_line2 || '', gamme: p.gamme_label || '', price: solo.price_raw, ref: solo.original_price_raw, img: `${SITE}/${img}`, url: `${SITE}/produits/${id}?utm_source=email&utm_medium=email` };
   }
 
+  /* ---------- code −10 % personnel dans une campagne ---------- */
+  let coder = null;   /* branché par server.js : email → welcome.issue (ou null si déjà client) */
+  function setCoder(fn) { coder = fn; }
+  const fmtDay = iso => { try { return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'Europe/Paris' }); } catch (_) { return ''; } };
+  function withCode(f, w) {
+    const add = u => u ? u + (u.includes('?') ? '&' : '?') + 'code=' + encodeURIComponent(w.code) : u;
+    return { ...f, code: w.code, codeNote: `−10 % sur votre première commande · jusqu'au ${fmtDay(w.expires)} (hors routine sur mesure du Bar)`, url: add(f.url || '/') };
+  }
+  function personalize(f, r) {
+    if (!f.personal_code) return f;
+    let w = null; try { w = coder ? coder(r.email) : null; } catch (_) {}
+    return w && w.status === 'ok' ? withCode(f, w) : { ...f, personal_code: false };
+  }
   /* ---------- gabarit ---------- */
   const C = { ink: '#2a0f18', berry: '#7a2443', rose: '#f8ece9', gold: '#b88a5a', text: '#3b2a31', mid: '#7a6870' };
   function inline(s) {
@@ -128,6 +141,10 @@ module.exports = function (DATA_DIR, ROOT) {
   /* f = { subject, preheader, kicker, title, body, cta, url, hero, products:[ids], gifts:bool } ; r = destinataire { email, name, segs } */
   function render(f, r, opt) {
     opt = opt || {}; r = r || { email: 'vous@exemple.fr', name: 'Camille', segs: ['newsletter', 'concours'] };
+    /* code −10 % personnel (f.personal_code) : en aperçu / test, code d'exemple ; à l'envoi, personalize() a déjà mis le vrai code */
+    if (f.personal_code && !f.code) f = withCode(f, { code: 'ONAE-7K2QX', expires: new Date(Date.now() + 7 * 864e5).toISOString() });
+    /* paragraphes « ?code … » : affichés seulement si la personne a un code */
+    f = { ...f, body: String(f.body || '').replace(/\r/g, '').split(/\n{2,}/).map(x => x.trim()).filter(x => !/^\?code /.test(x) || f.code).map(x => x.replace(/^\?code /, '')).join('\n\n') };
     const hero = f.hero === 'ouverture' ? `${SITE}/email-ouverture.jpg` : (/^https?:\/\//.test(f.hero || '') ? f.hero : (f.hero ? `${SITE}/${String(f.hero).replace(/^\//, '')}` : ''));
     const url = f.url ? (f.url.startsWith('/') ? SITE + f.url : f.url) : SITE + '/';
     const why = opt.transactional ? (opt.why || '') : `Vous recevez cet e-mail car ${WHY[(r.segs || [])[0]] || 'vous avez laissé votre adresse sur onaecosmetics.fr'}.`;
@@ -303,30 +320,31 @@ ${wBtn('Confirmer mon adresse', v.link)}` } }),
   const PRESETS = {
     journal: {
       label: 'Lettre du Journal · Burn-out de la peau (14/12)',
-      subject: 'Votre peau est épuisée ? Voici comment la réveiller ✦',
-      preheader: 'Les 7 signes d\'une peau en burn-out, et la routine en 3 gestes pour lui rendre son éclat avant les fêtes.',
+      subject: 'Votre peau est épuisée ? On a quelque chose pour vous ✦',
+      preheader: 'Les 7 signes d\'une peau à bout, la routine qui la réveille… et un cadeau rien que pour vous, valable 7 jours.',
       kicker: 'La lettre Onaé · Le Journal',
       title: 'Ce n\'est pas l\'âge. C\'est la fatigue.',
       body: `Bonjour {prenom},
 
 Fin d'année, nuits trop courtes, journées à rallonge, chauffage à fond : en décembre, c'est souvent dans le miroir que la fatigue se voit en premier. Teint gris, traits tirés, cernes qui s'installent… Votre visage n'a pas vieilli du jour au lendemain. **Votre peau est épuisée.**
 
-C'est ce que l'on appelle le **burn-out de la peau**, et nous lui consacrons notre nouvel article du Journal : [reconnaître une peau épuisée et l'aider à se réveiller](/blog-burn-out-de-la-peau.html?utm_source=email&utm_medium=email&utm_campaign=journal-burn-out).
-
-## Ce que vous allez y découvrir
+C'est ce que l'on appelle le **burn-out de la peau**. Dans notre nouvel article du Journal, nous vous montrons [comment la reconnaître et l'aider à se réveiller](/blog-burn-out-de-la-peau.html?utm_source=email&utm_medium=email&utm_campaign=journal-burn-out) :
 
 - **Les 7 signes** d'une peau à bout. Vous en reconnaîtrez sûrement plusieurs.
 - **Pourquoi vos nuits se lisent sur votre visage** : dans une étude publiée en dermatologie, la barrière cutanée des personnes qui dormaient bien récupérait environ 30 % mieux.
-- **La routine en 3 gestes** pour apaiser la peau, lui rendre son eau et la soutenir avec les peptides, notre actif signature.
-- **Le geste SOS du regard** : quinze minutes de patchs, les yeux fermés, pour souffler enfin.
+- **La routine en 3 gestes** qui apaise la peau, lui rend son eau et la soutient avec les peptides, notre actif signature.
 
-## Notre conseil de la semaine
+## Le rituel qui réveille la peau
 
-Avant d'ajouter un soin à votre routine, retirez-en un. Trois gestes bien choisis, appliqués chaque jour, feront toujours plus pour une peau fatiguée qu'une étagère entière.
+Sérum, crème et contour des yeux aux peptides : trois gestes, trois minutes, matin et soir. Lors de notre test d'usage sur 50 volontaires, **89 % ont constaté une amélioration de leur peau avec le sérum dès 3 semaines**. Et chaque commande arrive avec une bombe de bain, le Guide Beauté Onaé de 30 pages et la livraison offerte en France et en Europe.
 
-**✦ Pour Noël :** commandé aujourd'hui, livré avant Noël en France. [Offrir un rituel](/coffrets-duos.html?utm_source=email&utm_medium=email&utm_campaign=journal-burn-out) à quelqu'un qui en a besoin, ou s'en offrir un.`,
-      cta: 'Lire l\'article', url: '/blog-burn-out-de-la-peau.html?utm_source=email&utm_medium=email&utm_campaign=journal-burn-out', hero: 'og/journal-burn-out-de-la-peau.jpg',
-      products: ['serum-anti-age-peptides', 'creme-contour-yeux-peptides', 'patchs-yeux-hydrogel-anti-fatigue'], gifts: true,
+**✦ Pour Noël :** commandé aujourd'hui, livré avant Noël en France. Offrez-le, ou offrez-vous-le : vous l'avez bien mérité.
+
+?code ## Votre cadeau, rien que pour vous
+
+?code Pour vous aider à faire le premier pas : **−10 % sur votre première commande**, valable 7 jours. Cliquez sur le bouton ci-dessous, votre code s'applique tout seul au panier.`,
+      cta: 'Je réveille ma peau', url: '/routine-peptides.html?utm_source=email&utm_medium=email&utm_campaign=journal-burn-out', hero: 'og/journal-burn-out-de-la-peau.jpg',
+      products: ['serum-anti-age-peptides', 'creme-anti-age-peptides', 'creme-contour-yeux-peptides'], gifts: true, personal_code: true,
       segments: ['newsletter', 'concours', 'privilege', 'comptes'],
     },
     ouverture: {
@@ -473,6 +491,7 @@ Bonne chance !`,
     const f = {}; FIELDS.forEach(k => f[k] = String(d[k] ?? '').slice(0, k === 'body' ? 8000 : 300));
     f.products = (Array.isArray(d.products) ? d.products : String(d.products || '').split(',')).map(s => String(s).trim()).filter(id => products().some(p => p.id === id)).slice(0, 3);
     f.gifts = d.gifts === true || d.gifts === 'true' || d.gifts === 'on';
+    f.personal_code = d.personal_code === true || d.personal_code === 'true' || d.personal_code === 'on';
     return f;
   }
   const camps = () => read('campaigns.json', []);
@@ -532,7 +551,7 @@ Bonne chance !`,
       for (const r of todo) {
         const live = camps().find(x => x.id === c.id); if (!live || live.status !== 'sending') return;
         if (un.has(r.email)) { live.sent.push(r.email); saveCamp(live); continue; }
-        const m = render(c.fields, r);
+        const m = render(personalize(c.fields, r), r);
         const ok = await N.sendMail({ ...m, to: r.email, toName: r.name ? cap(r.name) : undefined, headers: listHeaders(r.email), tags: ['campagne-' + c.id] });
         const cur = camps().find(x => x.id === c.id) || c;
         if (ok) cur.sent.push(r.email);
@@ -617,6 +636,7 @@ ${L.open ? '' : `<div class="row"><input type="datetime-local" id="lAt" value="$
 <label class="f">Bouton</label><div class="row" style="margin:0"><input type="text" id="cta" style="flex:1" placeholder="Texte du bouton"><input type="text" id="url" style="flex:2" placeholder="/page ou https://…"></div>
 <label class="f">Image d'en-tête</label><select id="hero"><option value="ouverture">Mannequin, arche (ouverture)</option><option value="og/journal-burn-out-de-la-peau.jpg">Journal · Burn-out de la peau</option><option value="">Sans image</option><option value="serum-anti-age-peptides-5.jpg">Sérum Peptides · lifestyle</option><option value="creme-anti-age-peptides-6.jpg">Crème Peptides · lifestyle</option></select>
 <label class="f">Soins mis en avant (3 max)</label><select id="products" multiple size="6">${products().filter(p => !/^carte|box/.test(p.id) && p.category !== 'box').map(p => `<option value="${p.id}">${esc(p.name + ' ' + (p.name_line2 || ''))}</option>`).join('')}</select>
+<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" id="pcode"> Code −10 % personnel (1re commande, 7 jours, activé par le bouton ; rien pour qui a déjà commandé)</label>
 <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" id="gifts"> Bandeau cadeaux (bombe de bain · livraison offerte · éclats)</label>
 </div>
 <div class="card"><h2>Audience</h2><p>Seules les personnes qui ont accepté de recevoir nos e-mails. Doublons et désinscrites retirés automatiquement.</p>
@@ -633,8 +653,8 @@ ${SEGMENTS.map(s => `<label class="seg"><input type="checkbox" name="seg" value=
 </main>
 <script>
 var P=${JSON.stringify(PRESETS).replace(/</g, '\\u003c')},$=function(i){return document.getElementById(i)};
-function load(k){var p=P[k];['subject','preheader','kicker','title','body','cta','url'].forEach(function(f){$(f).value=p[f]||''});$('hero').value=p.hero||'';Array.prototype.forEach.call($('products').options,function(o){o.selected=p.products.indexOf(o.value)>-1});$('gifts').checked=!!p.gifts;document.querySelectorAll('[name=seg]').forEach(function(c){c.checked=p.segments.indexOf(c.value)>-1});pv();aud()}
-function fields(){var f={};['subject','preheader','kicker','title','body','cta','url','hero'].forEach(function(k){f[k]=$(k).value});f.products=Array.prototype.filter.call($('products').options,function(o){return o.selected}).map(function(o){return o.value});f.gifts=$('gifts').checked;return f}
+function load(k){var p=P[k];['subject','preheader','kicker','title','body','cta','url'].forEach(function(f){$(f).value=p[f]||''});$('hero').value=p.hero||'';Array.prototype.forEach.call($('products').options,function(o){o.selected=p.products.indexOf(o.value)>-1});$('gifts').checked=!!p.gifts;$('pcode').checked=!!p.personal_code;document.querySelectorAll('[name=seg]').forEach(function(c){c.checked=p.segments.indexOf(c.value)>-1});pv();aud()}
+function fields(){var f={};['subject','preheader','kicker','title','body','cta','url','hero'].forEach(function(k){f[k]=$(k).value});f.products=Array.prototype.filter.call($('products').options,function(o){return o.selected}).map(function(o){return o.value});f.gifts=$('gifts').checked;f.personal_code=$('pcode').checked;return f}
 function segs(){return Array.prototype.filter.call(document.querySelectorAll('[name=seg]'),function(c){return c.checked}).map(function(c){return c.value})}
 function api(u,d){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()})}
 var t;function pv(){clearTimeout(t);t=setTimeout(function(){api('/api/admin/mail/preview',{fields:fields()}).then(function(r){$('pv').srcdoc=r.html||''})},300)}
@@ -693,5 +713,5 @@ load('journal');
     json(404, { error: 'not_found' }); return true;
   }
 
-  return { route, autoMail, accountWelcome, audience, render, unsubscribe, launchState, _tick: tick, PRESETS, AUTO, cartReminder, cartReminderMail, isUnsub: e => unsubbed().has(norm(e)), canSend: () => N.canSend() };
+  return { route, setCoder, autoMail, accountWelcome, audience, render, unsubscribe, launchState, _tick: tick, PRESETS, AUTO, cartReminder, cartReminderMail, isUnsub: e => unsubbed().has(norm(e)), canSend: () => N.canSend() };
 };
