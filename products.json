@@ -6209,15 +6209,12 @@
      "id": "solo",
      "name": "Solo",
      "description": "1 × Crème Contour des yeux apaisante au Cannabidiol 15 ml",
-     "price": "32,99 €",
-     "price_raw": 32.99,
+     "price": "31,99 €",
+     "price_raw": 31.99,
      "popular": false,
      "product_images": [
       "cart-creme-contour-cannabidiol.jpg"
-     ],
-     "original_price": "42,99 €",
-     "original_price_raw": 42.99,
-     "savings": "-23%"
+     ]
     },
     {
      "id": "duo-cocon",
@@ -6231,9 +6228,9 @@
       "cart-creme-onctueuse-nourrissante.jpg",
       "cart-creme-contour-cannabidiol.jpg"
      ],
-     "original_price": "85,98 €",
-     "original_price_raw": 85.98,
-     "savings": "-32%"
+     "original_price": "74,98 €",
+     "original_price_raw": 74.98,
+     "savings": "-22%"
     },
     {
      "id": "routine-cocon",
@@ -6248,9 +6245,9 @@
       "cart-creme-onctueuse-nourrissante.jpg",
       "cart-serum-hydratant-reparateur.jpg"
      ],
-     "original_price": "116,97 €",
-     "original_price_raw": 116.97,
-     "savings": "-37%"
+     "original_price": "105,97 €",
+     "original_price_raw": 105.97,
+     "savings": "-31%"
     }
    ],
    "benefits": [
@@ -6372,7 +6369,7 @@
      "a": "Expédition sous 24h (jours ouvrés). Livraison en France métropolitaine en 2–3 jours ouvrés. Livraison offerte en France et en Europe."
     }
    ],
-   "price_before": 42.99,
+   "price_before": null,
    "efficacy": {
     "claim": "Les participantes au test ont constaté une amélioration visible : cernes et poches atténués, contour de l'œil apaisé, regard frais et reposé.",
     "stats": [
@@ -7749,9 +7746,9 @@
       "cart-serum-hydratant-reparateur.jpg",
       "cart-creme-contour-cannabidiol.jpg"
      ],
-     "original_price": "73,98 €",
-     "original_price_raw": 73.98,
-     "savings": "-21%"
+     "original_price": "62,98 €",
+     "original_price_raw": 62.98,
+     "savings": "-7%"
     },
     {
      "id": "routine-cocon",
@@ -7766,9 +7763,9 @@
       "cart-creme-onctueuse-nourrissante.jpg",
       "cart-serum-hydratant-reparateur.jpg"
      ],
-     "original_price": "116,97 €",
-     "original_price_raw": 116.97,
-     "savings": "-37%"
+     "original_price": "105,97 €",
+     "original_price_raw": 105.97,
+     "savings": "-31%"
     }
    ],
    "benefits": [
@@ -8016,9 +8013,9 @@
       "cart-creme-onctueuse-nourrissante.jpg",
       "cart-creme-contour-cannabidiol.jpg"
      ],
-     "original_price": "85,98 €",
-     "original_price_raw": 85.98,
-     "savings": "-32%"
+     "original_price": "74,98 €",
+     "original_price_raw": 74.98,
+     "savings": "-22%"
     },
     {
      "id": "routine-cocon",
@@ -8033,9 +8030,9 @@
       "cart-creme-onctueuse-nourrissante.jpg",
       "cart-serum-hydratant-reparateur.jpg"
      ],
-     "original_price": "116,97 €",
-     "original_price_raw": 116.97,
-     "savings": "-37%"
+     "original_price": "105,97 €",
+     "original_price_raw": 105.97,
+     "savings": "-31%"
     }
    ],
    "benefits": [
