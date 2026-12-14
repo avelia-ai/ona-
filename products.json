@@ -3687,9 +3687,9 @@
       "cart-serum-gelee-prebiotiques.jpg",
       "cart-brume-visage-prebiotiques-acide-hyaluronique.jpg"
      ],
-     "original_price": "82,98 €",
-     "original_price_raw": 82.98,
-     "savings": "-33%"
+     "original_price": "74,98 €",
+     "original_price_raw": 74.98,
+     "savings": "-26%"
     },
     {
      "id": "routine",
@@ -3704,9 +3704,9 @@
       "cart-creme-anti-rides-acide-hyaluronique.jpg",
       "cart-brume-visage-prebiotiques-acide-hyaluronique.jpg"
      ],
-     "original_price": "127,97 €",
-     "original_price_raw": 127.97,
-     "savings": "-45%"
+     "original_price": "119,97 €",
+     "original_price_raw": 119.97,
+     "savings": "-41%"
     }
    ],
    "benefits": [
@@ -9136,9 +9136,9 @@
       "cart-creme-anti-rides-acide-hyaluronique.jpg",
       "cart-brume-visage-prebiotiques-acide-hyaluronique.jpg"
      ],
-     "original_price": "127,97 €",
-     "original_price_raw": 127.97,
-     "savings": "-45%"
+     "original_price": "119,97 €",
+     "original_price_raw": 119.97,
+     "savings": "-41%"
     }
    ],
    "benefits": [
@@ -9370,10 +9370,7 @@
      "popular": false,
      "product_images": [
       "cart-brume-visage-prebiotiques-acide-hyaluronique.jpg"
-     ],
-     "original_price": "37,99 €",
-     "original_price_raw": 37.99,
-     "savings": "-21%"
+     ]
     },
     {
      "id": "duo",
@@ -9387,9 +9384,9 @@
       "cart-serum-gelee-prebiotiques.jpg",
       "cart-brume-visage-prebiotiques-acide-hyaluronique.jpg"
      ],
-     "original_price": "82,98 €",
-     "original_price_raw": 82.98,
-     "savings": "-33%"
+     "original_price": "74,98 €",
+     "original_price_raw": 74.98,
+     "savings": "-26%"
     },
     {
      "id": "routine",
@@ -9404,9 +9401,9 @@
       "cart-creme-anti-rides-acide-hyaluronique.jpg",
       "cart-brume-visage-prebiotiques-acide-hyaluronique.jpg"
      ],
-     "original_price": "127,97 €",
-     "original_price_raw": 127.97,
-     "savings": "-45%"
+     "original_price": "119,97 €",
+     "original_price_raw": 119.97,
+     "savings": "-41%"
     }
    ],
    "benefits": [
@@ -9527,7 +9524,7 @@
      "a": "Elle termine la Routine Protection, après le Sérum à la Gelée Bioactive & Prébiotiques et la Crème Anti-rides à l'acide hyaluronique."
     }
    ],
-   "price_before": 37.99,
+   "price_before": null,
    "efficacy": {
     "claim": "Les participantes au test ont constaté une amélioration visible : peau intensément hydratée, tonifiée et plus confortable, teint ravivé et plus éclatant.",
     "stats": [
