@@ -88,7 +88,7 @@ ARTICLES = [
 "keywords": ["peau déshydratée", "peau sèche", "peau qui tiraille", "hydratation visage", "barrière cutanée", "crème nourrissante"],
 "hero": "serum-hydratant-reparateur-3.jpg", "hero_alt": "Femme appliquant le sérum visage hydratant et réparateur Onaé",
 "products": ["serum-hydratant-reparateur", "creme-onctueuse-nourrissante", "brume-visage-prebiotiques-acide-hyaluronique", "creme-jour-hydratante-anti-age"],
-"related": ["acide-hyaluronique-guide", "microbiome-cutane"],
+"related": ["burn-out-de-la-peau", "acide-hyaluronique-guide", "microbiome-cutane"],
 "intro": [
  "Elle tiraille, elle paraît terne, elle marque les ridules. On dit alors volontiers qu’on a « la peau sèche ». Mais très souvent, c’est en réalité une **peau déshydratée** — et la nuance change tout dans le choix des soins.",
  "Une peau sèche manque de **lipides** ; une peau déshydratée manque d’**eau**. On peut avoir l’un sans l’autre, ou les deux à la fois. Voici comment les reconnaître et leur donner exactement ce dont elles ont besoin."
@@ -162,7 +162,7 @@ ARTICLES = [
 "keywords": ["patchs yeux", "patchs hydrogel", "patch anti-cernes", "regard fatigué", "poches sous les yeux", "soin express regard"],
 "hero": "patchs-yeux-cafeine-3.jpg", "hero_alt": "Femme portant des patchs hydrogel Onaé sous les yeux, au réveil",
 "products": ["patchs-yeux-hydrogel-anti-fatigue", "patchs-yeux-cafeine-vitamine-c", "patchs-yeux-niacinamide-acide-hyaluronique", "serum-contour-yeux-retinol"],
-"related": ["cernes-et-poches", "niacinamide-bienfaits"],
+"related": ["burn-out-de-la-peau", "cernes-et-poches", "niacinamide-bienfaits"],
 "intro": [
  "Ils sont devenus le rituel express préféré des matins difficiles, des lendemains de fête et des avant-rendez-vous. Les **patchs hydrogel pour les yeux** promettent un regard reposé en quelques minutes, et c’est souvent ce qu’ils offrent.",
  "Encore faut-il bien les choisir et bien les utiliser. Combien de temps les garder ? Faut-il les mettre au frais ? Peut-on les utiliser tous les jours ? Voici le mode d’emploi complet."

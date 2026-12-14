@@ -72,7 +72,7 @@ META = {
    "Une question sur une commande, un soin ou votre routine ? Contactez le service client Onaé par formulaire ou à contact@onaecosmetics.fr."),
  'cgv.html': ("Conditions générales de vente | Onaé", None),
  'mentions-legales.html': ("Mentions légales et confidentialité | Onaé", None),
- 'blog.html': ("Le Journal Onaé : conseils soins visage, cheveux, ingrédients",
+ 'blog.html': ("Journal Onaé : conseils visage et cheveux",
    "Peptides, rétinol, niacinamide, cernes, cheveux bouclés, cuir chevelu : les guides et conseils d’expertes du Journal Onaé pour prendre soin de vous."),
  'routine.html': ("Nos routines de soins visage en 3 gestes | Onaé",
    "Routines Boost, Hydratation, Protection et Répare : des routines visage complètes en 3 gestes, avec l’ordre d’application et les soins associés."),
@@ -109,27 +109,27 @@ H1K = {
 
 # ───────────────── blocs « Nos conseils du Journal » ─────────────────
 JBLOCK = {
- 'soins-visage.html': ['peptides-anti-age', 'niacinamide-bienfaits', 'vitamine-c-visage'],
- 'soins-yeux.html': ['cernes-et-poches', 'patchs-yeux-mode-emploi', 'alternative-retinol'],
+ 'soins-visage.html': ['burn-out-de-la-peau', 'peptides-anti-age', 'niacinamide-bienfaits'],
+ 'soins-yeux.html': ['cernes-et-poches', 'patchs-yeux-mode-emploi', 'burn-out-de-la-peau'],
  'soins-cheveux.html': ['romarin-cheveux', 'routine-cheveux-boucles', 'keratine-cheveux-abimes'],
  'nos-gammes.html': ['ordre-application-soins-visage', 'routine-matin-soir', 'peptides-anti-age'],
- 'gamme-boost.html': ['peptides-anti-age', 'vitamine-c-visage', 'cernes-et-poches'],
+ 'gamme-boost.html': ['burn-out-de-la-peau', 'peptides-anti-age', 'cernes-et-poches'],
  'gamme-care.html': ['microbiome-cutane', 'acide-hyaluronique-guide', 'cuir-chevelu-gras-pellicules'],
  'gamme-hydraline.html': ['alternative-retinol', 'routine-cheveux-boucles', 'peau-deshydratee-ou-peau-seche'],
- 'gamme-repare.html': ['peeling-aha-exfoliation-douce', 'niacinamide-bienfaits', 'keratine-cheveux-abimes'],
+ 'gamme-repare.html': ['burn-out-de-la-peau', 'peeling-aha-exfoliation-douce', 'keratine-cheveux-abimes'],
  'nouveautes.html': ['patchs-yeux-mode-emploi', 'cuir-chevelu-gras-pellicules', 'keratine-cheveux-abimes'],
  'coffrets-duos.html': ['ordre-application-soins-visage', 'routine-cheveux-boucles', 'routine-matin-soir'],
  'bar-a-routines.html': ['ordre-application-soins-visage', 'routine-matin-soir', 'peau-deshydratee-ou-peau-seche'],
- 'serum-peptides.html': ['peptides-anti-age', 'alternative-retinol', 'lire-une-liste-inci'],
- 'routine-peptides.html': ['peptides-anti-age', 'ordre-application-soins-visage', 'routine-matin-soir'],
+ 'serum-peptides.html': ['peptides-anti-age', 'burn-out-de-la-peau', 'lire-une-liste-inci'],
+ 'routine-peptides.html': ['burn-out-de-la-peau', 'peptides-anti-age', 'ordre-application-soins-visage'],
  'alternatives-retinol.html': ['alternative-retinol', 'peptides-anti-age', 'peeling-aha-exfoliation-douce'],
- 'diagnostic.html': ['peau-deshydratee-ou-peau-seche', 'microbiome-cutane', 'ordre-application-soins-visage'],
- 'nos-ingredients.html': ['peptides-anti-age', 'acide-hyaluronique-guide', 'lire-une-liste-inci'],
- 'notre-histoire.html': ['lire-une-liste-inci', 'microbiome-cutane', 'routine-matin-soir'],
+ 'diagnostic.html': ['burn-out-de-la-peau', 'peau-deshydratee-ou-peau-seche', 'microbiome-cutane'],
+ 'nos-ingredients.html': ['peptides-anti-age', 'burn-out-de-la-peau', 'acide-hyaluronique-guide'],
+ 'notre-histoire.html': ['burn-out-de-la-peau', 'lire-une-liste-inci', 'routine-matin-soir'],
  'nos-engagements.html': ['lire-une-liste-inci', 'microbiome-cutane', 'peptides-anti-age'],
- 'homme.html': ['cernes-et-poches', 'patchs-yeux-mode-emploi', 'romarin-cheveux'],
+ 'homme.html': ['burn-out-de-la-peau', 'cernes-et-poches', 'patchs-yeux-mode-emploi'],
  'makeup.html': ['peptides-anti-age', 'routine-matin-soir', 'peau-deshydratee-ou-peau-seche'],
- 'faq.html': ['ordre-application-soins-visage', 'lire-une-liste-inci', 'routine-matin-soir'],
+ 'faq.html': ['burn-out-de-la-peau', 'ordre-application-soins-visage', 'routine-matin-soir'],
  'carte-cadeau.html': ['routine-matin-soir', 'routine-cheveux-boucles', 'peptides-anti-age'],
  'fidelite.html': ['ordre-application-soins-visage', 'routine-matin-soir', 'peptides-anti-age'],
 }
@@ -144,7 +144,7 @@ def jblock(slugs, page):
             f'<a class="ojr-all" href="/blog.html">Tous les articles du Journal →</a></div></section>\n<!-- /JOURNAL-SEO -->\n')
 
 # ───────────────── pied de page riche ─────────────────
-TOP_ART = ['peptides-anti-age', 'ordre-application-soins-visage', 'cernes-et-poches', 'routine-cheveux-boucles', 'alternative-retinol', 'taches-pigmentaires-teint-unifie']
+TOP_ART = ['burn-out-de-la-peau', 'peptides-anti-age', 'ordre-application-soins-visage', 'cernes-et-poches', 'routine-cheveux-boucles', 'alternative-retinol']
 def col(t, items): return f'<div class="of-c"><p class="of-t">{t}</p><ul>' + ''.join(f'<li><a href="{u}">{E(l)}</a></li>' for l, u in items) + '</ul></div>'
 FOOTER = ('<!-- FOOTER-SEO -->\n<footer class="ofoot" aria-label="Plan du site Onaé"><div class="of-in">'
   '<div class="of-b"><a href="/" class="of-logo" aria-label="Onaé, accueil"><img src="/logo-onae.svg" alt="Onaé Paris" width="200" height="200"></a>'

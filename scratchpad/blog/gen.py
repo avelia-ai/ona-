@@ -35,6 +35,11 @@ SOURCES = {
   'cernes-revue': ('Sarkar et al. — « Periorbital Hyperpigmentation: A Comprehensive Review », J Clin Aesthet Dermatol, 2016', 'https://pubmed.ncbi.nlm.nih.gov/26962392/'),
   'soleil': ('Santé.fr / Institut national du cancer — Comment mieux se protéger du soleil ?', 'https://www.sante.fr/comment-mieux-se-proteger-du-soleil'),
   'aad-peau-seche': ('American Academy of Dermatology — Dermatologists\' top tips for relieving dry skin', 'https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin'),
+  'sommeil': ('Oyetakin-White et al. — « Does poor sleep quality affect skin ageing? », Clinical and Experimental Dermatology, 2015', 'https://pubmed.ncbi.nlm.nih.gov/25266053/'),
+  'fatigue-visage': ('Sundelin et al. — « Cues of fatigue: effects of sleep deprivation on facial appearance », Sleep, 2013', 'https://pubmed.ncbi.nlm.nih.gov/23997369/'),
+  'stress-barriere': ('Altemus et al. — « Stress-induced changes in skin barrier function in healthy women », Journal of Investigative Dermatology, 2001', 'https://pubmed.ncbi.nlm.nih.gov/11511309/'),
+  'stress-revue': ('Lin et al. — « The impact of stress on epidermal barrier function: an evidence-based review », British Journal of Dermatology, 2019', 'https://pubmed.ncbi.nlm.nih.gov/30614527/'),
+  'pollution': ('Krutmann et al. — « Pollution and skin: from epidemiological and mechanistic studies to clinical implications », Journal of Dermatological Science, 2014', 'https://pubmed.ncbi.nlm.nih.gov/25278222/'),
 }
 
 PAL = {  # couleurs par gamme : fond clair, couleur forte, fond très clair
@@ -81,10 +86,12 @@ def inline(t):
         return f'<a href="{url}">{txt}</a>'
     return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lk, t)
 
+# version en cache des miniatures cart-<id>.jpg (incrémenter quand un visuel est régénéré)
+CART_V = {'creme-alternative-retinol': 11, 'creme-onctueuse-nourrissante': 11, 'serum-hydratant-reparateur': 11, 'serum-niacinamide': 11}
 def prod_card(pid):
     p = CAT[pid]; g = GL.get(p.get('gamme'), '')
     n1, n2 = p['name'], p.get('name_line2', '')
-    img = f'cart-{pid}.jpg' if os.path.exists(f'cart-{pid}.jpg') else p['image']
+    img = f'cart-{pid}.jpg?v={CART_V.get(pid, 10)}' if os.path.exists(f'cart-{pid}.jpg') else p['image']
     return (f'<aside class="pc rv"><img src="{img}" alt="{E(pname(p))} — Onaé" loading="lazy" width="560" height="700"><div><small>Le soin Onaé associé · {g}</small>'
             f'<p class="pc-t">{E(n1)}{" <em>" + E(n2) + "</em>" if n2 else ""}</p><p class="pc-price" data-pid="{pid}">{E(pprice(p))}</p>'
             f'<div class="pc-acts"><button type="button" data-add-to-cart="{pid}">Ajouter au panier</button><a href="/produits/{pid}">Voir le soin</a></div></div></aside>')
@@ -127,6 +134,10 @@ def compose(src, out, W, H):
 
 # ---------- gabarit ----------
 TPL = open(os.path.join(HERE, 'template-src.html'), encoding='utf-8').read()
+# lignes/versions reprises du gabarit (habillage saisonnier, cookies, versions en cache) pour ne pas les perdre à la régénération
+NOEL = next((l for l in TPL.splitlines() if '<!-- noel -->' in l or '<!-- cookies -->' in l), '')
+CARTV = re.search(r'cart\.js\?v=(\d+)', TPL).group(1)
+MENUV = re.search(r'onae-menu\.js\?v=(\d+)', TPL).group(1)
 HEAD_CSS = TPL[TPL.index('<link rel="preconnect"'):TPL.index('<!-- HEADER -->')]
 HEAD_CSS = HEAD_CSS.replace(':root{--c:#ffefff;--d:#9b6fb5;--s:#fbf3ff}', '')
 HEADER = TPL[TPL.index('<!-- HEADER -->'):TPL.index('<div class="prog"')].rstrip() + '\n'
@@ -251,6 +262,7 @@ def render(a, arts):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/onae-desk.css?v=6">
 <link rel="stylesheet" href="/onae-cards.css?v=5">
+{NOEL}
 <title>{E(a["seo_title"])}</title>
 <meta name="description" content="{E(mdesc(a))}">
 <meta name="keywords" content="{E(", ".join(a["keywords"]))}">
@@ -282,12 +294,12 @@ def render(a, arts):
   </article>
 </div>
 <section class="rel"><h2>À lire <em>ensuite</em></h2><div class="rel-grid">{rel_html}</div></section>
-{NEWS}{TAIL_JS}{PRICE_JS}<script src="cart.js?v=13"></script>
+{NEWS}{TAIL_JS}{PRICE_JS}<script src="cart.js?v={CARTV}"></script>
 <script src="perf.js?v=1" defer></script>
 <div class="footer-simple">
   <p>© 2026 Onaé Paris · Tous droits réservés · <a href="blog.html" style="color:var(--accent)">Le Journal</a> · <a href="mentions-legales.html" style="color:var(--accent)">Mentions légales</a></p>
 </div>
-<script src="onae-menu.js?v=51" defer></script>
+<script src="onae-menu.js?v={MENUV}" defer></script>
 </body>
 </html>
 '''
@@ -361,6 +373,7 @@ def main():
 
 # Meta description (≤ 155 caractères, pour Google) ; le chapô long reste dans 'desc'
 META_DESC = {
+ 'burn-out-de-la-peau': "Teint terne, traits tirés, cernes : reconnaître une peau épuisée par la fatigue, le stress et les nuits courtes, et la routine en 3 gestes qui la réveille.",
  'cuir-chevelu-gras-pellicules': "Cheveux qui regraissent vite, pellicules, démangeaisons : comprendre le cuir chevelu et adopter la bonne routine (gommage, lavage, sérum).",
  'keratine-cheveux-abimes': "Qu’est-ce que la kératine, pourquoi les cheveux s’abîment et comment shampoing, masque et brume à la kératine aident à retrouver force et brillance.",
  'patchs-yeux-mode-emploi': "Patchs hydrogel pour les yeux : comment ils fonctionnent, combien de temps les garder, à quelle fréquence et lequel choisir (fatigue, cernes, ridules).",

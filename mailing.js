@@ -301,6 +301,34 @@ ${wBtn('Confirmer mon adresse', v.link)}` } }),
 
   /* ---------- modèles prêts à l'emploi ---------- */
   const PRESETS = {
+    journal: {
+      label: 'Lettre du Journal · Burn-out de la peau (14/12)',
+      subject: 'Votre peau est épuisée ? Voici comment la réveiller ✦',
+      preheader: 'Les 7 signes d\'une peau en burn-out, et la routine en 3 gestes pour lui rendre son éclat avant les fêtes.',
+      kicker: 'La lettre Onaé · Le Journal',
+      title: 'Ce n\'est pas l\'âge. C\'est la fatigue.',
+      body: `Bonjour {prenom},
+
+Fin d'année, nuits trop courtes, journées à rallonge, chauffage à fond : en décembre, c'est souvent dans le miroir que la fatigue se voit en premier. Teint gris, traits tirés, cernes qui s'installent… Votre visage n'a pas vieilli du jour au lendemain. **Votre peau est épuisée.**
+
+C'est ce que l'on appelle le **burn-out de la peau**, et nous lui consacrons notre nouvel article du Journal : [reconnaître une peau épuisée et l'aider à se réveiller](/blog-burn-out-de-la-peau.html?utm_source=email&utm_medium=email&utm_campaign=journal-burn-out).
+
+## Ce que vous allez y découvrir
+
+- **Les 7 signes** d'une peau à bout. Vous en reconnaîtrez sûrement plusieurs.
+- **Pourquoi vos nuits se lisent sur votre visage** : dans une étude publiée en dermatologie, la barrière cutanée des personnes qui dormaient bien récupérait environ 30 % mieux.
+- **La routine en 3 gestes** pour apaiser la peau, lui rendre son eau et la soutenir avec les peptides, notre actif signature.
+- **Le geste SOS du regard** : quinze minutes de patchs, les yeux fermés, pour souffler enfin.
+
+## Notre conseil de la semaine
+
+Avant d'ajouter un soin à votre routine, retirez-en un. Trois gestes bien choisis, appliqués chaque jour, feront toujours plus pour une peau fatiguée qu'une étagère entière.
+
+**✦ Pour Noël :** commandé aujourd'hui, livré avant Noël en France. [Offrir un rituel](/coffrets-duos.html?utm_source=email&utm_medium=email&utm_campaign=journal-burn-out) à quelqu'un qui en a besoin, ou s'en offrir un.`,
+      cta: 'Lire l\'article', url: '/blog-burn-out-de-la-peau.html?utm_source=email&utm_medium=email&utm_campaign=journal-burn-out', hero: 'og/journal-burn-out-de-la-peau.jpg',
+      products: ['serum-anti-age-peptides', 'creme-contour-yeux-peptides', 'patchs-yeux-hydrogel-anti-fatigue'], gifts: true,
+      segments: ['newsletter', 'concours', 'privilege', 'comptes'],
+    },
     ouverture: {
       label: 'Ouverture de la boutique',
       subject: 'La boutique Onaé est ouverte ✦',
@@ -587,7 +615,7 @@ ${L.open ? '' : `<div class="row"><input type="datetime-local" id="lAt" value="$
 <label class="f">Surtitre</label><input type="text" id="kicker"><label class="f">Titre</label><input type="text" id="title">
 <label class="f">Texte · {prenom} = prénom · **gras** · [lien](/page) · ## intertitre · - liste · [[concours]] = mot pour les participants du jeu</label><textarea id="body"></textarea>
 <label class="f">Bouton</label><div class="row" style="margin:0"><input type="text" id="cta" style="flex:1" placeholder="Texte du bouton"><input type="text" id="url" style="flex:2" placeholder="/page ou https://…"></div>
-<label class="f">Image d'en-tête</label><select id="hero"><option value="ouverture">Mannequin, arche (ouverture)</option><option value="">Sans image</option><option value="serum-anti-age-peptides-5.jpg">Sérum Peptides · lifestyle</option><option value="creme-anti-age-peptides-6.jpg">Crème Peptides · lifestyle</option></select>
+<label class="f">Image d'en-tête</label><select id="hero"><option value="ouverture">Mannequin, arche (ouverture)</option><option value="og/journal-burn-out-de-la-peau.jpg">Journal · Burn-out de la peau</option><option value="">Sans image</option><option value="serum-anti-age-peptides-5.jpg">Sérum Peptides · lifestyle</option><option value="creme-anti-age-peptides-6.jpg">Crème Peptides · lifestyle</option></select>
 <label class="f">Soins mis en avant (3 max)</label><select id="products" multiple size="6">${products().filter(p => !/^carte|box/.test(p.id) && p.category !== 'box').map(p => `<option value="${p.id}">${esc(p.name + ' ' + (p.name_line2 || ''))}</option>`).join('')}</select>
 <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" id="gifts"> Bandeau cadeaux (bombe de bain · livraison offerte · éclats)</label>
 </div>
@@ -619,7 +647,7 @@ function create(at){var n=$('aud').textContent;if(!confirm((at?'Programmer':'Env
 $('sched').onclick=function(){if(!$('at').value){$('msg').textContent='Choisissez la date et l\\u2019heure.';return}create(new Date($('at').value).toISOString())};$('now').onclick=function(){create(null)};
 document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){api('/api/admin/mail/action',{id:b.dataset.id,action:b.dataset.a}).then(function(){location.reload()})}});
 document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){var a=b.dataset.l,d={action:a};if(a==='schedule'){if(!$('lAt').value){$('lMsg').textContent='Choisissez la date et l\\u2019heure.';return}d.at=new Date($('lAt').value).toISOString()}if(a==='open'&&!confirm('Ouvrir la boutique au public maintenant ?'))return;api('/api/admin/launch',d).then(function(r){if(r.ok)location.reload();else $('lMsg').textContent=r.error})}});
-load('ouverture');
+load('journal');
 </script>`;
   }
 

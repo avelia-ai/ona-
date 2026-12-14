@@ -11,7 +11,7 @@ ARTICLES = [
 "keywords": ["peptides", "peptides anti-âge", "sérum peptides", "rides", "fermeté de la peau", "collagène"],
 "hero": "serum-anti-age-peptides-5.jpg", "hero_alt": "Sérum anti-âge aux peptides Onaé posé près d’une bougie dans une salle de bain lumineuse",
 "products": ["serum-anti-age-peptides", "creme-anti-age-peptides", "creme-contour-yeux-peptides"],
-"related": ["alternative-retinol", "acide-hyaluronique-guide"],
+"related": ["burn-out-de-la-peau", "alternative-retinol", "acide-hyaluronique-guide"],
 "intro": [
  "Ils sont devenus l’actif signature de nombreuses marques, dont Onaé. Mais que sont exactement les **peptides**, et pourquoi ont-ils une si bonne réputation dans les soins anti-âge ?",
  "Contrairement au rétinol ou aux acides, les peptides se distinguent par leur excellente tolérance. Ils conviennent à presque toutes les peaux, s’utilisent matin et soir, et se marient avec la plupart des actifs. Voici comment ils fonctionnent, ce que dit la science, et comment les intégrer intelligemment à votre routine."

@@ -12,7 +12,7 @@ ARTICLES = [
 "keywords": ["microbiome cutané", "prébiotiques peau", "peau sensible", "barrière cutanée", "dysbiose cutanée", "probiotiques cosmétiques"],
 "hero": "serum-gelee-prebiotiques-5.jpg", "hero_alt": "Femme appliquant un sérum aux prébiotiques Onaé sur son visage",
 "products": ["serum-gelee-prebiotiques", "brume-visage-prebiotiques-acide-hyaluronique"],
-"related": ["peau-deshydratee-ou-peau-seche", "ordre-application-soins-visage"],
+"related": ["burn-out-de-la-peau", "peau-deshydratee-ou-peau-seche", "ordre-application-soins-visage"],
 "intro": [
  "On imagine souvent la peau comme une simple enveloppe. C’est en réalité un écosystème vivant : à sa surface cohabitent des milliards de bactéries, de levures et de micro-organismes. C’est ce qu’on appelle le **microbiome cutané**, et il joue un rôle clé dans l’équilibre de votre peau.",
  "Tiraillements, rougeurs, imperfections qui s’installent, sensation d’inconfort permanent : quand ce petit monde se dérègle, la peau le fait savoir. La bonne nouvelle, c’est qu’une routine plus douce et mieux pensée suffit souvent à retrouver une peau apaisée. Voici tout ce qu’il faut savoir, sans jargon."
@@ -155,7 +155,7 @@ ARTICLES = [
 "keywords": ["routine visage", "routine matin et soir", "routine skincare simple", "ordre des soins", "soin du visage"],
 "hero": "rituel-visage-poster.jpg", "hero_alt": "Rituel visage Onaé : sérum, crème et contour des yeux",
 "products": ["serum-vitamine-c-boost", "serum-anti-age-peptides", "creme-jour-hydratante-anti-age", "creme-contour-yeux-peptides"],
-"related": ["ordre-application-soins-visage", "vitamine-c-visage"],
+"related": ["burn-out-de-la-peau", "ordre-application-soins-visage", "vitamine-c-visage"],
 "intro": [
  "Face à la multiplication des produits, beaucoup finissent par empiler les soins sans savoir dans quel ordre les appliquer. La bonne nouvelle : une routine efficace tient en **quatre gestes**. Le secret, c’est l’ordre et la régularité.",
  "Le matin, la peau a besoin d’être protégée ; le soir, elle a besoin d’être réparée. Voici comment construire une routine simple, adaptée à chacun de ces moments, avec les actifs qui ont le plus de sens."
@@ -226,7 +226,7 @@ ARTICLES = [
 "keywords": ["cernes", "poches sous les yeux", "regard fatigué", "caféine contour des yeux", "soin contour des yeux", "cernes bleus"],
 "hero": "patchs-yeux-hydrogel-2.jpg", "hero_alt": "Femme portant des patchs hydrogel Onaé sous les yeux",
 "products": ["patchs-yeux-hydrogel-anti-fatigue", "gel-contour-yeux-hydratation-booster", "serum-booster-cafeine", "creme-contour-cannabidiol"],
-"related": ["patchs-yeux-mode-emploi", "routine-matin-soir"],
+"related": ["burn-out-de-la-peau", "patchs-yeux-mode-emploi", "routine-matin-soir"],
 "intro": [
  "La peau du contour de l’œil est jusqu’à quatre fois plus fine que celle du reste du visage. Elle est aussi très mobile et pauvre en glandes sébacées. Résultat : c’est souvent là que la fatigue se voit en premier.",
  "Mais tous les cernes ne se ressemblent pas, et les poches n’ont pas la même origine. Comprendre ce qui se passe sous vos yeux, c’est choisir le bon geste et le bon actif, plutôt que d’accumuler les soins sans résultat."

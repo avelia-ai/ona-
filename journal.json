@@ -1,5 +1,37 @@
 [
  {
+  "slug": "burn-out-de-la-peau",
+  "url": "/blog-burn-out-de-la-peau.html",
+  "title": "Burn-out de la peau : reconnaître une peau épuisée et l’aider à se réveiller",
+  "desc": "Teint gris, traits tirés, cernes, peau qui tiraille : comment reconnaître une peau épuisée par la fatigue, le stress, la pollution et les nuits courtes, et la routine en 3 gestes pour l’aider à retrouver son éclat.",
+  "date": "2026-12-14",
+  "updated": "2026-12-14",
+  "cat": "Peau",
+  "img": "journal-burn-out-de-la-peau.jpg",
+  "read": 11,
+  "products": [
+   "serum-anti-age-peptides",
+   "creme-anti-age-peptides",
+   "creme-contour-yeux-peptides",
+   "patchs-yeux-hydrogel-anti-fatigue",
+   "serum-booster-cafeine",
+   "serum-gelee-prebiotiques",
+   "creme-onctueuse-nourrissante"
+  ],
+  "keywords": [
+   "burn-out de la peau",
+   "burn-out cutané",
+   "peau fatiguée",
+   "peau épuisée",
+   "teint terne",
+   "visage fatigué",
+   "peau stressée",
+   "manque de sommeil peau",
+   "routine peau fatiguée",
+   "peptides peau fatiguée"
+  ]
+ },
+ {
   "slug": "cuir-chevelu-gras-pellicules",
   "url": "/blog-cuir-chevelu-gras-pellicules.html",
   "title": "Cuir chevelu gras ou à pellicules : les gestes pour retrouver l’équilibre",
@@ -400,8 +432,7 @@
   "products": [
    "serum-anti-age-peptides",
    "creme-anti-age-peptides",
-   "creme-contour-yeux-peptides",
-   "box-anti-age-peptides"
+   "creme-contour-yeux-peptides"
   ],
   "keywords": [
    "peptides",
