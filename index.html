@@ -1320,7 +1320,7 @@ html body section.testi-section::after{height:120px}
     if(!e||!(e.price>0)){if(tries++<40)setTimeout(paint,250);return}
     document.querySelectorAll('.rt-pr[data-pid]').forEach(el=>{const c=C[el.dataset.pid];if(!c||!(c.price>0))return;el.innerHTML='<b>'+eur(c.price)+'</b>'+(c.ref>c.price?'<s>'+eur(c.ref)+'</s><i>−'+OnaeCart.pct(c.ref,c.price)+' %</i>':'')});})();
   /* sérum signature : prix et résultat du test d'usage relus dans le catalogue */
-  fetch('products.json?v=293').then(r=>r.json()).then(d=>{
+  fetch('products.json?v=294').then(r=>r.json()).then(d=>{
     const bx=(d.products||d).find(x=>x.id==='serum-anti-age-peptides'),bb=bx&&(bx.bundles||[]).find(z=>z.id==='routine');
     if(bb&&bb.price_raw>0){const P=bb.price_raw,R=bb.original_price_raw;document.getElementById('mxP').textContent=eur(P);
       const r=document.getElementById('mxR'),o=document.getElementById('mxO'),sv=document.getElementById('rtSave');
@@ -1384,8 +1384,8 @@ html body section.testi-section::after{height:120px}
         <p class="rtc-tag">Confort 24 h</p>
         <div class="rtc-more"><div>
           <p class="rtc-desc">Une hydratation en couches, du plus léger au plus riche, pour les peaux qui tiraillent.</p>
-          <ol class="rtc-steps"><li><a href="/produits/serum-hydratant-reparateur"><img decoding="async" src="cart-serum-hydratant-reparateur.jpg?v=11" alt="Sérum Visage Hydratant &amp; Réparateur — Onaé" loading="lazy"><span><small>Étape 1</small>Sérum Hydratant & Réparateur</span><b>32,99 €</b></a></li><li><a href="/produits/serum-anti-age-peptides"><img decoding="async" src="cart-serum-anti-age-peptides.jpg?v=10" alt="Sérum Visage Anti-âge aux Peptides — Onaé" loading="lazy"><span><small>Étape 2</small>Sérum Anti-âge Peptides</span><b>34,99 €</b></a></li><li><a href="/produits/creme-jour-hydratante-anti-age"><img decoding="async" src="cart-creme-jour-hydratante-anti-age.jpg?v=10" alt="Crème Visage de Jour Anti-âge Hydratante — Onaé" loading="lazy"><span><small>Étape 3</small>Crème de Jour Hydratante</span><b>32,99 €</b></a></li></ol>
-          <div class="rtc-buy"><span><small>La routine</small><b>100,97 €</b></span><button class="rtc-add" type="button">Ajouter au panier</button></div>
+          <ol class="rtc-steps"><li><a href="/produits/serum-hydratant-reparateur"><img decoding="async" src="cart-serum-hydratant-reparateur.jpg?v=11" alt="Sérum Visage Hydratant &amp; Réparateur — Onaé" loading="lazy"><span><small>Étape 1</small>Sérum Hydratant & Réparateur</span><b>30,99 €</b></a></li><li><a href="/produits/serum-anti-age-peptides"><img decoding="async" src="cart-serum-anti-age-peptides.jpg?v=10" alt="Sérum Visage Anti-âge aux Peptides — Onaé" loading="lazy"><span><small>Étape 2</small>Sérum Anti-âge Peptides</span><b>34,99 €</b></a></li><li><a href="/produits/creme-jour-hydratante-anti-age"><img decoding="async" src="cart-creme-jour-hydratante-anti-age.jpg?v=10" alt="Crème Visage de Jour Anti-âge Hydratante — Onaé" loading="lazy"><span><small>Étape 3</small>Crème de Jour Hydratante</span><b>32,99 €</b></a></li></ol>
+          <div class="rtc-buy"><span><small>La routine</small><b>98,97 €</b></span><button class="rtc-add" type="button">Ajouter au panier</button></div>
           <a class="rtc-page" href="routine.html?r=hydratation">Je veux voir la routine <i>→</i></a>
         </div></div>
         <button class="rtc-open" type="button" aria-label="Découvrir la routine Hydratation"><span>Découvrir</span><i>+</i></button>
@@ -1426,7 +1426,7 @@ html body section.testi-section::after{height:120px}
         <p class="rtc-tag">Régénération nocturne</p>
         <div class="rtc-more"><div>
           <p class="rtc-desc">La nuit, la peau se régénère : trois soins pour l'accompagner jusqu'au matin.</p>
-          <ol class="rtc-steps"><li><a href="/produits/serum-hydratant-reparateur"><img decoding="async" src="cart-serum-hydratant-reparateur.jpg?v=11" alt="Sérum Visage Hydratant &amp; Réparateur — Onaé" loading="lazy"><span><small>Étape 1</small>Sérum Hydratant & Réparateur</span><b>32,99 €</b></a></li><li><a href="/produits/creme-onctueuse-nourrissante"><img decoding="async" src="cart-creme-onctueuse-nourrissante.jpg?v=11" alt="Crème Visage onctueuse &amp; nourrissante — Onaé" loading="lazy"><span><small>Étape 2</small>Crème onctueuse & nourrissante</span><b>32,99 €</b></a></li><li><a href="/produits/creme-contour-cannabidiol"><img decoding="async" src="cart-creme-contour-cannabidiol.jpg?v=10" alt="Crème Contour des yeux apaisante au Cannabidiol — Onaé" loading="lazy"><span><small>Étape 3</small>Crème Contour des yeux Cannabidiol</span><b>32,99 €</b></a></li></ol>
+          <ol class="rtc-steps"><li><a href="/produits/serum-hydratant-reparateur"><img decoding="async" src="cart-serum-hydratant-reparateur.jpg?v=11" alt="Sérum Visage Hydratant &amp; Réparateur — Onaé" loading="lazy"><span><small>Étape 1</small>Sérum Hydratant & Réparateur</span><b>30,99 €</b></a></li><li><a href="/produits/creme-onctueuse-nourrissante"><img decoding="async" src="cart-creme-onctueuse-nourrissante.jpg?v=11" alt="Crème Visage onctueuse &amp; nourrissante — Onaé" loading="lazy"><span><small>Étape 2</small>Crème onctueuse & nourrissante</span><b>32,99 €</b></a></li><li><a href="/produits/creme-contour-cannabidiol"><img decoding="async" src="cart-creme-contour-cannabidiol.jpg?v=10" alt="Crème Contour des yeux apaisante au Cannabidiol — Onaé" loading="lazy"><span><small>Étape 3</small>Crème Contour des yeux Cannabidiol</span><b>32,99 €</b></a></li></ol>
           <div class="rtc-buy"><span><small>Routine Cocon</small><b>72,99 €</b></span><button class="rtc-add" type="button">Ajouter au panier</button></div>
           <a class="rtc-page" href="routine.html?r=repare">Je veux voir la routine <i>→</i></a>
         </div></div>
@@ -2013,7 +2013,7 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 </div>
 <script>
 /* Nombre de soins par univers, relu dans le catalogue (jamais écrit en dur) */
-(function(){ fetch('/products.json?v=293').then(r => r.json()).then(d => {
+(function(){ fetch('/products.json?v=294').then(r => r.json()).then(d => {
   const P = Array.isArray(d) ? d : (d.products || []), c = {};
   P.forEach(p => { if (/^carte-cadeau/.test(p.id)) return; const k = p.category || 'visage'; c[k] = (c[k] || 0) + 1; });
   document.querySelectorAll('#pourquoi .zn-n').forEach(el => { const n = c[el.dataset.cat]; if (n) el.textContent = n + ' soins'; });
@@ -2598,7 +2598,7 @@ html body :is(#products,#nouveautes) .pg-arr{display:none!important}
     </div>`;
   }
 
-  fetch('/products.json?v=293')
+  fetch('/products.json?v=294')
     .then(r => r.json())
     .then(data => {
       const DEMO = new Set(['serum-eclat-peptides','creme-reparatrice-intense','essence-hydratante-pro','huile-nuit-reparatrice']);

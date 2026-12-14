@@ -6248,9 +6248,9 @@
       "cart-creme-onctueuse-nourrissante.jpg",
       "cart-serum-hydratant-reparateur.jpg"
      ],
-     "original_price": "128,97 €",
-     "original_price_raw": 128.97,
-     "savings": "-43%"
+     "original_price": "116,97 €",
+     "original_price_raw": 116.97,
+     "savings": "-37%"
     }
    ],
    "benefits": [
@@ -7730,15 +7730,12 @@
      "id": "solo",
      "name": "Solo",
      "description": "1 × Sérum Visage Hydratant & Réparateur 30 ml",
-     "price": "32,99 €",
-     "price_raw": 32.99,
+     "price": "30,99 €",
+     "price_raw": 30.99,
      "popular": false,
      "product_images": [
       "cart-serum-hydratant-reparateur.jpg"
-     ],
-     "original_price": "42,99 €",
-     "original_price_raw": 42.99,
-     "savings": "-23%"
+     ]
     },
     {
      "id": "duo-reparateur",
@@ -7752,9 +7749,9 @@
       "cart-serum-hydratant-reparateur.jpg",
       "cart-creme-contour-cannabidiol.jpg"
      ],
-     "original_price": "85,98 €",
-     "original_price_raw": 85.98,
-     "savings": "-32%"
+     "original_price": "73,98 €",
+     "original_price_raw": 73.98,
+     "savings": "-21%"
     },
     {
      "id": "routine-cocon",
@@ -7769,9 +7766,9 @@
       "cart-creme-onctueuse-nourrissante.jpg",
       "cart-serum-hydratant-reparateur.jpg"
      ],
-     "original_price": "128,97 €",
-     "original_price_raw": 128.97,
-     "savings": "-43%"
+     "original_price": "116,97 €",
+     "original_price_raw": 116.97,
+     "savings": "-37%"
     }
    ],
    "benefits": [
@@ -7892,7 +7889,7 @@
      "a": "Expédition sous 24h (jours ouvrés). Livraison en France métropolitaine en 2–3 jours ouvrés. Livraison offerte en France et en Europe."
     }
    ],
-   "price_before": 42.99,
+   "price_before": null,
    "efficacy": {
     "claim": "Les participantes au test ont constaté une amélioration visible : peau réhydratée en profondeur, nourrie et apaisée, teint plus éclatant et défatigué.",
     "stats": [
@@ -8036,9 +8033,9 @@
       "cart-creme-onctueuse-nourrissante.jpg",
       "cart-serum-hydratant-reparateur.jpg"
      ],
-     "original_price": "128,97 €",
-     "original_price_raw": 128.97,
-     "savings": "-43%"
+     "original_price": "116,97 €",
+     "original_price_raw": 116.97,
+     "savings": "-37%"
     }
    ],
    "benefits": [
