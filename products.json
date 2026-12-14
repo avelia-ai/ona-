@@ -3679,8 +3679,8 @@
      "id": "duo",
      "name": "Duo Prébiotiques",
      "description": "Sérum Gelée Prébiotiques + Brume Visage aux Prébiotiques",
-     "price": "54,99 €",
-     "price_raw": 54.99,
+     "price": "49,99 €",
+     "price_raw": 49.99,
      "popular": true,
      "popular_label": "Le plus populaire",
      "product_images": [
@@ -3689,7 +3689,7 @@
      ],
      "original_price": "74,98 €",
      "original_price_raw": 74.98,
-     "savings": "-26%"
+     "savings": "-33%"
     },
     {
      "id": "routine",
@@ -9376,8 +9376,8 @@
      "id": "duo",
      "name": "Duo Prébiotiques",
      "description": "Sérum Gelée Prébiotiques + Brume Visage aux Prébiotiques",
-     "price": "54,99 €",
-     "price_raw": 54.99,
+     "price": "49,99 €",
+     "price_raw": 49.99,
      "popular": true,
      "popular_label": "Le plus populaire",
      "product_images": [
@@ -9386,7 +9386,7 @@
      ],
      "original_price": "74,98 €",
      "original_price_raw": 74.98,
-     "savings": "-26%"
+     "savings": "-33%"
     },
     {
      "id": "routine",
