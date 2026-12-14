@@ -43,6 +43,8 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
+**14/12/2026 (15 h 50) — Duo Réparateur 57,99 → 49,99 € au lieu de 62,98 € (−20 %) (Guillaume)**, products.json?v=296.
+
 **14/12/2026 (15 h 45) — Crème Contour des yeux Cannabidiol à 31,99 € prix fixe (Guillaume)** : barré 42,99 € et −23 % retirés (`price_before: null`). Prix barrés recalculés : **Duo Cocon** 57,99 € au lieu de 74,98 € (−22 %, avant 85,98 €), **Routine Cocon** 72,99 € au lieu de 105,97 € (−31 %, avant 116,97 €), sur toutes les fiches. ⚠️ **Duo Réparateur** (sérum hydratant + contour cannabidiol, deux soins désormais sans barré) : 57,99 € au lieu de 62,98 € (−7 %) = seulement 4,99 € d'économie, signalé à Guillaume. Accueil (étape de la Routine Répare) et nouveautes.html 31,99 €. og régénérée, `OG_V = 10`, products.json?v=295.
 
 **14/12/2026 (15 h 10) — Sérum Hydratant & Réparateur à 30,99 € prix fixe (Guillaume)** : barré 42,99 € et −23 % retirés (`price_before: null`). Prix barrés recalculés : **Duo Réparateur** 57,99 € au lieu de 73,98 € (−21 %, avant 85,98 €), **Routine Cocon** 72,99 € au lieu de 116,97 € (−37 %, avant 128,97 €), sur les 3 fiches. Accueil : étape 1 des routines Hydratation/Répare 30,99 €, total Routine Hydratation 98,97 € ; cartes du Journal 30,99 €. og régénérée, `OG_V = 9`, products.json?v=294.
