@@ -4042,8 +4042,8 @@
      "id": "duo",
      "name": "Duo Éclat",
      "description": "Sérum Vitamine C + Sérum Booster à la Caféine",
-     "price": "57,99 €",
-     "price_raw": 57.99,
+     "price": "49,99 €",
+     "price_raw": 49.99,
      "popular": true,
      "popular_label": "Le plus populaire",
      "product_images": [
@@ -4052,7 +4052,7 @@
      ],
      "original_price": "62,98 €",
      "original_price_raw": 62.98,
-     "savings": "-7%"
+     "savings": "-20%"
     },
     {
      "id": "trio",
@@ -4301,8 +4301,8 @@
      "id": "duo",
      "name": "Duo Éclat",
      "description": "Sérum Vitamine C + Sérum Booster à la Caféine",
-     "price": "57,99 €",
-     "price_raw": 57.99,
+     "price": "49,99 €",
+     "price_raw": 49.99,
      "popular": true,
      "popular_label": "Le plus populaire",
      "product_images": [
@@ -4311,7 +4311,7 @@
      ],
      "original_price": "62,98 €",
      "original_price_raw": 62.98,
-     "savings": "-7%"
+     "savings": "-20%"
     },
     {
      "id": "trio",
