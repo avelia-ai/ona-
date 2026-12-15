@@ -43,6 +43,8 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
+**15/12/2026 (14 h 15) — Accueil : « Nos soins » (#pourquoi, écrin bordeaux en arche, Soins visage / yeux / cheveux) déplacée SOUS « Notre histoire » (#histoire) (Guillaume)**. Ordre : … routines → Notre histoire → Nos soins → lettre/Privilège. Espacements recalés en fin du bloc CSS « CARTES COMPACTES » : #routines padding-bas 56 px PC / 40 px mobile (plus d'arc à porter), #histoire padding-bas = arc + 56 px PC / 38 + 40 px mobile (l'arc de Nos soins se pose dessus).
+
 **14/12/2026 (15 h 50) — Duo Réparateur 57,99 → 49,99 € au lieu de 62,98 € (−20 %) (Guillaume)**, products.json?v=296.
 
 **14/12/2026 (15 h 45) — Crème Contour des yeux Cannabidiol à 31,99 € prix fixe (Guillaume)** : barré 42,99 € et −23 % retirés (`price_before: null`). Prix barrés recalculés : **Duo Cocon** 57,99 € au lieu de 74,98 € (−22 %, avant 85,98 €), **Routine Cocon** 72,99 € au lieu de 105,97 € (−31 %, avant 116,97 €), sur toutes les fiches. ⚠️ **Duo Réparateur** (sérum hydratant + contour cannabidiol, deux soins désormais sans barré) : 57,99 € au lieu de 62,98 € (−7 %) = seulement 4,99 € d'économie, signalé à Guillaume. Accueil (étape de la Routine Répare) et nouveautes.html 31,99 €. og régénérée, `OG_V = 10`, products.json?v=295.
