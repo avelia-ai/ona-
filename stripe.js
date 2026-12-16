@@ -615,6 +615,15 @@ async function stripeDiagnostic() {
       carte: c.card && c.card.display_preference && c.card.display_preference.value, apple_pay: c.apple_pay && c.apple_pay.display_preference && c.apple_pay.display_preference.value,
       google_pay: c.google_pay && c.google_pay.display_preference && c.google_pay.display_preference.value, link: c.link && c.link.display_preference && c.link.display_preference.value,
       paypal: c.paypal && c.paypal.display_preference && c.paypal.display_preference.value })); });
+  /* 16/12 : état des moyens de paiement (droits du compte + réglages) et tentatives récentes, sans donnée cliente */
+  await safe('capacites', async () => { const a = await stripeGet('account'); const c = a.capabilities || {}; return Object.fromEntries(Object.keys(c).filter(k => /card|revolut|bancontact|link|paypal|transfers/.test(k)).map(k => [k, c[k]])); });
+  await safe('moyens_detail', async () => { const l = await stripeGet('payment_method_configurations?limit=5');
+    return (l.data || []).map(c => ({ nom: c.name, defaut: c.is_default, actif: c.active, parent: !!c.parent, on: Object.keys(c).filter(k => c[k] && c[k].display_preference && c[k].display_preference.value === 'on').map(k => k + (c[k].available ? '' : ' (INDISPONIBLE)')) })); });
+  await safe('tentatives', async () => { const l = await stripeGet('payment_intents?limit=25&expand[]=data.latest_charge');
+    return (l.data || []).map(p => { const e = p.last_payment_error || {}, ch = p.latest_charge || {}, pm = ch.payment_method_details || e.payment_method || {};
+      return { cree: new Date(p.created * 1000).toISOString(), montant: p.amount, statut: p.status, types: p.payment_method_types, essaye: pm.type, portefeuille: pm.card && pm.card.wallet && pm.card.wallet.type, action: p.next_action && p.next_action.type, erreur: e.code, refus: e.decline_code, message: e.message, motif: ch.outcome && ch.outcome.reason, annule: p.cancellation_reason }; }); });
+  await safe('evenements', async () => { const l = await stripeGet('events?limit=60');
+    return (l.data || []).filter(e => /payment_intent|charge|setup|capability|account/.test(e.type)).map(e => { const o = e.data.object || {}, le = o.last_payment_error || {}; return [new Date(e.created * 1000).toISOString(), e.type, o.status, le.code, le.decline_code, le.message, (le.payment_method || {}).type, o.next_action && o.next_action.type].filter(Boolean).join(' | '); }); });
   /* Apple Pay / Google Pay sur la page de paiement du site : le domaine doit être déclaré chez Stripe */
   await safe('domaines_wallets', async () => {
     const l = await stripeGet('payment_method_domains?limit=20'); const have = (l.data || []).map(d => d.domain_name);
