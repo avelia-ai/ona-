@@ -658,13 +658,7 @@
       "name": "Gommage Cuir chevelu"
      }
     ]
-   },
-   "projection": [
-    "Le massage du soir devient un rendez-vous. Le cuir chevelu est nourri, la tête plus légère.",
-    "La lumière accroche vos longueurs. Vous passez la main dedans, pour rien.",
-    "« Tes cheveux brillent ! » Trois gouttes de romarin, un peu de patience.",
-    "Des cheveux plus doux, d’apparence plus forte : vous les portez détachés."
-   ]
+   }
   },
   {
    "id": "masque-cheveux-keratine",
@@ -933,13 +927,7 @@
       "name": "Soin Boucles 3 en 1"
      }
     ]
-   },
-   "projection": [
-    "Dès les premières poses, la brosse glisse. C’est le signe.",
-    "Les longueurs paraissent plus lisses, plus souples au séchage.",
-    "« Tu sors de chez le coiffeur ? » De votre salle de bain.",
-    "Des cheveux plus doux, plus brillants : vous ne les attachez plus pour les cacher."
-   ]
+   }
   },
   {
    "id": "shampoing-keratine",
@@ -1204,13 +1192,7 @@
       "name": "Gommage Cuir chevelu"
      }
     ]
-   },
-   "projection": [
-    "Sous la douche, la mousse ; au séchage, du corps. La matière change sous les doigts.",
-    "Les racines paraissent plus légères, la chevelure plus ample.",
-    "On vous demande quel shampoing vous utilisez.",
-    "Du volume, de la brillance : une chevelure qui a retrouvé du caractère."
-   ]
+   }
   },
   {
    "id": "shampoing-boucles",
@@ -1486,13 +1468,7 @@
       "name": "Soin Boucles 3 en 1"
      }
     ]
-   },
-   "projection": [
-    "Le démêlage se fait plus doux. Vos boucles respirent.",
-    "Elles se dessinent mieux, même au réveil.",
-    "« Elles sont naturelles ? » Entièrement.",
-    "Des boucles définies, hydratées, qui vous ressemblent. Vous les laissez vivre."
-   ]
+   }
   },
   {
    "id": "apres-shampoing-hydratant",
@@ -1765,13 +1741,7 @@
       "name": "Soin Boucles 3 en 1"
      }
     ]
-   },
-   "projection": [
-    "Au rinçage déjà, les doigts glissent dans les longueurs.",
-    "Les cheveux paraissent plus souples, plus simples à coiffer.",
-    "On vous demande si vous avez fait un soin. Vous en faites un à chaque lavage.",
-    "Douceur, mouvement, lumière : vos cheveux ont retrouvé leur tombé."
-   ]
+   }
   },
   {
    "id": "shampoing-sec-quick-refresh",
@@ -2042,13 +2012,7 @@
       "name": "Sérum Cuir chevelu"
      }
     ]
-   },
-   "projection": [
-    "Trente secondes, et le matin se détend. Vous gagnez un lavage.",
-    "Les racines paraissent fraîches plus longtemps. Le réveil peut attendre.",
-    "« Tu as trouvé le temps de te laver les cheveux ? » Chut.",
-    "Fraîcheur et volume à la demande : il ne quitte plus votre sac."
-   ]
+   }
   },
   {
    "id": "apres-shampoing-agrumes",
@@ -2315,13 +2279,7 @@
       "name": "Brume Kératine"
      }
     ]
-   },
-   "projection": [
-    "Un zeste de fraîcheur sous la douche. Le peigne passe du premier coup.",
-    "La chevelure paraît plus lumineuse, plus souple.",
-    "On remarque l’éclat de vos cheveux, et leur parfum.",
-    "Doux, lumineux, faciles à démêler : le coiffage n’est plus une corvée."
-   ]
+   }
   },
   {
    "id": "shampoing-doux-hydratant",
@@ -2581,13 +2539,7 @@
       "name": "Gommage Cuir chevelu"
      }
     ]
-   },
-   "projection": [
-    "Un lavage tout en douceur. Les longueurs sont moins rêches au toucher.",
-    "Les pointes paraissent désaltérées, la chevelure plus légère.",
-    "« Ils ont l’air tellement doux. » Ils le sont.",
-    "Une chevelure hydratée et lumineuse, lavage après lavage."
-   ]
+   }
   },
   {
    "id": "gommage-cuir-chevelu-romarin-menthe",
@@ -2854,13 +2806,7 @@
       "name": "Shampoing Sec"
      }
     ]
-   },
-   "projection": [
-    "La menthe réveille, les grains massent. Le cuir chevelu respire.",
-    "Les racines paraissent plus légères, plus aériennes.",
-    "Vos cheveux bougent autrement. On vous le fait remarquer.",
-    "Un cuir chevelu net, des cheveux pleins d’éclat : votre pause du dimanche est sacrée."
-   ]
+   }
   },
   {
    "id": "brume-capillaire-keratine",
@@ -3129,13 +3075,7 @@
       "name": "Huile Romarin"
      }
     ]
-   },
-   "projection": [
-    "Deux brumisations et la main glisse. C’est déjà addictif.",
-    "Les longueurs paraissent lissées, la lumière s’y accroche.",
-    "« Tu t’es lissé les cheveux ? » Même pas.",
-    "Brillance, douceur, coiffage facile : vos matins ont gagné dix minutes."
-   ]
+   }
   },
   {
    "id": "serum-cuir-chevelu-revitalisant",
@@ -3412,13 +3352,7 @@
       "name": "Shampoing Kératine"
      }
     ]
-   },
-   "projection": [
-    "Quelques gouttes, un massage : le cuir chevelu est frais, confortable.",
-    "Les cheveux paraissent plus vivants dès la racine.",
-    "Votre coiffeur vous demande ce que vous avez changé.",
-    "Cuir chevelu hydraté, cheveux d’apparence plus forte et plus brillante : la base est là."
-   ]
+   }
   },
   {
    "id": "creme-anti-age-peptides",
@@ -3694,13 +3628,7 @@
       "name": "Crème de Jour"
      }
     ]
-   },
-   "projection": [
-    "La texture fond, la peau reste confortable jusqu’au soir. Vous y prenez goût.",
-    "Le matin, la peau paraît plus rebondie. Vous vous attardez devant le miroir.",
-    "On vous trouve bonne mine, sans savoir dire pourquoi.",
-    "Une peau qui paraît plus ferme, plus dense. Et un geste dont vous ne vous passez plus."
-   ]
+   }
   },
   {
    "id": "serum-gelee-prebiotiques",
@@ -4047,12 +3975,6 @@
      "short": "Elle améliore l'hydratation de la couche superficielle de la peau, soutient sa barrière et l'aide à mieux supporter les irritants.",
      "bar": "Glycérine"
     }
-   ],
-   "projection": [
-    "Une gelée fraîche qui disparaît. La peau tiraille moins, vous n’y pensez plus.",
-    "Le grain de peau paraît plus net. Vous sortez sans vérifier votre reflet.",
-    "« Tu as changé de fond de teint ? » Vous n’en portez pas.",
-    "Une peau qui paraît en équilibre, un teint éclatant : vous retrouvez votre assurance."
    ]
   },
   {
@@ -4329,13 +4251,7 @@
       "name": "Sérum Hydratant"
      }
     ]
-   },
-   "projection": [
-    "Un coup de frais chaque matin. Le réveil devient plus doux.",
-    "Le teint paraît réveillé avant même le premier café.",
-    "Réunion de 9 heures : on vous demande votre secret pour être si en forme.",
-    "Un teint lumineux, un regard qui paraît défatigué, même après une nuit trop courte."
-   ]
+   }
   },
   {
    "id": "serum-vitamine-c-boost",
@@ -4610,13 +4526,7 @@
       "name": "Sérum Peptides"
      }
     ]
-   },
-   "projection": [
-    "Quelques gouttes chaque matin : la peau est douce, confortable, prête pour la journée.",
-    "La lumière accroche autrement votre visage. Vous le remarquez en premier.",
-    "« Tu as bonne mine ! » En plein hiver.",
-    "Un teint qui paraît plus uni, plus éclatant. Vous vous maquillez moins, par envie."
-   ]
+   }
   },
   {
    "id": "serum-correcteur-pigmentation",
@@ -4893,13 +4803,7 @@
       "name": "Peeling AHA"
      }
     ]
-   },
-   "projection": [
-    "Le geste s’installe. La peau est douce, la texture se fait oublier.",
-    "Le teint paraît plus lumineux. Vous commencez à regarder autrement vos taches.",
-    "Vous mettez un peu moins de correcteur. Personne ne le remarque, sauf vous.",
-    "Un teint plus uni, des taches visiblement atténuées : la peau nue redevient un plaisir."
-   ]
+   }
   },
   {
    "id": "serum-alternatif-retinol",
@@ -5169,13 +5073,7 @@
       "name": "Sérum Vitamine C"
      }
     ]
-   },
-   "projection": [
-    "La douceur d’abord : un geste du soir que la peau accueille avec plaisir.",
-    "Le grain de peau paraît plus fin. Vos doigts le remarquent avant le miroir.",
-    "On vous dit que vous avez l’air de dormir mieux.",
-    "Rides plus discrètes, teint plus lumineux : une peau qui paraît lissée, en douceur."
-   ]
+   }
   },
   {
    "id": "creme-contour-yeux-lissante",
@@ -5449,13 +5347,7 @@
       "name": "Contour Hydratation"
      }
     ]
-   },
-   "projection": [
-    "Tapotée matin et soir, elle détend le regard. Le geste devient un petit luxe.",
-    "Le contour de l’œil paraît plus lisse, plus reposé.",
-    "« Tu as bien dormi ? » Pas tant que ça.",
-    "Cernes, poches et ridules visiblement atténués : un regard qui paraît frais."
-   ]
+   }
   },
   {
    "id": "gel-contour-yeux-hydratation-booster",
@@ -5729,13 +5621,7 @@
       "name": "Contour Cannabidiol"
      }
     ]
-   },
-   "projection": [
-    "Un frisson de fraîcheur au réveil. La peau fine est souple, désaltérée.",
-    "Les ridules de sécheresse paraissent plus discrètes.",
-    "On vous dit que vos yeux sourient.",
-    "Un contour qui paraît plus lisse, plus ferme : votre regard a retrouvé sa lumière."
-   ]
+   }
   },
   {
    "id": "creme-contour-yeux-peptides",
@@ -6012,13 +5898,7 @@
       "name": "Patchs Niacinamide"
      }
     ]
-   },
-   "projection": [
-    "Une petite touche, matin et soir. Le contour de l’œil est souple, confortable.",
-    "Vous vous regardez de près. Et vous aimez ce que vous voyez.",
-    "« Tu as changé quelque chose ? » Trois secondes par jour, c’est tout.",
-    "Pattes d’oie adoucies, regard qui paraît défatigué : vos yeux racontent autre chose."
-   ]
+   }
   },
   {
    "id": "serum-contour-yeux-retinol",
@@ -6294,13 +6174,7 @@
       "name": "Contour Lissant"
      }
     ]
-   },
-   "projection": [
-    "La douceur du soir, là où la peau est la plus fine.",
-    "Le regard paraît plus lisse, plus frais au réveil.",
-    "On remarque vos yeux avant tout le reste.",
-    "Rides, cernes et poches visiblement atténués : un regard lumineux, sans forcer."
-   ]
+   }
   },
   {
    "id": "creme-contour-cannabidiol",
@@ -6570,13 +6444,7 @@
       "name": "Patchs Anti-fatigue"
      }
     ]
-   },
-   "projection": [
-    "Un geste qui apaise, le soir surtout. Le regard se pose.",
-    "Au réveil, les poches paraissent plus discrètes.",
-    "« Tu as l’air serein. » Et c’est vrai.",
-    "Un regard qui paraît frais et reposé, même les semaines chargées."
-   ]
+   }
   },
   {
    "id": "patchs-yeux-hydrogel-anti-fatigue",
@@ -6810,13 +6678,7 @@
       "name": "Contour Lissant"
      }
     ]
-   },
-   "projection": [
-    "Le frais de l’hydrogel sous les yeux. Vous fermez les paupières, les épaules descendent.",
-    "Vous retirez les patchs. Dans le miroir, un regard qui paraît reposé.",
-    "« Tu as dormi combien d’heures ? » Gardez le secret.",
-    "Sept paires, sept rendez-vous avec vous. Les soirs fatigués ont leur réponse."
-   ]
+   }
   },
   {
    "id": "patchs-yeux-cafeine-vitamine-c",
@@ -7055,13 +6917,7 @@
       "name": "Contour Hydratation"
      }
     ]
-   },
-   "projection": [
-    "La fraîcheur réveille tout de suite. Quinze minutes, le temps d’un café.",
-    "Vous retirez les patchs. Dans le miroir, un regard qui pétille.",
-    "On vous trouve en pleine forme. Vous souriez.",
-    "Sept paires pour les grands jours, et pour les petits matins."
-   ]
+   }
   },
   {
    "id": "patchs-yeux-niacinamide-acide-hyaluronique",
@@ -7299,13 +7155,7 @@
       "name": "Contour Peptides"
      }
     ]
-   },
-   "projection": [
-    "L’hydrogel épouse le contour de l’œil. Tout ralentit.",
-    "Vous retirez les patchs. Dans le miroir, un regard qui paraît lissé.",
-    "Le maquillage glisse mieux, et cela se remarque.",
-    "Sept paires, sept parenthèses. Votre regard les attend."
-   ]
+   }
   },
   {
    "id": "peeling-visage-aha",
@@ -7577,13 +7427,7 @@
       "name": "Sérum Vitamine C"
      }
     ]
-   },
-   "projection": [
-    "Un ou deux soirs par semaine. Au matin, la peau est déjà plus douce sous les doigts.",
-    "Le grain de peau paraît affiné, la lumière glisse mieux sur le visage.",
-    "Votre teint se passe de filtre. On vous en fait la remarque.",
-    "Une peau plus lisse, un teint plus uniforme : l’éclat d’une peau qui se renouvelle."
-   ]
+   }
   },
   {
    "id": "serum-niacinamide",
@@ -7848,13 +7692,7 @@
       "name": "Sérum Vitamine C"
      }
     ]
-   },
-   "projection": [
-    "Une texture gel, légère. La peau est confortable du matin au soir.",
-    "Le teint paraît plus net, la peau plus lisse. Vous l’avez vu avant tout le monde.",
-    "On vous complimente sur votre teint, un jour sans maquillage.",
-    "Un teint plus uni, une peau rebondie : fini la mine chiffonnée du lundi."
-   ]
+   }
   },
   {
    "id": "serum-hydratant-reparateur",
@@ -8124,13 +7962,7 @@
       "name": "Sérum Caféine"
      }
     ]
-   },
-   "projection": [
-    "La peau boit, la sensation de tiraillement s’éloigne. Enfin du confort.",
-    "Le visage paraît plus frais, comme désaltéré.",
-    "« Tu as l’air reposé. » Même vous, vous commencez à y croire.",
-    "Une peau nourrie, un teint plus éclatant : vous avez retrouvé votre peau des bons jours."
-   ]
+   }
   },
   {
    "id": "creme-onctueuse-nourrissante",
@@ -8397,13 +8229,7 @@
       "name": "Crème Acide hyaluronique"
      }
     ]
-   },
-   "projection": [
-    "Un cocon, matin et soir. Même le vent d’hiver se fait oublier.",
-    "La peau paraît plus souple, plus lisse au coin des joues.",
-    "On a envie de toucher votre joue. Et on vous le dit.",
-    "Souple, confortable, lumineuse : votre peau a retrouvé sa douceur."
-   ]
+   }
   },
   {
    "id": "creme-alternative-retinol",
@@ -8679,13 +8505,7 @@
       "name": "Crème Onctueuse"
      }
     ]
-   },
-   "projection": [
-    "Le soir, une crème douce et enveloppante. La peau est apaisée au toucher.",
-    "Au réveil, la peau paraît plus lisse, plus rebondie.",
-    "« Tu fais quoi à ta peau ? » La question que vous attendiez.",
-    "Un visage qui paraît repulpé, plus lumineux. La douceur est devenue votre habitude."
-   ]
+   }
   },
   {
    "id": "soin-hydratant-cheveux-boucles",
@@ -8961,13 +8781,7 @@
       "name": "Masque Kératine"
      }
     ]
-   },
-   "projection": [
-    "Un seul soin, trois gestes en un. Les boucles sont plus souples au toucher.",
-    "Elles rebondissent. Vous secouez la tête, juste pour voir.",
-    "« J’adore tes boucles. » Vous aussi, enfin.",
-    "Dessinées, souples, brillantes : vos boucles tiennent leurs promesses."
-   ]
+   }
   },
   {
    "id": "brume-capillaire-anti-frisottis",
@@ -9243,13 +9057,7 @@
       "name": "Après-shampoing Hydratant"
      }
     ]
-   },
-   "projection": [
-    "Une brume légère et la chevelure se calme. Le matin va plus vite.",
-    "Les frisottis paraissent plus discrets, même les jours humides.",
-    "Il pleut, et l’on vous complimente sur vos cheveux.",
-    "Boucles redessinées, douceur, brillance : la météo ne décide plus pour vous."
-   ]
+   }
   },
   {
    "id": "creme-anti-rides-acide-hyaluronique",
@@ -9519,13 +9327,7 @@
       "name": "Crème Onctueuse"
      }
     ]
-   },
-   "projection": [
-    "La peau se gorge d’eau, le confort dure jusqu’au soir.",
-    "Les petites lignes de sécheresse paraissent plus discrètes.",
-    "« Tu as bonne mine, toi. » Trois mots qui changent une journée.",
-    "Un visage qui paraît rebondi, des traits reposés : l’eau a fait son travail."
-   ]
+   }
   },
   {
    "id": "brume-visage-prebiotiques-acide-hyaluronique",
@@ -9791,13 +9593,7 @@
       "name": "Sérum Prébiotiques"
      }
     ]
-   },
-   "projection": [
-    "Une bouffée de fraîcheur, à toute heure. Vous la gardez à portée de main.",
-    "La peau paraît plus fraîche, même à 17 heures.",
-    "Au bureau, on vous demande ce que vous vaporisez.",
-    "Peau hydratée, teint ravivé : votre pause fraîcheur est devenue un réflexe."
-   ]
+   }
   },
   {
    "id": "creme-jour-hydratante-anti-age",
@@ -10065,13 +9861,7 @@
       "name": "Crème Peptides"
      }
     ]
-   },
-   "projection": [
-    "La journée commence en douceur, la peau reste souple jusqu’au soir.",
-    "Le teint paraît plus tonique dès le matin.",
-    "On vous trouve en forme. Vous avez pourtant le même agenda.",
-    "Des rides plus discrètes, une bonne mine éclatante : votre matin a changé."
-   ]
+   }
   },
   {
    "id": "carte-cadeau-50",

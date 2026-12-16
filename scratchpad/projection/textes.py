@@ -42,8 +42,13 @@ D = {
 }
 BAN = re.compile(r"garanti|cliniqu|guéri|anti-chute|repousse|inflamm|en profondeur|prêt pour|reposée\b|détendue\b", re.I)
 d = json.load(open('products.json', encoding='utf-8')); P = d['products'] if isinstance(d, dict) else d
+ACTIFS = ['serum-anti-age-peptides']  # 16/12, Guillaume : uniquement le Sérum Peptides pour commencer (mettre list(D) pour les 36)
+# Photos réelles de la testeuse, une par étape : {id: [{'img': fichier, 'cap': légende}, ...x4]} ; absent = photo du produit
+PHOTOS = {}
 for p in P:
-    if not p.get('efficacy'): continue
+    p.pop('projection', None); p.pop('projection_photos', None)
+    if p['id'] not in ACTIFS: continue
+    if p['id'] in PHOTOS: assert len(PHOTOS[p['id']]) == 4; p['projection_photos'] = PHOTOS[p['id']]
     t = D[p['id']]; assert len(t) == 4
     for x in t:
         assert len(x) <= 118, (p['id'], len(x), x); assert not BAN.search(x), (p['id'], x)

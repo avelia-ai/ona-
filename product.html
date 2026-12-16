@@ -3186,6 +3186,8 @@ init();
   box-shadow:0 0 0 2px #3a1223,0 0 0 5px #d9b27a,0 0 0 6px #8d6633,0 0 0 11px rgba(217,178,122,.16),0 0 70px 6px rgba(247,205,160,.28),0 40px 60px -28px rgba(0,0,0,.8)}
 .prj-gl:active{cursor:grabbing}
 .prj-gl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.2);transition:transform 2.4s cubic-bezier(.16,1,.3,1)}
+.prj .prj-gl img.ph{transform:none;opacity:0;transition:opacity 1s}.prj .prj-gl img.ph.on{opacity:1}
+.prj-cap{margin:6px 0 0;text-align:center;font-size:12.5px;color:#f3d9ae}
 .prj[data-s="3"] .prj-gl img{transform:scale(1.27)}
 .prj-gl::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 56%,rgba(58,14,32,.72) 80%,rgba(42,10,22,.86));pointer-events:none}
 .prj-gl canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%}
@@ -3255,6 +3257,7 @@ init();
     if(solo)S=[{l:'À la pose',k:'Les premières secondes'},{l:'15 minutes',k:'Vous retirez les patchs',pct:st[0].pct,q:'constatent un effet visible après une seule utilisation'},{l:'Ce jour-là',k:'Le reste de la journée'},{l:'7 paires',k:'Au bout de la boîte'}];
     else S=[{l:'2 semaines',w:{d:14}}].concat(st.map(s=>{const m=/(\d+)\s*(semaine|mois)/.exec(s.when);return{l:m[0]+(m[2]==='semaine'&&+m[1]>1?'s':''),w:m[2]==='mois'?{m:+m[1]}:{d:7*m[1]},pct:s.pct,q:'ont constaté une amélioration '+(hair?'de leurs cheveux':eye?'de leur regard':'de leur peau')}}));
     if(solo)T[0]='Vous soufflez.',T[3]='C’est votre rendez-vous.',W[0]='je souffle',W[3]='à bientôt';
+    const PH=Array.isArray(p.projection_photos)&&p.projection_photos.length===4?p.projection_photos:null;
     const who=hair?'vos cheveux':eye?'votre regard':'votre peau',end=S[3].l;
     const b=(p.bundles||[]).find(x=>x.id===(typeof currentBundle!=='undefined'?currentBundle:''))||p.bundles[0];
     const sb=p.bundles.find(x=>x.price_raw>0),day=p.days&&sb?(Math.ceil(sb.price_raw/p.days*100)/100).toFixed(2).replace('.',','):'';
@@ -3262,20 +3265,20 @@ init();
       <header class="prj-hd"><p class="prj-ey">Projetez-vous</p>
         <h2 class="prj-h" id="prjH">${solo?'Imaginez <em>votre regard,</em> dans quinze minutes.':`Imaginez <em>${who},</em> dans ${end==='2 mois'?'deux':end==='3 mois'?'trois':esc(end.split(' ')[0])} mois.`}</h2>
         <p class="prj-go">${solo?'Une paire, quinze minutes, un miroir.':`Commandé aujourd’hui, votre rituel commence <b>${JO[t0.getDay()]} ${fd(t0)}</b>.`}</p></header>
-      <div class="prj-m"><div class="prj-gl"><img src="bar-${esc(p.id)}-hd.jpg?v=9" alt="${esc(p.image_alt||p.name)}" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div>
-        <p class="prj-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l5 1.2a2.5 2.5 0 0 1 2 2.9l-.7 4.2A3 3 0 0 1 15.300 21H12a4 4 0 0 1-3.100-1.500L5.500 15a1.500 1.500 0 0 1 2.300-1.900L9 14"/></svg>Essuyez la buée</p></div>
+      <div class="prj-m"><div class="prj-gl">${PH?PH.map((f,i)=>`<img class="ph${i?'':' on'}" src="${esc(f.img)}" alt="${esc(f.cap)}" decoding="async">`).join(''):`<img src="bar-${esc(p.id)}-hd.jpg?v=9" alt="${esc(p.image_alt||p.name)}" loading="lazy" decoding="async">`}<canvas aria-hidden="true"></canvas></div>
+        <p class="prj-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l5 1.2a2.5 2.5 0 0 1 2 2.9l-.7 4.2A3 3 0 0 1 15.300 21H12a4 4 0 0 1-3.100-1.500L5.500 15a1.500 1.500 0 0 1 2.300-1.900L9 14"/></svg>Essuyez la buée</p>${PH?`<p class="prj-cap" aria-live="polite">${esc(PH[0].cap)}</p>`:''}</div>
       <div class="prj-r" role="tablist" aria-label="Étapes"><i aria-hidden="true"></i>${S.map((s,i)=>`<button type="button" class="prj-b" role="tab" id="prjB${i}" aria-controls="prjS${i}">${esc(s.l)}</button>`).join('')}</div>
       <div class="prj-ss">${S.map((s,i)=>`<article class="prj-s" role="tabpanel" id="prjS${i}" aria-labelledby="prjB${i}"><p class="prj-dt">${s.w?'Vers le '+fd(plus(t0,s.w)):esc(s.k)}</p><h3>${T[i]}</h3><p class="prj-tx">${esc(p.projection[i])}</p>${s.pct?`<div class="prj-pf"><b>${+s.pct}<sup>%</sup></b><span>${s.q}</span></div>`:i||solo?'':`<div class="prj-pf soft"><span>Le temps des premières sensations. Les résultats se mesurent à partir de 3 semaines.</span></div>`}</article>`).join('')}</div>
       <div class="prj-ct">${p.virtual?'':`<button type="button" class="eff-add" id="eff-add-btn" onclick="addToCart()">Je commence mon rituel — <span id="eff-price">${esc(b.price)}</span></button>`}
         ${day?`<p class="prj-life"><b>Un seul flacon vous accompagne environ 2 mois</b>, pour ${day}&nbsp;€ par jour.</p>`:''}</div>
       <p class="prj-src">${solo?'':'Dates indicatives, pour une livraison en France et un usage régulier. '}Les scènes sont des mises en situation. ${esc(E.source)}</p>
     </div></section>`;
-    run(box.firstElementChild,W);
+    run(box.firstElementChild,W,PH);
   };
-  function run(el,W){
-    const gl=el.querySelector('.prj-gl'),cv=gl.querySelector('canvas'),img=gl.querySelector('img'),c=cv.getContext('2d');
+  function run(el,W,PH){
+    const gl=el.querySelector('.prj-gl'),cv=gl.querySelector('canvas'),im=[...gl.querySelectorAll('img')],cap=el.querySelector('.prj-cap'),c=cv.getContext('2d');
     const B=[...el.querySelectorAll('.prj-b')],SS=[...el.querySelectorAll('.prj-s')],bar=el.querySelector('.prj-r>i'),tip=el.querySelector('.prj-tip');
-    const still=matchMedia('(prefers-reduced-motion: reduce)').matches,LV=[-.12,.2,.42,.69];
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches,LV=PH?[.06,.66,.7,.74]:[-.12,.2,.42,.69];let img=im[0];
     let i=-1,w=0,h=0,fog,wipe,wc,lv=-.12,from=-.12,t1=0,raf=0,vis=false,timer=0,touched=false,last=null;
     const mk=(a,b)=>{const x=document.createElement('canvas');x.width=a;x.height=b;return x};
     function tex(){
@@ -3306,6 +3309,7 @@ init();
       n=(n+SS.length)%SS.length;if(user)stop();if(n===i)return;from=i<0?LV[0]:lv;i=n;t1=performance.now();el.dataset.s=n;
       SS.forEach((s,k)=>{s.classList.toggle('on',k===n)});
       B.forEach((b,k)=>{b.classList.toggle('on',k===n);b.classList.toggle('past',k<n);b.setAttribute('aria-selected',k===n);b.tabIndex=k===n?0:-1});
+      if(PH){img=im[n];im.forEach((x,k)=>x.classList.toggle('on',k===n));cap.textContent=PH[n].cap;if(w)tex()}
       bar.style.setProperty('--f',n/(SS.length-1));ask();
     }
     const stop=()=>{clearInterval(timer);timer=-1};
@@ -3320,7 +3324,7 @@ init();
     gl.addEventListener('pointermove',e=>{if(!wc||(e.pointerType!=='mouse'&&!last))return;if(e.pointerType==='mouse'&&!last)return;const q=pt(e);line(last,q);last=q;touched=performance.now();ask()});
     ['pointerup','pointerleave','pointercancel'].forEach(n=>gl.addEventListener(n,()=>{last=null}));
     const set=()=>{tex();t1=Math.min(t1,performance.now());ask()};
-    go(0);tex();if(!img.complete)img.addEventListener('load',set);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ask());
+    go(0);tex();im.forEach(x=>{if(!x.complete)x.addEventListener('load',()=>{if(x===img)set()})});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ask());
     let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;set()}});
     if('IntersectionObserver'in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(i===0&&from===LV[0]&&!el._v){el._v=1;t1=performance.now()}ask();play()}else if(timer!==-1)clearInterval(timer)},{threshold:.25}).observe(gl);else{vis=true;ask();play()}
     el._go=n=>go(n,true);
