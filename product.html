@@ -2224,7 +2224,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
     </div></div>
 
     <!-- SECTION PREUVES : test d'usage réel + littérature sur l'actif, avec bouton d'ajout au panier -->
-    ${(() => { p._eff = (p.efficacy && p.efficacy.stats && p.efficacy.source) ? p.efficacy : { pending:true, claim:"Ce soin fait l'objet d'un test d'usage. Ses résultats seront publiés ici très prochainement.", stats:(p.efficacy_when || ['Après 3 semaines','Après 2 mois','Après 3 mois']).map(w => ({when:w})), source:'' }; return p._eff; })() ? `<section class="eff${p._eff.pending ? ' eff-pending' : ''}" id="efficacy-section">
+    ${(() => { p._eff = (p.efficacy && p.efficacy.stats && p.efficacy.source) ? p.efficacy : { pending:true, claim:"Ce soin fait l'objet d'un test d'usage. Ses résultats seront publiés ici très prochainement.", stats:(p.efficacy_when || ['Après 3 semaines','Après 2 mois','Après 3 mois']).map(w => ({when:w})), source:'' }; return p.projection ? null : p._eff; })() ? `<section class="eff${p._eff.pending ? ' eff-pending' : ''}" id="efficacy-section">
       <div class="eff-glow" aria-hidden="true"></div>
       <div class="eff-in">
         <div class="eff-head">
@@ -2262,7 +2262,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
         ${p.fatigue_active ? `<div class="eff-sci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6.3L4.2 18a2 2 0 0 0 1.8 2.9h12a2 2 0 0 0 1.8-2.9L15 8.3V2M9 2h6M7 15h10" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><p>${esc(p.fatigue_active.name)} est un actif cosmétique étudié pour ses propriétés. Associé aux autres ingrédients de la formule, il contribue aux bénéfices décrits pour ce soin.</p></div>` : ''}
         ${!p.virtual ? `<button type="button" class="eff-add" id="eff-add-btn" onclick="addToCart()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/><path d="M6 6L5 3H2" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>J'ajoute au panier — <span id="eff-price">${esc(defaultBundle.price)}</span></button>` : ''}
       </div>
-    </section>` : ''}
+    </section>` : '<div id="pdProj"></div>'}
 
     <div class="faq-section">
       <p class="sec-eyebrow">FAQ</p>
@@ -2773,6 +2773,7 @@ function init() {
       const trackProductView = () => { try { if (window.OnaeStats && window.OnaeStats.viewItem) window.OnaeStats.viewItem(product, currentBundle); } catch (_) {} };
       if (window.OnaeStats && window.OnaeStats.viewItem) trackProductView();
       else window.addEventListener('onae:stats-ready', trackProductView, { once: true });
+      try { window.renderProjection && renderProjection(product); } catch (e) { console.error('projection', e); }
       try { window.renderAccord && renderAccord(product, data.products); } catch (e) { console.error('accord', e); }
       pageBg(product);
       updateShipGift(false);
@@ -3165,6 +3166,168 @@ init();
 })();
 </script>
 <!-- /ACCORD -->
+<!-- ═══ PROJETEZ-VOUS : le miroir embué qui s'éclaircit, 2 semaines → 2 mois (16/12) — source scratchpad/projection/projection.html, inséré par scratchpad/projection/insert.py ═══ -->
+<style>
+.prj{position:relative;isolation:isolate;overflow:hidden;color:#fff;padding:42px 20px 34px;
+  background:radial-gradient(90% 46% at 50% 24%,#6d2440 0,#3a1223 46%,#1c0a12 100%)}
+.prj::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:
+  radial-gradient(2px 2px at 12% 18%,#f3d9ae,transparent),radial-gradient(1.5px 1.5px at 82% 12%,#f3d9ae,transparent),radial-gradient(2px 2px at 68% 44%,#e8a0b0,transparent),radial-gradient(1.5px 1.5px at 24% 62%,#f3d9ae,transparent),radial-gradient(2px 2px at 90% 72%,#f3d9ae,transparent),radial-gradient(1.5px 1.5px at 46% 88%,#e8a0b0,transparent);animation:prjD 9s ease-in-out infinite alternate}
+@keyframes prjD{to{transform:translateY(-14px);opacity:.9}}
+.prj-in{max-width:1120px;margin:0 auto}
+.prj-hd{text-align:center}
+.prj-ey{margin:0 0 12px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#e6c79c}
+.prj-h{margin:0;font:400 clamp(31px,8.4vw,56px)/1.06 var(--font-d);letter-spacing:-.01em;text-wrap:balance}
+.prj-h em{font-style:italic;background:linear-gradient(100deg,#f7e3bf,#d9ae6f 45%,#f7e3bf 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prj-go{margin:14px auto 0;max-width:40ch;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.74)}
+.prj-go b{white-space:nowrap;color:#f3d9ae;font-weight:600}
+/* miroir */
+.prj-m{position:relative;width:min(58vw,230px);margin:24px auto 0}
+.prj-gl{position:relative;aspect-ratio:4/5.1;border-radius:999px;overflow:hidden;background:#2a0f18;cursor:grab;touch-action:pan-y;transform:translateZ(0);
+  box-shadow:0 0 0 2px #3a1223,0 0 0 5px #d9b27a,0 0 0 6px #8d6633,0 0 0 11px rgba(217,178,122,.16),0 0 70px 6px rgba(247,205,160,.28),0 40px 60px -28px rgba(0,0,0,.8)}
+.prj-gl:active{cursor:grabbing}
+.prj-gl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.2);transition:transform 2.4s cubic-bezier(.16,1,.3,1)}
+.prj[data-s="3"] .prj-gl img{transform:scale(1.27)}
+.prj-gl::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 56%,rgba(58,14,32,.72) 80%,rgba(42,10,22,.86));pointer-events:none}
+.prj-gl canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%}
+.prj-gl::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.34) 0,rgba(255,255,255,0) 24%,rgba(255,255,255,0) 72%,rgba(255,255,255,.14) 100%);box-shadow:inset 0 0 30px rgba(60,16,34,.45)}
+.prj-tip{display:flex;align-items:center;justify-content:center;gap:7px;margin:20px 0 0;font-size:11px;letter-spacing:.04em;color:rgba(255,255,255,.6);transition:opacity .5s}
+.prj-tip svg{width:15px;height:15px;color:#e6c79c;animation:prjT 2.6s ease-in-out infinite}
+@keyframes prjT{50%{transform:translateX(6px)}}
+.prj-tip.off{opacity:0}
+/* ligne du temps */
+.prj-r{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 0}
+.prj-r::before,.prj-r>i{content:"";position:absolute;left:12.5%;top:9px;height:2px;border-radius:2px}
+.prj-r::before{right:12.5%;background:rgba(255,255,255,.16)}
+.prj-r>i{width:calc(75%*var(--f,0));background:linear-gradient(90deg,#c9556e,#f3d9ae);box-shadow:0 0 14px rgba(243,217,174,.7);transition:width 1.3s cubic-bezier(.16,1,.3,1)}
+.prj-b{position:relative;appearance:none;background:none;border:0;padding:0 2px 8px;min-height:44px;cursor:pointer;color:rgba(255,255,255,.62);font:500 11.5px/1.25 var(--font-b);text-align:center;transition:color .4s}
+.prj-b::before{content:"";display:block;width:12px;height:12px;margin:4px auto 11px;border-radius:50%;background:#3a1223;border:2px solid rgba(255,255,255,.34);box-sizing:border-box;transition:.5s}
+.prj-b.past::before{background:#e6c79c;border-color:#e6c79c}
+.prj-b.on{color:#fff}
+.prj-b.on::before{width:20px;height:20px;margin:0 auto 7px;border:0;background:radial-gradient(circle at 35% 30%,#fff6e4,#e6c79c 45%,#b98646);box-shadow:0 0 0 5px rgba(230,199,156,.2),0 0 22px rgba(243,217,174,.8)}
+.prj-b:focus-visible{outline:2px solid #f3d9ae;outline-offset:3px;border-radius:10px}
+/* scènes */
+.prj-ss{display:grid;margin-top:12px;touch-action:pan-y}
+.prj-s{grid-area:1/1;text-align:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .45s,transform .7s cubic-bezier(.16,1,.3,1),visibility 0s .45s}
+.prj-s.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s .15s,transform 1s cubic-bezier(.16,1,.3,1) .15s,visibility 0s}
+.prj-dt{margin:0;font-size:12.5px;color:#e6c79c}
+.prj-s h3{margin:5px 0 0;font:italic 400 clamp(30px,8.4vw,54px)/1.06 var(--font-d);color:#fff}
+.prj-tx{margin:9px auto 0;max-width:36ch;font-size:15px;line-height:1.55;color:rgba(255,255,255,.86);text-wrap:pretty}
+.prj-pf{display:inline-flex;align-items:center;gap:12px;margin:14px auto 0;text-align:left;min-height:50px}
+.prj-pf b{font:400 44px/1 var(--font-d);color:#f3d9ae;font-variant-numeric:tabular-nums}
+.prj-pf b sup{font-size:.48em;vertical-align:.72em;margin-left:2px;line-height:0}
+.prj-pf span{max-width:21ch;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.78)}
+.prj-pf.soft span{max-width:34ch;text-align:center}
+/* achat */
+.prj-ct{margin-top:16px;text-align:center}
+.prj .eff-add{margin:0 auto;max-width:100%;justify-content:center;gap:6px;padding:18px 26px;white-space:nowrap;letter-spacing:.07em}
+.prj-life{margin:12px auto 0;max-width:42ch;font-size:13px;line-height:1.5;color:rgba(255,255,255,.82)}
+.prj-life b{color:#f3d9ae;font-weight:600}
+.prj-src{margin:18px auto 0;max-width:74ch;text-align:center;font-size:11px;line-height:1.55;color:rgba(255,255,255,.58)}
+@media(min-width:900px){
+  .prj{padding:84px 48px 60px;background:radial-gradient(46% 70% at 27% 52%,#742845 0,#3a1223 55%,#1c0a12 100%)}
+  .prj-in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);column-gap:84px;align-items:center;grid-template-rows:auto auto auto auto 1fr}
+  .prj-m{grid-column:1;grid-row:1/6;width:min(100%,380px);margin:0 auto}
+  .prj-hd,.prj-r,.prj-ss,.prj-ct{grid-column:2;text-align:left}
+  .prj-go{margin:14px 0 0;max-width:none;font-size:14.5px}
+  .prj-r{margin-top:34px}.prj-b{font-size:13.5px}
+  .prj-ss{margin-top:22px}.prj-s{text-align:left}
+  .prj-dt{font-size:14px}.prj-tx{margin:12px 0 0;max-width:44ch;font-size:17px}
+  .prj-pf{margin-top:20px;gap:16px}.prj-pf b{font-size:60px}.prj-pf span{font-size:14px;max-width:24ch}.prj-pf.soft span{text-align:left;max-width:46ch}
+  .prj-ct{margin-top:26px}.prj .eff-add{margin:0;padding:20px 44px}.prj-life{margin:14px 0 0;max-width:52ch;font-size:14px}
+  .prj-src{grid-column:1/-1;margin-top:44px;font-size:11.5px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.prj::before,.prj-tip svg{animation:none}.prj-s,.prj-gl img,.prj-r>i{transition:none!important}}
+</style>
+<script>
+(function(){
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],JO=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  const fd=d=>(d.getDate()===1?'1<sup>er</sup>':d.getDate())+' '+MO[d.getMonth()];
+  /* premier soir : réception estimée (4 jours ouvrés, même règle que #pdDeliv) */
+  const first=()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));let n=4;while(n){d.setDate(d.getDate()+1);if(d.getDay()%6)n--}return d};
+  const plus=(d,w)=>{const x=new Date(d);if(w.d)x.setDate(x.getDate()+w.d);else{const j=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+w.m);x.setDate(Math.min(j,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()))}return x};
+  window.renderProjection=function(p){
+    const box=document.getElementById('pdProj');if(!box||!p.projection||!p.efficacy)return;
+    const E=p.efficacy,st=E.stats,solo=st.length===1,hair=p.category==='cheveux',eye=p.category==='yeux',t0=first();
+    const T=['Vous le sentez.','Vous le voyez.','On vous le dit.',hair?'Ce sont les vôtres.':'C’est devenu vous.'];
+    const W=['je le sens','je le vois','on me le dit','c’est moi'];
+    let S;
+    if(solo)S=[{l:'À la pose',k:'Les premières secondes'},{l:'15 minutes',k:'Vous retirez les patchs',pct:st[0].pct,q:'constatent un effet visible après une seule utilisation'},{l:'Ce jour-là',k:'Le reste de la journée'},{l:'7 paires',k:'Au bout de la boîte'}];
+    else S=[{l:'2 semaines',w:{d:14}}].concat(st.map(s=>{const m=/(\d+)\s*(semaine|mois)/.exec(s.when);return{l:m[0]+(m[2]==='semaine'&&+m[1]>1?'s':''),w:m[2]==='mois'?{m:+m[1]}:{d:7*m[1]},pct:s.pct,q:'ont constaté une amélioration '+(hair?'de leurs cheveux':eye?'de leur regard':'de leur peau')}}));
+    if(solo)T[0]='Vous soufflez.',T[3]='C’est votre rendez-vous.',W[0]='je souffle',W[3]='à bientôt';
+    const who=hair?'vos cheveux':eye?'votre regard':'votre peau',end=S[3].l;
+    const b=(p.bundles||[]).find(x=>x.id===(typeof currentBundle!=='undefined'?currentBundle:''))||p.bundles[0];
+    const sb=p.bundles.find(x=>x.price_raw>0),day=p.days&&sb?(Math.ceil(sb.price_raw/p.days*100)/100).toFixed(2).replace('.',','):'';
+    box.innerHTML=`<section class="prj" id="efficacy-section" data-s="0" aria-labelledby="prjH"><div class="prj-in">
+      <header class="prj-hd"><p class="prj-ey">Projetez-vous</p>
+        <h2 class="prj-h" id="prjH">${solo?'Imaginez <em>votre regard,</em> dans quinze minutes.':`Imaginez <em>${who},</em> dans ${end==='2 mois'?'deux':end==='3 mois'?'trois':esc(end.split(' ')[0])} mois.`}</h2>
+        <p class="prj-go">${solo?'Une paire, quinze minutes, un miroir.':`Commandé aujourd’hui, votre rituel commence <b>${JO[t0.getDay()]} ${fd(t0)}</b>.`}</p></header>
+      <div class="prj-m"><div class="prj-gl"><img src="bar-${esc(p.id)}-hd.jpg?v=9" alt="${esc(p.image_alt||p.name)}" loading="lazy" decoding="async"><canvas aria-hidden="true"></canvas></div>
+        <p class="prj-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l5 1.2a2.5 2.5 0 0 1 2 2.9l-.7 4.2A3 3 0 0 1 15.300 21H12a4 4 0 0 1-3.100-1.500L5.500 15a1.500 1.500 0 0 1 2.300-1.900L9 14"/></svg>Essuyez la buée</p></div>
+      <div class="prj-r" role="tablist" aria-label="Étapes"><i aria-hidden="true"></i>${S.map((s,i)=>`<button type="button" class="prj-b" role="tab" id="prjB${i}" aria-controls="prjS${i}">${esc(s.l)}</button>`).join('')}</div>
+      <div class="prj-ss">${S.map((s,i)=>`<article class="prj-s" role="tabpanel" id="prjS${i}" aria-labelledby="prjB${i}"><p class="prj-dt">${s.w?'Vers le '+fd(plus(t0,s.w)):esc(s.k)}</p><h3>${T[i]}</h3><p class="prj-tx">${esc(p.projection[i])}</p>${s.pct?`<div class="prj-pf"><b>${+s.pct}<sup>%</sup></b><span>${s.q}</span></div>`:i||solo?'':`<div class="prj-pf soft"><span>Le temps des premières sensations. Les résultats se mesurent à partir de 3 semaines.</span></div>`}</article>`).join('')}</div>
+      <div class="prj-ct">${p.virtual?'':`<button type="button" class="eff-add" id="eff-add-btn" onclick="addToCart()">Je commence mon rituel — <span id="eff-price">${esc(b.price)}</span></button>`}
+        ${day?`<p class="prj-life"><b>Un seul flacon vous accompagne environ 2 mois</b>, pour ${day}&nbsp;€ par jour.</p>`:''}</div>
+      <p class="prj-src">${solo?'':'Dates indicatives, pour une livraison en France et un usage régulier. '}Les scènes sont des mises en situation. ${esc(E.source)}</p>
+    </div></section>`;
+    run(box.firstElementChild,W);
+  };
+  function run(el,W){
+    const gl=el.querySelector('.prj-gl'),cv=gl.querySelector('canvas'),img=gl.querySelector('img'),c=cv.getContext('2d');
+    const B=[...el.querySelectorAll('.prj-b')],SS=[...el.querySelectorAll('.prj-s')],bar=el.querySelector('.prj-r>i'),tip=el.querySelector('.prj-tip');
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches,LV=[-.12,.2,.42,.69];
+    let i=-1,w=0,h=0,fog,wipe,wc,lv=-.12,from=-.12,t1=0,raf=0,vis=false,timer=0,touched=false,last=null;
+    const mk=(a,b)=>{const x=document.createElement('canvas');x.width=a;x.height=b;return x};
+    function tex(){
+      const r=gl.getBoundingClientRect();if(!r.width)return;const k=Math.min(2,window.devicePixelRatio||1);
+      w=cv.width=Math.round(r.width*k);h=cv.height=Math.round(r.height*k);
+      /* flou par réduction puis agrandissement (ctx.filter absent de Safari) */
+      const s=mk(14,18),s2=mk(80,102),sx=s.getContext('2d'),s2x=s2.getContext('2d');fog=mk(w,h);const f=fog.getContext('2d');
+      sx.fillStyle='#e9c9d0';sx.fillRect(0,0,14,18);try{if(img.naturalWidth)sx.drawImage(img,0,0,14,18)}catch(e){}
+      s2x.imageSmoothingQuality=f.imageSmoothingQuality='high';s2x.drawImage(s,0,0,80,102);f.drawImage(s2,0,0,w,h);
+      f.fillStyle='rgba(244,236,239,.62)';f.fillRect(0,0,w,h);
+      let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,u=w/400;
+      for(let n=0;n<1500;n++){const x=R()*w,y=R()*h,q=(.4+R()*R()*2.6)*u;f.fillStyle='rgba(255,255,255,'+(.16+R()*.4)+')';f.beginPath();f.arc(x,y,q,0,7);f.fill();if(q>1.4*u){f.fillStyle='rgba(90,40,60,.16)';f.beginPath();f.arc(x,y+q*.5,q*.8,0,3.15);f.fill()}}
+      wipe=mk(w,h);wc=wipe.getContext('2d');wc.lineCap=wc.lineJoin='round';
+    }
+    function draw(now){
+      raf=0;if(!fog)return;const e=Math.min(1,(now-t1)/(still?1:1700)),q=1-Math.pow(1-e,3);lv=from+(LV[i]-from)*q;
+      c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);c.drawImage(fog,0,0);
+      c.globalCompositeOperation='destination-in';const g=c.createLinearGradient(0,(lv-.13)*h,0,(lv+.13)*h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.97)');c.fillStyle=g;c.fillRect(0,0,w,h);
+      c.globalCompositeOperation='destination-out';
+      /* le mot tracé au doigt dans la buée */
+      const tx=Math.min(1,Math.max(0,(now-t1-450)/(still?1:1500)));
+      if(tx>0){c.save();c.font='italic '+Math.round(w*.135)+'px "DM Serif Display",Georgia,serif';c.textAlign='center';const tw=c.measureText(W[i]).width;c.beginPath();c.rect(w/2-tw/2-12,0,(tw+24)*tx,h);c.clip();c.lineWidth=w*.006;c.lineJoin='round';c.fillStyle=c.strokeStyle='rgba(0,0,0,.94)';c.fillText(W[i],w/2,h*.835);c.strokeText(W[i],w/2,h*.835);c.restore();}
+      if(touched){if(!last){wc.globalCompositeOperation='destination-out';wc.fillStyle='rgba(0,0,0,.012)';wc.fillRect(0,0,w,h);wc.globalCompositeOperation='source-over'}c.drawImage(wipe,0,0)}
+      if(now-t1<5000||last||(touched&&now-touched<9000))ask();
+    }
+    const ask=()=>{if(!raf&&vis)raf=requestAnimationFrame(draw)};
+    function go(n,user){
+      n=(n+SS.length)%SS.length;if(user)stop();if(n===i)return;from=i<0?LV[0]:lv;i=n;t1=performance.now();el.dataset.s=n;
+      SS.forEach((s,k)=>{s.classList.toggle('on',k===n)});
+      B.forEach((b,k)=>{b.classList.toggle('on',k===n);b.classList.toggle('past',k<n);b.setAttribute('aria-selected',k===n);b.tabIndex=k===n?0:-1});
+      bar.style.setProperty('--f',n/(SS.length-1));ask();
+    }
+    const stop=()=>{clearInterval(timer);timer=-1};
+    const play=()=>{if(timer===-1||still)return;clearInterval(timer);timer=setInterval(()=>{if(i===SS.length-1)return stop();go(i+1)},5200)};
+    B.forEach((b,k)=>{b.onclick=()=>go(k,true);b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go(i+d,true);B[i].focus()}}});
+    let sx0=0,sy0=0;const ss=el.querySelector('.prj-ss');
+    ss.addEventListener('touchstart',e=>{sx0=e.touches[0].clientX;sy0=e.touches[0].clientY},{passive:true});
+    ss.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx0;if(Math.abs(dx)>44&&Math.abs(dx)>1.4*Math.abs(t.clientY-sy0)){const n=i+(dx<0?1:-1);if(n>=0&&n<SS.length)go(n,true)}},{passive:true});
+    const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*w,(e.clientY-r.top)/r.height*h]};
+    const line=(a,b)=>{wc.strokeStyle='rgba(0,0,0,.55)';wc.lineWidth=w*.15;wc.beginPath();wc.moveTo(...a);wc.lineTo(b[0]+.1,b[1]);wc.stroke();wc.strokeStyle='#000';wc.lineWidth=w*.1;wc.stroke()};
+    gl.addEventListener('pointerdown',e=>{if(!wc)return;last=pt(e);touched=performance.now();line(last,last);tip.classList.add('off');stop();ask()});
+    gl.addEventListener('pointermove',e=>{if(!wc||(e.pointerType!=='mouse'&&!last))return;if(e.pointerType==='mouse'&&!last)return;const q=pt(e);line(last,q);last=q;touched=performance.now();ask()});
+    ['pointerup','pointerleave','pointercancel'].forEach(n=>gl.addEventListener(n,()=>{last=null}));
+    const set=()=>{tex();t1=Math.min(t1,performance.now());ask()};
+    go(0);tex();if(!img.complete)img.addEventListener('load',set);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ask());
+    let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;set()}});
+    if('IntersectionObserver'in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(i===0&&from===LV[0]&&!el._v){el._v=1;t1=performance.now()}ask();play()}else if(timer!==-1)clearInterval(timer)},{threshold:.25}).observe(gl);else{vis=true;ask();play()}
+    el._go=n=>go(n,true);
+  }
+})();
+</script>
+<!-- /PROJECTION -->
 </body>
 </html>
 <script src="cart.js?v=14"></script>
