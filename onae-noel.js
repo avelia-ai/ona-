@@ -100,7 +100,7 @@
     s.innerHTML = `<canvas aria-hidden="true"></canvas><div class="nl-gift-in">
       <p class="nl-ey"><span></span>Édition de Noël<span></span></p>
       <h2 id="nlGiftT">Cette année, offrez <em>un rituel.</em></h2>
-      <p class="nl-gift-sub">Des soins qui se répondent, pensés pour être offerts&nbsp;– ou gardés pour soi. Votre peau n’a pas besoin de plus, elle a besoin de mieux.</p>
+      <p class="nl-gift-sub">Des soins qui se répondent, pensés pour être offerts&nbsp;– ou gardés pour soi. La plus douce des pauses pour une peau en burn-out.</p>
       <div class="nl-tiles">
         <a class="nl-tile" href="/coffrets-duos.html"><span class="im"><span class="tg">À offrir</span><img src="/serum-anti-age-peptides-4.jpg" alt="Coffrets et duos de soins Onaé" loading="lazy"></span><span class="bd"><h3>Coffrets &amp; Duos</h3><p>Deux ou trois soins qui fonctionnent ensemble, réunis à prix doux.</p><span class="go">Découvrir les coffrets →</span></span></a>
         <a class="nl-tile" href="/bar-a-routines.html"><span class="im"><span class="tg">−20 %</span><img src="/creme-anti-age-peptides-6.jpg" alt="Le Bar à routines Onaé" loading="lazy"></span><span class="bd"><h3>Le Bar à routines</h3><p>Composez une routine de 3 soins, sur mesure&nbsp;: elle est à −20 %.</p><span class="go">Composer une routine →</span></span></a>

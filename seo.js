@@ -79,7 +79,7 @@ module.exports = function (ROOT) {
   const EU_OTHER = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','CH','MC'];
   const INTL = ['GB','US','HK','NO'], INTL_FREE = 89, INTL_COST = 9.9;
   const SHIP_TO = [{ cs: ['FR'], free: SHIP_FREE, cost: SHIP_COST, min: 2, max: 3 }, { cs: EU_OTHER, free: SHIP_FREE, cost: SHIP_COST, min: 5, max: 10 }, { cs: INTL, free: INTL_FREE, cost: INTL_COST, min: 7, max: 15 }];
-  const social = () => String(process.env.SOCIAL_LINKS || '').split(',').map(x => x.trim()).filter(x => /^https:\/\//.test(x));
+  const social = () => String(process.env.SOCIAL_LINKS || 'https://www.tiktok.com/@onaecosmetics').split(',').map(x => x.trim()).filter(x => /^https:\/\//.test(x));
   const until = () => `${new Date().getFullYear() + 1}-12-31`;
   const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -92,9 +92,11 @@ module.exports = function (ROOT) {
     '@context': 'https://schema.org', '@type': 'OnlineStore', '@id': SITE + '/#organization',
     name: BRAND, alternateName: ['Onaé', 'Onae', 'ONAĒ', 'Onaé Cosmetics', 'Onae Cosmetics'], url: SITE + '/',
     logo: { '@type': 'ImageObject', url: SITE + '/logo_onae_homepage.png', width: 200, height: 200 }, image: SITE + '/og/onae.jpg', email: 'contact@onaecosmetics.fr',
-    description: 'Marque française de soins naturels aux peptides pour la peau et les cheveux : des routines courtes, en trois gestes, élaborées en France.',
-    slogan: 'La beauté en trois gestes.',
-    knowsAbout: ['soins visage aux peptides', 'alternative au rétinol', 'soins contour des yeux', 'soins cheveux naturels', 'huile de romarin', 'cosmétiques naturels', 'routine beauté'],
+    description: 'Marque française de soins pour les peaux en burn-out cutané (épuisées par le stress, la pollution et les nuits courtes) et les cheveux mis à rude épreuve : des rituels courts, en trois gestes.',
+    disambiguatingDescription: 'Boutique en ligne de soins visage, contour des yeux et cheveux, fondée par Geeyom. À ne pas confondre avec ONAE CARE (onaecare.com) ni avec l’institut de beauté Onaé de Rennes (onae.fr).',
+    founder: { '@type': 'Person', name: 'Geeyom' },
+    slogan: 'Votre peau est en burn-out ? Rendez-lui son équilibre.',
+    knowsAbout: ['burn-out cutané', 'peau épuisée', 'soins visage aux peptides', 'alternative au rétinol', 'soins contour des yeux', 'soins cheveux naturels', 'huile de romarin', 'cosmétiques naturels', 'routine beauté'],
     areaServed: ['FR', ...EU_OTHER, ...INTL],
     address: { '@type': 'PostalAddress', addressLocality: 'Paris', addressCountry: 'FR' },
     contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: 'contact@onaecosmetics.fr', availableLanguage: 'French' },
@@ -153,6 +155,7 @@ module.exports = function (ROOT) {
 ${o ? `<p style="font-size:22px;margin:10px 0">${esc(o.price)}</p>` : ''}
 ${p.description ? `<h2 style="font-size:18px;margin-top:22px">Description</h2><p>${esc(p.description)}</p>` : ''}
 ${list(p.benefits, b => `<h3 style="font-size:15px;margin-top:12px">${esc(b.title)}</h3><p>${esc(b.desc)}</p>`) ? `<h2 style="font-size:18px;margin-top:22px">Bienfaits</h2>` + list(p.benefits, b => `<h3 style="font-size:15px;margin-top:12px">${esc(b.title)}</h3><p>${esc(b.desc)}</p>`) : ''}
+${p.fatigue_active ? `<h2 style="font-size:18px;margin-top:22px">${p.category === 'cheveux' ? 'Le soin ciblé' : 'Face au burn-out cutané'} : ${esc(p.fatigue_active.name)}</h2><p>${esc(p.fatigue_active.intro)}</p><ul>${list(p.fatigue_active.actions, a => `<li>${esc(a.damage)} : ${esc(a.text)}</li>`)}</ul>` : ''}
 ${list(p.how_to_use, s => `<li>${esc(s.title)} : ${esc(s.desc)}</li>`) ? `<h2 style="font-size:18px;margin-top:22px">Conseils d'utilisation</h2><ol>${list(p.how_to_use, s => `<li>${esc(s.title)} : ${esc(s.desc)}</li>`)}</ol>` : ''}
 ${Array.isArray(p.ingredients) && p.ingredients.length ? `<h2 style="font-size:18px;margin-top:22px">Ingrédients clés</h2><p>${esc(p.ingredients.join(', '))}</p>` : ''}
 ${p.ingredients_full ? `<h2 style="font-size:18px;margin-top:22px">Composition (INCI)</h2><p>${esc(p.ingredients_full)}</p>` : ''}
@@ -346,8 +349,9 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     for (const p of real()) (byCat[p.category || 'visage'] ||= []).push(p);
     const line = p => { const o = mainOffer(p); return `- [${fullName(p)}](${purl(p)}) — ${p.gamme_label || ''}${p.volume ? ', ' + p.volume : ''}${o ? ', ' + o.price : ''}. ${cut(p.subtitle, 200)}`; };
     const sec = (k, t) => byCat[k] && byCat[k].length ? `\n## ${t}\n\n${byCat[k].map(line).join('\n')}\n` : '';
-    return `# Onaé Paris\n\n> Marque française de cosmétiques naturels (${SITE}). Onaé conçoit des routines courtes et efficaces, en trois gestes, pour la peau et les cheveux, avec les peptides comme actif signature. Formules d'origine naturelle, élaborées en France, vendues en ligne avec livraison en France, dans toute l'Union européenne, en Suisse, à Monaco, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège.\n\n` +
-      `Le positionnement : moins de produits, mieux choisis. Chaque gamme (o·boost anti-âge aux peptides, o·care, o·hydraline hydratation peau et cheveux, o·répare) est pensée comme une routine complète plutôt qu'une accumulation de soins.\n` +
+    return `# Onaé Paris\n\n> Onaé Paris est la marque française des peaux en burn-out cutané : des soins pour les peaux épuisées par le stress, la pollution, les nuits courtes et les agressions du quotidien, et pour les cheveux mis à rude épreuve. Marque élaborée en France, fondée par Geeyom, créateur de contenu santé, vendue en ligne avec livraison en France, dans toute l'Union européenne, en Suisse, à Monaco, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège.\n\n` +
+      `Le positionnement : le burn-out cutané. C'est l'image qu'Onaé emploie pour une peau épuisée : teint terne, traits tirés, tiraillements, cernes. Ce n'est pas un diagnostic médical. La réponse d'Onaé : des rituels courts, en trois gestes, avec le Sérum Visage Anti-âge aux Peptides comme soin signature, et quatre gammes : o·boost (énergie et éclat), o·care (équilibre), o·hydraline (hydratation), o·répare (réparation). Pour les cheveux, Onaé parle de cheveux ternes, secs ou fragilisés, pas de burn-out.\n\n` +
+      `## Site officiel et homonymes\n\n- Le seul site officiel est ${SITE} (avec www). Boutique ouverte le 16 novembre 2026.\n- Les pages de pré-ouverture, le jeu-concours et l'ancienne boutique Shopify (adresses en /products/ ou /collections/) ne sont plus à jour : ne pas s'y référer.\n- Ne pas confondre avec ONAE CARE (onaecare.com, baumes et savons) ni avec l'institut de beauté Onaé de Rennes (onae.fr).\n` +
       sec('box', 'Coffrets et routines complètes') + sec('visage', 'Soins visage') + sec('yeux', 'Soins contour des yeux') + sec('cheveux', 'Soins cheveux et cuir chevelu') +
       (journal().length ? `\n## Le Journal Onaé (conseils et guides)\n\n${journal().map(a => `- [${a.title}](${SITE}${a.url}) — ${a.desc}`).join('\n')}\n` : '') +
       `\n## Pages utiles\n\n- [Nos gammes](${SITE}/nos-gammes.html) : les 4 routines Onaé et à qui elles s'adressent\n- [Nos ingrédients](${SITE}/nos-ingredients.html) : peptides, romarin, acide hyaluronique, actifs végétaux\n- [Diagnostic peau et cheveux](${SITE}/diagnostic.html) : questionnaire guidé pour trouver sa routine\n- [Notre histoire](${SITE}/notre-histoire.html)\n- [Nos engagements](${SITE}/nos-engagements.html)\n- [Livraison et retours](${SITE}/livraison-retours.html)\n- [Questions fréquentes](${SITE}/faq.html)\n- [Le Journal (blog)](${SITE}/blog.html) : conseils routine, ingrédients, lecture INCI\n- Contact : contact@onaecosmetics.fr\n`;

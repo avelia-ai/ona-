@@ -166,7 +166,7 @@ ${f.cart && f.cart.length ? cartHTML(f.cart) : ''}
 ${f.cta ? `<tr><td align="center" style="padding:10px 44px 26px">${button(f.cta, url)}</td></tr>` : ''}
 ${tilesHTML(f.products)}
 ${f.gifts ? GIFTS : ''}
-<tr><td class="px" align="center" style="padding:30px 44px 34px;font:italic 17px/1.5 Georgia,'Times New Roman',serif;color:${C.berry}">« Votre peau n'a pas besoin de plus,<br>elle a besoin de mieux. »<p style="margin:12px 0 0;font:700 10px Arial,sans-serif;letter-spacing:.3em;font-style:normal;text-transform:uppercase;color:${C.gold}">L'équipe Onaé</p></td></tr>
+<tr><td class="px" align="center" style="padding:30px 44px 34px;font:italic 17px/1.5 Georgia,'Times New Roman',serif;color:${C.berry}">« Votre peau est en burn-out ?<br>Rendez-lui son équilibre. »<p style="margin:12px 0 0;font:700 10px Arial,sans-serif;letter-spacing:.3em;font-style:normal;text-transform:uppercase;color:${C.gold}">L'équipe Onaé</p></td></tr>
 <tr><td align="center" style="background:${C.rose};padding:26px 30px 30px;font:12px/1.7 Arial,Helvetica,sans-serif;color:${C.mid}">
 <p style="margin:0 0 10px"><a href="${SITE}/soins-visage.html" style="color:${C.ink}">Soins visage</a> &nbsp;·&nbsp; <a href="${SITE}/soins-yeux.html" style="color:${C.ink}">Regard</a> &nbsp;·&nbsp; <a href="${SITE}/soins-cheveux.html" style="color:${C.ink}">Cheveux</a> &nbsp;·&nbsp; <a href="${SITE}/bar-a-routines.html" style="color:${C.ink}">Bar à routines</a></p>
 <p style="margin:0 0 8px">Onaé Cosmetics · Marque élaborée en France · <a href="mailto:contact@onaecosmetics.fr" style="color:${C.mid}">contact@onaecosmetics.fr</a><br>Livraison en Europe, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège.</p>
@@ -234,7 +234,7 @@ ${f.gifts ? GIFTS : ''}
 ${wCard(w.card.label, w.card.html)}
 
 <tr><td style="line-height:0;background:${W.ink}"><a href="${utm('/routine-peptides.html', c)}"><img src="${SITE}/email-w-hero.jpg" width="600" alt="Le rituel Onaé aux peptides" style="display:block;width:100%;max-width:600px;height:auto;border:0"></a></td></tr>
-<tr><td align="center" style="background:${W.ink};padding:26px 34px 30px"><p style="margin:0;font:italic 23px/1.45 ${SERIF};color:#fff">Trois soins. Trois gestes. Trois minutes.</p><p style="margin:8px 0 0;font:15px/1.6 ${SERIF};color:${W.gold2}">Le rituel qui apaise les marques du stress, matin et soir.</p></td></tr>
+<tr><td align="center" style="background:${W.ink};padding:26px 34px 30px"><p style="margin:0;font:italic 23px/1.45 ${SERIF};color:#fff">Trois soins. Trois gestes. Trois minutes.</p><p style="margin:8px 0 0;font:15px/1.6 ${SERIF};color:${W.gold2}">Le rituel des peaux en burn-out, matin et soir.</p></td></tr>
 
 <tr><td class="wpx" align="center" style="padding:44px 30px 18px"><p class="wh2" style="margin:0 0 30px;font:400 34px/1.15 ${SERIF};color:${W.ink}">Chez Onaé, vous profitez<br><i style="color:${W.rose}">toujours</i> de :</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
@@ -268,7 +268,7 @@ ${wTiles(['serum-gelee-prebiotiques', 'creme-anti-age-peptides', 'patchs-yeux-hy
 <p style="margin:0 0 26px;font:16px/1.7 ${SERIF};color:${W.text}">Vous hésitez entre deux soins, vous voulez savoir par où commencer ? Répondez simplement à cet e-mail : une vraie personne de l'équipe vous répond. Ou laissez-vous guider en 2 minutes.</p>
 <table role="presentation" cellpadding="0" cellspacing="0"><tr><td class="wst" style="padding:0 10px 10px 0">${wBtn('Faire mon diagnostic', utm('/diagnostic.html', c))}</td><td class="wst" style="padding:0 0 10px">${wBtn('Nous écrire', 'mailto:contact@onaecosmetics.fr', true)}</td></tr></table></td></tr>
 
-<tr><td align="center" style="padding:34px 40px 32px;font:italic 18px/1.5 ${SERIF};color:${W.berry}">« Votre peau n'a pas besoin de plus,<br>elle a besoin de mieux. »<p style="margin:12px 0 0;font:700 10px ${SANS};letter-spacing:.3em;font-style:normal;text-transform:uppercase;color:${W.gold}">L'équipe Onaé</p></td></tr>
+<tr><td align="center" style="padding:34px 40px 32px;font:italic 18px/1.5 ${SERIF};color:${W.berry}">« Votre peau est en burn-out ?<br>Rendez-lui son équilibre. »<p style="margin:12px 0 0;font:700 10px ${SANS};letter-spacing:.3em;font-style:normal;text-transform:uppercase;color:${W.gold}">L'équipe Onaé</p></td></tr>
 <tr><td align="center" style="background:${W.ink};padding:26px 30px 30px;font:12px/1.7 ${SANS};color:#c9b3b9">
 <p style="margin:0 0 10px"><a href="${utm('/soins-visage.html', c)}" style="color:#fff">Visage</a> &nbsp;·&nbsp; <a href="${utm('/soins-yeux.html', c)}" style="color:#fff">Regard</a> &nbsp;·&nbsp; <a href="${utm('/soins-cheveux.html', c)}" style="color:#fff">Cheveux</a> &nbsp;·&nbsp; <a href="${utm('/bar-a-routines.html', c)}" style="color:#fff">Bar à routines</a></p>
 <p style="margin:0 0 8px">Onaé Cosmetics · Marque élaborée en France · <a href="mailto:contact@onaecosmetics.fr" style="color:#c9b3b9">contact@onaecosmetics.fr</a></p>
@@ -313,7 +313,7 @@ ${wBtn('J\'utilise mon cadeau', q('/routine-peptides.html'))}</td></tr></table><
 
 <tr><td style="line-height:0;background:#f3a9c6">${img('email-nl-hero.jpg', 'Le rituel Onaé aux peptides : sérum, crème et contour des yeux', 600, q('/routine-peptides.html'))}</td></tr>
 <tr><td class="wpx" align="center" style="background:${W.ink};padding:38px 40px 42px">${kick('La lettre Onaé · Édition de Noël', W.gold2)}
-<p class="wt1" style="margin:0;font:400 46px/1.05 ${SERIF};color:#fff">Ce n'est pas l'âge.</p><p class="wt1" style="margin:4px 0 0;font:italic 400 48px/1.05 ${SERIF};color:#f4b9c6">C'est la fatigue.</p>
+<p class="wt1" style="margin:0;font:400 46px/1.05 ${SERIF};color:#fff">Ce n'est pas l'âge.</p><p class="wt1" style="margin:4px 0 0;font:italic 400 48px/1.05 ${SERIF};color:#f4b9c6">C'est un burn-out.</p>
 <p style="margin:20px auto 28px;max-width:440px;font:16.5px/1.65 ${SERIF};color:#ecdcd8">${name ? esc(name) + ', n' : 'N'}uits trop courtes, journées à rallonge, chauffage à fond : en décembre, la fatigue se lit d'abord sur le visage. Teint gris, traits tirés, cernes qui s'installent. Votre peau n'a pas vieilli : <b style="color:#fff">elle est épuisée.</b></p>
 <table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td style="border-radius:40px;background:#f6e4d6"><a class="wbtn" href="${q('/routine-peptides.html')}" style="display:inline-block;padding:17px 38px;border-radius:40px;white-space:nowrap;font:700 12px/1 ${SANS};letter-spacing:.2em;text-transform:uppercase;color:${W.ink}">Je réveille ma peau</a></td></tr></table></td></tr>
 ${gift}
@@ -340,7 +340,7 @@ ${eff[0] ? `<p class="wbig" style="margin:0;font:400 76px/1 ${SERIF};color:${W.r
 <p style="margin:10px 0 0;font:15.5px/1.55 ${SERIF};color:${W.text}">des volontaires constatent une amélioration de leur peau avec le sérum <b style="color:${W.ink}">dès 3 semaines</b>${eff[2] ? `, et ${eff[2].pct} % après 2 mois` : ''}.</p>
 <p style="margin:12px 0 0;font:11.5px/1.5 ${SANS};color:${W.mid}">Test d'usage sur 50 volontaires, auto-évaluation.</p>` : ''}</td></tr></table></td></tr>
 
-<tr><td class="wpx" align="center" style="padding:46px 30px 10px">${kick('Le rituel anti-fatigue')}
+<tr><td class="wpx" align="center" style="padding:46px 30px 10px">${kick('Le rituel peau en burn-out')}
 <p class="wh2" style="margin:0 0 8px;font:400 34px/1.12 ${SERIF};color:${W.ink}">Trois gestes.<br><i style="color:${W.rose}">Trois minutes.</i></p>
 <p style="margin:0 0 28px;font:15.5px/1.6 ${SERIF};color:${W.text}">Matin et soir, le trio aux peptides qui rend à la peau son air reposé.</p></td></tr>
 <tr><td class="wpx" style="padding:0 26px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
@@ -366,16 +366,16 @@ ${perk('email-w-ico-guide.png', 'Guide Beauté', '30 pages<br>offertes')}
 ${f.noel ? `<tr><td class="wpx" align="center" style="background:${W.berry};padding:34px 36px 38px"><p style="margin:0 0 6px;font:700 10.5px/1.4 ${SANS};letter-spacing:.28em;text-transform:uppercase;color:${W.gold2}">✦ Dernier jour ✦</p><p class="wh2" style="margin:0 0 10px;font:400 30px/1.2 ${SERIF};color:#fff">Commandé aujourd'hui,<br><i style="color:#f4b9c6">livré avant Noël.</i></p><p style="margin:0 0 24px;font:15px/1.6 ${SERIF};color:#ecdcd8">En France, pour toute commande passée avant ce soir minuit. À offrir, ou à s'offrir.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td style="border-radius:40px;background:#f6e4d6"><a class="wbtn" href="${q('/coffrets-duos.html')}" style="display:inline-block;padding:16px 34px;border-radius:40px;white-space:nowrap;font:700 12px/1 ${SANS};letter-spacing:.2em;text-transform:uppercase;color:${W.ink}">Offrir un rituel</a></td></tr></table></td></tr>` : ''}
 
-<tr><td align="center" style="padding:32px 40px 30px;font:italic 18px/1.5 ${SERIF};color:${W.berry}">« Votre peau n'a pas besoin de plus,<br>elle a besoin de mieux. »<p style="margin:12px 0 0;font:700 10px ${SANS};letter-spacing:.3em;font-style:normal;text-transform:uppercase;color:${W.gold}">L'équipe Onaé</p></td></tr>
+<tr><td align="center" style="padding:32px 40px 30px;font:italic 18px/1.5 ${SERIF};color:${W.berry}">« Votre peau est en burn-out ?<br>Rendez-lui son équilibre. »<p style="margin:12px 0 0;font:700 10px ${SANS};letter-spacing:.3em;font-style:normal;text-transform:uppercase;color:${W.gold}">L'équipe Onaé</p></td></tr>
 <tr><td align="center" style="background:${W.ink};padding:26px 30px 30px;font:12px/1.7 ${SANS};color:#c9b3b9">
 <p style="margin:0 0 10px"><a href="${q('/soins-visage.html')}" style="color:#fff">Visage</a> &nbsp;·&nbsp; <a href="${q('/soins-yeux.html')}" style="color:#fff">Regard</a> &nbsp;·&nbsp; <a href="${q('/soins-cheveux.html')}" style="color:#fff">Cheveux</a> &nbsp;·&nbsp; <a href="${q('/blog.html')}" style="color:#fff">Le Journal</a></p>
 <p style="margin:0 0 8px">Onaé Cosmetics · Marque élaborée en France · <a href="mailto:contact@onaecosmetics.fr" style="color:#c9b3b9">contact@onaecosmetics.fr</a></p>
 <p style="margin:0">${esc(why)} <a href="${unsubUrl(r.email)}" style="color:#c9b3b9;text-decoration:underline">Se désinscrire</a></p></td></tr>
 </table></td></tr></table></body></html>`;
-    const text = [`Ce n'est pas l'âge. C'est la fatigue.`, '', `${name ? name + ', n' : 'N'}uits trop courtes, journées à rallonge : en décembre, la fatigue se lit d'abord sur le visage. Votre peau n'a pas vieilli : elle est épuisée.`, '',
+    const text = [`Ce n'est pas l'âge. C'est un burn-out.`, '', `${name ? name + ', n' : 'N'}uits trop courtes, journées à rallonge : en décembre, la fatigue se lit d'abord sur le visage. Votre peau n'a pas vieilli : elle est épuisée.`, '',
       f.code ? `Votre cadeau : −10 % sur votre première commande avec le code ${f.code}${until ? ` (jusqu'au ${until.trim()})` : ''}, hors routine sur mesure du Bar.` : '',
       `Lire l'article « Burn-out de la peau » : ${q('/blog-burn-out-de-la-peau.html')}`,
-      rt.price_raw ? `Le rituel anti-fatigue aux peptides (sérum, crème, contour des yeux) : ${euro(rt.price_raw)} au lieu de ${euro(rt.original_price_raw)} : ${q('/produits/serum-anti-age-peptides', '&formule=routine')}` : '',
+      rt.price_raw ? `Le rituel aux peptides des peaux en burn-out (sérum, crème, contour des yeux) : ${euro(rt.price_raw)} au lieu de ${euro(rt.original_price_raw)} : ${q('/produits/serum-anti-age-peptides', '&formule=routine')}` : '',
       'Livraison offerte en France et en Europe · bombe de bain et Guide Beauté offerts.', f.noel ? "Commandé aujourd'hui, livré avant Noël en France." : '', '', "L'équipe Onaé · contact@onaecosmetics.fr", 'Se désinscrire : ' + unsubUrl(r.email)].filter(x => x !== undefined).join('\n').replace(/\n{3,}/g, '\n\n');
     return { subject: f.subject, html, text };
   }
@@ -393,7 +393,7 @@ ${f.noel ? `<tr><td class="wpx" align="center" style="background:${W.berry};padd
     newsletter: (v, n) => ({ camp: 'bienvenue', subject: v.code ? (n ? `${n}, bienvenue ✦ votre −${v.percent || 10} % vous attend` : `Bienvenue ✦ votre −${v.percent || 10} % vous attend`) : (n ? `${n}, vous êtes des nôtres ✦` : 'Vous êtes des nôtres ✦'),
       preheader: v.code ? `Votre code ${v.code} : −${v.percent || 10} % sur votre première commande, activé en un clic.` : 'Bienvenue dans la Maison Onaé : votre rituel −20 % vous attend, la bombe de bain est offerte.',
       t1: 'Vous êtes', t2: 'des nôtres.',
-      intro: `Bonjour{prenom}, bienvenue dans la Maison Onaé. Ici, pas de routine en douze étapes : ${hl('juste ce qui fait du bien à votre peau')}, et des soins pensés contre les marques de la fatigue.${v.code ? ` Pour fêter votre arrivée, voici <b style="color:${W.ink}">−${v.percent || 10} % sur votre première commande</b>, en plus des prix déjà remisés.` : ' Vous recevrez nos conseils, nos nouveautés en avant-première et des offres réservées au cercle.'}`,
+      intro: `Bonjour{prenom}, bienvenue dans la Maison Onaé. Ici, pas de routine en douze étapes : ${hl('juste ce qui fait du bien à votre peau')}, et des soins pensés pour les peaux en burn-out.${v.code ? ` Pour fêter votre arrivée, voici <b style="color:${W.ink}">−${v.percent || 10} % sur votre première commande</b>, en plus des prix déjà remisés.` : ' Vous recevrez nos conseils, nos nouveautés en avant-première et des offres réservées au cercle.'}`,
       card: v.code ? codeCard(v, 'bienvenue') : { label: 'Votre premier rituel', text: 'Composez votre routine de 3 soins au Bar à routines : −20 % sur la routine complète.', html: `<p style="margin:0 0 6px;font:400 26px/1.2 ${SERIF};color:${W.ink}">Composez votre routine,<br><i style="color:${W.rose}">−20 % sur les 3 soins.</i></p>
 <p style="margin:12px 0 22px;font:15px/1.65 ${SERIF};color:${W.text}">Au Bar à routines, choisissez 3 soins qui vous ressemblent : nous les rangeons dans le bon ordre et votre routine complète est à −20 %. Bombe de bain offerte, livraison offerte en France et en Europe.</p>
 ${wBtn('Je compose ma routine', utm('/bar-a-routines.html', 'bienvenue'))}` } }),
@@ -423,9 +423,9 @@ ${wBtn('Confirmer mon adresse', v.link)}` } }),
   const PRESETS = {
     journal: {
       label: 'Lettre du Journal · Burn-out de la peau (14/12)',
-      subject: 'Ce n\'est pas l\'âge. C\'est la fatigue. ✦ (+ un cadeau pour vous)',
+      subject: 'Ce n\'est pas l\'âge. C\'est un burn-out. ✦ (+ un cadeau pour vous)',
       preheader: '−10 % rien que pour vous, le rituel qui réveille la peau… et livré avant Noël si vous commandez aujourd\'hui.',
-      kicker: 'La lettre Onaé · Édition de Noël', title: 'Ce n\'est pas l\'âge. C\'est la fatigue.',
+      kicker: 'La lettre Onaé · Édition de Noël', title: 'Ce n\'est pas l\'âge. C\'est un burn-out.',
       body: 'Mise en page « magazine » (photos, cadeau, avant/après, rituel) générée automatiquement : ce champ n\'est pas utilisé pour ce modèle.',
       cta: 'Je réveille ma peau', url: '/routine-peptides.html', hero: '',
       layout: 'journal', noel: true, topline: 'Commandé aujourd\'hui, livré avant Noël en France',

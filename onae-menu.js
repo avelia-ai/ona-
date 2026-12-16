@@ -410,7 +410,7 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
           ${r8(3, li('i', 'nos-ingredients.html', 'Nos ingrédients', 'Les peptides, notre actif signature'))}
           ${r8(4, li('p', 'presse-partenariats.html', 'Presse & partenariats', 'Kit presse & collaborations'))}
         </div>${r8(5, '<div class="dk-aide"><a href="faq.html">FAQ</a><a href="livraison-retours.html">Livraison & retours</a><a href="suivi-commande.html">Suivi de commande</a><a href="contact.html">Contact</a></div>')}</div>
-        ${r8(2, `<div class="dk-vis"><figure class="on"><img src="rituel-visage-poster.jpg" alt="" loading="lazy"><figcaption><small>Marque élaborée en France</small><b>Vos routines simplifiées,<br>votre peau en meilleure santé.</b></figcaption></figure></div>`)}
+        ${r8(2, `<div class="dk-vis"><figure class="on"><img src="rituel-visage-poster.jpg" alt="" loading="lazy"><figcaption><small>Marque élaborée en France</small><b>Peau en burn-out ?<br>Des soins qui s’épaulent.</b></figcaption></figure></div>`)}
         ${r8(3, `<div class="dk-club"><div><small>Programme de fidélité</small><h4>Onaé Privilège</h4><p>Chaque commande vous rapporte des éclats, à transformer en réductions.</p><ul><li>50 éclats offerts à l’inscription</li><li>Paliers Rose, Nacre & Écrin</li><li>Éclats doublés le mois de votre anniversaire</li></ul></div><a href="fidelite.html">Rejoindre le club ${A}</a></div>`)}
       </div>`;
       return M;

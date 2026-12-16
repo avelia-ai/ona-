@@ -415,7 +415,8 @@ http.createServer((req, res) => {
   /* Domaine canonique unique : https://www.onaecosmetics.fr — sans www, http et /index.html redirigent en 301 vers l'équivalent */
   { const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0].toLowerCase();
     const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
-    const apex = host === 'onaecosmetics.fr';
+    /* l'adresse technique Railway servait une copie complète du site : tout renvoie vers l'adresse officielle (hors API) */
+    const apex = host === 'onaecosmetics.fr' || (/\.up\.railway\.app$/.test(host) && !req.url.startsWith('/api/'));
     const plain = proto === 'http' && /(^|\.)onaecosmetics\.fr$/.test(host);
     const idx = urlPath === '/index.html' || urlPath === '/index';
     if (apex || plain || idx) {

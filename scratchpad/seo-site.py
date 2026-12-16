@@ -16,26 +16,26 @@ def pname(p): return (p['name'] + (' ' + p['name_line2'] if p.get('name_line2') 
 
 # ───────────────── titres et descriptions ─────────────────
 META = {
- 'index.html': ("Onaé Paris | Soins anti-fatigue aux peptides, peau & cheveux",
-   "Teint terne, traits tirés, cheveux ternes : Onaé apaise les marques de la fatigue grâce aux peptides et à des rituels en 3 gestes. Livraison offerte."),
+ 'index.html': ("Onaé Paris | Soins des peaux en burn-out, visage & cheveux",
+   "Stress, pollution, nuits courtes : votre peau est en burn-out ? Soins ciblés aux peptides et rituels en 3 gestes, visage, yeux, cheveux. Livraison offerte."),
  'soins-visage.html': ("Soins visage : sérums et crèmes aux peptides | Onaé",
-   "Teint terne, traits tirés, peau qui tiraille : sérums et crèmes aux peptides, prébiotiques, vitamine C et niacinamide contre les marques de la fatigue."),
+   "Peau en burn-out : teint terne, traits tirés, tiraillements ? Sérums et crèmes aux peptides, prébiotiques, vitamine C et niacinamide pour l’accompagner."),
  'soins-yeux.html': ("Contour des yeux : cernes, poches, ridules | Onaé",
-   "Cernes, poches, regard fatigué : crèmes, sérums et patchs hydrogel à la caféine et aux peptides pour un regard visiblement reposé."),
+   "Le burn-out cutané se lit aussi dans le regard : crèmes, sérums et patchs à la caféine et aux peptides contre l’apparence des cernes et des poches."),
  'soins-cheveux.html': ("Soins cheveux : romarin, kératine, boucles | Onaé",
-   "Cheveux ternes, cassants, cuir chevelu fatigué : shampoings, masques, huile au romarin et soins à la kératine pour des cheveux plus forts et brillants."),
+   "Cheveux mis à rude épreuve, ternes ou cassants : shampoings, masques, huile au romarin et soins à la kératine pour des cheveux plus forts et brillants."),
  'nos-gammes.html': ("Nos 4 gammes : Boost, Care, Hydraline, Répare | Onaé",
-   "Teint terne, sensibilité, sécheresse, perte de force : les 4 gammes Onaé répondent chacune à une marque de la fatigue, sur la peau comme sur les cheveux."),
+   "Teint terne, sensibilité, sécheresse, perte de force : 4 gammes Onaé pour les peaux en burn-out cutané et les cheveux mis à rude épreuve."),
  'gamme-boost.html': ("Gamme o·boost : anti-âge aux peptides et caféine | Onaé",
-   "La gamme o·boost redonne énergie et éclat : sérums aux peptides, vitamine C, caféine, contour des yeux et soins cheveux kératine et romarin."),
+   "Peau en burn-out, teint terne ? La gamme o·boost ravive l’éclat : peptides, vitamine C, caféine, contour des yeux et soins cheveux kératine et romarin."),
  'gamme-care.html': ("Gamme o·care : soins équilibrants aux prébiotiques | Onaé",
-   "La gamme o·care apaise et rééquilibre : sérum aux prébiotiques, brume à l’acide hyaluronique, crème anti-rides et soins cheveux rafraîchissants."),
+   "La gamme o·care rééquilibre les peaux en burn-out : sérum aux prébiotiques, brume à l’acide hyaluronique, crème anti-rides et soins cheveux."),
  'gamme-hydraline.html': ("Gamme o·hydraline : soins hydratants et anti-âge | Onaé",
-   "La gamme o·hydraline hydrate en douceur : soins alternatifs au rétinol, crème de jour, et routine cheveux bouclés, doux et réhydratés."),
+   "Peau en burn-out qui tiraille ? La gamme o·hydraline hydrate : soins alternatifs au rétinol, crème de jour, et routine cheveux bouclés."),
  'gamme-repare.html': ("Gamme o·répare : soins réparateurs peau et cheveux | Onaé",
-   "La gamme o·répare nourrit et répare : peeling AHA, niacinamide, crèmes réconfortantes, patchs yeux, masque kératine et gommage cuir chevelu."),
+   "La gamme o·répare accompagne les peaux en burn-out et les cheveux abîmés : peeling AHA, niacinamide, crèmes, patchs yeux, masque kératine."),
  'nouveautes.html': ("Nouveautés Onaé : les derniers soins visage, yeux, cheveux",
-   "Patchs yeux hydrogel, soins cheveux, contour des yeux : découvrez les dernières nouveautés Onaé, des soins naturels élaborés en France."),
+   "Patchs yeux hydrogel, soins cheveux, contour des yeux : les derniers soins Onaé pour les peaux en burn-out et les cheveux mis à rude épreuve."),
  'coffrets-duos.html': ("Coffrets et duos de soins visage et cheveux | Onaé",
    "Duos et rituels de soins pensés pour fonctionner ensemble : visage, regard et cheveux, à prix doux. Livraison offerte en France et en Europe. Idéal à offrir."),
  'bar-a-routines.html': ("Bar à routines : composez votre routine sur mesure | Onaé",
@@ -47,21 +47,21 @@ META = {
  'homme.html': ("Onaé Homme : soins pour hommes, contour des yeux 3 en 1",
    "Onaé Homme arrive : la crème contour des yeux 3 en 1 pour hommes, au cannabidiol, atténue les cernes et estompe les ridules. Inscrivez-vous au lancement."),
  'serum-peptides.html': ("Sérum anti-âge aux peptides : rides, fermeté, éclat | Onaé",
-   "Le sérum visage anti-âge aux peptides Onaé lisse visiblement les rides, repulpe et ravive l’éclat. Peptides, acide hyaluronique et antioxydants."),
+   "Le sérum signature des peaux en burn-out : il lisse visiblement les rides, repulpe et ravive l’éclat. Peptides, acide hyaluronique et antioxydants."),
  'routine-peptides.html': ("Routine anti-âge aux peptides en 3 gestes | Onaé",
-   "Burn-out de la peau, traits tirés : le rituel anti-fatigue Onaé aux peptides en 3 gestes (sérum, crème, contour des yeux) pour une peau reposée."),
+   "Peau en burn-out, traits tirés : le rituel Onaé aux peptides en 3 gestes (sérum, crème, contour des yeux) pour une peau visiblement reposée."),
  'alternatives-retinol.html': ("Alternative au rétinol : sérum, crème, yeux | Onaé",
    "Des soins alternatifs au rétinol au Bidens pilosa : sérum, crème et contour des yeux pour lisser les rides en douceur, même sur peau sensible."),
  'diagnostic.html': ("Diagnostic peau et cheveux gratuit | Onaé",
-   "Répondez à quelques questions en 2 minutes et recevez votre rituel Onaé sur mesure : le soin, le duo ou la routine faits pour votre peau et vos cheveux."),
+   "Votre peau est-elle en burn-out ? Répondez à quelques questions en 2 minutes et recevez votre rituel Onaé sur mesure, pour la peau et les cheveux."),
  'nos-ingredients.html': ("Nos ingrédients : peptides, acide hyaluronique | Onaé",
    "Peptides, acide hyaluronique, niacinamide, romarin, kératine : découvrez les actifs des soins Onaé, leur rôle et leur origine."),
  'notre-histoire.html': ("Notre histoire : Onaé, marque de soins élaborée en France",
-   "Onaé est née d’une conviction : moins de produits, mieux choisis. Découvrez l’histoire d’une marque de soins naturels élaborée en France."),
+   "Onaé est née pour accompagner les peaux en burn-out cutané, épuisées par le stress et les nuits courtes. L’histoire d’une marque élaborée en France."),
  'nos-engagements.html': ("Nos engagements : formules et transparence | Onaé",
    "INCI publiée en entier, soins non testés sur les animaux, tests d'usage, marque élaborée en France : les engagements Onaé pour des soins transparents."),
  'presse-partenariats.html': ("Presse et partenariats : contacter Onaé | Onaé",
-   "Journalistes, créateurs de contenu, revendeurs : découvrez l’univers Onaé et proposez-nous une collaboration ou un partenariat presse."),
+   "Journalistes, créateurs de contenu, revendeurs : parlons du burn-out cutané. Découvrez l’univers Onaé et proposez-nous une collaboration."),
  'fidelite.html': ("Onaé Privilège : programme fidélité et récompenses | Onaé",
    "1 € = 1 éclat : cumulez des éclats à chaque commande, débloquez les paliers Rose, Nacre et Écrin et profitez de remises et cadeaux exclusifs."),
  'faq.html': ("FAQ : livraison, retours, soins et routines | Onaé",
@@ -80,9 +80,9 @@ META = {
 
 # ───────────────── complément de mots-clés dans le H1 (texte réel, masqué visuellement) ─────────────────
 H1K = {
- 'soins-visage.html': 'naturels : sérums et crèmes aux peptides',
+ 'soins-visage.html': 'pour les peaux en burn-out : sérums et crèmes aux peptides',
  'soins-yeux.html': ': soins du contour des yeux, cernes, poches et ridules',
- 'soins-cheveux.html': 'naturels : shampoings, masques et huile au romarin',
+ 'soins-cheveux.html': ': shampoings, masques et huile au romarin',
  'nos-gammes.html': '— les 4 gammes de soins Onaé',
  'gamme-boost.html': '— gamme o·boost, soins énergisants peau et cheveux',
  'gamme-care.html': '— gamme o·care, soins équilibrants peau et cheveux',
@@ -94,11 +94,11 @@ H1K = {
  'carte-cadeau.html': '— la carte cadeau Onaé',
  'makeup.html': '— BB crème aux peptides Onaé Makeup',
  'serum-peptides.html': '— sérum visage anti-âge aux peptides',
- 'routine-peptides.html': '— routine anti-âge et anti-fatigue aux peptides en 3 gestes',
+ 'routine-peptides.html': '— routine anti-âge aux peptides en 3 gestes',
  'alternatives-retinol.html': '— soins alternatifs au rétinol',
  'nos-ingredients.html': '— nos ingrédients et actifs naturels',
  'notre-histoire.html': 'de la marque Onaé',
- 'nos-engagements.html': 'pour des soins naturels et transparents',
+ 'nos-engagements.html': 'pour des soins transparents',
  'presse-partenariats.html': 'Onaé',
  'contact.html': '— contacter le service client Onaé',
  'fidelite.html': '— Onaé Privilège, le programme fidélité',
@@ -148,8 +148,8 @@ TOP_ART = ['burn-out-de-la-peau', 'peptides-anti-age', 'ordre-application-soins-
 def col(t, items): return f'<div class="of-c"><p class="of-t">{t}</p><ul>' + ''.join(f'<li><a href="{u}">{E(l)}</a></li>' for l, u in items) + '</ul></div>'
 FOOTER = ('<!-- FOOTER-SEO -->\n<footer class="ofoot" aria-label="Plan du site Onaé"><div class="of-in">'
   '<div class="of-b"><a href="/" class="of-logo" aria-label="Onaé, accueil"><img src="/logo-onae.svg" alt="Onaé Paris" width="200" height="200"></a>'
-  '<p>Onaé est une marque de cosmétiques naturels <strong>élaborée en France</strong> : soins visage, contour des yeux et cheveux aux peptides et actifs végétaux, '
-  'pensés en routines simples de trois gestes. Quatre gammes — o·boost, o·care, o·hydraline et o·répare — pour révéler la beauté naturelle de chaque peau.</p>'
+  '<p>Onaé est la marque des <strong>peaux en burn-out cutané</strong> et des cheveux mis à rude épreuve : soins visage, contour des yeux et cheveux aux peptides et actifs végétaux, '
+  'pensés en routines simples de trois gestes. Quatre gammes — o·boost, o·care, o·hydraline et o·répare — pour retrouver équilibre et éclat. Marque élaborée en France.</p>'
   '<p class="of-m"><a href="mailto:contact@onaecosmetics.fr">contact@onaecosmetics.fr</a><br>Livraison dans toute l’Europe, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège · offerte en France et en Europe</p></div>'
   + col('Nos soins', [('Soins visage', '/soins-visage.html'), ('Soins contour des yeux', '/soins-yeux.html'), ('Soins cheveux', '/soins-cheveux.html'), ('Onaé Homme', '/homme.html'),
                       ('Nouveautés', '/nouveautes.html'), ('Coffrets & duos', '/coffrets-duos.html'), ('Bar à routines', '/bar-a-routines.html'), ('Carte cadeau', '/carte-cadeau.html')])
