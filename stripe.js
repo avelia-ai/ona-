@@ -97,6 +97,13 @@ function stripeGet(endpoint) {
   });
 }
 
+/* Ferme une page de paiement restée ouverte ; true seulement si elle est certaine de ne plus pouvoir être payée */
+async function closeSession(id) {
+  if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(String(id))) return false;
+  try { return (await stripePost('checkout/sessions/' + id + '/expire', {})).status === 'expired'; }
+  catch (_) { try { return (await stripeGet('checkout/sessions/' + id)).status === 'expired'; } catch (e) { console.error('Stripe fermeture session :', (e && e.message) || e); return false; } }
+}
+
 /* Sérialise un objet imbriqué au format form-encoded de Stripe */
 function flattenStripe(obj, prefix = '') {
   const result = {};
@@ -286,6 +293,8 @@ async function handleCheckout(req, res, rootDir, ctx) {
     /* −10 % de bienvenue : jamais sur une routine du Bar à routines (déjà −20 %), ni sur la livraison ou une carte cadeau */
     welcomeOk.offCents = Math.floor((discountBase - barCents) * w.percent / 100);
     if (welcomeOk.offCents < 1) return send(400, { error: 'welcome_not_on_bar' });
+    /* paiement précédent abandonné avec ce code : on ferme d'abord l'ancienne page Stripe (elle ne peut plus être payée), puis on libère le code */
+    if (w.held && await closeSession(w.held)) ctx.welcome.release(w.code, w.held);
     if (!ctx.welcome.claim(w.code, tmpRef, holdUntil)) return send(400, { error: 'welcome_pending' });
   }
   /* Carte cadeau : solde utilisable en plusieurs fois, non cumulable avec une récompense Privilège
@@ -323,7 +332,7 @@ async function handleCheckout(req, res, rootDir, ctx) {
       customer_email: custEmail,
       phone_number_collection: { enabled: false },   /* 02/12 : téléphone facultatif (frein au paiement) ; s'il est saisi sur paiement.html il est rattaché via /api/checkout/phone */
       locale: 'fr',
-      ...(coupon ? { discounts: [{ coupon: coupon.id }] } : { allow_promotion_codes: true }),
+      ...(coupon ? { discounts: [{ coupon: coupon.id }] } : {}),   /* 16/12 : plus de champ promo chez Stripe, il refusait les codes ONAE- (ils se saisissent au panier) */
       success_url: origin + '/checkout.html?success=1&session_id={CHECKOUT_SESSION_ID}',
       cancel_url:  origin + '/panier.html?canceled=1',
       metadata: { source: 'onae_boutique', gift: gift ? 'bombe-bain-menthe-eucalyptus' : '', eclats_email: loyaltyEmail, uid: user && user.id ? String(user.id) : '', eclats_reward: reward ? String(reward.cost) : '', welcome_code: welcomeOk ? welcomeOk.code : '', giftcard_code: giftcardOk ? giftcardOk.code : '', giftcard_amount: giftcardOk ? String(giftcardOk.offCents) : '', expected_total: String(subtotalCents + shippingCents - (reward ? reward.value * 100 : welcomeOk ? welcomeOk.offCents : giftcardOk ? giftcardOk.offCents : 0)), wa_id: /^[a-f0-9]{16}$/.test(data.wa || '') ? data.wa : '', wa_items: /^[a-f0-9]{16}$/.test(data.wa || '') ? [...new Set((data.items || []).map(i => String(i.id || '').split('--')[0]).filter(x => /^[a-z0-9-]+$/.test(x)))].join(',').slice(0, 490) : '' },

@@ -1302,6 +1302,9 @@ body{background:#fbf7f8}
     } catch(_) { if (!quiet) $('promoMsg').textContent = 'Vérification impossible, merci de réessayer.'; }
   }
   $('promoForm').addEventListener('submit', e=>{ e.preventDefault(); const v = $('promoIn').value.trim(); if (!v) { $('promoMsg').textContent = 'Saisissez votre code.'; return; } if (/^CADEAU-/i.test(v)) applyGiftcard(v); else applyWelcome(v); });
+  /* code reçu dans un lien d'e-mail (?code=…) : appliqué dès l'ouverture du panier */
+  const urlCode = (() => { try { return (new URLSearchParams(location.search).get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 30); } catch(_) { return ''; } })();
+  if (urlCode && !/^CADEAU-/.test(urlCode)) applyWelcome(urlCode, true); else
   try { const w = JSON.parse(localStorage.getItem('onae_welcome') || 'null'); if (w && w.code) applyWelcome(w.code, true); } catch(_) {}
   try { const g = JSON.parse(localStorage.getItem('onae_giftcard') || 'null'); if (g && g.code) applyGiftcard(g.code, true); } catch(_) {}
   window.addEventListener('onae:welcome', e => applyWelcome(e.detail.code, true));

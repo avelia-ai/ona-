@@ -189,6 +189,8 @@ try {
 const accountsRoute = require('./accounts')(DATA_DIR, readMembers, writeMembers, email => loyalty.creditOrders(email),
   { welcome: (email, name, link) => mailing.accountWelcome(email, name, link), privilege: (email, name) => mailing.autoMail('privilege', email, name) });
 stats.setUserResolver(req => accountsRoute.currentUser(req));   // paniers abandonnés : on reconnaît la cliente connectée
+/* relance : code −10 % déjà obtenu, encore valable au moins 12 h et jamais utilisé (aucun nouveau code créé) */
+mailing.setRelCode(email => { if (hasOrdered(email)) return null; const e = welcome.list().find(x => String(x.email || '').toLowerCase() === email && !x.used && Date.parse(x.expires) > Date.now() + 12 * 3600e3); return e ? { code: e.code, percent: welcome.PERCENT, expires: e.expires } : null; });
 stats.setMailer(mailing);                                       // relance d'un panier depuis /admin/stats
 const diagRoute = require('./diagnostic')(DATA_DIR, __dirname);
 const reviewsRoute = require('./reviews')(DATA_DIR, __dirname);

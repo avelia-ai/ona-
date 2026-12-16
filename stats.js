@@ -583,7 +583,7 @@ function page(admin, p, toPrep){
     const items = a.lines.length ? '<ul>' + a.lines.map(l => `<li><span>${l.qty > 1 ? l.qty + ' × ' : ''}${esc(l.name)}</span><b>${eur.format(l.price * l.qty)}</b></li>`).join('') + '</ul>' : `<p class="mu">${a.n ? a.n + ' article' + (a.n > 1 ? 's' : '') + ' · contenu non enregistré (panier rempli avant la mise à jour du suivi)' : 'Contenu non enregistré'}</p>`;
     let act;
     if (a.status === 'recovered') act = `<span class="st ok">✓ Commande passée après la relance${a.ordTotal ? ' · ' + eur.format(a.ordTotal) : ''}</span>`;
-    else if (a.status === 'sent') act = `<span class="st sent">Relancé ${esc(when(a.relAt))}</span>`;
+    else if (a.status === 'sent') act = `<span class="st sent">Relancé ${esc(when(a.relAt))}</span><a class="rl-pv" target="_blank" rel="noopener" href="/admin/emails/relance?i=${a.relAt}">Voir l'e-mail envoyé</a>`;
     else if (!a.em) act = `<span class="st mu">Aucun contact laissé</span>`;
     else if (a.unsub) act = `<span class="st mu">Ne souhaite plus recevoir d'e-mails</span>`;
     else if (!a.lines.length) act = `<a class="st mu" href="mailto:${esc(a.em)}">Écrire à la main</a>`;
@@ -649,7 +649,7 @@ ${admin.adminNav('stats', toPrep)}
     ${K('Relances envoyées', nf.format(c.relSent || 0), '', ' · sur la période')}
     ${K('Paniers récupérés', nf.format(c.relRecovered || 0), '', c.relRecoveredCa ? ' · ' + eur.format(c.relRecoveredCa) : ' · commande dans les 14 jours')}
   </div>
-  <div class="card"><h3>Paniers à relancer</h3><p class="sub">Une ligne par personne, son panier le plus récent. Le contact apparaît dès que la personne s'est fait connaître sur le site : compte client, pop-up −10 %, newsletter, Onaé Privilège, e-mail saisi au paiement ou commande passée. Les personnes qui ont commandé ensuite d'elles-mêmes sont retirées de la liste. Un seul rappel par personne et par semaine.</p>
+  <div class="card"><h3>Paniers à relancer</h3><p class="sub">Une ligne par personne, son panier le plus récent. Le contact apparaît dès que la personne s'est fait connaître sur le site : compte client, pop-up −10 %, newsletter, Onaé Privilège, e-mail saisi au paiement ou commande passée. Les personnes qui ont commandé ensuite d'elles-mêmes sont retirées de la liste. Un seul rappel par personne et par semaine. <a href="/admin/emails#relances">Voir et gérer les relances envoyées</a>.</p>
     ${relList ? `<div class="rl">${relList}</div>` : '<p class="empty">Aucun panier laissé sur cette période.</p>'}</div>
 
   <h2>Produits</h2><p class="lead">Les soins les plus regardés, ajoutés et vendus. Le taux d'ajout compare les ajouts au panier au nombre de visites qui ont ouvert la fiche : un taux faible signale une fiche qui attire sans convaincre.</p>
@@ -749,7 +749,7 @@ function relance(req, res){
     let r; try { r = await mailer.cartReminder(em, d.nm, lines); } catch (e) { r = { error: 'send_failed', detail: e.message }; }
     if (!r || !r.ok) return out(200, r || { error: 'send_failed' });
     const at = Date.now();
-    RL.push({ at, v: hex(d.v), em, n: lines.reduce((t, l) => t + l.qty, 0), val: Math.round(lines.reduce((t, l) => t + l.price * l.qty, 0) * 100) / 100, ids: lines.map(l => l.id + '*' + l.qty) });
+    RL.push({ at, v: hex(d.v), em, nm: String(d.nm || '').slice(0, 60), tpl: r.tpl, w: r.w || undefined, n: lines.reduce((t, l) => t + l.qty, 0), val: Math.round(lines.reduce((t, l) => t + l.price * l.qty, 0) * 100) / 100, ids: lines.map(l => l.id + '*' + l.qty) });
     try { fs.mkdirSync(DATA_DIR, { recursive: true }); fs.writeFileSync(path.join(DATA_DIR, 'relances.json'), JSON.stringify(RL, null, 1)); } catch (e) { console.error('[stats] relances', e.message); }
     memo.key = '';
     out(200, { ok: true, at, label: when(at) });
@@ -760,7 +760,7 @@ function relancePreview(req, res){
   const lines = parseCi(q.get('ci')).map(([id, n]) => lineInfo(id, n)).filter(Boolean);
   const em = String(q.get('em') || '').trim().toLowerCase();
   if (!mailer || !mailer.cartReminderMail || !lines.length) { res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Aperçu indisponible : panier vide.'); return; }
-  const m = mailer.cartReminderMail(okEm(em) ? em : 'vous@exemple.fr', q.get('nm') || '', lines);
+  const m = mailer.cartReminderMail(okEm(em) ? em : 'vous@exemple.fr', q.get('nm') || '', lines, null, mailer.relCodeFor(em, lines));
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }); res.end(m.html);
 }
 

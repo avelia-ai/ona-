@@ -54,8 +54,10 @@ module.exports = function (dataDir) {
     if (!e) return { ok: false, error: 'invalid' };
     if (e.used) return { ok: false, error: 'used' };
     if (Date.parse(e.expires) <= Date.now()) return { ok: false, error: 'expired' };
-    if (e.hold && e.hold.until > Date.now() && e.hold.ref !== ignoreRef) return { ok: false, error: 'pending' };
-    return { ok: true, code: c, percent: PERCENT, expires: e.expires, email: e.email };
+    /* code retenu par une page Stripe laissée ouverte : il reste utilisable, stripe.js ferme l'ancienne page avant d'en ouvrir une autre (held) */
+    const held = e.hold && e.hold.until > Date.now() && e.hold.ref !== ignoreRef ? String(e.hold.ref || '') : '';
+    if (held && !/^cs_/.test(held)) return { ok: false, error: 'pending' };
+    return { ok: true, code: c, percent: PERCENT, expires: e.expires, email: e.email, held };
   }
 
   /* Réserve le code pour un paiement en cours (opération synchrone : deux paiements simultanés ne peuvent pas l'utiliser) */

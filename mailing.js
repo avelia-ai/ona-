@@ -547,27 +547,126 @@ Bonne chance !`,
   }
 
   /* ---------- rappel d'un panier laissé (envoyé à la main depuis /admin/stats, une seule fois par personne et par semaine) ---------- */
-  function cartReminderMail(email, name, lines) {
+  /* Texte modifiable depuis /admin/emails#relances (relance-modele.json) ; chaque envoi garde une copie du texte parti (relances.json). */
+  const REL_KEYS = ['subject', 'preheader', 'title', 'body', 'cta'];
+  const REL_DEF = {
+    subject: 'Votre rituel vous attend ✦',
+    preheader: 'Vos soins sont toujours dans votre panier · livraison offerte en France et en Europe · bombe de bain offerte',
+    title: 'Votre rituel vous attend.',
+    body: `Bonjour {prenom},\n\nVous avez laissé quelques soins dans votre panier. Nous les avons gardés de côté : il ne reste plus qu'à finaliser votre commande, en un clic.`,
+    cta: 'Retrouver mon panier',
+  };
+  const relClean = d => { const o = {}; REL_KEYS.forEach(k => { const v = String((d || {})[k] ?? '').slice(0, k === 'body' ? 4000 : 300).trim(); o[k] = v || REL_DEF[k]; }); return o; };
+  const relModel = () => relClean(read('relance-modele.json', {}));
+  let relCoder = null;   /* branché par server.js : email → code −10 % en cours, ou null */
+  const setRelCode = fn => { relCoder = fn; };
+  /* même calcul que stripe.js : jamais sur une routine du Bar ni une carte cadeau */
+  function relCodeFor(email, lines) {
+    let w = null; try { w = relCoder ? relCoder(email) : null; } catch (_) {}
+    return w && lines.some(l => !/--bar-|^carte-cadeau/.test(l.id)) ? w : null;
+  }
+  function cartReminderMail(email, name, lines, tpl, w) {
     const code = lines.map(l => l.id + '*' + l.qty).join('|');
-    const url = `${SITE}/panier.html?panier=${encodeURIComponent(code)}&utm_source=email&utm_medium=email&utm_campaign=relance-panier`;
-    const f = {
-      subject: 'Votre rituel vous attend ✦',
-      preheader: 'Vos soins sont toujours dans votre panier · livraison offerte en France et en Europe · bombe de bain offerte',
-      kicker: 'Votre panier Onaé',
-      title: 'Votre rituel vous attend.',
-      body: `Bonjour {prenom},\n\nVous avez laissé quelques soins dans votre panier. Nous les avons gardés de côté : il ne reste plus qu'à finaliser votre commande, en un clic.`,
-      cta: 'Retrouver mon panier', url, cart: lines, gifts: true,
-    };
+    const url = `${SITE}/panier.html?panier=${encodeURIComponent(code)}&utm_source=email&utm_medium=email&utm_campaign=relance-panier${w ? '&code=' + encodeURIComponent(w.code) : ''}`;
+    const f = { ...(tpl ? relClean(tpl) : relModel()), kicker: 'Votre panier Onaé', url, cart: lines, gifts: true };
+    if (w) {
+      const c = a => Math.round(a.reduce((t, l) => t + l.price * l.qty, 0) * 100), tot = c(lines), off = Math.floor(c(lines.filter(l => !/--bar-|^carte-cadeau/.test(l.id))) * w.percent / 100);
+      f.code = w.code;
+      f.codeNote = `−${w.percent} % sur votre première commande : ${euro((tot - off) / 100)} au lieu de ${euro(tot / 100)} · jusqu'au ${new Date(w.expires).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long' })}`;
+    }
     return render(f, { email, name: first(name), segs: [] }, { transactional: true, why: 'Vous recevez cet e-mail car vous avez commencé une commande sur onaecosmetics.fr.' });
   }
   async function cartReminder(email, name, lines) {
     email = norm(email); if (!okMail(email) || !lines || !lines.length) return { error: 'bad_request' };
     if (unsubbed().has(email)) return { error: 'unsubscribed' };
     if (!N.canSend()) return { error: 'mail_off' };
-    const m = cartReminderMail(email, name, lines);
+    const tpl = relModel(), w = relCodeFor(email, lines), m = cartReminderMail(email, name, lines, tpl, w);
     const ok = await N.sendMail({ ...m, to: email, toName: first(name) ? cap(first(name)) : undefined, headers: listHeaders(email), tags: ['relance-panier'] });
-    return ok ? { ok: true } : { error: 'send_failed', detail: (N.sendMail.last || {}).body || '' };
+    return ok ? { ok: true, tpl, w } : { error: 'send_failed', detail: (N.sendMail.last || {}).body || '' };
   }
+
+  /* ---------- relances envoyées : liste, e-mail exact, statut Brevo, nouvel envoi ---------- */
+  const relLines = x => (x.ids || []).map(v => { const m = String(v).match(/^(.+)\*(\d)$/); return m ? require('./stats')._lineInfo(m[1], Number(m[2])) : null; }).filter(Boolean);
+  const relOrder = x => read('orders.json', []).filter(o => norm(o.email) === x.em && o.status !== 'Annulée' && !(o.test != null ? o.test : (o.livemode === false || (Number(o.total) || 0) < 2)) && Date.parse(o.at) > x.at).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))[0] || null;
+  const relFind = id => read('relances.json', []).find(x => String(x.at) === String(id)) || null;
+  let evMemo = { t: 0, v: null };
+  /* statut réel chez Brevo (remis, ouvert, cliqué, rejeté) ; lecture seule, gardé 1 min */
+  async function relEvents() {
+    if (N.providerLabel() !== 'Brevo') return null;
+    if (evMemo.v && Date.now() - evMemo.t < 60e3) return evMemo.v;
+    try {
+      const r = await fetch('https://api.brevo.com/v3/smtp/statistics/events?days=90&limit=2500&sort=desc&tags=relance-panier', { headers: { 'api-key': process.env.BREVO_API_KEY, Accept: 'application/json' }, signal: AbortSignal.timeout(10e3) });
+      if (!r.ok) { console.error('[relances] suivi Brevo', r.status); return null; }
+      evMemo = { t: Date.now(), v: (await r.json()).events || [] }; return evMemo.v;
+    } catch (e) { console.error('[relances] suivi Brevo', e.message); return null; }
+  }
+  async function relStatuses() {
+    const evs = await relEvents(); if (!evs) return { error: 'no_tracking' };
+    const L = read('relances.json', []), out = {};
+    L.forEach(x => {
+      const next = Math.min(...L.filter(y => y.em === x.em && y.at > x.at).map(y => y.at), Infinity);
+      const mine = evs.filter(e => norm(e.email) === x.em && Date.parse(e.date) >= x.at - 120e3 && Date.parse(e.date) < next - 120e3);
+      const has = (...k) => mine.filter(e => k.includes(e.event)).map(e => Date.parse(e.date)).sort((a, b) => a - b)[0] || 0;
+      const steps = [['clicked', has('click', 'clicks')], ['opened', has('opened', 'uniqueOpened')], ['bounced', has('hardBounces', 'softBounces', 'blocked', 'invalid', 'error', 'hardBounce', 'softBounce')], ['spam', has('spam')], ['proxy', has('loadedByProxy')], ['delivered', has('delivered')], ['sent', has('requests', 'request')]];
+      const s = (steps[3][1] && steps[3]) || steps.find(y => y[1]);
+      out[x.at] = s ? { s: s[0], t: s[1] } : { s: 'unknown', t: 0 };
+    });
+    return { ok: true, st: out };
+  }
+  const relBusy = new Set();
+  async function relResend(id) {
+    const x = relFind(id); if (!x) return { error: 'not_found' };
+    if (relOrder(x)) return { error: 'ordered' };
+    const last = Math.max(...read('relances.json', []).filter(y => y.em === x.em).map(y => y.at));
+    if (Date.now() - last < 24 * 3600e3) return { error: 'too_soon' };
+    const lines = relLines(x); if (!lines.length) return { error: 'empty_cart' };
+    if (relBusy.has(x.em)) return { error: 'too_soon' };
+    relBusy.add(x.em);
+    try {
+      const r = await cartReminder(x.em, x.nm || '', lines); if (!r.ok) return r;
+      const RL = read('relances.json', []);
+      RL.push({ at: Date.now(), v: x.v, em: x.em, nm: x.nm || '', n: x.n, val: Math.round(lines.reduce((t, l) => t + l.price * l.qty, 0) * 100) / 100, ids: lines.map(l => l.id + '*' + l.qty), tpl: r.tpl, w: r.w || undefined, again: true });
+      write('relances.json', RL); return { ok: true };
+    } finally { relBusy.delete(x.em); }
+  }
+  function relSection() {
+    const L = read('relances.json', []).slice().sort((a, b) => b.at - a.at), un = unsubbed(), T = relModel();
+    const when = t => new Date(t).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const lastOf = em => Math.max(...L.filter(y => y.em === em).map(y => y.at));
+    const rows = L.slice(0, 100).map(x => {
+      const lines = relLines(x), ord = relOrder(x), newest = x.at === lastOf(x.em);
+      const why = !newest ? '' : ord ? '' : un.has(x.em) ? 'Désinscrit des e-mails' : Date.now() - x.at < 24 * 3600e3 ? 'Nouvel envoi possible 24 h après' : '';
+      const can = newest && !ord && !why && lines.length;
+      return `<div class="rp"><div class="rp-w"><b>${esc(x.nm ? cap(first(x.nm)) : x.em)}</b>${x.nm ? `<small>${esc(x.em)}</small>` : ''}<small>${x.again ? 'Nouvelle relance' : 'Relance'} · ${esc(when(x.at))}</small></div>
+<div class="rp-c">${lines.slice(0, 3).map(l => `<img src="/${esc(l.img)}" alt="">`).join('')}<span>${lines.map(l => (l.qty > 1 ? l.qty + ' × ' : '') + esc(l.name)).join('<br>') || 'Soins retirés du catalogue'}<small>${euro(Number(x.val) || 0)}</small></span></div>
+<div class="rp-s"><span class="pill" data-rs="${x.at}" style="background:#8d8086">Envoyé</span>${ord ? `<span class="pill" style="background:#2f7a52">Commande passée · ${euro(Number(ord.total) || 0)}</span>` : ''}<small data-rt="${x.at}"></small></div>
+<div class="rp-a"><a class="btn ghost sm" target="_blank" rel="noopener" href="/admin/emails/relance?i=${x.at}">Voir l'e-mail</a>${can ? `<button class="btn sm" type="button" data-rr="${x.at}" data-em="${esc(x.em)}">Relancer à nouveau</button>` : why ? `<small>${why}</small>` : ''}</div></div>`;
+    }).join('');
+    return `<div class="card" id="relances"><h2>Relances de panier</h2><p>Tous les rappels envoyés, avec leur suivi. Pour relancer un nouveau panier : <a href="/admin/stats?p=30">Statistiques → Paniers à relancer</a>.</p>
+${rows ? `<div class="rps">${rows}</div>` : '<p>Aucune relance envoyée pour le moment.</p>'}<div class="msg" id="rMsg"></div>
+<details class="rp-m"><summary>Modifier le texte des relances</summary><p>S'applique aux prochains envois. Le panier, le bouton de retour et les cadeaux sont ajoutés automatiquement, ainsi que le code −10 % si la personne en a un encore valable.</p>
+<label class="f">Objet</label><input type="text" data-rk="subject" value="${esc(T.subject)}"><label class="f">Pré-en-tête (aperçu sous l'objet)</label><input type="text" data-rk="preheader" value="${esc(T.preheader)}">
+<label class="f">Titre</label><input type="text" data-rk="title" value="${esc(T.title)}"><label class="f">Texte · {prenom} = prénom · **gras**</label><textarea data-rk="body" style="min-height:130px">${esc(T.body)}</textarea>
+<label class="f">Bouton</label><input type="text" data-rk="cta" value="${esc(T.cta)}">
+<div class="row"><button class="btn" type="button" id="rSave">Enregistrer</button><button class="btn ghost" type="button" id="rPrev">Voir l'aperçu</button><button class="btn ghost" type="button" id="rReset">Revenir au texte d'origine</button></div><div class="msg" id="rMsg2"></div><iframe id="rPv" title="Aperçu de la relance" hidden></iframe></details></div>`;
+  }
+  const REL_CSS = `.rp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1fr) 190px;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line);font-size:14px}.rp small{display:block;color:var(--mid);font-size:12px;margin-top:3px}.rp-w b{overflow-wrap:anywhere;font-weight:600}.rp-c{display:flex;gap:10px;align-items:center}.rp-c img{width:40px;height:50px;object-fit:cover;border-radius:6px}.rp-s .pill{margin:0 4px 4px 0}.rp-a{display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:center}.rp-a a{text-decoration:none}.rp-m{border-top:1px solid var(--line);margin-top:6px;padding-top:16px}.rp-m summary{cursor:pointer;font-weight:500;font-size:14px}.rp-m p{color:var(--mid);font-size:13px}#rPv{margin-top:14px}@media(max-width:860px){.rp{grid-template-columns:1fr;gap:12px}.rp-a{flex-direction:row;flex-wrap:wrap;align-items:center}}`;
+  const REL_JS = `(function(){
+var S={sent:['Envoyé','#8d8086'],delivered:['Remis','#4f6f8f'],proxy:['Remis · images chargées','#4f6f8f'],opened:['Ouvert','#8a6d3b'],clicked:['Cliqué','#2f7a52'],bounced:['Non remis','#b0503a'],spam:['Signalé en spam','#b0503a']};
+var E={ordered:'Cette personne a commandé depuis.',too_soon:'Déjà relancée il y a moins de 24 h.',unsubscribed:'Cette personne ne souhaite plus recevoir d\\u2019e-mails.',mail_off:'Envoi d\\u2019e-mails non configuré.',empty_cart:'Ces soins ne sont plus au catalogue.',send_failed:'Échec de l\\u2019envoi, réessayez.',not_found:'Relance introuvable.'};
+var q=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+if(q('[data-rs]').length)api('/api/admin/mail/relances',{}).then(function(r){
+ if(!r.ok){$('rMsg').textContent='Suivi Brevo indisponible pour le moment : seul l\\u2019envoi est confirmé.';return}
+ q('[data-rs]').forEach(function(b){var x=r.st[b.dataset.rs],s=x&&S[x.s];if(!s)return;b.textContent=s[0];b.style.background=s[1];var t=document.querySelector('[data-rt="'+b.dataset.rs+'"]');if(t&&x.t)t.textContent=new Date(x.t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'})})
+}).catch(function(){$('rMsg').textContent='Suivi Brevo indisponible pour le moment.'});
+q('[data-rr]').forEach(function(b){b.onclick=function(){if(!confirm('Envoyer une nouvelle relance à '+b.dataset.em+' ?'))return;b.disabled=true;b.textContent='Envoi…';api('/api/admin/mail/relance-again',{id:b.dataset.rr}).then(function(r){if(r.ok){location.hash='relances';location.reload()}else{b.disabled=false;b.textContent='Relancer à nouveau';$('rMsg').textContent=E[r.error]||r.error}}).catch(function(){b.disabled=false;b.textContent='Relancer à nouveau';$('rMsg').textContent='Connexion interrompue. Rechargez la page avant de réessayer.'})}});
+function tpl(){var o={};q('[data-rk]').forEach(function(i){o[i.dataset.rk]=i.value});return o}
+function fill(t){q('[data-rk]').forEach(function(i){i.value=t[i.dataset.rk]})}
+function prev(){api('/api/admin/mail/relance-preview',{tpl:tpl()}).then(function(r){$('rPv').hidden=false;$('rPv').srcdoc=r.html||''})}
+$('rPrev').onclick=prev;
+$('rSave').onclick=function(){api('/api/admin/mail/relance-model',{tpl:tpl()}).then(function(r){if(r.ok){fill(r.tpl);$('rMsg2').textContent='Texte enregistré ✓'}else $('rMsg2').textContent=r.error}).catch(function(){$('rMsg2').textContent='Non enregistré, réessayez.'})};
+$('rReset').onclick=function(){if(!confirm('Revenir au texte d\\u2019origine ?'))return;api('/api/admin/mail/relance-model',{tpl:{}}).then(function(r){if(r.ok){fill(r.tpl);$('rMsg2').textContent='Texte d\\u2019origine rétabli ✓'}})};
+})();`;
   const listHeaders = e => ({ 'List-Unsubscribe': `<${unsubApi(e)}>, <mailto:contact@onaecosmetics.fr?subject=D%C3%A9sinscription>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' });
 
   /* ---------- campagnes ---------- */
@@ -707,6 +806,7 @@ table.h{width:100%;border-collapse:collapse;font-size:14px}table.h td,table.h th
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;color:#fff;font-size:12px}.auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.auto a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:14px}.auto a span{display:block;color:var(--mid);font-size:12px}
 .launch{background:linear-gradient(135deg,#2a0f18,#6e1e3a);color:#f6e4d6;border:0}.launch h2{color:#fff}.launch>p{color:#e8cfd6}.launch .btn{background:#f6e4d6;color:#2a0f18}.launch .btn.ghost{background:transparent;color:#f6e4d6;border-color:rgba(246,228,214,.4)}.launch input{background:#fff}
 .state{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;margin-bottom:10px}
+${REL_CSS}
 </style>${A.adminNav('mail')}<main>
 <h1>E-mails</h1><p class="sub">Annonce de l'ouverture, newsletters et e-mails automatiques envoyés aux inscrits.</p>
 ${canSend ? `<div class="warn okb"><b>Envoi activé.</b> Expéditeur : ${esc(process.env.NOTIFY_FROM || process.env.NOTIFY_EMAIL || 'contact@onaecosmetics.fr')} (${N.providerLabel()}). Formule gratuite Brevo : 300 e-mails par jour ; au-delà, l'envoi se met en pause et reprend tout seul.</div>` : `<div class="warn"><b>Envoi désactivé :</b> la variable <b>BREVO_API_KEY</b> n'est pas encore définie sur Railway. Tout est prêt (aperçus, programmation) : les campagnes programmées partiront dès que la clé sera ajoutée.</div>`}
@@ -714,6 +814,8 @@ ${canSend ? `<div class="warn okb"><b>Envoi activé.</b> Expéditeur : ${esc(pro
 <div class="card launch"><h2>Ouverture de la boutique</h2><p>Lève le mode pré-lancement à l'heure choisie, sans toucher à Railway. Programmez l'e-mail d'annonce à la même heure.</p>
 <span class="state" style="background:${L.open ? '#2f7a52' : 'rgba(255,255,255,.14)'}">${L.open ? '● Boutique ouverte' + (L.openedAt ? ' depuis le ' + fmt(L.openedAt) : '') : L.openAt ? '◷ Ouverture programmée le ' + fmt(L.openAt) : '○ Boutique fermée (pré-lancement, tout renvoie vers /concours)'}</span>
 ${L.open ? '' : `<div class="row"><input type="datetime-local" id="lAt" value="${toLocal(L.openAt)}" style="max-width:260px"><button class="btn" data-l="schedule">Programmer l'ouverture</button><button class="btn ghost" data-l="open">Ouvrir maintenant</button>${L.openAt ? '<button class="btn ghost" data-l="cancel">Annuler la programmation</button>' : ''}</div>`}<div class="msg" id="lMsg" style="color:#f6e4d6"></div></div>
+
+${relSection()}
 
 <div class="grid"><div>
 <div class="card"><h2>Nouvelle campagne</h2><p>Partez d'un modèle, ajustez le texte, vérifiez l'aperçu, envoyez-vous un test, puis lancez ou programmez.</p>
@@ -747,7 +849,7 @@ function segs(){return Array.prototype.filter.call(document.querySelectorAll('[n
 function api(u,d){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()})}
 var t;function pv(){clearTimeout(t);t=setTimeout(function(){api('/api/admin/mail/preview',{fields:fields()}).then(function(r){$('pv').srcdoc=r.html||''})},300)}
 function aud(){api('/api/admin/mail/audience',{segments:segs()}).then(function(r){$('aud').textContent=r.count})}
-document.querySelectorAll('input,textarea,select').forEach(function(e){if(e.id!=='preset'&&e.id!=='at'&&e.id!=='lAt'&&e.id!=='testTo')e.addEventListener('input',pv)});
+document.querySelectorAll('input,textarea,select').forEach(function(e){if(!e.dataset.rk&&e.id!=='preset'&&e.id!=='at'&&e.id!=='lAt'&&e.id!=='testTo')e.addEventListener('input',pv)});
 document.querySelectorAll('[name=seg]').forEach(function(c){c.addEventListener('change',aud)});$('preset').addEventListener('change',function(){load(this.value)});
 var M={subject_title_required:'Objet et titre obligatoires.',no_audience:'Choisissez au moins une audience.',bad_date:'Date invalide ou passée.',mail_off:'BREVO_API_KEY absente : impossible d\\u2019envoyer pour l\\u2019instant.',send_failed:'Envoi refusé : ',bad_email:'Adresse test invalide.'};
 $('test').onclick=function(){$('msg').textContent='Envoi du test…';api('/api/admin/mail/test',{fields:fields(),to:$('testTo').value}).then(function(r){$('msg').textContent=r.ok?'Test envoyé à '+$('testTo').value+' ✓':(M[r.error]||r.error)+(r.detail||'')})};
@@ -756,6 +858,7 @@ $('sched').onclick=function(){if(!$('at').value){$('msg').textContent='Choisisse
 document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){api('/api/admin/mail/action',{id:b.dataset.id,action:b.dataset.a}).then(function(){location.reload()})}});
 document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){var a=b.dataset.l,d={action:a};if(a==='schedule'){if(!$('lAt').value){$('lMsg').textContent='Choisissez la date et l\\u2019heure.';return}d.at=new Date($('lAt').value).toISOString()}if(a==='open'&&!confirm('Ouvrir la boutique au public maintenant ?'))return;api('/api/admin/launch',d).then(function(r){if(r.ok)location.reload();else $('lMsg').textContent=r.error})}});
 load('journal');
+${REL_JS}
 </script>`;
   }
 
@@ -784,8 +887,13 @@ load('journal');
     if (urlPath === '/admin/emails/apercu') { const k = new URL(req.url, 'http://x').searchParams.get('k'); const V = { code: 'ONAE-7K2QX', percent: 10, expires: new Date(Date.now() + 7 * 864e5).toISOString(), loyalty: true, link: SITE + '/mon-compte.html' };
       if (WELCOME[k]) { html(200, renderWelcome(WELCOME[k](V, 'Camille'), { email: 'camille@exemple.fr', name: 'Camille' }, { seg: k, why: TRANSAC[k], noUnsub: k === 'compte' }).html); return true; }
       if (!AUTO[k]) { html(404, 'Inconnu'); return true; } html(200, render(AUTO[k]({ code: 'ONAE-7K2QX', percent: 10, expires: new Date(Date.now() + 7 * 864e5).toISOString(), loyalty: true }), { email: 'camille@exemple.fr', name: 'Camille', segs: [k] }, TRANSAC[k] ? { transactional: true, why: TRANSAC[k], noUnsub: k === 'concours' } : {}).html); return true; }
+    if (urlPath === '/admin/emails/relance') { const x = relFind(new URL(req.url, 'http://x').searchParams.get('i')), l = x ? relLines(x) : []; if (!l.length) { html(404, 'Relance introuvable'); return true; } html(200, cartReminderMail(x.em, x.nm || '', l, x.tpl || REL_DEF, x.w).html); return true; }
     if (req.method !== 'POST') { json(405, { error: 'method' }); return true; }
     let d; try { d = JSON.parse(await body(req, 60000) || '{}'); } catch (_) { json(400, { error: 'invalid_json' }); return true; }
+    if (urlPath === '/api/admin/mail/relances') { json(200, await relStatuses()); return true; }
+    if (urlPath === '/api/admin/mail/relance-again') { json(200, await relResend(d.id)); return true; }
+    if (urlPath === '/api/admin/mail/relance-preview') { json(200, { html: cartReminderMail('camille@exemple.fr', 'Camille', [require('./stats')._lineInfo('serum-anti-age-peptides', 1)].filter(Boolean), d.tpl || {}, { code: 'ONAE-7K2QX', percent: 10, expires: new Date(Date.now() + 5 * 864e5).toISOString() }).html }); return true; }
+    if (urlPath === '/api/admin/mail/relance-model') { const t = relClean(d.tpl); write('relance-modele.json', t); json(200, { ok: true, tpl: t }); return true; }
     if (urlPath === '/api/admin/mail/preview') { json(200, { html: render(cleanFields(d.fields || {})).html }); return true; }
     if (urlPath === '/api/admin/mail/audience') { json(200, { count: audience((d.segments || []).filter(s => SEGMENTS.some(x => x.id === s))).list.length }); return true; }
     if (urlPath === '/api/admin/mail/test') {
@@ -801,5 +909,5 @@ load('journal');
     json(404, { error: 'not_found' }); return true;
   }
 
-  return { route, setCoder, autoMail, accountWelcome, audience, render, unsubscribe, launchState, _tick: tick, PRESETS, AUTO, cartReminder, cartReminderMail, isUnsub: e => unsubbed().has(norm(e)), canSend: () => N.canSend() };
+  return { route, setCoder, setRelCode, autoMail, accountWelcome, audience, render, unsubscribe, launchState, _tick: tick, PRESETS, AUTO, cartReminder, cartReminderMail, relCodeFor, isUnsub: e => unsubbed().has(norm(e)), canSend: () => N.canSend() };
 };
