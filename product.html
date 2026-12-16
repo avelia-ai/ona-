@@ -58,6 +58,8 @@ body{font-family:var(--font-b);background:var(--bg);color:var(--ink);font-size:1
 .gallery-prev:hover,.gallery-next:hover{background:rgba(255,255,255,.85)}
 .gallery-prev{left:14px}.gallery-next{right:14px}
 .gallery .badge-pill{z-index:3}
+/* infographie « La science au service de votre peau » : l'étiquette cacherait le titre */
+.gallery .badge-pill{transition:opacity .4s}.gallery:has(.gallery-slide.active img[src*="-science."]) .badge-pill{opacity:0}
 @media (hover:none){.gallery-prev,.gallery-next{opacity:.85}}
 @media (prefers-reduced-motion:reduce){.gallery-slide,.gallery-slide img{transition:none}.gallery-slide img{transform:none}}
 .badge-pill{position:absolute;top:16px;left:16px;background:var(--accent);color:#fff;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px}
@@ -2754,7 +2756,7 @@ function init() {
   const params = new URLSearchParams(window.location.search);
   const fromPath = (location.pathname.match(/^\/produits\/([^/]+)/) || [])[1];
   const id = params.get('id') || (fromPath && decodeURIComponent(fromPath)) || 'serum-anti-age-peptides';
-  fetch('/products.json?v=296')
+  fetch('/products.json?v=297')
     .then(r => r.json())
     .then(data => {
       window.__PRODS = data.products;
