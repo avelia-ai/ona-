@@ -466,6 +466,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .cat-name em{font-style:italic;color:#c9556e}
 .cat-footer{margin-bottom:12px}
 </style>
+<script>/* téléphone : visuel produit détouré 5:4 (sans logos) au lieu de la photo 3:4 */(function(){var mq=matchMedia('(max-width:760px)');function sw(){if(!mq.matches)return;document.querySelectorAll('.cat-card').forEach(function(c){var st=c.querySelector('.cat-stars');if(st&&/Aucun avis/.test(st.textContent))st.classList.add('empty');var m=(c.getAttribute('href')||'').match(/\/produits\/([a-z0-9-]+)/),i=c.querySelector('.cat-img');if(!m||!i||i.dataset.cc||/^carte-cadeau/.test(m[1]))return;i.dataset.cc=1;i.src='card-'+m[1]+'.jpg?v=9';})}sw();new MutationObserver(sw).observe(document.documentElement,{childList:true,subtree:true});})();</script>
 
 <!-- HEADER -->
 <header class="header">
@@ -1046,3 +1047,27 @@ function filterCards(btn, gamme) {
 <script src="cart.js?v=14"></script>
 <script src="perf.js?v=1" defer></script>
 <script src="onae-menu.js?v=55" defer></script>
+<style id="cat-compact">/* Cartes produits compactes sur téléphone (17/12) */
+@media(max-width:760px){
+html body .cat-card .cat-img-wrap{aspect-ratio:5/4}
+html body .cat-card .cat-badge{top:8px;left:8px;font-size:7.5px;letter-spacing:.12em;padding:4px 7px}
+html body .cat-card .cat-gamme-dot{top:10px;right:10px;width:8px;height:8px}
+html body .cat-card .cat-body{padding:10px 10px 12px}
+html body .cat-card .cat-gamme{font-size:8.5px;letter-spacing:.16em;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .cat-card .cat-name{font-size:14.5px;line-height:1.16;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html body .cat-card .cat-sub{display:none}
+html body .cat-card .cat-stars{margin:5px 0 0;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .cat-card .oe-ben{margin:8px 0 0;padding-top:8px;gap:5px}
+html body .cat-card .oe-ben li{font-size:11px;line-height:1.28;gap:6px}
+html body .cat-card .oe-chk{width:13px;height:13px;margin-top:1px}
+html body .cat-card .oe-chk svg{width:7px;height:7px}
+html body .cat-card .oe-ecl{display:none!important}
+html body .cat-card .cat-stars.empty{display:none}
+html body .cat-card .cat-footer,html body .cat-card .cat-foot{margin-top:9px}
+html body .cat-card .cat-prices{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+html body .cat-card .cat-price{font-size:18px}
+html body .cat-card .cat-old{font-size:10.5px}
+html body .cat-card .cat-off,html body .cat-card .oe-off{font-size:9.5px;padding:2px 6px}
+html body .cat-card .cat-add{height:36px;margin-top:9px;font-size:9px;letter-spacing:.14em;padding:0}
+}
+</style>
