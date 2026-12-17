@@ -646,9 +646,11 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
 .bnf-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .bnf-bg i,.bnf-ghost{position:absolute;display:block}
 .bnf-aura{left:50%;top:52%;width:min(1100px,150vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--aura) 0%,color-mix(in srgb,var(--aura) 45%,transparent) 34%,transparent 66%);opacity:.95}
-.bnf-orb{width:420px;height:420px;border-radius:50%;filter:blur(70px);opacity:.55}
-.bnf-orb.o1{left:-140px;top:12%;background:#f2c2cf;animation:bnfDrift 18s ease-in-out infinite alternate}
-.bnf-orb.o2{right:-150px;bottom:4%;background:#f1dcb6;animation:bnfDrift 22s ease-in-out infinite alternate-reverse}
+/* 17/12 : halos en dégradé radial au lieu de filter:blur — le flou était coupé en rectangle
+   par les cartes en backdrop-filter (« délimitation » visible signalée par Guillaume) */
+.bnf-orb{width:700px;height:700px;border-radius:50%;opacity:.55}
+.bnf-orb.o1{left:-280px;top:calc(12% - 140px);background:radial-gradient(closest-side,#f2c2cf 0%,rgba(242,194,207,.6) 45%,rgba(242,194,207,0) 100%);animation:bnfDrift 18s ease-in-out infinite alternate}
+.bnf-orb.o2{right:-290px;bottom:calc(4% - 140px);background:radial-gradient(closest-side,#f1dcb6 0%,rgba(241,220,182,.6) 45%,rgba(241,220,182,0) 100%);animation:bnfDrift 22s ease-in-out infinite alternate-reverse}
 .bnf-dust{inset:0;background-repeat:repeat;opacity:.0;animation:bnfTw 6s ease-in-out infinite}
 .bnf-dust.d1{background-image:radial-gradient(circle at 12% 18%,#d9b77c 0 1.4px,transparent 2.2px),radial-gradient(circle at 78% 34%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 42% 72%,#d9b77c 0 1px,transparent 1.8px),radial-gradient(circle at 88% 84%,#e7c995 0 1.5px,transparent 2.3px);background-size:340px 300px}
 .bnf-dust.d2{background-image:radial-gradient(circle at 28% 52%,#fff 0 1.3px,transparent 2.1px),radial-gradient(circle at 64% 12%,#d9b77c 0 1.1px,transparent 1.9px),radial-gradient(circle at 8% 88%,#e7c995 0 1px,transparent 1.8px);background-size:420px 360px;animation-delay:-3s;animation-duration:7.5s}
@@ -695,9 +697,9 @@ html body .bundle-options+.btn-add{padding:22px 18px;font-size:14.5px;letter-spa
 .bnf-c{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:start;padding:18px 18px 18px 16px;border-radius:20px;overflow:hidden;
   background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,250,247,.66));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   border:1px solid rgba(201,164,106,.3);box-shadow:0 18px 36px -28px rgba(90,28,48,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s}
-.bnf-c::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);transform:translateX(-130%) skewX(-18deg);transition:transform .9s;pointer-events:none}
+.bnf-c::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.7) 50%,transparent 58%) no-repeat;background-size:300% 100%;background-position:100% 0;transition:background-position .9s;pointer-events:none}
 .bnf-c:hover{transform:translateY(-4px);border-color:rgba(201,164,106,.7);box-shadow:0 30px 50px -30px rgba(90,28,48,.55),0 0 0 4px rgba(232,203,160,.18)}
-.bnf-c:hover::after{transform:translateX(230%) skewX(-18deg)}
+.bnf-c:hover::after{background-position:0 0}
 .bnf-n{font:italic 400 34px/1 var(--font-d);background:linear-gradient(180deg,#e2be86,#a8794a);-webkit-background-clip:text;background-clip:text;color:transparent;min-width:42px;padding-top:2px}
 .bnf-ct h3{margin:0;font:400 19px/1.22 var(--font-d);color:var(--ink2)}
 .bnf-ct p{margin:6px 0 0;font-size:13px;line-height:1.55;color:#6b5a62}
