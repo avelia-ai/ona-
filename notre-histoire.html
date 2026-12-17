@@ -148,6 +148,18 @@ body{background:#fff}
 .nh-c .gm b{display:block;font:400 18px var(--font-d)}
 .nh-c .gm small{font-size:11.5px;color:var(--ink-mid)}
 
+/* chapitre I : Geeyom, fondateur (17/12) */
+.nh-fr--g img{object-position:50% 0}
+.nh-fr--g::after{background:linear-gradient(0deg,rgba(34,19,26,.55),transparent 38%),linear-gradient(270deg,rgba(34,19,26,.28),transparent 16%)}
+.nh-c--g h2{font-size:clamp(34px,3.7vw,52px);line-height:1.06}
+.nh-c--g p strong{font-weight:500;color:var(--ink)}
+.nh-c .nh-gq{margin-top:26px;padding-left:20px;border-left:2px solid var(--rose);font:italic 400 clamp(20px,1.8vw,24px)/1.35 var(--font-d);color:var(--ink)}
+.nh-gs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:28px}
+.nh-gs b{display:block;font:italic 400 30px/1 var(--font-d);color:var(--rose)}
+.nh-gs small{display:block;margin-top:7px;font-size:12px;color:var(--ink-mid)}
+@media(max-width:979px){.nh-c--g .mimg{aspect-ratio:3/2}}
+@media(min-width:980px) and (max-height:860px){.nh-c--g{padding-block:56px}.nh-c--g h2{margin-top:16px;font-size:clamp(32px,3vw,44px)}.nh-c--g p{font-size:15px;line-height:1.7;margin-top:16px}.nh-c .nh-gq{margin-top:18px;font-size:20px}.nh-gs{margin-top:20px}}
+
 /* MANIFESTE */
 .nh-man{position:relative;overflow:hidden;isolation:isolate;background:var(--plum);color:#fff;padding:clamp(100px,13vw,180px) 0}
 .nh-man::before{content:"";position:absolute;width:1100px;height:1100px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(201,85,110,.28),transparent 62%);z-index:-1;animation:nhBreath 10s ease-in-out infinite alternate}
@@ -326,7 +338,7 @@ body{background:#fff}
   <div class="nh-chg">
     <div class="nh-stick">
       <div class="nh-frames" id="nhFrames">
-        <div class="nh-fr on"><img src="rituel-visage-poster.jpg" alt="Rituel visage Onaé : sérum, crème et contour des yeux"></div>
+        <div class="nh-fr nh-fr--g on"><img src="histoire-geeyom-portrait.jpg" alt="Geeyom, fondateur d’Onaé et créateur de contenu santé"></div>
         <div class="nh-fr"><img src="serum-booster-cafeine-5.jpg" alt="Sérum Visage Booster à la Caféine — Onaé"></div>
         <div class="nh-fr"><img src="gamme-care.jpg?v=2" alt="Univers de la gamme o·care Onaé"></div>
         <div class="nh-fr"><img src="creme-anti-age-peptides-4.jpg" alt="Crème Anti-âge Raffermissante aux Peptides — Onaé"></div>
@@ -335,12 +347,14 @@ body{background:#fff}
       </div>
     </div>
     <div class="nh-chs">
-      <article class="nh-c" data-i="0">
-        <div class="mimg"><img decoding="async" src="rituel-visage-poster.jpg" alt="Rituel visage Onaé : sérum, crème et contour des yeux" loading="lazy"></div>
-        <p class="k rv"><b>I</b>Une conviction</p>
-        <h2 class="rv" style="--d:.06s">Une beauté <em>sincère</em></h2>
-        <p class="rv" style="--d:.12s">Tout est parti d’un constat partagé par beaucoup d’entre nous : des étiquettes difficiles à déchiffrer, des promesses qui en font trop, et des routines qui s’allongent alors que la peau, elle, est épuisée. Stress, pollution, nuits courtes : ce que nous appelons le burn-out cutané.</p>
-        <p class="rv" style="--d:.16s">Onaé est née pour accompagner ces peaux en burn-out, et les cheveux mis à rude épreuve. Des soins honnêtes, des formules lisibles, et la conviction que prendre soin de soi est un geste de douceur, pas une contrainte.</p>
+      <article class="nh-c nh-c--g" data-i="0">
+        <div class="mimg"><img decoding="async" src="histoire-geeyom.jpg" alt="Geeyom, fondateur d’Onaé et créateur de contenu santé, à côté du rituel aux peptides" loading="lazy" width="1800" height="1200"></div>
+        <p class="k rv"><b>I</b>Le fondateur</p>
+        <h2 class="rv" style="--d:.06s">J’ai créé les soins <em>que je voulais pouvoir conseiller</em></h2>
+        <p class="rv" style="--d:.12s">Je m’appelle Guillaume, mais vous me connaissez peut-être sous le nom de <strong>Geeyom</strong>. Chaque jour, je parle santé à plus d’<strong>1,5 million de personnes</strong>&nbsp;: sommeil, nutrition, énergie. Et une chose revient toujours&nbsp;: le stress et les nuits courtes finissent par se lire sur le visage. Un matin, on croise son reflet, et on a l’air plus fatigué qu’on ne l’est vraiment.</p>
+        <p class="rv" style="--d:.16s">Ces peaux à bout ont besoin de douceur, pas d’une étiquette indéchiffrable, d’une promesse miracle ou d’une routine en dix étapes. Alors j’ai créé Onaé&nbsp;: des formules que l’on comprend, des promesses mesurées, et quelques gestes simples qui redonnent envie de se regarder.</p>
+        <blockquote class="nh-gq rv" style="--d:.2s">«&nbsp;J’ai voulu des soins à la hauteur de ce que je conseille.&nbsp;»</blockquote>
+        <div class="nh-gs rv" style="--d:.24s"><span><b>Geeyom</b><small>Fondateur d’Onaé</small></span><a class="nh-btn" href="soins-visage.html">Découvrir mes soins</a></div>
       </article>
       <article class="nh-c" data-i="1">
         <div class="mimg"><img decoding="async" src="serum-booster-cafeine-5.jpg" alt="Sérum Visage Booster à la Caféine — Onaé" loading="lazy"></div>

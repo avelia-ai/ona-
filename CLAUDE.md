@@ -43,6 +43,8 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
+**17/12/2026 — Notre histoire, chapitre I = Geeyom (Guillaume : « photo actuelle de mauvaise qualité, présentation pas assez persuasive »)** : notre-histoire.html, « Une beauté sincère » remplacé par « Le fondateur » à la première personne (`.nh-c--g`, `.nh-fr--g`) ; PC = `histoire-geeyom-portrait.jpg` (recadrage de histoire-geeyom.jpg, mur prolongé en haut pour que le menu ne coupe pas les cheveux), mobile = histoire-geeyom.jpg entière. Texte tiré de la section déjà validée sur l'accueil, sans élément biographique inventé. Branche `histoire-geeyom`, en attente de la relecture de Guillaume avant fusion dans main.
+
 **15/12/2026 (14 h 15) — Accueil : « Nos soins » (#pourquoi, écrin bordeaux en arche, Soins visage / yeux / cheveux) déplacée SOUS « Notre histoire » (#histoire) (Guillaume)**. Ordre : … routines → Notre histoire → Nos soins → lettre/Privilège. Espacements recalés en fin du bloc CSS « CARTES COMPACTES » : #routines padding-bas 56 px PC / 40 px mobile (plus d'arc à porter), #histoire padding-bas = arc + 56 px PC / 38 + 40 px mobile (l'arc de Nos soins se pose dessus).
 
 **14/12/2026 (15 h 50) — Duo Réparateur 57,99 → 49,99 € au lieu de 62,98 € (−20 %) (Guillaume)**, products.json?v=296.
