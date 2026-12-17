@@ -1182,6 +1182,55 @@ html body .pd-trust{display:none}
 .pd-obj p{margin:0;color:var(--ink-mid)}
 .pd-obj b{color:var(--ink);font-weight:600}
 @media(min-width:1024px){.pd-obj li{grid-template-columns:150px minmax(0,1fr);font-size:13px}.pd-obj span{font-size:15px}}
+
+/* ═══ PROJECTION « Votre peau, dans deux mois » (17/12) ═══
+   Remplace la grille d'anneaux dans .eff quand products.json porte un champ
+   `projection` : miroir ovale + frise 3 semaines / 1 mois / 2 mois. Même fond
+   et mêmes % que la section Preuves & science (#160f13, or #e6c79c, rose #e8a0b0). */
+.prj{display:grid;grid-template-columns:1fr;gap:34px;align-items:center;max-width:1040px;margin:40px auto 0}
+.prj-mir{display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1)}
+.eff.on .prj-mir{opacity:1;transform:none}
+.prj-wrap{position:relative;width:268px;height:330px}
+.prj-halo{position:absolute;inset:-26px;border-radius:50%/48% 48% 52% 52%;background:radial-gradient(closest-side,rgba(230,199,156,.3),transparent 72%);filter:blur(10px)}
+.prj-frame{position:absolute;inset:-6px;border-radius:50% 50% 50% 50%/46% 46% 54% 54%;background:conic-gradient(from 210deg,#f3e2c4,#c9a46a 22%,#8d6a3f 38%,#e6c79c 58%,#fff3dd 72%,#b98f57 88%,#f3e2c4);box-shadow:0 26px 60px -24px rgba(0,0,0,.9),0 0 48px -14px rgba(230,199,156,.45)}
+.prj-glass{position:relative;width:100%;height:100%;border-radius:50% 50% 50% 50%/46% 46% 54% 54%;overflow:hidden;z-index:1;box-shadow:inset 0 0 50px rgba(0,0,0,.45)}
+.prj-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity .75s cubic-bezier(.16,1,.3,1)}
+.prj-ph.on{opacity:1}
+.prj-glass::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(190deg,rgba(255,255,255,.14),transparent 34%),linear-gradient(0deg,rgba(22,15,19,.62),transparent 46%)}
+.prj-say{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:3;margin:0;font-family:var(--font-d);font-style:italic;font-size:25px;color:#fff;white-space:nowrap;text-shadow:0 2px 22px rgba(0,0,0,.6);transition:opacity .6s}
+.prj-tag{margin:24px 0 0;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#e6c79c}
+.prj-tl{width:100%;max-width:330px;margin:16px auto 0}
+.prj-track{position:relative;height:2px;background:rgba(255,255,255,.14);border-radius:2px}
+.prj-fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#e6c79c,#e8a0b0);box-shadow:0 0 12px rgba(230,199,156,.5);transition:width .7s cubic-bezier(.16,1,.3,1)}
+.prj-dots{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center}
+.prj-dot{width:13px;height:13px;border-radius:50%;background:#160f13;border:1.5px solid rgba(255,255,255,.3);cursor:pointer;transition:all .4s cubic-bezier(.16,1,.3,1)}
+.prj-dot.past{background:#e6c79c;border-color:#e6c79c}
+.prj-dot.on{background:#e8a0b0;border-color:#e8a0b0;transform:scale(1.25);box-shadow:0 0 0 5px rgba(232,160,176,.18),0 0 16px rgba(232,160,176,.7)}
+.prj-labs{display:flex;justify-content:space-between;margin-top:14px}
+.prj-lab{padding:4px 0;border:0;background:none;font:500 11px/1 var(--font-b);letter-spacing:.1em;color:rgba(255,255,255,.45);cursor:pointer;transition:color .35s}
+.prj-lab.on{color:#e6c79c;font-weight:700}
+.prj-body{text-align:center;opacity:0;transform:translateY(26px);transition:opacity 1.1s cubic-bezier(.16,1,.3,1) .35s,transform 1.3s cubic-bezier(.16,1,.3,1) .35s}
+.eff.on .prj-body{opacity:1;transform:none}
+.prj-stat{display:flex;align-items:baseline;justify-content:center;gap:4px;margin:0;line-height:1}
+.prj-stat b{font-family:var(--font-d);font-weight:400;font-size:clamp(62px,15vw,96px);font-variant-numeric:tabular-nums;background:linear-gradient(135deg,#fff3dd,#e6c79c 45%,#e8a0b0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prj-stat span{font-family:var(--font-d);font-size:clamp(22px,4vw,32px);color:#e6c79c}
+.prj-sl{margin:12px auto 0;max-width:30ch;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.6)}
+.prj-sep{display:block;width:34px;height:1px;background:rgba(230,199,156,.4);margin:26px auto}
+.prj-date{margin:0;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+.prj-t{margin:10px 0 0;font-family:var(--font-d);font-weight:400;font-size:clamp(28px,4.4vw,38px);line-height:1.2;color:#fff}
+.prj-t em{font-style:italic;color:#e8a0b0}
+.prj-x{margin:14px auto 0;max-width:40ch;font-size:14.5px;line-height:1.8;color:rgba(255,255,255,.7)}
+.prj .up{animation:prjUp .7s cubic-bezier(.16,1,.3,1)}
+@keyframes prjUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(min-width:1024px){
+  .prj{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:76px;margin-top:60px}
+  .prj-wrap{width:310px;height:382px}
+  .prj-body{text-align:left}
+  .prj-stat{justify-content:flex-start}
+  .prj-sl,.prj-x{margin-left:0}
+  .prj-sep{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.prj-mir,.prj-body,.prj-fill,.prj-ph{transition:none}.prj .up{animation:none}}
 </style>
 </head>
 <body>
@@ -2229,11 +2278,40 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       <div class="eff-in">
         <div class="eff-head">
           <p class="eff-eyebrow">Preuves &amp; science</p>
-          <h2 class="eff-h2">Une réelle <em>efficacité</em></h2>
+          <h2 class="eff-h2">${p.projection && p.projection.title ? p.projection.title : 'Une réelle <em>efficacité</em>'}</h2>
           <p class="eff-claim">${esc(p._eff.claim)}</p>
         </div>
         <div class="eff-line" aria-hidden="true"><i></i></div>
-        ${p._eff.stats.length === 1 && !p._eff.pending ? (() => { const st = p._eff.stats[0]; return `<div class="eff-solo">
+        ${(p.projection && p.projection.steps && p.projection.steps.length && !p._eff.pending) ? (() => {
+          const PR = p.projection, PS = PR.steps, ST = p._eff.stats;
+          const MO = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+          const dateIn = n => { const d = new Date(); d.setDate(d.getDate() + n); return 'Vers le ' + d.getDate() + ' ' + MO[d.getMonth()]; };
+          return `<div class="prj" id="prj" data-days="${PS.map(s => +s.days || 0).join(',')}">
+          <div class="prj-mir">
+            <div class="prj-wrap">
+              <i class="prj-halo" aria-hidden="true"></i><i class="prj-frame" aria-hidden="true"></i>
+              <div class="prj-glass">
+                ${PS.map((s, k) => `<img src="/${esc(s.img)}" class="prj-ph${k ? '' : ' on'}" data-i="${k}" alt="Après ${esc(s.label)} d'utilisation"${k ? ' loading="lazy"' : ''}>`).join('')}
+                <p class="prj-say" id="prjSay"${PS[0].mirror ? '' : ' style="opacity:0"'}>${esc(PS[0].mirror || '')}</p>
+              </div>
+            </div>
+            <p class="prj-tag" id="prjTag">Après ${esc(PS[0].label)}</p>
+            <div class="prj-tl">
+              <div class="prj-track"><i class="prj-fill" id="prjFill"></i>
+                <span class="prj-dots">${PS.map((s, k) => `<i class="prj-dot${k ? '' : ' on'}" data-s="${k}"></i>`).join('')}</span>
+              </div>
+              <div class="prj-labs" role="tablist">${PS.map((s, k) => `<button type="button" role="tab" class="prj-lab${k ? '' : ' on'}" data-s="${k}">${esc(s.label)}</button>`).join('')}</div>
+            </div>
+          </div>
+          <div class="prj-body">
+            <p class="prj-stat"><b id="prjNum">${ST[0] && ST[0].pct ? +ST[0].pct : ''}</b><span>%</span></p>
+            <p class="prj-sl">${esc(PR.stat_label || '')}</p>
+            <i class="prj-sep" aria-hidden="true"></i>
+            <p class="prj-date" id="prjDate">${esc(dateIn(+PS[0].days || 0))}</p>
+            <h3 class="prj-t" id="prjTitle">${PS[0].title || ''}</h3>
+            <p class="prj-x" id="prjTxt">${esc(PS[0].text || '')}</p>
+          </div>
+        </div>`; })() : p._eff.stats.length === 1 && !p._eff.pending ? (() => { const st = p._eff.stats[0]; return `<div class="eff-solo">
           <div class="eff-stat" style="--k:0;--p:${+st.pct}">
             <div class="eff-ring">
               <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="eff-track" cx="60" cy="60" r="54"/><circle class="eff-arc" cx="60" cy="60" r="54" pathLength="100"/></svg>
@@ -2258,7 +2336,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
           </div>`).join('')}
         </div>
         `}
-        ${p._eff.source ? `<p class="eff-src">${esc(p._eff.source)}</p>` : ''}
+        ${p._eff.source ? `<p class="eff-src">${p.projection && p.projection.note ? esc(p.projection.note) + ' ' : ''}${esc(p._eff.source)}</p>` : ''}
         ${p.fatigue_active ? `<div class="eff-sci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6.3L4.2 18a2 2 0 0 0 1.8 2.9h12a2 2 0 0 0 1.8-2.9L15 8.3V2M9 2h6M7 15h10" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><p>${esc(p.fatigue_active.name)} est un actif cosmétique étudié pour ses propriétés. Associé aux autres ingrédients de la formule, il contribue aux bénéfices décrits pour ce soin.</p></div>` : ''}
         ${!p.virtual ? `<button type="button" class="eff-add" id="eff-add-btn" onclick="addToCart()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/><path d="M6 6L5 3H2" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>J'ajoute au panier — <span id="eff-price">${esc(defaultBundle.price)}</span></button>` : ''}
       </div>
@@ -2461,6 +2539,57 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
        de la preuve qu'ils sont censés apporter. */
     if (!('IntersectionObserver' in window)) run();
     else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { run(); o.disconnect(); } }, { threshold: 0, rootMargin: '0px 0px -15% 0px' }).observe(eff);
+  }
+
+  /* Projection « Votre peau, dans deux mois » (17/12) : miroir + frise cliquable.
+     Les textes viennent de products.json (projection.steps), les % de efficacy.stats
+     — jamais de chiffre écrit en dur ici. */
+  const prj = document.getElementById('prj');
+  if (prj && p && p.projection) {
+    const PS = p.projection.steps || [];
+    const ST = (p.efficacy && p.efficacy.stats) || [];
+    const MO = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    const dateIn = n => { const d = new Date(); d.setDate(d.getDate() + (+n || 0)); return 'Vers le ' + d.getDate() + ' ' + MO[d.getMonth()]; };
+    const q = s => prj.querySelector(s);
+    const phs = prj.querySelectorAll('.prj-ph'), dots = prj.querySelectorAll('.prj-dot'), labs = prj.querySelectorAll('.prj-lab');
+    const say = q('#prjSay'), tag = q('#prjTag'), fill = q('#prjFill'),
+          num = q('#prjNum'), dat = q('#prjDate'), tit = q('#prjTitle'), txt = q('#prjTxt');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, raf = 0;
+
+    const count = to => {
+      cancelAnimationFrame(raf);
+      if (still || !to) { num.textContent = to || ''; return; }
+      const from = +num.textContent || 0, t0 = performance.now(), D = 760;
+      const tick = now => {
+        const x = Math.min(1, (now - t0) / D);
+        num.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - x, 3)));
+        if (x < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      /* même garde-fou que les compteurs ci-dessus : la valeur finale est posée quoi qu'il arrive */
+      setTimeout(() => { num.textContent = to; }, D + 150);
+    };
+
+    const go = i => {
+      if (i === cur || !PS[i]) return;
+      cur = i;
+      const s = PS[i];
+      phs.forEach((im, k) => im.classList.toggle('on', k === i));
+      say.textContent = s.mirror || '';
+      say.style.opacity = s.mirror ? '1' : '0';
+      tag.textContent = 'Après ' + s.label;
+      fill.style.width = (PS.length > 1 ? i / (PS.length - 1) * 100 : 0) + '%';
+      dots.forEach((d, k) => { d.classList.toggle('on', k === i); d.classList.toggle('past', k < i); });
+      labs.forEach((l, k) => l.classList.toggle('on', k === i));
+      dat.textContent = dateIn(s.days);
+      tit.innerHTML = s.title || '';
+      txt.textContent = s.text || '';
+      [dat, tit, txt].forEach(el => { el.classList.remove('up'); void el.offsetWidth; el.classList.add('up'); });
+      count(ST[i] && +ST[i].pct);
+    };
+
+    prj.querySelectorAll('.prj-dot,.prj-lab').forEach(el => el.addEventListener('click', () => go(+el.dataset.s)));
   }
 
   // Gallery dots
@@ -2756,7 +2885,7 @@ function init() {
   const params = new URLSearchParams(window.location.search);
   const fromPath = (location.pathname.match(/^\/produits\/([^/]+)/) || [])[1];
   const id = params.get('id') || (fromPath && decodeURIComponent(fromPath)) || 'serum-anti-age-peptides';
-  fetch('/products.json?v=297')
+  fetch('/products.json?v=298')
     .then(r => r.json())
     .then(data => {
       window.__PRODS = data.products;

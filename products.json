@@ -235,6 +235,37 @@
     ],
     "source": "Test d'usage sur 50 volontaires, auto-évaluation. Premiers résultats recueillis dès 3 semaines d'utilisation. Les résultats peuvent varier d'une personne à l'autre."
    },
+   "projection": {
+    "title": "Votre peau, <em>dans deux mois</em>",
+    "stat_label": "des participantes ont constaté une amélioration de leur peau",
+    "note": "Mises en situation. Dates indicatives, pour une livraison en France et un usage régulier.",
+    "steps": [
+     {
+      "img": "proj-peptides-3sem.jpg",
+      "label": "3 semaines",
+      "days": 21,
+      "mirror": "je le sens",
+      "title": "Vous le <em>voyez</em>.",
+      "text": "Un matin, le miroir vous surprend : les traits paraissent plus lisses, le teint moins terne."
+     },
+     {
+      "img": "proj-peptides-1mois.jpg",
+      "label": "1 mois",
+      "days": 30,
+      "mirror": "je le vois",
+      "title": "On vous le <em>dit</em>.",
+      "text": "Les compliments arrivent. La peau est repulpée, plus ferme — les ridules s’estompent."
+     },
+     {
+      "img": "proj-peptides-2mois.jpg",
+      "label": "2 mois",
+      "days": 60,
+      "mirror": "",
+      "title": "C’est <em>vous</em>.",
+      "text": "Le teint est ravivé, l’éclat revenu. Votre peau a retrouvé sa densité et sa vitalité."
+     }
+    ]
+   },
    "page_bg": "#d2e6ff",
    "fatigue": {
     "signs": [
