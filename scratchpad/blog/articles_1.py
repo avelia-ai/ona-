@@ -150,7 +150,7 @@ ARTICLES = [
 {
 "slug": "routine-matin-soir", "cat": "Rituels", "pal": "care", "date": "2026-10-02", "updated": UPD,
 "title": "La routine matin et soir idéale, en quatre gestes seulement",
-"seo_title": "Routine visage matin et soir : les 4 gestes essentiels | Onaé",
+"seo_title": "Routine visage matin et soir : les 4 gestes clés | Onaé",
 "desc": "Nettoyer, traiter, hydrater, protéger : la routine visage matin et soir idéale en quatre gestes, avec les bons actifs à chaque moment de la journée et les erreurs à éviter.",
 "keywords": ["routine visage", "routine matin et soir", "routine skincare simple", "ordre des soins", "soin du visage"],
 "hero": "rituel-visage-poster.jpg", "hero_alt": "Rituel visage Onaé : sérum, crème et contour des yeux",

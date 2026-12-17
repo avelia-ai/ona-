@@ -3,8 +3,8 @@
 <link rel="stylesheet" href="/onae-desk.css?v=6">
 <link rel="stylesheet" href="/onae-cards.css?v=5">
 <link rel="stylesheet" href="/onae-noel.css?v=2"><script src="/onae-noel.js?v=12" defer></script><!-- noel --><script src="/onae-cookies.js?v=6" defer></script><!-- cookies -->
-<title>Contour des yeux : cernes, poches, ridules | Onaé</title>
-<meta name="description" content="Le burn-out cutané se lit aussi dans le regard : crèmes, sérums et patchs à la caféine et aux peptides contre l’apparence des cernes et des poches.">
+<title>Soins contour des yeux : cernes, poches, rides | Onaé</title>
+<meta name="description" content="Regard fatigué ? Crèmes, sérums et patchs à la caféine et aux peptides contre l’apparence des cernes et des poches. Livraison offerte en France.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap">
 
@@ -1047,7 +1047,7 @@ function filterCards(btn, gamme) {
       </div>
     </a>`;
   }
-  fetch('/products.json?v=298').then(r => r.json()).then(data => {
+  fetch('/products.json?v=299').then(r => r.json()).then(data => {
     const EXTRA = ['serum-booster-cafeine'];
     const list = (data.products || []).filter(p => p.category === 'yeux' || EXTRA.includes(p.id))
       .sort((a, b) => (a.badge === 'Bestseller' ? (a.bestseller_rank || 50) : 99) - (b.badge === 'Bestseller' ? (b.bestseller_rank || 50) : 99));

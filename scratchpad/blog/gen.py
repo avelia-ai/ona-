@@ -245,12 +245,12 @@ def render(a, arts):
               'timeRequired': f'PT{a["read"]}M', 'author': {'@type': 'Organization', 'name': 'La Rédaction Onaé', 'url': SITE + '/blog.html'},
               'publisher': {'@id': SITE + '/#organization'}, 'isPartOf': {'@type': 'Blog', '@id': SITE + '/blog.html#blog', 'name': 'Le Journal Onaé'},
               'about': [{'@type': 'Thing', 'name': k} for k in a['keywords'][:3]],
-              'mentions': [{'@type': 'Product', 'name': pname(CAT[p]), 'url': f'{SITE}/produits/{p}'} for p in prods],
+              'mentions': [{'@type': 'Thing', 'name': pname(CAT[p]), 'url': f'{SITE}/produits/{p}'} for p in prods],
               'citation': [SOURCES[k][1] for k in srcs]}
     ld_faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', r).replace('**', '')}} for q, r in a['faq']]}
     ld_bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Accueil', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'Le Journal', 'item': SITE + '/blog.html'},
-        {'@type': 'ListItem', 'position': 3, 'name': a['cat'], 'item': SITE + '/blog.html#' + slugify(a['cat'])}, {'@type': 'ListItem', 'position': 4, 'name': a['title'][:80], 'item': url}]}
+        {'@type': 'ListItem', 'position': 3, 'name': a['title'][:80], 'item': url}]}
     ld = '\n'.join(f'<script type="application/ld+json"{" id=\"ld-article\"" if i == 0 else ""}>{json.dumps(x, ensure_ascii=False)}</script>' for i, x in enumerate([ld_art, ld_faq, ld_bc]))
     upd = a.get('updated') and a['updated'] != a['date']
     meta = f'<span>Par <b>la Rédaction Onaé</b></span><i></i><span>Publié le <time datetime="{a["date"]}">{fdate(a["date"])}</time></span>' + (f'<i></i><span>Mis à jour le <time datetime="{a["updated"]}">{fdate(a["updated"])}</time></span>' if upd else '') + f'<i></i><span>{a["read"]} min de lecture</span>'

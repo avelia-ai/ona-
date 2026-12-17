@@ -24,6 +24,10 @@ const RETIRED = {
   'essence-hydratante-pro': 'serum-hydratant-reparateur',
   'huile-nuit-reparatrice': 'creme-onctueuse-nourrissante',
 };
+/* 17/12/2026 (audit SEO) : pages qui doublonnent une fiche produit sur les mêmes requêtes → canonical vers la fiche, hors sitemap */
+const CANON = { '/serum-peptides.html': '/produits/serum-anti-age-peptides' };
+/* Fiches retirées du catalogue, redirigées vers l'offre qui les remplace (adresse complète, paramètres compris) */
+const RETIRED_TO = { 'box-anti-age-peptides': '/produits/serum-anti-age-peptides?formule=routine' };
 // Pages privées ou transactionnelles : jamais indexées
 const NOINDEX = new Set(['/box.html', '/banniere-peptides.html', '/banniere-retinol.html', '/banniere-routine.html', '/banniere-noel.html', '/banniere-antistress.html', '/banniere-stress.html', '/banniere-noel-peptides.html', '/banniere-peptides-fatigue.html', '/banniere-eclat.html', '/banniere-fatigue.html', '/banniere-nuit.html', '/makeup.html', '/banniere-bar.html', '/apercu-banniere-serum.html', '/apercu-banniere-routine.html', '/panier.html', '/checkout.html', '/paiement.html', '/compte.html', '/mon-compte.html', '/suivi-commande.html', '/product.html', '/mentions-legales-concours.html', '/reglement-concours.html', '/reglement-concours', '/cgv.html', '/mentions-legales.html']);
 /* 05/12/2026 : banniere-eclat/fatigue/nuit + cgv + mentions-legales avaient un <meta robots noindex> codé en dur dans leur HTML
@@ -74,7 +78,7 @@ module.exports = function (ROOT) {
   const img = s => s ? (/^https?:/.test(s) ? s : `${SITE}/${String(s).replace(/^\//, '')}`) : `${SITE}/og/onae.jpg`;
   const OG_V = 10;
   const ogImg = p => fs.existsSync(path.join(ROOT, 'og', p.id + '.jpg')) ? `${SITE}/og/${p.id}.jpg?v=${OG_V}` : img(p.image);  // OG_V : à incrémenter après chaque `python3 -I scratchpad/gen-og.py` (Facebook/WhatsApp gardent l'image en cache par URL)
-  const SHIP_FREE = 0, SHIP_COST = 4.9, RETURN_DAYS = 14;
+  const SHIP_FREE = 0, SHIP_COST = 4.9, RETURN_DAYS = 30;
   /* zones de livraison (mêmes valeurs que stripe.js) */
   const EU_OTHER = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','CH','MC'];
   const INTL = ['GB','US','HK','NO'], INTL_FREE = 89, INTL_COST = 9.9;
@@ -102,7 +106,7 @@ module.exports = function (ROOT) {
     contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: 'contact@onaecosmetics.fr', availableLanguage: 'French' },
   };
   const RETURN_POLICY = { '@type': 'MerchantReturnPolicy', applicableCountry: 'FR', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-    merchantReturnDays: RETURN_DAYS, returnMethod: 'https://schema.org/ReturnByMail', merchantReturnLink: SITE + '/livraison-retours.html' };
+    merchantReturnDays: RETURN_DAYS, itemCondition: 'https://schema.org/NewCondition', returnMethod: 'https://schema.org/ReturnByMail', merchantReturnLink: SITE + '/livraison-retours.html' };
   /* France 2-3 j ouvrés ; reste de l'UE + Suisse + Monaco 5-10 j (même tarif) ; Royaume-Uni, États-Unis, Hong Kong, Norvège 7-15 j, 9,90 € / offerte dès 89 € (stripe.js) */
   const shippingAll = price => SHIP_TO.map(z => ({ '@type': 'OfferShippingDetails',
     shippingRate: { '@type': 'MonetaryAmount', value: price >= z.free ? 0 : z.cost, currency: 'EUR' },
@@ -243,7 +247,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     // on la retire ici pour n'en laisser injecter qu'une seule plus bas — jamais deux balises robots contradictoires.
     const hardNoindex = hasHardNoindex(html);
     if (hardNoindex) html = html.replace(/<meta\s+name=["']robots["'][^>]*>\s*/gi, '');
-    const canonical = SITE + (page === '/index.html' ? '/' : page);
+    const canonical = SITE + (CANON[page] || (page === '/index.html' ? '/' : page));
     const title = ((html.match(/<title>([^<]*)<\/title>/) || [])[1] || BRAND).replace(/&amp;/g, '&');
     const description = ((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '').replace(/&amp;/g, '&');
     let extra = '';
@@ -324,7 +328,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       urls.push({ loc: SITE + '/concours', lastmod: day(stat('concours.html')), pri: '1.0' });
     } else {
       const pages = fs.readdirSync(ROOT).filter(f => {
-        if (!f.endsWith('.html') || NOINDEX.has('/' + f) || /concours/.test(f)) return false;
+        if (!f.endsWith('.html') || NOINDEX.has('/' + f) || CANON['/' + f] || /concours/.test(f)) return false;
         try { if (hasHardNoindex(fs.readFileSync(path.join(ROOT, f), 'utf8').slice(0, 4000))) return false; } catch (_) {}
         return true;
       });
@@ -473,6 +477,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     }
     const m = urlPath.match(/^\/produits\/([a-z0-9-]+)$/);
     if (m) {
+      if (RETIRED_TO[m[1]]) { res.writeHead(301, { Location: RETIRED_TO[m[1]] }); res.end(); return true; }
       if (RETIRED[m[1]]) { res.writeHead(301, { Location: `/produits/${RETIRED[m[1]]}` }); res.end(); return true; }
       const p = find(m[1]);
       if (!p) return false;

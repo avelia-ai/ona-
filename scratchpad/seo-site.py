@@ -16,12 +16,12 @@ def pname(p): return (p['name'] + (' ' + p['name_line2'] if p.get('name_line2') 
 
 # ───────────────── titres et descriptions ─────────────────
 META = {
- 'index.html': ("Onaé Paris | Soins des peaux en burn-out, visage & cheveux",
+ 'index.html': ("Onaé Paris | Soins peaux en burn-out, visage & cheveux",
    "Stress, pollution, nuits courtes : votre peau est en burn-out ? Soins ciblés aux peptides et rituels en 3 gestes, visage, yeux, cheveux. Livraison offerte."),
  'soins-visage.html': ("Soins visage : sérums et crèmes aux peptides | Onaé",
    "Peau en burn-out : teint terne, traits tirés, tiraillements ? Sérums et crèmes aux peptides, prébiotiques, vitamine C et niacinamide pour l’accompagner."),
- 'soins-yeux.html': ("Contour des yeux : cernes, poches, ridules | Onaé",
-   "Le burn-out cutané se lit aussi dans le regard : crèmes, sérums et patchs à la caféine et aux peptides contre l’apparence des cernes et des poches."),
+ 'soins-yeux.html': ("Soins contour des yeux : cernes, poches, rides | Onaé",
+   "Regard fatigué ? Crèmes, sérums et patchs à la caféine et aux peptides contre l’apparence des cernes et des poches. Livraison offerte en France."),
  'soins-cheveux.html': ("Soins cheveux : romarin, kératine, boucles | Onaé",
    "Cheveux mis à rude épreuve, ternes ou cassants : shampoings, masques, huile au romarin et soins à la kératine pour des cheveux plus forts et brillants."),
  'nos-gammes.html': ("Nos 4 gammes : Boost, Care, Hydraline, Répare | Onaé",
