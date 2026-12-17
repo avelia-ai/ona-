@@ -198,7 +198,8 @@ const reviewMail = require('./reviewmail')(DATA_DIR, __dirname);   // demande d'
 function readReviews(){ try { return JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'reviews.json'), 'utf8')); } catch(_) { return []; } }
 function productNames(){ try { return Object.fromEntries(JSON.parse(fs.readFileSync(path.join(__dirname, 'products.json'), 'utf8')).products.map(p => [p.id, (p.name + ' ' + (p.name_line2 || '')).trim()])); } catch(_) { return {}; } }
 function reviewStats(){ try { return { reviewsPending: JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'reviews.json'), 'utf8')).filter(r => r.status === 'en_attente').length }; } catch(_) { return {}; } }
-const { handleCheckout, handleWebhook, handleSessionGet, handlePhone } = require('./stripe');
+const { handleCheckout, handleWebhook, handleSessionGet, handlePhone, afterPaid } = require('./stripe');
+const paypal = require('./paypal')(DATA_DIR);
 const seoRoute = require('./seo')(__dirname);
 function handleLoyalty(req, res){
   let body = '';
@@ -486,8 +487,10 @@ http.createServer((req, res) => {
   if (urlPath === '/api/welcome/check' && req.method === 'GET') { if (welcomeCheckHits.take(clientIp(req))) { res.writeHead(429, { 'Content-Type': 'application/json' }); return res.end('{"ok":false,"error":"too_many"}'); } const r = welcome.check(new URL(req.url, 'http://x').searchParams.get('code')); res.writeHead(r.ok ? 200 : 404, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify(r.ok ? { ok: true, code: r.code, percent: r.percent, expires: r.expires, creator: !!r.creator, label: r.label || '' } : r)); }
   if (urlPath === '/api/giftcard/check' && req.method === 'GET') { if (giftcardCheckHits.take(clientIp(req))) { res.writeHead(429, { 'Content-Type': 'application/json' }); return res.end('{"ok":false,"error":"too_many"}'); } const r = giftcards.check(new URL(req.url, 'http://x').searchParams.get('code')); res.writeHead(r.ok ? 200 : 404, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify(r)); }
   if (urlPath === '/api/checkout' && req.method === 'POST') { if (checkoutHits.take(clientIp(req))) { res.writeHead(429, { 'Content-Type': 'application/json' }); return res.end('{"error":"too_many"}'); }
-    return handleCheckout(req, res, __dirname, { user: accountsRoute.currentUser(req), loyalty, welcome, giftcards, whatsapp, ownPoints: accountsRoute.ownPoints, hasOrdered }); }
-  if (urlPath === '/api/checkout/session' && req.method === 'GET') return handleSessionGet(req, res);
+    return handleCheckout(req, res, __dirname, { user: accountsRoute.currentUser(req), loyalty, welcome, giftcards, whatsapp, paypal, ownPoints: accountsRoute.ownPoints, hasOrdered }); }
+  if (urlPath === '/api/checkout/session' && req.method === 'GET') return handleSessionGet(req, res, DATA_DIR);
+  if (urlPath.startsWith('/api/paypal/')) { if (req.method === 'POST' && checkoutHits.take(clientIp(req))) { res.writeHead(429, { 'Content-Type': 'application/json' }); return res.end('{"error":"too_many"}'); }
+    if (paypal.route(req, res, urlPath, { afterPaid, loyalty, welcome, whatsapp, giftcards })) return; }
   if (urlPath === '/api/checkout/phone' && req.method === 'POST') { if (checkoutHits.take(clientIp(req))) { res.writeHead(429, { 'Content-Type': 'application/json' }); return res.end('{"error":"too_many"}'); } return handlePhone(req, res, DATA_DIR); }
   if (urlPath === '/api/stripe/webhook' && req.method === 'POST') return handleWebhook(req, res, DATA_DIR, loyalty, welcome, whatsapp, giftcards);
   if (urlPath === '/api/track' && req.method === 'POST') return handleTrack(req, res);

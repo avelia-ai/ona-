@@ -318,6 +318,28 @@ async function handleCheckout(req, res, rootDir, ctx) {
   /* e-mail de la commande : celui du compte, sinon celui du code de bienvenue (code personnel), sinon saisi chez Stripe */
   const custEmail = loyaltyEmail || (welcomeOk && welcomeOk.email) || (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(data.email || '')) ? String(data.email).slice(0, 254) : undefined);
 
+  /* Paiement PayPal (direct, sans Stripe) : mêmes prix, mêmes remises et mêmes réservations ; la commande est
+     créée chez PayPal, puis capturée par /api/paypal/capture qui rejoue la même suite qu'un paiement Stripe. */
+  const discountCents = reward ? reward.value * 100 : welcomeOk ? welcomeOk.offCents : giftcardOk ? giftcardOk.offCents : 0;
+  if (data.provider === 'paypal') {
+    const PP = ctx && ctx.paypal;
+    if (!PP || !PP.enabled()) { releaseHolds(); return send(503, { error: 'paypal_not_configured' }); }
+    const waId = /^[a-f0-9]{16}$/.test(data.wa || '') ? data.wa : '';
+    const meta = { source: 'onae_boutique', gift: gift ? 'bombe-bain-menthe-eucalyptus' : '', eclats_email: loyaltyEmail, uid: user && user.id ? String(user.id) : '', eclats_reward: reward ? String(reward.cost) : '', welcome_code: welcomeOk ? welcomeOk.code : '', giftcard_code: giftcardOk ? giftcardOk.code : '', giftcard_amount: giftcardOk ? String(giftcardOk.offCents) : '', expected_total: String(subtotalCents + shippingCents - discountCents), wa_id: waId, wa_items: waId ? [...new Set((data.items || []).map(i => String(i.id || '').split('--')[0]).filter(x => /^[a-z0-9-]+$/.test(x)))].join(',').slice(0, 490) : '' };
+    const discountLabel = reward ? `Onaé Privilège · ${reward.value} € offerts` : welcomeOk ? (welcomeOk.creator ? `Code ${welcomeOk.code}` : 'Bienvenue chez Onaé') : giftcardOk ? 'Carte cadeau Onaé' : '';
+    try {
+      const r = await PP.createOrder({ lineItems, shippingCents, discountCents, discountLabel, totalCents: subtotalCents + shippingCents - discountCents, physical, countries: zone.countries, email: custEmail || '', meta });
+      const ref = 'pp_' + r.id;
+      try { if (reward) L.rename(loyaltyEmail, tmpRef, ref); if (welcomeOk) ctx.welcome.rehold(welcomeOk.code, tmpRef, ref); if (giftcardOk) ctx.giftcards.rehold(giftcardOk.code, tmpRef, ref); } catch (_) {}
+      try { require('./stats').checkout(req, { sid: ref, cents: subtotalCents + shippingCents - discountCents, items: (data.items || []).map(i => String(i.id || '')), country, email: custEmail || '', ui: 'paypal' }); } catch (_) {}
+      return send(200, { paypal_order_id: r.id });
+    } catch (e) {
+      releaseHolds();
+      console.error('PayPal createOrder error:', (e && e.message) || e);
+      return send(500, { error: 'paypal_error' });
+    }
+  }
+
   try {
     let coupon = null;
     if (reward) coupon = await stripePost('coupons', { amount_off: reward.value * 100, currency: 'eur', duration: 'once', max_redemptions: 1, redeem_by: expiresAt + 600, name: `Onaé Privilège · ${reward.value} € offerts` });
@@ -383,13 +405,23 @@ async function handleCheckout(req, res, rootDir, ctx) {
 /**
  * GET /api/checkout/session?id=cs_xxx
  */
-async function handleSessionGet(req, res) {
+async function handleSessionGet(req, res, dataDir) {
   const send = (code, obj) => {
     res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify(obj));
   };
-  if (!process.env.STRIPE_SECRET_KEY) return send(503, { error: 'stripe_not_configured' });
   const id = new URL(req.url, 'http://x').searchParams.get('id');
+  /* commande payée par PayPal : relue dans orders.json (même forme de réponse que Stripe) */
+  if (id && /^pp_[A-Z0-9]{8,40}$/.test(id) && dataDir) {
+    let o = null; try { o = JSON.parse(fs.readFileSync(path.join(dataDir, 'orders.json'), 'utf8')).find(x => x.stripe_session_id === id); } catch (_) {}
+    if (!o) return send(404, { error: 'not_found' });
+    const c = n => Math.round((Number(n) || 0) * 100);
+    return send(200, { id, status: 'complete', payment_status: 'paid', customer_email: o.email || '', customer_name: o.name || '', amount_total: c(o.total), currency: 'eur',
+      shipping: o.address ? { name: o.name || '', address: o.address } : null,
+      line_items: (o.items || []).filter(i => !i.gift).map(i => ({ description: i.name, quantity: i.qty, amount: c(i.price * i.qty), product_id: i.id || '', bundle: i.bundle || '' }))
+        .concat(o.shipping ? [{ description: 'Livraison Onaé', quantity: 1, amount: c(o.shipping), product_id: '', bundle: '' }] : []) });
+  }
+  if (!process.env.STRIPE_SECRET_KEY) return send(503, { error: 'stripe_not_configured' });
   if (!id || !id.startsWith('cs_')) return send(400, { error: 'invalid_id' });
   try {
     const session = await stripeGet(`checkout/sessions/${encodeURIComponent(id)}?expand[]=line_items&expand[]=line_items.data.price.product`);
@@ -461,22 +493,30 @@ function handleWebhook(req, res, dataDir, loyalty, welcome, whatsapp, giftcards)
       catch (e) { try { full = await stripeGet(`checkout/sessions/${encodeURIComponent(session.id)}?expand[]=line_items`); } catch (_) {} console.error('Stripe expand produits:', e && e.message); }
 
       if (full.payment_status !== 'paid') return;   // jamais de commande enregistrée sans paiement réel encaissé
-      saveOrder(full, dataDir);
-      if (whatsapp) whatsapp.onOrder(full);
-      if (welcome && full.metadata && full.metadata.welcome_code) { try { welcome.markUsed(full.metadata.welcome_code, full.id); } catch (e) { console.error('welcome markUsed error:', e); } }
-      if (giftcards && full.metadata && full.metadata.giftcard_code && full.metadata.giftcard_amount) {
-        try { giftcards.debit(full.metadata.giftcard_code, Number(full.metadata.giftcard_amount), full.id); } catch (e) { console.error('giftcard debit error:', e); }
-      }
-      if (loyalty) {
-        const md = full.metadata || {};
-        try {
-          if (md.eclats_reward && md.eclats_email) loyalty.redeem(md.eclats_email, md.eclats_reward, full.id);
-          loyalty.creditOrders(md.eclats_email || full.customer_details?.email || full.customer_email || '');
-        } catch (e) { console.error('Onaé Privilège error:', e); }
-      }
-      if (giftcards) { try { await issuePurchasedGiftcards(full, giftcards); } catch (e) { console.error('giftcard issue error:', e); } }
+      await afterPaid(full, dataDir, { loyalty, welcome, whatsapp, giftcards });
     })().finally(() => send(200, { received: true }));
   });
+}
+
+
+/* Tout ce qui suit un paiement encaissé (Stripe ou PayPal) : commande, code, carte cadeau, éclats, cartes cadeau achetées */
+async function afterPaid(full, dataDir, deps) {
+  const { loyalty, welcome, whatsapp, giftcards } = deps || {};
+  const number = saveOrder(full, dataDir);
+  if (whatsapp) whatsapp.onOrder(full);
+  if (welcome && full.metadata && full.metadata.welcome_code) { try { welcome.markUsed(full.metadata.welcome_code, full.id); } catch (e) { console.error('welcome markUsed error:', e); } }
+  if (giftcards && full.metadata && full.metadata.giftcard_code && full.metadata.giftcard_amount) {
+    try { giftcards.debit(full.metadata.giftcard_code, Number(full.metadata.giftcard_amount), full.id); } catch (e) { console.error('giftcard debit error:', e); }
+  }
+  if (loyalty) {
+    const md = full.metadata || {};
+    try {
+      if (md.eclats_reward && md.eclats_email) loyalty.redeem(md.eclats_email, md.eclats_reward, full.id);
+      loyalty.creditOrders(md.eclats_email || full.customer_details?.email || full.customer_email || '');
+    } catch (e) { console.error('Onaé Privilège error:', e); }
+  }
+  if (giftcards) { try { await issuePurchasedGiftcards(full, giftcards); } catch (e) { console.error('giftcard issue error:', e); } }
+  return number;
 }
 
 /* Émet un code de carte cadeau par carte achetée (une par unité), puis l'envoie par e-mail à la cliente.
@@ -539,7 +579,8 @@ function saveOrder(session, dataDir) {
     try { orders = JSON.parse(fs.readFileSync(ordersFile, 'utf8')); } catch(_) {}
 
     /* Évite les doublons (idempotence) */
-    if (orders.some(o => o.stripe_session_id === session.id)) return;
+    const dup = orders.find(o => o.stripe_session_id === session.id);
+    if (dup) return dup.number;
 
     const number = 'ON' + Date.now().toString(36).toUpperCase().slice(-6);
     const items = (session.line_items?.data || [])
@@ -559,6 +600,7 @@ function saveOrder(session, dataDir) {
     const order = {
       number,
       stripe_session_id: session.id,
+      provider: session.provider || 'stripe',
       stripe_payment_intent: session.payment_intent || '',
       uid: (session.metadata && session.metadata.uid) || '',
       livemode: !!session.livemode,
@@ -585,7 +627,8 @@ function saveOrder(session, dataDir) {
     fs.writeFileSync(ordersFile, JSON.stringify(orders, null, 2));
     console.log(`Onaé: commande ${number} enregistrée (${order.email})`);
     try { require('./guide').sendOrderMail(order).catch(() => {}); } catch (_) {}
-    try { require('./notify').sendMail({ subject: `Nouvelle commande ${number} · ${order.total.toFixed(2).replace('.', ',')} €`, html: `<p><b>Nouvelle commande ${number}</b> de ${order.name || order.email} (${order.email}), ${order.total.toFixed(2).replace('.', ',')} €.</p><ul>${items.map(i => `<li>${i.qty} × ${String(i.name).replace(/</g, '&lt;')}</li>`).join('')}</ul><p>À préparer depuis l'espace admin : https://www.onaecosmetics.fr/admin/commandes</p>` }); } catch (_) {}
+    try { require('./notify').sendMail({ subject: `Nouvelle commande ${number}${order.provider === 'paypal' ? ' (PayPal)' : ''} · ${order.total.toFixed(2).replace('.', ',')} €`, html: `<p><b>Nouvelle commande ${number}</b> de ${order.name || order.email} (${order.email}), ${order.total.toFixed(2).replace('.', ',')} €.</p><ul>${items.map(i => `<li>${i.qty} × ${String(i.name).replace(/</g, '&lt;')}</li>`).join('')}</ul><p>À préparer depuis l'espace admin : https://www.onaecosmetics.fr/admin/commandes</p>` }); } catch (_) {}
+    return number;
   } catch(err) {
     console.error('Erreur saveOrder:', err);
   }
@@ -635,4 +678,4 @@ async function stripeDiagnostic() {
 }
 setTimeout(() => { stripeDiagnostic().catch(e => console.error('[stripe-diag] echec', e && e.message)); }, 4000);
 
-module.exports = { handleCheckout, handleWebhook, handleSessionGet, handlePhone, buildLineItems, verifyWebhookSignature };
+module.exports = { handleCheckout, handleWebhook, handleSessionGet, handlePhone, buildLineItems, verifyWebhookSignature, afterPaid, SHIP_ZONES };

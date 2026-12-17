@@ -881,6 +881,7 @@ body{background:#fbf7f8}
         <p id="promoMsg" role="status"></p>
       </details>
       <button class="pay" id="payBtn" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Passer au paiement</span><span>→</span></button>
+      <div class="pp-wrap" id="ppWrap" hidden><p class="pp-or"><span>ou payer avec</span></p><div id="ppBtn"></div><p class="pp-msg" id="ppMsg" role="status"></p></div>
       <p class="sum-safe"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Paiement 100 % sécurisé</p>
       <ul class="sum-perks">
         <li>Expédition sous 24 h (jours ouvrés)</li>
@@ -1308,6 +1309,20 @@ body{background:#fbf7f8}
   try { const w = JSON.parse(localStorage.getItem('onae_welcome') || 'null'); if (w && w.code) applyWelcome(w.code, true); } catch(_) {}
   try { const g = JSON.parse(localStorage.getItem('onae_giftcard') || 'null'); if (g && g.code) applyGiftcard(g.code, true); } catch(_) {}
   window.addEventListener('onae:welcome', e => applyWelcome(e.detail.code, true));
+  /* corps de la demande de paiement (Stripe ou PayPal) : mêmes remises, même pays */
+  function payBodyFor(items){
+    return Object.assign({ country: C.getCountry() }, selRw ? { items, reward: selRw } : (WC && C.lines().some(l => !l.id.includes('--bar-'))) ? { items, welcome: WC.code } : (GC && C.lines().some(l => !l.id.includes('--bar-'))) ? { items, giftcard: GC.code } : { items }, (() => { try { const w = localStorage.getItem('onae_wa_id'); return /^[a-f0-9]{16}$/.test(w || '') ? { wa: w } : {}; } catch(_) { return {}; } })());
+  }
+  /* messages d'erreur communs (code, carte cadeau, récompense…) ; true = message affiché */
+  function payErr(data, reset){
+      if (/^welcome_/.test(data.error || '')) { if (data.error !== 'welcome_not_on_bar' && data.error !== 'welcome_pending') { WC = null; try { localStorage.removeItem('onae_welcome'); } catch(_) {} } renderSummary(); $('promoMsg').textContent = data.error === 'welcome_used' ? 'Ce code a déjà été utilisé.' : data.error === 'welcome_not_on_bar' ? 'Votre routine sur mesure bénéficie déjà de −20 % : le code ne s\'y ajoute pas.' : data.error === 'welcome_pending' ? 'Ce code est déjà en cours d\'utilisation dans un autre paiement. Réessayez dans 30 minutes si ce paiement n\'a pas abouti.' : data.error === 'welcome_not_first' ? 'Le code de bienvenue est réservé à la première commande.' : data.error === 'welcome_expired' ? 'Ce code a expiré.' : 'Ce code n\'est pas valide.'; reset(); return true; }
+      if (/^giftcard_/.test(data.error || '')) { if (data.error !== 'giftcard_not_on_bar' && data.error !== 'giftcard_pending') { GC = null; try { localStorage.removeItem('onae_giftcard'); } catch(_) {} } renderSummary(); $('promoMsg').textContent = data.error === 'giftcard_expired' ? 'Cette carte cadeau a expiré.' : data.error === 'giftcard_empty' ? 'Le solde de cette carte cadeau est épuisé.' : data.error === 'giftcard_not_on_bar' ? 'Votre routine sur mesure bénéficie déjà de −20 % : la carte cadeau ne s\'y ajoute pas.' : data.error === 'giftcard_pending' ? 'Cette carte cadeau est déjà en cours d\'utilisation dans un autre paiement. Réessayez dans 30 minutes si ce paiement n\'a pas abouti.' : data.error === 'giftcard_too_small' ? 'Le montant restant à régler est trop faible pour appliquer cette carte cadeau.' : 'Ce code n\'est pas valide.'; reset(); return true; }
+      if (/^(reward_|not_enough_eclats)/.test(data.error || '')) { $('promoMsg').textContent = data.error === 'not_enough_eclats' ? 'Éclats insuffisants pour cette récompense (une récompense peut déjà être réservée par un paiement en cours, ou votre adresse e-mail doit être confirmée dans votre espace client).' : 'Cette récompense ne peut pas s\'appliquer à ce panier.'; reset(); return true; }
+      if (data.error === 'too_many') { $('promoMsg').textContent = 'Trop de tentatives de paiement, réessayez dans quelques minutes.'; reset(); return true; }
+      if (data.error === 'stripe_not_configured') { reset(); $('modal').classList.add('on'); return true; }
+      return false;
+  }
+  window.OnaePay = { bodyFor: payBodyFor, err: payErr };
   // Stripe Checkout
   $('payBtn').addEventListener('click', async () => {
     const items = C.lines().map(l => ({ id: l.id, qty: l.qty }));
@@ -1317,7 +1332,7 @@ body{background:#fbf7f8}
     btn.disabled = true;
     spans[0].textContent = 'Redirection…';
     try {
-      const payBody = Object.assign({ country: C.getCountry() }, selRw ? { items, reward: selRw } : (WC && C.lines().some(l => !l.id.includes('--bar-'))) ? { items, welcome: WC.code } : (GC && C.lines().some(l => !l.id.includes('--bar-'))) ? { items, giftcard: GC.code } : { items }, (() => { try { const w = localStorage.getItem('onae_wa_id'); return /^[a-f0-9]{16}$/.test(w || '') ? { wa: w } : {}; } catch(_) { return {}; } })());
+      const payBody = payBodyFor(items);
       /* page de paiement Onaé (formulaire Stripe intégré) ; sinon page Stripe hébergée */
       const res = await fetch('/api/checkout', {
         method: 'POST',
@@ -1337,11 +1352,7 @@ body{background:#fbf7f8}
         if (window.OnaeStats && window.OnaeStats.beginCheckout) window.OnaeStats.beginCheckout(items);
         window.location.href = data.url; return;
       }
-      if (/^welcome_/.test(data.error || '')) { if (data.error !== 'welcome_not_on_bar' && data.error !== 'welcome_pending') { WC = null; try { localStorage.removeItem('onae_welcome'); } catch(_) {} } renderSummary(); $('promoMsg').textContent = data.error === 'welcome_used' ? 'Ce code a déjà été utilisé.' : data.error === 'welcome_not_on_bar' ? 'Votre routine sur mesure bénéficie déjà de −20 % : le code ne s\'y ajoute pas.' : data.error === 'welcome_pending' ? 'Ce code est déjà en cours d\'utilisation dans un autre paiement. Réessayez dans 30 minutes si ce paiement n\'a pas abouti.' : data.error === 'welcome_not_first' ? 'Le code de bienvenue est réservé à la première commande.' : data.error === 'welcome_expired' ? 'Ce code a expiré.' : 'Ce code n\'est pas valide.'; spans[0].textContent = 'Passer au paiement'; btn.disabled = false; return; }
-      if (/^giftcard_/.test(data.error || '')) { if (data.error !== 'giftcard_not_on_bar' && data.error !== 'giftcard_pending') { GC = null; try { localStorage.removeItem('onae_giftcard'); } catch(_) {} } renderSummary(); $('promoMsg').textContent = data.error === 'giftcard_expired' ? 'Cette carte cadeau a expiré.' : data.error === 'giftcard_empty' ? 'Le solde de cette carte cadeau est épuisé.' : data.error === 'giftcard_not_on_bar' ? 'Votre routine sur mesure bénéficie déjà de −20 % : la carte cadeau ne s\'y ajoute pas.' : data.error === 'giftcard_pending' ? 'Cette carte cadeau est déjà en cours d\'utilisation dans un autre paiement. Réessayez dans 30 minutes si ce paiement n\'a pas abouti.' : data.error === 'giftcard_too_small' ? 'Le montant restant à régler est trop faible pour appliquer cette carte cadeau.' : 'Ce code n\'est pas valide.'; spans[0].textContent = 'Passer au paiement'; btn.disabled = false; return; }
-      if (/^(reward_|not_enough_eclats)/.test(data.error || '')) { $('promoMsg').textContent = data.error === 'not_enough_eclats' ? 'Éclats insuffisants pour cette récompense (une récompense peut déjà être réservée par un paiement en cours, ou votre adresse e-mail doit être confirmée dans votre espace client).' : 'Cette récompense ne peut pas s\'appliquer à ce panier.'; spans[0].textContent = 'Passer au paiement'; btn.disabled = false; return; }
-      if (data.error === 'too_many') { $('promoMsg').textContent = 'Trop de tentatives de paiement, réessayez dans quelques minutes.'; spans[0].textContent = 'Passer au paiement'; btn.disabled = false; return; }
-      if (data.error === 'stripe_not_configured') { spans[0].textContent = 'Passer au paiement'; btn.disabled = false; $('modal').classList.add('on'); return; }
+      if (payErr(data, () => { spans[0].textContent = 'Passer au paiement'; btn.disabled = false; })) return;
       throw new Error(data.error || 'stripe_error');
     } catch(err) {
       spans[0].textContent = 'Passer au paiement';
@@ -1369,6 +1380,67 @@ body{background:#fbf7f8}
 })();
 </script>
 
+<style>
+/* PayPal (paiement direct) */
+.pp-wrap{margin-top:14px}
+.pp-or{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#8a6b72}
+.pp-or::before,.pp-or::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#e3cdd2,transparent)}
+#ppBtn{min-height:48px;position:relative;z-index:1}
+.pp-msg{font-size:12.5px;color:var(--accent);text-align:center;margin:8px 0 0;min-height:0}
+.pp-msg:empty{display:none}
+.pp-busy #ppBtn{opacity:.45;pointer-events:none}
+</style>
+<script>
+/* PayPal direct : bouton affiché seulement si le serveur a ses identifiants (PAYPAL_CLIENT_ID / SECRET) */
+(function(){
+  const wrap = document.getElementById('ppWrap'); if (!wrap || !window.OnaeCart) return;
+  const C = window.OnaeCart, msg = document.getElementById('ppMsg');
+  const say = t => { msg.textContent = t || ''; };
+  fetch('/api/paypal/config', { cache: 'no-store' }).then(r => r.json()).then(cfg => {
+    if (!cfg || !cfg.enabled || !cfg.clientId) return;
+    const sdk = document.createElement('script');
+    sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=EUR&intent=capture&locale=fr_FR&components=buttons&disable-funding=card,sepa,bancontact,blik,eps,giropay,ideal,mybank,p24,sofort';
+    sdk.onload = () => {
+      if (!window.paypal || !window.paypal.Buttons) return;
+      const show = () => { wrap.hidden = !C.count(); };
+      show(); C.onChange(show);
+      window.paypal.Buttons({
+        style: { layout: 'horizontal', color: 'gold', shape: 'rect', label: 'paypal', height: 48, tagline: false },
+        createOrder: async () => {
+          say('');
+          const items = C.lines().map(l => ({ id: l.id, qty: l.qty }));
+          if (!items.length) throw new Error('empty');
+          const body = Object.assign(window.OnaePay.bodyFor(items), { provider: 'paypal' });
+          const res = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) });
+          const data = await res.json();
+          if (data.paypal_order_id) { if (window.OnaeStats && window.OnaeStats.beginCheckout) window.OnaeStats.beginCheckout(items); return data.paypal_order_id; }
+          if (!window.OnaePay.err(data, () => {})) say('Le paiement PayPal n\'a pas pu démarrer. Réessayez, ou payez par carte.');
+          throw new Error(data.error || 'paypal_error');
+        },
+        onShippingAddressChange: (data, actions) => {
+          try { const cc = data && data.shippingAddress && data.shippingAddress.countryCode;
+            if (cc && ((C.COUNTRIES && !C.COUNTRIES.some(x => x[0] === cc)) || (C.zoneOf && C.zoneOf(cc).id !== C.zoneOf(C.getCountry()).id))) return actions.reject(data.errors && data.errors.COUNTRY_ERROR);
+          } catch(_) {}
+        },
+        onApprove: async (data, actions) => {
+          wrap.classList.add('pp-busy'); say('Validation de votre paiement…');
+          try {
+            const res = await fetch('/api/paypal/capture', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderID: data.orderID }) });
+            const j = await res.json();
+            if (j.ok && j.session_id) { location.href = '/checkout.html?success=1&session_id=' + encodeURIComponent(j.session_id); return; }
+            if (j.restart) { wrap.classList.remove('pp-busy'); say(''); return actions.restart(); }
+            wrap.classList.remove('pp-busy');
+            say(j.error === 'country_not_served' ? 'Cette adresse de livraison ne correspond pas au pays choisi dans le panier. Changez le pays de livraison, puis réessayez.' : 'Le paiement n\'a pas pu être finalisé. Aucun montant n\'a été débité ; réessayez ou payez par carte.');
+          } catch(_) { wrap.classList.remove('pp-busy'); say('Vérification impossible pour le moment. Si votre compte PayPal a été débité, écrivez-nous à contact@onaecosmetics.fr.'); }
+        },
+        onCancel: data => { try { fetch('/api/paypal/cancel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderID: data.orderID }) }); } catch(_) {} say('Paiement PayPal annulé. Votre panier est conservé.'); },
+        onError: () => { say('PayPal est momentanément indisponible. Vous pouvez payer par carte.'); },
+      }).render('#ppBtn').catch(() => { wrap.hidden = true; });
+    };
+    document.head.appendChild(sdk);
+  }).catch(() => {});
+})();
+</script>
 <div class="footer-simple">
   <p>© 2026 Onaé Paris · Tous droits réservés · <a href="mentions-legales.html" style="color:var(--accent)">Mentions légales</a></p>
 </div>
