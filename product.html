@@ -2304,19 +2304,6 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       </div>
     </section>` : ''}
 
-    <div class="pd-rit-w"><div class="desc-section pd-ritual">
-      <div class="pd-ritual-a">
-      <p class="sec-eyebrow" style="margin-top:0">Comment l'utiliser</p>
-      <h2 class="sec-h2" style="font-size:20px">${p.how_to_use.length} gestes, <span>tout en douceur</span></h2>
-      <div class="steps">${stepsHTML}</div><div class="steps-dots" aria-hidden="true">${p.how_to_use.map((s, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
-      </div>
-      <div class="pd-ritual-b">
-      <p class="sec-eyebrow">Ingrédients clés</p>
-      <div class="ingredients">${ingrHTML}</div>
-      ${p.ingredients_full ? `<details class="pd-inci"><summary>Composition complète (INCI)</summary><p>${esc(p.ingredients_full).replace(/\n/g,'<br>')}</p></details>` : ''}
-      </div>
-    </div></div>
-
     <!-- SECTION PREUVES : test d'usage réel + littérature sur l'actif, avec bouton d'ajout au panier -->
     ${(() => { p._eff = (p.efficacy && p.efficacy.stats && p.efficacy.source) ? p.efficacy : { pending:true, claim:"Ce soin fait l'objet d'un test d'usage. Ses résultats seront publiés ici très prochainement.", stats:(p.efficacy_when || ['Après 3 semaines','Après 2 mois','Après 3 mois']).map(w => ({when:w})), source:'' }; return p._eff; })() ? `<section class="eff${p._eff.pending ? ' eff-pending' : ''}${p.projection && !p._eff.pending ? ' eff--prj' : ''}" id="efficacy-section">
       <div class="eff-glow" aria-hidden="true"></div>
@@ -2386,6 +2373,19 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
         ${!p.virtual ? `<button type="button" class="eff-add" id="eff-add-btn" onclick="addToCart()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/><path d="M6 6L5 3H2" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>J'ajoute au panier — <span id="eff-price">${esc(defaultBundle.price)}</span></button>` : ''}
       </div>
     </section>` : ''}
+
+    <div class="pd-rit-w"><div class="desc-section pd-ritual">
+      <div class="pd-ritual-a">
+      <p class="sec-eyebrow" style="margin-top:0">Comment l'utiliser</p>
+      <h2 class="sec-h2" style="font-size:20px">${p.how_to_use.length} gestes, <span>tout en douceur</span></h2>
+      <div class="steps">${stepsHTML}</div><div class="steps-dots" aria-hidden="true">${p.how_to_use.map((s, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
+      </div>
+      <div class="pd-ritual-b">
+      <p class="sec-eyebrow">Ingrédients clés</p>
+      <div class="ingredients">${ingrHTML}</div>
+      ${p.ingredients_full ? `<details class="pd-inci"><summary>Composition complète (INCI)</summary><p>${esc(p.ingredients_full).replace(/\n/g,'<br>')}</p></details>` : ''}
+      </div>
+    </div></div>
 
     <div class="faq-section">
       <p class="sec-eyebrow">FAQ</p>
