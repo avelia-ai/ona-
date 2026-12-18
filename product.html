@@ -1218,6 +1218,8 @@ html body .pd-trust{display:none}
 .x4-s span{font-size:9.5px}
 .x4-msg{padding-top:7px;min-height:16px}
 @media (max-width:420px){.x4{padding:10px 12px 8px}.x4-h{font-size:15.5px}}
+/* 18/12 : en attente du message PayPal, l'écrin reste dans la page (invisible) pour que PayPal puisse mesurer et afficher son message */
+html .x4[data-wait]{visibility:hidden;height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
 .pd-day{margin:-4px 0 10px;font-size:12.5px;color:var(--ink-mid)}.pd-day b{color:#7a2443;font-weight:600}
 .pd-deliv{display:flex;align-items:flex-start;gap:9px;margin:-6px 0 12px;font-size:12.5px;line-height:1.45;color:var(--ink-mid)}
 .pd-deliv svg{flex:0 0 18px;height:18px;margin-top:1px;fill:none;stroke:#2f7a52;stroke-width:1.5;stroke-linejoin:round}
@@ -1587,7 +1589,7 @@ function render(p) {
       })()}
       <p class="bundle-label">Choisissez votre formule</p>
       <div class="bundle-options" role="radiogroup" aria-label="Choisissez votre formule">${bundleCards}</div>
-      ${p.virtual ? '' : `<div class="x4" id="pd4xW" hidden><div class="x4-top"><div><span class="x4-k">✦ Facilité de paiement</span><span class="x4-h">Votre rituel, <i>en 4 fois.</i></span></div><span class="x4-tag">Avec PayPal</span></div><div class="x4-tl" aria-hidden="true"><div class="x4-s"><b>1</b><span>Aujourd'hui</span></div><div class="x4-s"><b>2</b><span>Dans 1 mois</span></div><div class="x4-s"><b>3</b><span>Dans 2 mois</span></div><div class="x4-s"><b>4</b><span>Dans 3 mois</span></div></div><div class="x4-msg" id="pd4x"></div></div>`}
+      ${p.virtual ? '' : `<div class="x4" id="pd4xW" data-wait="1"><div class="x4-top"><div><span class="x4-k">✦ Facilité de paiement</span><span class="x4-h">Votre rituel, <i>en 4 fois.</i></span></div><span class="x4-tag">Avec PayPal</span></div><div class="x4-tl" aria-hidden="true"><div class="x4-s"><b>1</b><span>Aujourd'hui</span></div><div class="x4-s"><b>2</b><span>Dans 1 mois</span></div><div class="x4-s"><b>3</b><span>Dans 2 mois</span></div><div class="x4-s"><b>4</b><span>Dans 3 mois</span></div></div><div class="x4-msg" id="pd4x"></div></div>`}
       <button class="btn-add" id="add-btn" onclick="addToCart()">J'ajoute au panier — <span id="price-display">${esc(defaultBundle.price)}</span></button>
       ${p.virtual ? '' : `<p class="pd-deliv" id="pdDeliv"></p>`}
       ${(() => {
@@ -3406,8 +3408,8 @@ init();
     P.Messages({
       amount: v, placement: 'product', currency: 'EUR',
       style: { layout: 'text', logo: { type: 'primary', position: 'left' }, text: { color: 'white', size: 12 } },
-      onRender: function(){ if (W.hidden) { W.hidden = false; if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.disconnect();}});},{threshold:.3}).observe(W);}else W.classList.add('in'); } }
-    }).render('#pd4x').catch(function(){});
+      onRender: function(){ if (W.hasAttribute('data-wait')) { W.removeAttribute('data-wait'); if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.disconnect();}});},{threshold:.3}).observe(W);}else W.classList.add('in'); } }
+    }).render('#pd4x').then(function(){ var n=0, t=setInterval(function(){ var fr=document.querySelector('#pd4x iframe'); if(fr&&fr.offsetHeight>10){ clearInterval(t); if(W.hasAttribute('data-wait')){ W.removeAttribute('data-wait'); W.classList.add('in'); } } else if(++n>40) clearInterval(t); },250); }).catch(function(){});
   }
   window.__pp4x = draw;
   function go(){
