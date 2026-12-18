@@ -187,15 +187,18 @@
 /* mobile : fenêtre compacte, jamais plein écran (02/12) — bandeau court, textes resserrés,
    cadeaux en lignes, marge autour de la carte pour qu'on voie la page derrière */
 @media(max-width:760px){
- .ox{align-items:flex-end;padding:0 10px 10px}
+ .ox{align-items:center;padding:12px}
+ .ox-box,.ox--w .ox-box{transform:translateY(26px) scale(.96)}
+ .ox.on .ox-box{transform:none}
  /* carte arrondie : onae-round.css la garde droite car elle était plein écran, elle ne l'est plus */
  .ox-box,.ox--w .ox-box{max-height:min(82svh,660px);border-radius:var(--r-block,22px)!important}
- .ox-vis,.ox--w .ox-vis{height:104px}
+ .ox-vis,.ox--w .ox-vis{height:150px}
  .ox-vis::before{inset:6px}
  .ox-hero{right:-8px;width:52%}
- .ox-hero img{bottom:-26px;height:162px}
- .ox-arch{right:12px;width:104px;height:112px;border-radius:52px 52px 0 0}
- .ox-arch::after{inset:5px 5px 0;border-radius:48px 48px 0 0}
+ /* visage entier : haut de l'image 10 px sous le bord (150 − 176 + 36) */
+ .ox-hero img{bottom:-36px;height:176px}
+ .ox-arch{right:12px;width:124px;height:140px;border-radius:62px 62px 0 0}
+ .ox-arch::after{inset:5px 5px 0;border-radius:57px 57px 0 0}
  .ox-vcap{left:16px;max-width:52%}
  .ox-vcap small{font-size:8.5px;letter-spacing:.24em;margin-bottom:4px}
  .ox-vcap p{font-size:14px;line-height:1.18}
@@ -220,11 +223,11 @@
 }
 /* petits écrans (iPhone SE…) : encore plus resserré pour que tout tienne sans défilement */
 @media(max-width:760px) and (max-height:700px){
- .ox-vis,.ox--w .ox-vis{height:88px}
- .ox-hero{right:14px}
- .ox-hero img{bottom:-20px;height:138px}
- .ox-arch{right:26px;width:88px;height:95px;border-radius:44px 44px 0 0}
- .ox-arch::after{border-radius:40px 40px 0 0}
+ .ox-vis,.ox--w .ox-vis{height:118px}
+ .ox-hero{right:6px}
+ .ox-hero img{bottom:-30px;height:140px}
+ .ox-arch{right:18px;width:100px;height:110px;border-radius:50px 50px 0 0}
+ .ox-arch::after{border-radius:46px 46px 0 0}
  .ox-vcap p{font-size:12.5px}
  .ox-main,.ox--w .ox-main{padding:13px 14px 10px}
  .ox-h,.ox--w .ox-h{font-size:18px}
