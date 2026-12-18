@@ -5322,7 +5322,7 @@
    "fatigue_active": {
     "name": "Bidens Pilosa",
     "tag": "Alternative végétale au rétinol",
-    "intro": "Une plante tropicale connue comme alternative douce au rétinol, associée aux vitamines C et E.",
+    "intro": "Une plante tropicale connue comme alternative douce au rétinol, associée à la vitamine E et à l'argousier.",
     "actions": [
      {
       "damage": "Ridules",
@@ -5337,7 +5337,7 @@
      {
       "damage": "Éclat terni",
       "title": "Un teint ravivé",
-      "text": "Les vitamines C et E et l'argousier redonnent de la lumière et protègent la peau."
+      "text": "La vitamine E et l'argousier aident à redonner de la lumière et à protéger la peau."
      }
     ],
     "feel": "L'efficacité d'un soin anti-âge, la douceur d'un geste qui ne vous brusque pas."
@@ -5361,6 +5361,73 @@
       "name": "Sérum Vitamine C"
      }
     ]
+   },
+   "science": [
+    {
+     "name": "Bidens Pilosa",
+     "inci": "Extrait de Bidens Pilosa",
+     "tag": "L'alternative végétale au rétinol",
+     "c": "#b58bd0",
+     "x": 38,
+     "y": 58,
+     "role": "Une plante tropicale étudiée comme alternative douce au rétinol : elle vise les mêmes signes de l'âge, sans être un rétinoïde.",
+     "study": "Sur des cellules de peau humaine et des fragments de peau en laboratoire, un extrait de Bidens pilosa a augmenté le collagène, l'élastine et d'autres éléments de soutien de la peau, avec des effets comparés à ceux du rétinol (étude en laboratoire, sur un extrait spécifique, pas sur notre sérum).",
+     "kind": "Étude en laboratoire sur cellules et fragments de peau humaine",
+     "feel": "Une peau qui paraît plus lisse, en douceur.",
+     "ref": {
+      "label": "Dieamant et al., Evidence-Based Complementary and Alternative Medicine, 2015",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4391488/"
+     },
+     "short": "En laboratoire, son extrait a stimulé le collagène et l'élastine de la peau humaine, avec des effets comparés à ceux du rétinol.",
+     "bar": "Bidens Pilosa"
+    },
+    {
+     "name": "Aloe vera",
+     "inci": "Jus de feuille d'Aloe Barbadensis",
+     "tag": "1er ingrédient de la formule",
+     "c": "#7fae7c",
+     "x": 62,
+     "y": 42,
+     "role": "La base du sérum est du jus d'aloès, pas de l'eau : c'est l'ingrédient le plus présent de la formule.",
+     "study": "Des formules contenant de l'aloe vera ont amélioré l'hydratation de la peau mesurée chez des volontaires, grâce à ses polysaccharides qui captent et retiennent l'eau.",
+     "kind": "Étude sur volontaires (mesures instrumentales)",
+     "feel": "Une sensation fraîche et apaisante dès la première goutte.",
+     "ref": {
+      "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+     },
+     "short": "Ses sucres naturels captent l'eau : l'hydratation de la peau, mesurée chez des volontaires, s'est améliorée.",
+     "bar": "Aloe vera"
+    },
+    {
+     "name": "Acide hyaluronique",
+     "inci": "Hyaluronate de sodium + Acide hyaluronique hydrolysé",
+     "tag": "Deux tailles de molécule",
+     "c": "#6f9fd6",
+     "x": 76,
+     "y": 34,
+     "role": "La grande molécule retient l'eau à la surface ; la petite, plus fine, pénètre mieux les couches superficielles de l'épiderme.",
+     "study": "Dans une étude contrôlée contre placebo, des crèmes à 0,1 % d'acide hyaluronique ont amélioré l'hydratation et l'élasticité de la peau ; les formes de petite taille ont aussi réduit la profondeur des rides.",
+     "kind": "Étude sur volontaires contre placebo",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     },
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "bar": "Hyaluronique"
+    }
+   ],
+   "texture": {
+    "img": "texture-serum-alternatif-retinol",
+    "title": "Un voile crémeux, doux comme une caresse.",
+    "text": "Une texture onctueuse qui fond sur la peau et pénètre sans laisser de film gras : tout le confort d'un soin du soir, sans tiraillement.",
+    "chips": [
+     "Crémeuse & fondante",
+     "1 à 2 pressions",
+     "Matin et/ou soir"
+    ],
+    "drop": "--dr1:#fbf6fd;--dr2:#e9daf0;--dr3:#c4a6d6;--drs:rgba(140,100,170,.40);--drr:rgba(160,120,190,.45);--drb:rgba(160,120,190,.22)"
    }
   },
   {

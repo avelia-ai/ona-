@@ -55,10 +55,10 @@ D = {
   ("Teint éteint", "Une peau qui s'illumine", "Les vitamines C et E ravivent l'éclat et protègent la peau des agressions du quotidien."),
   ("Peau sèche", "Une douceur qui reste", "Acide hyaluronique et beurre de murumuru hydratent et nourrissent la peau.")],
   "Un teint plus uniforme, et l'envie de sortir sans rien cacher."),
-"serum-alternatif-retinol": A("Bidens Pilosa", "Alternative végétale au rétinol", "Une plante tropicale connue comme alternative douce au rétinol, associée aux vitamines C et E.", [
+"serum-alternatif-retinol": A("Bidens Pilosa", "Alternative végétale au rétinol", "Une plante tropicale connue comme alternative douce au rétinol, associée à la vitamine E et à l'argousier.", [
   ("Ridules", "Une peau visiblement lissée", "Le Bidens Pilosa aide la peau à paraître plus lisse, sans les inconforts souvent associés au rétinol."),
   ("Peau sensibilisée", "Une douceur respectée", "Une approche délicate, pensée pour les peaux que la fatigue rend plus réactives."),
-  ("Éclat terni", "Un teint ravivé", "Les vitamines C et E et l'argousier redonnent de la lumière et protègent la peau.")],
+  ("Éclat terni", "Un teint ravivé", "La vitamine E et l'argousier aident à redonner de la lumière et à protéger la peau.")],
   "L'efficacité d'un soin anti-âge, la douceur d'un geste qui ne vous brusque pas."),
 "creme-alternative-retinol": A("Bidens Pilosa", "Alternative végétale au rétinol", "L'alternative végétale au rétinol, dans une crème au beurre de mangue, au jojoba et à l'argousier.", [
   ("Ridules marquées", "Des traits adoucis", "Le Bidens Pilosa aide la peau à paraître plus lisse et plus ferme, jour après jour."),
