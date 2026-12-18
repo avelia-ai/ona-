@@ -1531,6 +1531,7 @@ function render(p) {
       <div class="benefits bl b-desk">${benefitsHTML}</div>
 
       ${(() => {
+        return ''; /* « Pensés aussi pour vous » retiré le 18/12 (Guillaume) ; données fit.alt gardées dans products.json */
         const F = p.fit; if (!F || !(F.alt || []).length) return '';
         const PR = window.__PRODS || [];
         const alts = (F.alt || []).map(a => ({ a, q: PR.find(x => x.id === a.id) })).filter(o => o.q && o.q.bundles && o.q.bundles[0]);
