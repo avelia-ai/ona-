@@ -103,7 +103,7 @@
         var name = part.split('=')[0].trim();
         if (/^_fb[pc]$/.test(name) || /^_tt(p|_)/.test(name) || name === 'ttcsid' || /^ttcsid_/.test(name)) {
           document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax';
-          document.cookie = name + '=; Max-Age=0; Path=/; Domain=.onaecosmetics.fr; SameSite=Lax';
+          document.cookie = name + '=; Max-Age=0; Path=/; Domain=.onaeparis.fr; SameSite=Lax';
         }
       });
     } catch (_) {}
@@ -115,7 +115,7 @@
         var name = part.split('=')[0].trim();
         if (/^_ga($|_)/.test(name) || name === '_gid' || name === '_gat') {
           document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax';
-          document.cookie = name + '=; Max-Age=0; Path=/; Domain=.onaecosmetics.fr; SameSite=Lax';
+          document.cookie = name + '=; Max-Age=0; Path=/; Domain=.onaeparis.fr; SameSite=Lax';
         }
       });
     } catch (_) {}

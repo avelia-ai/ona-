@@ -69,7 +69,7 @@ META = {
  'livraison-retours.html': ("Livraison et retours : délais, tarifs, pays | Onaé",
    "Livraison offerte en France et en Europe. Envois aussi au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège. 30 jours pour changer d'avis."),
  'contact.html': ("Contactez Onaé : service client et conseils beauté",
-   "Une question sur une commande, un soin ou votre routine ? Contactez le service client Onaé par formulaire ou à contact@onaecosmetics.fr."),
+   "Une question sur une commande, un soin ou votre routine ? Contactez le service client Onaé par formulaire ou à contact@onaeparis.fr."),
  'cgv.html': ("Conditions générales de vente | Onaé", None),
  'mentions-legales.html': ("Mentions légales et confidentialité | Onaé", None),
  'blog.html': ("Journal Onaé : conseils visage et cheveux",
@@ -150,7 +150,7 @@ FOOTER = ('<!-- FOOTER-SEO -->\n<footer class="ofoot" aria-label="Plan du site O
   '<div class="of-b"><a href="/" class="of-logo" aria-label="Onaé, accueil"><img src="/logo-onae.svg" alt="Onaé Paris" width="200" height="200"></a>'
   '<p>Onaé est la marque des <strong>peaux en burn-out cutané</strong> et des cheveux mis à rude épreuve : soins visage, contour des yeux et cheveux aux peptides et actifs végétaux, '
   'pensés en routines simples de trois gestes. Quatre gammes — o·boost, o·care, o·hydraline et o·répare — pour retrouver équilibre et éclat. Marque élaborée en France.</p>'
-  '<p class="of-m"><a href="mailto:contact@onaecosmetics.fr">contact@onaecosmetics.fr</a><br>Livraison dans toute l’Europe, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège · offerte en France et en Europe</p></div>'
+  '<p class="of-m"><a href="mailto:contact@onaeparis.fr">contact@onaeparis.fr</a><br>Livraison dans toute l’Europe, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège · offerte en France et en Europe</p></div>'
   + col('Nos soins', [('Soins visage', '/soins-visage.html'), ('Soins contour des yeux', '/soins-yeux.html'), ('Soins cheveux', '/soins-cheveux.html'), ('Onaé Homme', '/homme.html'),
                       ('Nouveautés', '/nouveautes.html'), ('Coffrets & duos', '/coffrets-duos.html'), ('Bar à routines', '/bar-a-routines.html'), ('Carte cadeau', '/carte-cadeau.html')])
   + col('Nos gammes', [('o·boost — énergie & éclat', '/gamme-boost.html'), ('o·care — équilibre', '/gamme-care.html'), ('o·hydraline — hydratation', '/gamme-hydraline.html'),

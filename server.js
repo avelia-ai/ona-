@@ -42,7 +42,7 @@ const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 
 // ---------- Mode pré-lancement ----------
 // PRELAUNCH=1  → toutes les pages du site redirigent vers /concours
-// PREVIEW_KEY  → https://www.onaecosmetics.fr/?acces=<clé> ouvre la boutique pour ce navigateur (cookie 30 j)
+// PREVIEW_KEY  → https://www.onaeparis.fr/?acces=<clé> ouvre la boutique pour ce navigateur (cookie 30 j)
 const PRELAUNCH_OPEN = new Set(['/admin', '/admin/commandes', '/admin/stats', '/admin/emails', '/admin/emails/apercu', '/desinscription', '/admin/login', '/admin/logout', '/concours', '/concours.html', '/reglement-concours', '/reglement-concours.html', '/mentions-legales.html', '/cgv.html']);
 function prelaunchGate(req, res, urlPath){
   if (process.env.PRELAUNCH !== '1') return false;
@@ -257,7 +257,7 @@ function handleContact(req, res){
     catch(e) { console.error('contact write failed', e); return send(500, { error: 'storage' }); }
     hits.push(now); ctHits.set(ip, hits);
     console.log('[contact] nouveau message', ref, d.topic);
-    try { const e = x => String(x || '').replace(/</g, '&lt;'); require('./notify').sendMail({ subject: `Nouveau message ${ref} · ${d.topic || 'autre'}`, html: `<p><b>${e(name)}</b> (${e(email)})</p><p>${e(message).replace(/\n/g, '<br>')}</p><p>Espace admin : https://www.onaecosmetics.fr/admin#messages</p>` }); } catch (_) {}
+    try { const e = x => String(x || '').replace(/</g, '&lt;'); require('./notify').sendMail({ subject: `Nouveau message ${ref} · ${d.topic || 'autre'}`, html: `<p><b>${e(name)}</b> (${e(email)})</p><p>${e(message).replace(/\n/g, '<br>')}</p><p>Espace admin : https://www.onaeparis.fr/admin#messages</p>` }); } catch (_) {}
     send(200, { ok: true, ref });
   });
 }
@@ -294,7 +294,7 @@ function handlePartner(req, res){
     catch(e) { console.error('partner write failed', e); return send(500, { error: 'storage' }); }
     hits.push(now); ptHits.set(ip, hits);
     console.log('[partenariat] nouvelle demande', ref, type);
-    try { const e = x => String(x || '').replace(/</g, '&lt;'); require('./notify').sendMail({ subject: `Nouvelle demande de partenariat ${ref} · ${type}`, html: `<p><b>${e(name)}</b> (${e(email)}) · ${e(type)}${d.company ? ' · ' + e(clean(d.company, 120)) : ''}</p><p>${e(message).replace(/\n/g, '<br>')}</p><p>À consulter dans l'espace admin : https://www.onaecosmetics.fr/admin#partenariats</p>` }); } catch (_) {}
+    try { const e = x => String(x || '').replace(/</g, '&lt;'); require('./notify').sendMail({ subject: `Nouvelle demande de partenariat ${ref} · ${type}`, html: `<p><b>${e(name)}</b> (${e(email)}) · ${e(type)}${d.company ? ' · ' + e(clean(d.company, 120)) : ''}</p><p>${e(message).replace(/\n/g, '<br>')}</p><p>À consulter dans l'espace admin : https://www.onaeparis.fr/admin#partenariats</p>` }); } catch (_) {}
     send(200, { ok: true, ref });
   });
 }
@@ -413,19 +413,20 @@ http.createServer((req, res) => {
   const urlPath = safePath(req.url);
   if (!urlPath) { res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Bad request'); return; }
   stats.botHit(req, urlPath);   /* robots des IA (ChatGPT, Perplexity, Claude…) : relevés pour /admin/stats */
-  /* Domaine canonique unique : https://www.onaecosmetics.fr — sans www, http et /index.html redirigent en 301 vers l'équivalent */
+  /* Domaine canonique unique : https://www.onaeparis.fr — sans www, http et /index.html redirigent en 301 vers l'équivalent */
   { const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0].toLowerCase();
     const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
     /* l'adresse technique Railway servait une copie complète du site : tout renvoie vers l'adresse officielle (hors API) */
     /* 18/12/2026 : domaine supprimé par IONOS (période de rédemption Afnic) → l'adresse Railway sert de nouveau le site,
        sinon tout renverrait vers un domaine mort. Remettre le renvoi Railway → www une fois le domaine restauré. */
-    const apex = host === 'onaecosmetics.fr' || (process.env.RAILWAY_TO_WWW === '1' && /\.up\.railway\.app$/.test(host) && !req.url.startsWith('/api/'));
-    const plain = proto === 'http' && /(^|\.)onaecosmetics\.fr$/.test(host);
+    /* 18/12/2026 : nouveau domaine onaeparis.fr (OVH). L'ancien onaecosmetics.fr (s'il revient) renvoie entièrement vers lui. */
+    const apex = host === 'onaeparis.fr' || /(^|\.)onaecosmetics\.fr$/.test(host) || (process.env.RAILWAY_TO_WWW === '1' && /\.up\.railway\.app$/.test(host) && !req.url.startsWith('/api/'));
+    const plain = proto === 'http' && /(^|\.)onaeparis\.fr$/.test(host);
     const idx = urlPath === '/index.html' || urlPath === '/index';
     if (apex || plain || idx) {
       const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
       const path301 = idx ? '/' + qs : req.url.split('#')[0];
-      res.writeHead(301, { Location: (apex || plain) ? 'https://www.onaecosmetics.fr' + path301 : path301, 'Cache-Control': 'public, max-age=86400' }); res.end(); return;
+      res.writeHead(301, { Location: (apex || plain) ? 'https://www.onaeparis.fr' + path301 : path301, 'Cache-Control': 'public, max-age=86400' }); res.end(); return;
     } }
   enableCompression(req, res);
   if (prelaunchGate(req, res, urlPath)) return;

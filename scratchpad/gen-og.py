@@ -115,7 +115,7 @@ def build(p):
         d.text((x + 11, yb + 14), tag, font=fb, fill=ROSE)
     # livraison + signature
     d.text((X, 556), LIVRAISON, font=sans(18, 500), fill=TEXT)
-    d.text((X, 583), 'Marque élaborée en France  ·  onaecosmetics.fr', font=sans(16, 400), fill=GOLD)
+    d.text((X, 583), 'Marque élaborée en France  ·  onaeparis.fr', font=sans(16, 400), fill=GOLD)
     return im
 
 def main():

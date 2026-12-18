@@ -183,7 +183,7 @@
             <a class="lea-go lea-wa" href="${waLink("Bonjour Léa ✨")}" target="_blank" rel="noopener">${WA}<span>Écrire à Léa sur WhatsApp</span></a>
             <button class="lea-alt" type="button">ou recevoir ses conseils et rappels</button>
             <p class="lea-note" hidden></p>
-            <p class="lea-legal">Léa est une intelligence artificielle créée par Onaé. Pour une commande, l'équipe reste joignable à contact@onaecosmetics.fr.</p>
+            <p class="lea-legal">Léa est une intelligence artificielle créée par Onaé. Pour une commande, l'équipe reste joignable à contact@onaeparis.fr.</p>
           </div>
         </div>`;
       document.body.appendChild(root);

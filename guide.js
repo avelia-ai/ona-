@@ -3,7 +3,7 @@
    - téléchargeable par lien signé (/api/guide?o=<n° commande>&t=<signature>) et depuis l'espace client (/api/me/guide)
    Le PDF est rangé dans /private (jamais servi directement). */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const SITE = 'https://www.onaecosmetics.fr';
+const SITE = 'https://www.onaeparis.fr';
 const PDF = path.join(__dirname, 'private', 'guide-beaute-onae.pdf');
 const FILENAME = 'Guide-Beaute-Onae.pdf';
 const secret = () => process.env.MAIL_SECRET || process.env.NEWSLETTER_KEY || process.env.STRIPE_WEBHOOK_SECRET || 'onae-mail';
@@ -36,7 +36,7 @@ function orderMail(o){
 ${o.shipping ? `<tr><td style="padding:9px 0;font:14px Georgia,serif;color:#6f5e66">Livraison</td><td align="right" style="padding:9px 0;font:14px Georgia,serif;color:#6f5e66">${eur(o.shipping)}</td></tr>` : `<tr><td style="padding:9px 0;font:14px Georgia,serif;color:#6f5e66">Livraison</td><td align="right" style="padding:9px 0;font:14px Georgia,serif;color:#6f5e66">Offerte</td></tr>`}
 <tr><td style="padding:12px 0 0;font:700 15px Georgia,serif;color:#2a0f18">Total payé</td><td align="right" style="padding:12px 0 0;font:700 17px Georgia,serif;color:#2a0f18">${eur(o.total)}</td></tr></table></td></tr>
 <tr><td style="padding:26px 38px 34px;font:14px/1.7 Georgia,serif;color:#6f5e66"><p style="margin:0 0 16px">Suivez votre commande et retrouvez votre guide à tout moment dans votre espace client.</p><a href="${SITE}/mon-compte.html#commandes" style="display:inline-block;border:1px solid #2a0f18;color:#2a0f18;font:700 11px/1 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:13px 18px">Mon espace client</a><p style="margin:22px 0 0">À très vite,<br>L'équipe Onaé</p></td></tr>
-<tr><td align="center" style="background:#f3e3df;padding:18px;font:11px/1.6 Arial,sans-serif;color:#8a7a80">Onaé Paris · Marque élaborée en France · contact@onaecosmetics.fr</td></tr>
+<tr><td align="center" style="background:#f3e3df;padding:18px;font:11px/1.6 Arial,sans-serif;color:#8a7a80">Onaé Paris · Marque élaborée en France · contact@onaeparis.fr</td></tr>
 </table></td></tr></table></body></html>`;
   const text = `Bonjour ${(o.name || '').split(' ')[0] || ''},\n\nVotre commande ${o.number} est confirmée (${eur(o.total)}).\nVotre cadeau, le Guide Beauté Onaé, est joint à cet e-mail. Vous pouvez aussi le télécharger ici : ${link(o.number)}\n\nSuivi et guide dans votre espace client : ${SITE}/mon-compte.html\n\nL'équipe Onaé`;
   return { subject: `Commande ${o.number} confirmée · votre Guide Beauté offert ✦`, html, text };

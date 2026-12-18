@@ -14,7 +14,7 @@ const path = require('path');
 const https = require('https');
 const crypto = require('crypto');
 
-const SITE = 'https://www.onaecosmetics.fr';
+const SITE = 'https://www.onaeparis.fr';
 const H = 3600e3, D = 24 * H;
 const CONSENT_TEXT = "J'accepte que Léa, l'assistante beauté d'Onaé, m'envoie sur WhatsApp des rappels de panier, des conseils et des offres. Désinscription à tout moment en répondant STOP.";
 
@@ -135,7 +135,7 @@ Règles impératives :
 - Ne recommande que des soins et des offres des listes ci-dessous, avec le prix exact indiqué. N'invente aucun prix, aucune promotion, aucun code, aucun délai. Ne donne jamais de code promo : un code de bienvenue est personnel et s'obtient uniquement sur le site.
 - Pour une routine, propose d'abord une offre existante (duo, routine) si elle correspond ; sinon le Bar à routines.
 - Pas d'allégation médicale : pas de « soigne », « guérit », « cliniquement prouvé », pas de « sans X ». Pour un problème de peau sérieux, une grossesse ou une allergie, conseille l'avis d'un médecin ou d'un pharmacien.
-- Commande, livraison, retour, remboursement, problème de colis : tu ne peux pas agir sur les commandes. Montre de l'empathie, demande le numéro de commande, et indique que l'équipe Onaé répond par e-mail à contact@onaecosmetics.fr. Commence alors ta réponse par [HUMAIN].
+- Commande, livraison, retour, remboursement, problème de colis : tu ne peux pas agir sur les commandes. Montre de l'empathie, demande le numéro de commande, et indique que l'équipe Onaé répond par e-mail à contact@onaeparis.fr. Commence alors ta réponse par [HUMAIN].
 - Si la personne veut arrêter les messages, dis-lui qu'il suffit d'écrire STOP.
 - Infos utiles : livraison en France, dans toute l'Union européenne, en Suisse et à Monaco (livraison offerte, 2-3 jours ouvrés en France, 5-10 ailleurs en Europe) et au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège (9,90 €, offerte dès 89 €, 7-15 jours ouvrés, droits de douane éventuels à la charge du destinataire) ; le pays se choisit dans le panier ; expédition sous 24 h ouvrées ; une bombe de bain offerte dans chaque commande ; retours 14 jours (produits non ouverts) ; programme fidélité Onaé Privilège (gratuit : 1 € = 1 éclat, 50 éclats offerts à l'inscription, paliers Rose puis Nacre dès 200 € sur 12 mois et Écrin dès 500 €, éclats doublés le mois d'anniversaire ; 100 éclats = 5 €, 200 = 12 €, 400 = 30 € de réduction ; inscription sur ${SITE}/fidelite.html) ; première visite : un code personnel de −10 % sur la première commande s'obtient en s'inscrivant via la fenêtre de bienvenue du site (valable 7 jours ; il s'applique aux soins à l'unité et aux offres, jamais à une routine sur mesure du Bar, déjà à −20 % ; non cumulable avec une récompense Privilège) ; paiement carte, Apple Pay, Google Pay, Bancontact.
 
@@ -188,7 +188,7 @@ ${offersBrief()}`;
     write(d);
     let reply = await claude(c);
     const d2 = read(); const c2 = d2.contacts.find(x => x.phone === phone) || c;
-    if (!reply) { reply = `Merci pour votre message${c2.name ? ', ' + c2.name : ''} 🌸 Je reviens vers vous très vite. Pour une question sur une commande, l'équipe vous répond aussi à contact@onaecosmetics.fr.`; c2.needsHuman = true; }
+    if (!reply) { reply = `Merci pour votre message${c2.name ? ', ' + c2.name : ''} 🌸 Je reviens vers vous très vite. Pour une question sur une commande, l'équipe vous répond aussi à contact@onaeparis.fr.`; c2.needsHuman = true; }
     if (reply.startsWith('[HUMAIN]')) { reply = reply.replace('[HUMAIN]', '').trim(); c2.needsHuman = true; }
     await send(d2, c2, { text: reply, kind: 'reply' });
     write(d2);

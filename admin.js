@@ -1,4 +1,4 @@
-/* Onaé — espace administrateur : https://www.onaecosmetics.fr/admin
+/* Onaé — espace administrateur : https://www.onaeparis.fr/admin
    Connexion avec la clé NEWSLETTER_KEY (variable Railway) saisie dans un formulaire : plus besoin de la mettre dans l'adresse.
    Un cookie sécurisé garde la session 30 jours sur ce navigateur. Les exports et la modération des avis l'acceptent aussi. */
 const crypto = require('crypto');

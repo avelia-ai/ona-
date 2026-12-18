@@ -10,7 +10,7 @@ const path = require('path');
 const crypto = require('crypto');
 const N = require('./notify');
 
-const SITE = 'https://www.onaecosmetics.fr';
+const SITE = 'https://www.onaeparis.fr';
 const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const norm = e => String(e || '').trim().toLowerCase();
 const okMail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 254;
@@ -148,7 +148,7 @@ module.exports = function (DATA_DIR, ROOT) {
     f = { ...f, body: String(f.body || '').replace(/\r/g, '').split(/\n{2,}/).map(x => x.trim()).filter(x => !/^\?code /.test(x) || f.code).map(x => x.replace(/^\?code /, '')).join('\n\n') };
     const hero = f.hero === 'ouverture' ? `${SITE}/email-ouverture.jpg` : (/^https?:\/\//.test(f.hero || '') ? f.hero : (f.hero ? `${SITE}/${String(f.hero).replace(/^\//, '')}` : ''));
     const url = f.url ? (f.url.startsWith('/') ? SITE + f.url : f.url) : SITE + '/';
-    const why = opt.transactional ? (opt.why || '') : `Vous recevez cet e-mail car ${WHY[(r.segs || [])[0]] || 'vous avez laissé votre adresse sur onaecosmetics.fr'}.`;
+    const why = opt.transactional ? (opt.why || '') : `Vous recevez cet e-mail car ${WHY[(r.segs || [])[0]] || 'vous avez laissé votre adresse sur onaeparis.fr'}.`;
     const un = opt.noUnsub ? '' : `<a href="${unsubUrl(r.email)}" style="color:${C.mid};text-decoration:underline">Se désinscrire</a>`;
     const pre = esc(f.preheader || '');
     const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${esc(f.subject)}</title>
@@ -169,10 +169,10 @@ ${f.gifts ? GIFTS : ''}
 <tr><td class="px" align="center" style="padding:30px 44px 34px;font:italic 17px/1.5 Georgia,'Times New Roman',serif;color:${C.berry}">« Votre peau est en burn-out ?<br>Rendez-lui son équilibre. »<p style="margin:12px 0 0;font:700 10px Arial,sans-serif;letter-spacing:.3em;font-style:normal;text-transform:uppercase;color:${C.gold}">L'équipe Onaé</p></td></tr>
 <tr><td align="center" style="background:${C.rose};padding:26px 30px 30px;font:12px/1.7 Arial,Helvetica,sans-serif;color:${C.mid}">
 <p style="margin:0 0 10px"><a href="${SITE}/soins-visage.html" style="color:${C.ink}">Soins visage</a> &nbsp;·&nbsp; <a href="${SITE}/soins-yeux.html" style="color:${C.ink}">Regard</a> &nbsp;·&nbsp; <a href="${SITE}/soins-cheveux.html" style="color:${C.ink}">Cheveux</a> &nbsp;·&nbsp; <a href="${SITE}/bar-a-routines.html" style="color:${C.ink}">Bar à routines</a></p>
-<p style="margin:0 0 8px">Onaé Cosmetics · Marque élaborée en France · <a href="mailto:contact@onaecosmetics.fr" style="color:${C.mid}">contact@onaecosmetics.fr</a><br>Livraison en Europe, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège.</p>
+<p style="margin:0 0 8px">Onaé Cosmetics · Marque élaborée en France · <a href="mailto:contact@onaeparis.fr" style="color:${C.mid}">contact@onaeparis.fr</a><br>Livraison en Europe, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège.</p>
 <p style="margin:0">${esc(why)}${why && un ? ' ' : ''}${un}</p></td></tr>
 </table></td></tr></table></body></html>`;
-    const text = [f.title, '', ...String(f.body || '').replace(/\[\[concours\]\]/g, r.segs && (r.segs.includes('concours') || r.segs.includes('concours_tous')) ? "Merci d'avoir participé à notre jeu-concours : le tirage au sort a lieu dans les 7 jours, chaque personne gagnante sera prévenue par e-mail." : '').replace(/\{prenom\}/g, r.name ? cap(r.name) : '').replace(/ +,/g, ',').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)').split(/\n{2,}/), f.code ? 'Votre code : ' + f.code : '', f.cta ? `${f.cta} : ${url}` : '', '', "L'équipe Onaé", 'contact@onaecosmetics.fr', opt.noUnsub ? '' : 'Se désinscrire : ' + unsubUrl(r.email)].join('\n').replace(/\n{3,}/g, '\n\n');
+    const text = [f.title, '', ...String(f.body || '').replace(/\[\[concours\]\]/g, r.segs && (r.segs.includes('concours') || r.segs.includes('concours_tous')) ? "Merci d'avoir participé à notre jeu-concours : le tirage au sort a lieu dans les 7 jours, chaque personne gagnante sera prévenue par e-mail." : '').replace(/\{prenom\}/g, r.name ? cap(r.name) : '').replace(/ +,/g, ',').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)').split(/\n{2,}/), f.code ? 'Votre code : ' + f.code : '', f.cta ? `${f.cta} : ${url}` : '', '', "L'équipe Onaé", 'contact@onaeparis.fr', opt.noUnsub ? '' : 'Se désinscrire : ' + unsubUrl(r.email)].join('\n').replace(/\n{3,}/g, '\n\n');
     return { subject: f.subject, html, text };
   }
 
@@ -266,15 +266,15 @@ ${wTiles(['serum-gelee-prebiotiques', 'creme-anti-age-peptides', 'patchs-yeux-hy
 
 <tr><td class="wpx" style="background:${W.blush};padding:44px 40px 46px"><p class="wh2" style="margin:0 0 14px;font:400 36px/1.12 ${SERIF};color:${W.ink}">On est là<br>${hl('pour vous.')}</p>
 <p style="margin:0 0 26px;font:16px/1.7 ${SERIF};color:${W.text}">Vous hésitez entre deux soins, vous voulez savoir par où commencer ? Répondez simplement à cet e-mail : une vraie personne de l'équipe vous répond. Ou laissez-vous guider en 2 minutes.</p>
-<table role="presentation" cellpadding="0" cellspacing="0"><tr><td class="wst" style="padding:0 10px 10px 0">${wBtn('Faire mon diagnostic', utm('/diagnostic.html', c))}</td><td class="wst" style="padding:0 0 10px">${wBtn('Nous écrire', 'mailto:contact@onaecosmetics.fr', true)}</td></tr></table></td></tr>
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td class="wst" style="padding:0 10px 10px 0">${wBtn('Faire mon diagnostic', utm('/diagnostic.html', c))}</td><td class="wst" style="padding:0 0 10px">${wBtn('Nous écrire', 'mailto:contact@onaeparis.fr', true)}</td></tr></table></td></tr>
 
 <tr><td align="center" style="padding:34px 40px 32px;font:italic 18px/1.5 ${SERIF};color:${W.berry}">« Votre peau est en burn-out ?<br>Rendez-lui son équilibre. »<p style="margin:12px 0 0;font:700 10px ${SANS};letter-spacing:.3em;font-style:normal;text-transform:uppercase;color:${W.gold}">L'équipe Onaé</p></td></tr>
 <tr><td align="center" style="background:${W.ink};padding:26px 30px 30px;font:12px/1.7 ${SANS};color:#c9b3b9">
 <p style="margin:0 0 10px"><a href="${utm('/soins-visage.html', c)}" style="color:#fff">Visage</a> &nbsp;·&nbsp; <a href="${utm('/soins-yeux.html', c)}" style="color:#fff">Regard</a> &nbsp;·&nbsp; <a href="${utm('/soins-cheveux.html', c)}" style="color:#fff">Cheveux</a> &nbsp;·&nbsp; <a href="${utm('/bar-a-routines.html', c)}" style="color:#fff">Bar à routines</a></p>
-<p style="margin:0 0 8px">Onaé Cosmetics · Marque élaborée en France · <a href="mailto:contact@onaecosmetics.fr" style="color:#c9b3b9">contact@onaecosmetics.fr</a></p>
+<p style="margin:0 0 8px">Onaé Cosmetics · Marque élaborée en France · <a href="mailto:contact@onaeparis.fr" style="color:#c9b3b9">contact@onaeparis.fr</a></p>
 <p style="margin:0">${esc(why)}${un}</p></td></tr>
 </table></td></tr></table></body></html>`;
-    const text = [`${w.t1} ${w.t2}`, '', intro.replace(/<[^>]+>/g, ''), '', w.card.text || '', '', 'Découvrir la boutique : ' + utm('/', c), 'Faire mon diagnostic : ' + utm('/diagnostic.html', c), '', "L'équipe Onaé · contact@onaecosmetics.fr", opt.noUnsub ? '' : 'Se désinscrire : ' + unsubUrl(r.email)].join('\n');
+    const text = [`${w.t1} ${w.t2}`, '', intro.replace(/<[^>]+>/g, ''), '', w.card.text || '', '', 'Découvrir la boutique : ' + utm('/', c), 'Faire mon diagnostic : ' + utm('/diagnostic.html', c), '', "L'équipe Onaé · contact@onaeparis.fr", opt.noUnsub ? '' : 'Se désinscrire : ' + unsubUrl(r.email)].join('\n');
     return { subject: w.subject, html, text };
   }
   /* ---------- newsletter « magazine » (layout: 'journal') : grandes photos, DA de la boutique, orientée achat ----------
@@ -287,7 +287,7 @@ ${wTiles(['serum-gelee-prebiotiques', 'creme-anti-age-peptides', 'patchs-yeux-hy
     const rt = (sp.bundles || []).find(b => b.id === 'routine') || {}, solo = (sp.bundles || []).find(b => b.id === 'solo') || {};
     const rOff = rt.original_price_raw > rt.price_raw ? Math.floor((1 - rt.price_raw / rt.original_price_raw) * 100) : 0;
     const eff = (sp.efficacy || {}).stats || [];
-    const why = `Vous recevez cet e-mail car ${WHY[(r.segs || [])[0]] || 'vous avez laissé votre adresse sur onaecosmetics.fr'}.`;
+    const why = `Vous recevez cet e-mail car ${WHY[(r.segs || [])[0]] || 'vous avez laissé votre adresse sur onaeparis.fr'}.`;
     const img = (src, alt, w, href, st) => `<a href="${esc(href)}"><img src="${SITE}/${src}" width="${w}" alt="${esc(alt)}" style="display:block;width:100%;max-width:${w}px;height:auto;border:0;${st || ''}"></a>`;
     const kick = (t, col) => `<p style="margin:0 0 12px;font:700 10.5px/1.4 ${SANS};letter-spacing:.3em;text-transform:uppercase;color:${col || W.gold}">${t}</p>`;
     const sign = (n, t, s) => `<tr><td width="46" valign="top" style="padding:0 0 14px;font:400 26px/1 ${SERIF};color:${W.gold}">${n}</td><td valign="top" style="padding:3px 0 14px;font:15.5px/1.55 ${SERIF};color:${W.text}"><b style="color:${W.ink}">${t}</b> ${s}</td></tr>`;
@@ -369,14 +369,14 @@ ${f.noel ? `<tr><td class="wpx" align="center" style="background:${W.berry};padd
 <tr><td align="center" style="padding:32px 40px 30px;font:italic 18px/1.5 ${SERIF};color:${W.berry}">« Votre peau est en burn-out ?<br>Rendez-lui son équilibre. »<p style="margin:12px 0 0;font:700 10px ${SANS};letter-spacing:.3em;font-style:normal;text-transform:uppercase;color:${W.gold}">L'équipe Onaé</p></td></tr>
 <tr><td align="center" style="background:${W.ink};padding:26px 30px 30px;font:12px/1.7 ${SANS};color:#c9b3b9">
 <p style="margin:0 0 10px"><a href="${q('/soins-visage.html')}" style="color:#fff">Visage</a> &nbsp;·&nbsp; <a href="${q('/soins-yeux.html')}" style="color:#fff">Regard</a> &nbsp;·&nbsp; <a href="${q('/soins-cheveux.html')}" style="color:#fff">Cheveux</a> &nbsp;·&nbsp; <a href="${q('/blog.html')}" style="color:#fff">Le Journal</a></p>
-<p style="margin:0 0 8px">Onaé Cosmetics · Marque élaborée en France · <a href="mailto:contact@onaecosmetics.fr" style="color:#c9b3b9">contact@onaecosmetics.fr</a></p>
+<p style="margin:0 0 8px">Onaé Cosmetics · Marque élaborée en France · <a href="mailto:contact@onaeparis.fr" style="color:#c9b3b9">contact@onaeparis.fr</a></p>
 <p style="margin:0">${esc(why)} <a href="${unsubUrl(r.email)}" style="color:#c9b3b9;text-decoration:underline">Se désinscrire</a></p></td></tr>
 </table></td></tr></table></body></html>`;
     const text = [`Ce n'est pas l'âge. C'est un burn-out.`, '', `${name ? name + ', n' : 'N'}uits trop courtes, journées à rallonge : en décembre, la fatigue se lit d'abord sur le visage. Votre peau n'a pas vieilli : elle est épuisée.`, '',
       f.code ? `Votre cadeau : −10 % sur votre première commande avec le code ${f.code}${until ? ` (jusqu'au ${until.trim()})` : ''}, hors routine sur mesure du Bar.` : '',
       `Lire l'article « Burn-out de la peau » : ${q('/blog-burn-out-de-la-peau.html')}`,
       rt.price_raw ? `Le rituel aux peptides des peaux en burn-out (sérum, crème, contour des yeux) : ${euro(rt.price_raw)} au lieu de ${euro(rt.original_price_raw)} : ${q('/produits/serum-anti-age-peptides', '&formule=routine')}` : '',
-      'Livraison offerte en France et en Europe · bombe de bain et Guide Beauté offerts.', f.noel ? "Commandé aujourd'hui, livré avant Noël en France." : '', '', "L'équipe Onaé · contact@onaecosmetics.fr", 'Se désinscrire : ' + unsubUrl(r.email)].filter(x => x !== undefined).join('\n').replace(/\n{3,}/g, '\n\n');
+      'Livraison offerte en France et en Europe · bombe de bain et Guide Beauté offerts.', f.noel ? "Commandé aujourd'hui, livré avant Noël en France." : '', '', "L'équipe Onaé · contact@onaeparis.fr", 'Se désinscrire : ' + unsubUrl(r.email)].filter(x => x !== undefined).join('\n').replace(/\n{3,}/g, '\n\n');
     return { subject: f.subject, html, text };
   }
   const untilOf = v => v.expires ? new Date(v.expires).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long' }) : '';
@@ -525,7 +525,7 @@ Bonne chance !`,
       cta: 'Le règlement du jeu', url: '/reglement-concours.html', hero: '', products: [], gifts: false }),
   };
   const AUTO_LABEL = { newsletter: 'Inscription à la lettre (accueil, pied de page…)', makeup: 'Liste d\'attente Onaé Makeup', homme: 'Liste d\'attente Onaé Homme', code: 'Code −10 % des pop-ups (avec Privilège si coché)', privilege: 'Adhésion Onaé Privilège (page fidélité)', concours: 'Participation au jeu-concours' };
-  const TRANSAC = { code: 'Vous recevez cet e-mail car vous avez demandé votre code de bienvenue sur onaecosmetics.fr.', concours: 'Vous recevez cet e-mail car vous avez participé au jeu-concours Onaé.' };
+  const TRANSAC = { code: 'Vous recevez cet e-mail car vous avez demandé votre code de bienvenue sur onaeparis.fr.', concours: 'Vous recevez cet e-mail car vous avez participé au jeu-concours Onaé.' };
   function autoMail(kind, email, name, vars) {
     email = norm(email); if (!AUTO[kind] || !okMail(email)) return;
     const log = read('mail-auto.json', {}), key = kind === 'code' ? `${email}|code|${(vars || {}).code}` : `${email}|${kind}`;
@@ -542,7 +542,7 @@ Bonne chance !`,
      E-mail de service : part même si l'adresse s'est désinscrite de la lettre (la confirmation protège le compte). */
   function accountWelcome(email, name, link) {
     email = norm(email); if (!okMail(email) || !N.canSend()) return Promise.resolve(false);
-    const m = renderWelcome(WELCOME.compte({ link }, cap(first(name))), { email, name: first(name) }, { why: 'Vous recevez cet e-mail car vous venez de créer votre compte sur onaecosmetics.fr.', noUnsub: true });
+    const m = renderWelcome(WELCOME.compte({ link }, cap(first(name))), { email, name: first(name) }, { why: 'Vous recevez cet e-mail car vous venez de créer votre compte sur onaeparis.fr.', noUnsub: true });
     return N.sendMail({ ...m, to: email, tags: ['auto-compte'] }).catch(() => false);
   }
 
@@ -574,7 +574,7 @@ Bonne chance !`,
       f.code = w.code;
       f.codeNote = `−${w.percent} % sur votre première commande : ${euro((tot - off) / 100)} au lieu de ${euro(tot / 100)} · jusqu'au ${new Date(w.expires).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long' })}`;
     }
-    return render(f, { email, name: first(name), segs: [] }, { transactional: true, why: 'Vous recevez cet e-mail car vous avez commencé une commande sur onaecosmetics.fr.' });
+    return render(f, { email, name: first(name), segs: [] }, { transactional: true, why: 'Vous recevez cet e-mail car vous avez commencé une commande sur onaeparis.fr.' });
   }
   async function cartReminder(email, name, lines) {
     email = norm(email); if (!okMail(email) || !lines || !lines.length) return { error: 'bad_request' };
@@ -667,7 +667,7 @@ $('rPrev').onclick=prev;
 $('rSave').onclick=function(){api('/api/admin/mail/relance-model',{tpl:tpl()}).then(function(r){if(r.ok){fill(r.tpl);$('rMsg2').textContent='Texte enregistré ✓'}else $('rMsg2').textContent=r.error}).catch(function(){$('rMsg2').textContent='Non enregistré, réessayez.'})};
 $('rReset').onclick=function(){if(!confirm('Revenir au texte d\\u2019origine ?'))return;api('/api/admin/mail/relance-model',{tpl:{}}).then(function(r){if(r.ok){fill(r.tpl);$('rMsg2').textContent='Texte d\\u2019origine rétabli ✓'}})};
 })();`;
-  const listHeaders = e => ({ 'List-Unsubscribe': `<${unsubApi(e)}>, <mailto:contact@onaecosmetics.fr?subject=D%C3%A9sinscription>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' });
+  const listHeaders = e => ({ 'List-Unsubscribe': `<${unsubApi(e)}>, <mailto:contact@onaeparis.fr?subject=D%C3%A9sinscription>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' });
 
   /* ---------- campagnes ---------- */
   const FIELDS = ['subject', 'preheader', 'kicker', 'title', 'body', 'cta', 'url', 'hero'];
@@ -745,7 +745,7 @@ $('rReset').onclick=function(){if(!confirm('Revenir au texte d\\u2019origine ?')
         else {
           const last = N.sendMail.last || {};
           if ([401, 402, 403, 429].includes(last.status) || /limit|quota|credit/i.test(last.body || '')) {
-            cur.status = 'paused'; cur.note = last.status === 401 ? 'Clé d\'envoi refusée : vérifiez BREVO_API_KEY.' : last.status === 403 ? 'Expéditeur contact@onaecosmetics.fr pas encore validé dans Brevo (ou compte suspendu).' : 'Quota d\'envoi atteint : reprise automatique dans 1 heure.';
+            cur.status = 'paused'; cur.note = last.status === 401 ? 'Clé d\'envoi refusée : vérifiez BREVO_API_KEY.' : last.status === 403 ? 'Expéditeur contact@onaeparis.fr pas encore validé dans Brevo (ou compte suspendu).' : 'Quota d\'envoi atteint : reprise automatique dans 1 heure.';
             cur.retryAt = Date.now() + 3600e3; saveCamp(cur); console.error('[mailing] campagne', c.id, 'en pause :', cur.note); return;
           }
           cur.failed = cur.failed || {}; cur.failed[r.email] = String(last.status || 'erreur');
@@ -770,7 +770,7 @@ $('rReset').onclick=function(){if(!confirm('Revenir au texte d\\u2019origine ?')
   /* ---------- pages ---------- */
   function unsubPage(e, t, done) {
     const ok = okMail(norm(e)) && sigOk(e, t);
-    const inner = !ok ? `<h1>Lien incomplet</h1><p>Ce lien de désinscription n'est pas valide. Écrivez-nous à <a href="mailto:contact@onaecosmetics.fr">contact@onaecosmetics.fr</a> et nous vous retirerons de la liste.</p>`
+    const inner = !ok ? `<h1>Lien incomplet</h1><p>Ce lien de désinscription n'est pas valide. Écrivez-nous à <a href="mailto:contact@onaeparis.fr">contact@onaeparis.fr</a> et nous vous retirerons de la liste.</p>`
       : done === 'out' ? `<h1>C'est fait.</h1><p>L'adresse <b>${esc(norm(e))}</b> ne recevra plus nos lettres ni nos offres. Les e-mails liés à vos commandes restent envoyés.</p><form method="post"><input type="hidden" name="e" value="${esc(norm(e))}"><input type="hidden" name="t" value="${esc(t)}"><input type="hidden" name="a" value="in"><button class="ghost">C'était une erreur, me réinscrire</button></form>`
       : done === 'in' ? `<h1>Bon retour parmi nous.</h1><p>L'adresse <b>${esc(norm(e))}</b> recevra de nouveau la lettre Onaé.</p><a class="b" href="/">Retour à la boutique</a>`
       : `<h1>Se désinscrire</h1><p>Vous ne recevrez plus la lettre Onaé ni nos offres à l'adresse <b>${esc(norm(e))}</b>.</p><form method="post"><input type="hidden" name="e" value="${esc(norm(e))}"><input type="hidden" name="t" value="${esc(t)}"><input type="hidden" name="a" value="out"><button>Confirmer la désinscription</button></form><a class="l" href="/">Finalement, je reste</a>`;
@@ -809,7 +809,7 @@ table.h{width:100%;border-collapse:collapse;font-size:14px}table.h td,table.h th
 ${REL_CSS}
 </style>${A.adminNav('mail')}<main>
 <h1>E-mails</h1><p class="sub">Annonce de l'ouverture, newsletters et e-mails automatiques envoyés aux inscrits.</p>
-${canSend ? `<div class="warn okb"><b>Envoi activé.</b> Expéditeur : ${esc(process.env.NOTIFY_FROM || process.env.NOTIFY_EMAIL || 'contact@onaecosmetics.fr')} (${N.providerLabel()}). Formule gratuite Brevo : 300 e-mails par jour ; au-delà, l'envoi se met en pause et reprend tout seul.</div>` : `<div class="warn"><b>Envoi désactivé :</b> la variable <b>BREVO_API_KEY</b> n'est pas encore définie sur Railway. Tout est prêt (aperçus, programmation) : les campagnes programmées partiront dès que la clé sera ajoutée.</div>`}
+${canSend ? `<div class="warn okb"><b>Envoi activé.</b> Expéditeur : ${esc(process.env.NOTIFY_FROM || process.env.NOTIFY_EMAIL || 'contact@onaeparis.fr')} (${N.providerLabel()}). Formule gratuite Brevo : 300 e-mails par jour ; au-delà, l'envoi se met en pause et reprend tout seul.</div>` : `<div class="warn"><b>Envoi désactivé :</b> la variable <b>BREVO_API_KEY</b> n'est pas encore définie sur Railway. Tout est prêt (aperçus, programmation) : les campagnes programmées partiront dès que la clé sera ajoutée.</div>`}
 
 <div class="card launch"><h2>Ouverture de la boutique</h2><p>Lève le mode pré-lancement à l'heure choisie, sans toucher à Railway. Programmez l'e-mail d'annonce à la même heure.</p>
 <span class="state" style="background:${L.open ? '#2f7a52' : 'rgba(255,255,255,.14)'}">${L.open ? '● Boutique ouverte' + (L.openedAt ? ' depuis le ' + fmt(L.openedAt) : '') : L.openAt ? '◷ Ouverture programmée le ' + fmt(L.openAt) : '○ Boutique fermée (pré-lancement, tout renvoie vers /concours)'}</span>

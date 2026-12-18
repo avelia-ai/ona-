@@ -8,7 +8,7 @@
    Données : DATA_DIR/review-requests.json                                                    */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { sendMail, canSend } = require('./notify');
-const SITE = 'https://www.onaecosmetics.fr';
+const SITE = 'https://www.onaeparis.fr';
 const REWARD = 50;
 const DAY = 864e5;
 const norm = e => String(e || '').trim().toLowerCase();
@@ -66,7 +66,7 @@ module.exports = function (DATA_DIR, ROOT) {
 <tr><td style="padding:6px 38px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${cards}</table></td></tr>
 <tr><td style="padding:24px 38px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#7a2443,#2a0f18);background-color:#5a1830"><tr><td style="padding:20px 22px;font:14px/1.6 Georgia,serif;color:#fbeee8"><p style="margin:0 0 6px;font:700 9px/1 Arial,sans-serif;letter-spacing:.32em;color:#e8cba0;text-transform:uppercase">Notre merci ✦</p><p style="margin:0;font:400 19px/1.35 Georgia,serif;color:#fff">+${REWARD} éclats Onaé Privilège pour chaque avis publié</p><p style="margin:8px 0 0">Offerts que votre avis soit positif ou négatif, crédités dès sa publication sur votre compte Onaé Privilège (inscription gratuite). 100 éclats = 5 € offerts.</p></td></tr></table></td></tr>
 <tr><td style="padding:24px 38px 34px;font:13px/1.7 Georgia,serif;color:#6f5e66"><p style="margin:0">Chaque avis est relu avant publication et publié tel quel, sans retouche. Votre e-mail n'est jamais affiché.</p><p style="margin:18px 0 0">Avec toute notre gratitude,<br>L'équipe Onaé</p></td></tr>
-<tr><td align="center" style="background:#f3e3df;padding:18px;font:11px/1.6 Arial,sans-serif;color:#8a7a80">Onaé Paris · Marque élaborée en France · contact@onaecosmetics.fr<br>Commande ${esc(o.number)} · <a href="${unsubUrl(o.email)}" style="color:#8a7a80">Ne plus recevoir nos e-mails</a></td></tr>
+<tr><td align="center" style="background:#f3e3df;padding:18px;font:11px/1.6 Arial,sans-serif;color:#8a7a80">Onaé Paris · Marque élaborée en France · contact@onaeparis.fr<br>Commande ${esc(o.number)} · <a href="${unsubUrl(o.email)}" style="color:#8a7a80">Ne plus recevoir nos e-mails</a></td></tr>
 </table></td></tr></table></body></html>`;
     const text = `Bonjour ${first},\n\nComment se passe votre rituel ? Donnez votre avis sur vos soins Onaé (+${REWARD} éclats par avis publié, positif ou négatif) :\n` + prods.map(p => `- ${p.name} : ${SITE}/produits/${p.id}#avis`).join('\n') + `\n\nL'équipe Onaé`;
     return { subject: prods.length > 1 ? 'Vos soins Onaé vous plaisent ? Dites-le-nous ✦' : `Votre ${prods[0].name} vous plaît ? ✦`, html, text, headers: { 'List-Unsubscribe': `<${unsubUrl(o.email)}>` } };

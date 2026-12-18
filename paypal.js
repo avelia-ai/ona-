@@ -79,7 +79,7 @@ module.exports = function createPaypal(dataDir) {
       payment_source: { paypal: { experience_context: {
         brand_name: 'Onaé Paris', locale: 'fr-FR', user_action: 'PAY_NOW',
         shipping_preference: o.physical ? 'GET_FROM_FILE' : 'NO_SHIPPING',
-        return_url: 'https://www.onaecosmetics.fr/panier.html', cancel_url: 'https://www.onaecosmetics.fr/panier.html?canceled=1',
+        return_url: 'https://www.onaeparis.fr/panier.html', cancel_url: 'https://www.onaeparis.fr/panier.html?canceled=1',
       } } },
     };
     const r = await api('POST', '/v2/checkout/orders', body);

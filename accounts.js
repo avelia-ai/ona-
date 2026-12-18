@@ -58,7 +58,7 @@ module.exports = function createAccounts(DATA_DIR, readMembers, writeMembers, on
   const loginIp = require('./security').limiter(30, 15 * 60e3);   // 30 échecs / 15 min par adresse IP, tous identifiants confondus
   const { sendMail, canSend } = require('./notify');
   const ORD = require('./orders');
-  const SITE = 'https://www.onaecosmetics.fr';
+  const SITE = 'https://www.onaeparis.fr';
   const sha = t => crypto.createHash('sha256').update(String(t)).digest('hex');
   const verifyMail = require('./security').limiter(4, 60 * 60e3);
   /* E-mail de confirmation de l'adresse : prouve que la cliente possède bien cette boîte (protège ses commandes et ses éclats) */

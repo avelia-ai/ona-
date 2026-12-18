@@ -1,7 +1,7 @@
 /* Onaé — mesure d'audience interne, anonyme (aucun outil tiers, aucune adresse IP enregistrée).
    Envoie à /api/ev : pages vues, fiches produits vues, ajouts au panier, temps passé.
    Identifiants aléatoires : visiteur (cookie onae_v, 13 mois), visite (cookie onae_s, 30 min d'inactivité).
-   Refus : https://www.onaecosmetics.fr/?nostat=1 (mémorisé dans ce navigateur). */
+   Refus : https://www.onaeparis.fr/?nostat=1 (mémorisé dans ce navigateur). */
 (function () {
   if (window.top !== window.self) return;   /* bannières en iframe : pas comptées */
   try {

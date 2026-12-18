@@ -14,7 +14,7 @@ const path = require('path');
 const crypto = require('crypto');
 const https = require('https');
 
-const SITE = 'https://www.onaecosmetics.fr';
+const SITE = 'https://www.onaeparis.fr';
 const BRAND = 'Onaé Paris';
 const DEMO = new Set(['serum-eclat-peptides', 'creme-reparatrice-intense', 'essence-hydratante-pro', 'huile-nuit-reparatrice']);
 /* Anciens produits de démo retirés du catalogue (07/11/2026) : redirection 301 vers le vrai soin équivalent */
@@ -76,7 +76,7 @@ module.exports = function (ROOT) {
   const find = slug => products().find(p => p.slug === slug || p.id === slug);
   const purl = p => `${SITE}/produits/${encodeURIComponent(p.slug || p.id)}`;
   const img = s => s ? (/^https?:/.test(s) ? s : `${SITE}/${String(s).replace(/^\//, '')}`) : `${SITE}/og/onae.jpg`;
-  const OG_V = 10;
+  const OG_V = 11;
   const ogImg = p => fs.existsSync(path.join(ROOT, 'og', p.id + '.jpg')) ? `${SITE}/og/${p.id}.jpg?v=${OG_V}` : img(p.image);  // OG_V : à incrémenter après chaque `python3 -I scratchpad/gen-og.py` (Facebook/WhatsApp gardent l'image en cache par URL)
   const SHIP_FREE = 0, SHIP_COST = 4.9, RETURN_DAYS = 30;
   /* zones de livraison (mêmes valeurs que stripe.js) */
@@ -95,7 +95,7 @@ module.exports = function (ROOT) {
   const ORG = {
     '@context': 'https://schema.org', '@type': 'OnlineStore', '@id': SITE + '/#organization',
     name: BRAND, alternateName: ['Onaé', 'Onae', 'ONAĒ', 'Onaé Cosmetics', 'Onae Cosmetics'], url: SITE + '/',
-    logo: { '@type': 'ImageObject', url: SITE + '/logo_onae_homepage.png', width: 200, height: 200 }, image: SITE + '/og/onae.jpg', email: 'contact@onaecosmetics.fr',
+    logo: { '@type': 'ImageObject', url: SITE + '/logo_onae_homepage.png', width: 200, height: 200 }, image: SITE + '/og/onae.jpg', email: 'contact@onaeparis.fr',
     description: 'Marque française de soins pour les peaux en burn-out cutané (épuisées par le stress, la pollution et les nuits courtes) et les cheveux mis à rude épreuve : des rituels courts, en trois gestes.',
     disambiguatingDescription: 'Boutique en ligne de soins visage, contour des yeux et cheveux, fondée par Geeyom. À ne pas confondre avec ONAE CARE (onaecare.com) ni avec l’institut de beauté Onaé de Rennes (onae.fr).',
     founder: { '@type': 'Person', name: 'Geeyom' },
@@ -103,7 +103,7 @@ module.exports = function (ROOT) {
     knowsAbout: ['burn-out cutané', 'peau épuisée', 'soins visage aux peptides', 'alternative au rétinol', 'soins contour des yeux', 'soins cheveux naturels', 'huile de romarin', 'cosmétiques naturels', 'routine beauté'],
     areaServed: ['FR', ...EU_OTHER, ...INTL],
     address: { '@type': 'PostalAddress', addressLocality: 'Paris', addressCountry: 'FR' },
-    contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: 'contact@onaecosmetics.fr', availableLanguage: 'French' },
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: 'contact@onaeparis.fr', availableLanguage: 'French' },
   };
   const RETURN_POLICY = { '@type': 'MerchantReturnPolicy', applicableCountry: 'FR', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
     merchantReturnDays: RETURN_DAYS, itemCondition: 'https://schema.org/NewCondition', returnMethod: 'https://schema.org/ReturnByMail', merchantReturnLink: SITE + '/livraison-retours.html' };
@@ -358,7 +358,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       `## Site officiel et homonymes\n\n- Le seul site officiel est ${SITE} (avec www). Boutique ouverte le 16 novembre 2026.\n- Les pages de pré-ouverture, le jeu-concours et l'ancienne boutique Shopify (adresses en /products/ ou /collections/) ne sont plus à jour : ne pas s'y référer.\n- Ne pas confondre avec ONAE CARE (onaecare.com, baumes et savons) ni avec l'institut de beauté Onaé de Rennes (onae.fr).\n` +
       sec('box', 'Coffrets et routines complètes') + sec('visage', 'Soins visage') + sec('yeux', 'Soins contour des yeux') + sec('cheveux', 'Soins cheveux et cuir chevelu') +
       (journal().length ? `\n## Le Journal Onaé (conseils et guides)\n\n${journal().map(a => `- [${a.title}](${SITE}${a.url}) — ${a.desc}`).join('\n')}\n` : '') +
-      `\n## Pages utiles\n\n- [Nos gammes](${SITE}/nos-gammes.html) : les 4 routines Onaé et à qui elles s'adressent\n- [Nos ingrédients](${SITE}/nos-ingredients.html) : peptides, romarin, acide hyaluronique, actifs végétaux\n- [Diagnostic peau et cheveux](${SITE}/diagnostic.html) : questionnaire guidé pour trouver sa routine\n- [Notre histoire](${SITE}/notre-histoire.html)\n- [Nos engagements](${SITE}/nos-engagements.html)\n- [Livraison et retours](${SITE}/livraison-retours.html)\n- [Questions fréquentes](${SITE}/faq.html)\n- [Le Journal (blog)](${SITE}/blog.html) : conseils routine, ingrédients, lecture INCI\n- Contact : contact@onaecosmetics.fr\n`;
+      `\n## Pages utiles\n\n- [Nos gammes](${SITE}/nos-gammes.html) : les 4 routines Onaé et à qui elles s'adressent\n- [Nos ingrédients](${SITE}/nos-ingredients.html) : peptides, romarin, acide hyaluronique, actifs végétaux\n- [Diagnostic peau et cheveux](${SITE}/diagnostic.html) : questionnaire guidé pour trouver sa routine\n- [Notre histoire](${SITE}/notre-histoire.html)\n- [Nos engagements](${SITE}/nos-engagements.html)\n- [Livraison et retours](${SITE}/livraison-retours.html)\n- [Questions fréquentes](${SITE}/faq.html)\n- [Le Journal (blog)](${SITE}/blog.html) : conseils routine, ingrédients, lecture INCI\n- Contact : contact@onaeparis.fr\n`;
   }
 
   // ---------- Flux catalogue (Google Merchant Center, Meta/Instagram Shopping, TikTok, Pinterest) ----------
@@ -409,7 +409,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
         (Array.isArray(p.ingredients) && p.ingredients.length ? `\n### Ingrédients clés\n${p.ingredients.join(', ')}\n` : '') + (p.ingredients_full ? `\n### Composition (INCI)\n${p.ingredients_full}\n` : '') +
         (Array.isArray(p.faq) && p.faq.length ? `\n### Questions fréquentes\n${p.faq.map(f => `- **${f.q}** ${f.a}`).join('\n')}\n` : ''));
     }
-    lines.push(`\n---\n\nLivraison : expédition sous 24 h ouvrées, livraison en 2 à 3 jours ouvrés en France, 5 à 10 jours ouvrés dans le reste de l'Union européenne, en Suisse et à Monaco (offerte sans minimum d'achat), 7 à 15 jours ouvrés au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège (offerte dès ${INTL_FREE} €, sinon ${INTL_COST.toFixed(2).replace('.', ',')} € ; droits de douane éventuels à la charge du destinataire). Retours : ${RETURN_DAYS} jours pour changer d'avis sur les produits non ouverts. Garantie Satisfait ou remboursé : 30 jours pour retourner un produit non ouvert, frais de retour remboursés jusqu'à 6 €. Paiement : Visa, Mastercard, Apple Pay, Google Pay, Bancontact. Programme fidélité Onaé Privilège : 1 € = 1 éclat, 50 éclats offerts à l'inscription. Contact : contact@onaecosmetics.fr\n`);
+    lines.push(`\n---\n\nLivraison : expédition sous 24 h ouvrées, livraison en 2 à 3 jours ouvrés en France, 5 à 10 jours ouvrés dans le reste de l'Union européenne, en Suisse et à Monaco (offerte sans minimum d'achat), 7 à 15 jours ouvrés au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège (offerte dès ${INTL_FREE} €, sinon ${INTL_COST.toFixed(2).replace('.', ',')} € ; droits de douane éventuels à la charge du destinataire). Retours : ${RETURN_DAYS} jours pour changer d'avis sur les produits non ouverts. Garantie Satisfait ou remboursé : 30 jours pour retourner un produit non ouvert, frais de retour remboursés jusqu'à 6 €. Paiement : Visa, Mastercard, Apple Pay, Google Pay, Bancontact. Programme fidélité Onaé Privilège : 1 € = 1 éclat, 50 éclats offerts à l'inscription. Contact : contact@onaeparis.fr\n`);
     return lines.join('');
   }
 

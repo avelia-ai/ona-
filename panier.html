@@ -1489,7 +1489,7 @@ body{background:#fbf7f8}
             if (j.restart) { wrap.classList.remove('pp-busy'); say(''); return actions.restart(); }
             wrap.classList.remove('pp-busy');
             say(j.error === 'country_not_served' ? 'Cette adresse de livraison ne correspond pas au pays choisi dans le panier. Changez le pays de livraison, puis réessayez.' : 'Le paiement n\'a pas pu être finalisé. Aucun montant n\'a été débité ; réessayez ou payez par carte.');
-          } catch(_) { wrap.classList.remove('pp-busy'); say('Vérification impossible pour le moment. Si votre compte PayPal a été débité, écrivez-nous à contact@onaecosmetics.fr.'); }
+          } catch(_) { wrap.classList.remove('pp-busy'); say('Vérification impossible pour le moment. Si votre compte PayPal a été débité, écrivez-nous à contact@onaeparis.fr.'); }
         },
         onCancel: data => { try { fetch('/api/paypal/cancel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderID: data.orderID }) }); } catch(_) {} say('Paiement PayPal annulé. Votre panier est conservé.'); },
         onError: () => { say('PayPal est momentanément indisponible. Vous pouvez payer par carte.'); },

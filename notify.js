@@ -1,6 +1,6 @@
 /* Onaé — envoi des e-mails (API HTTPS, sans dépendance).
    Fournisseur : Resend si RESEND_API_KEY est définie (recommandé), sinon Brevo si BREVO_API_KEY est définie.
-   Variables Railway : RESEND_API_KEY, NOTIFY_EMAIL (adresse de l'équipe, défaut contact@onaecosmetics.fr),
+   Variables Railway : RESEND_API_KEY, NOTIFY_EMAIL (adresse de l'équipe, défaut contact@onaeparis.fr),
    NOTIFY_FROM (expéditeur, sur un domaine validé chez Resend, défaut = NOTIFY_EMAIL).
    Sans clé, rien n'est envoyé : la notification est seulement écrite dans les journaux. */
 const https = require('https');
@@ -25,10 +25,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 async function sendMail({ subject, html, text, to: dest, toName, headers, tags, senderName, attachments }) {
   const p = provider();
-  const to = dest || process.env.NOTIFY_EMAIL || 'contact@onaecosmetics.fr';
-  const from = process.env.NOTIFY_FROM || process.env.NOTIFY_EMAIL || 'contact@onaecosmetics.fr';
+  const to = dest || process.env.NOTIFY_EMAIL || 'contact@onaeparis.fr';
+  const from = process.env.NOTIFY_FROM || process.env.NOTIFY_EMAIL || 'contact@onaeparis.fr';
   const name = senderName || (dest ? 'Onaé Paris' : 'Onaé · Site');
-  const replyTo = process.env.NOTIFY_EMAIL || 'contact@onaecosmetics.fr';
+  const replyTo = process.env.NOTIFY_EMAIL || 'contact@onaeparis.fr';
   if (!p) { console.log('[notify] (aucune clé d\'envoi, e-mail non envoyé)', subject); sendMail.last = { status: 0, body: 'no_key' }; return false; }
   let r;
   if (p === 'resend') {

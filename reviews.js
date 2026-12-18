@@ -82,7 +82,7 @@ module.exports = function (DATA_DIR, ROOT) {
       h.push(now); hits.set(ip, h);
       console.log('[avis] nouvel avis en attente', r.id, product.id, rating + '/5');
       const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-      const site = 'https://www.onaecosmetics.fr', adm = site + '/admin#avis';
+      const site = 'https://www.onaeparis.fr', adm = site + '/admin#avis';
       const pending = l.filter(x => x.status === 'en_attente').length;
       sendMail({
         subject: `Nouvel avis ${'★'.repeat(rating)}${'☆'.repeat(5 - rating)} · ${product.name} ${product.name_line2 || ''}`.trim(),

@@ -9,7 +9,7 @@ from PIL import Image, ImageFilter, ImageEnhance
 
 ROOT = os.getcwd()
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE = 'https://www.onaecosmetics.fr'
+SITE = 'https://www.onaeparis.fr'
 PV = re.search(r'products\.json\?v=(\d+)', open('index.html', encoding='utf-8').read()).group(1)
 
 # ---------- sources externes vérifiées ----------

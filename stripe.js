@@ -27,14 +27,14 @@ const zoneFor = c => ZONE_INTL.includes(c) ? 'intl' : 'eu';
 const CHECKOUT_IMG_DIR = __dirname;
 function checkoutImage(id, bundleId) {
   for (const f of [bundleId ? `checkout-${id}--${bundleId}.jpg` : null, `checkout-${id}.jpg`])
-    if (f && fs.existsSync(path.join(CHECKOUT_IMG_DIR, f))) return 'https://www.onaecosmetics.fr/' + f;
-  return `https://www.onaecosmetics.fr/cart-${id}.jpg`;
+    if (f && fs.existsSync(path.join(CHECKOUT_IMG_DIR, f))) return 'https://www.onaeparis.fr/' + f;
+  return `https://www.onaeparis.fr/cart-${id}.jpg`;
 }
 
 /* habillage de la page Stripe (paramètre branding_settings, API 2025-09-30.clover et suivantes) */
 const CHECKOUT_BRANDING = {
   display_name: 'Onaé Paris',
-  logo: { type: 'url', url: 'https://www.onaecosmetics.fr/checkout-logo-v2.png' },
+  logo: { type: 'url', url: 'https://www.onaeparis.fr/checkout-logo-v2.png' },
   font_family: 'lora',
   border_style: 'rounded',   /* arrondis partout (26/11) ; avant : rectangular */
   background_color: '#f8ece9',
@@ -172,7 +172,7 @@ function buildLineItems(items, catalog) {
           product_data: {
             name: 'Ma routine sur mesure · −20 %',
             description: ps.map(p => p.name + (p.name_line2 ? ' ' + p.name_line2 : '')).join(' + '),
-            images: [`https://www.onaecosmetics.fr/checkout-routine.jpg`],
+            images: [`https://www.onaeparis.fr/checkout-routine.jpg`],
             metadata: { product_id: ps[0].id, bundle: 'bar', items: ids.join(',') },
           },
           unit_amount: priceCents,
@@ -260,7 +260,7 @@ async function handleCheckout(req, res, rootDir, ctx) {
     });
   }
 
-  const origin = `https://www.onaecosmetics.fr`;
+  const origin = `https://www.onaeparis.fr`;
 
   /* Onaé Privilège : cliente connectée → éclats rattachés à son compte ; récompense éventuelle (100/200/400 éclats) */
   const user = ctx && ctx.user, L = ctx && ctx.loyalty;
@@ -546,7 +546,7 @@ async function issuePurchasedGiftcards(session, giftcards) {
 function giftcardMail(card) {
   const amount = (card.initial / 100).toFixed(2).replace('.', ',');
   const expires = new Date(card.expires).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-  return { subject: `Votre carte cadeau Onaé de ${amount} € ✦`, html: `<div style="max-width:560px;margin:auto;font:15px/1.7 Georgia,serif;color:#1a1216;padding:30px"><p style="font:600 11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b88a5a">Onaé Paris</p><h1 style="font-weight:400;font-size:28px;margin:6px 0 16px">Votre carte cadeau est prête.</h1><p>Merci pour votre commande. Voici votre carte cadeau Onaé d'une valeur de <b>${amount} €</b>, à utiliser vous-même ou à offrir.</p><p style="margin:26px 0;text-align:center"><span style="display:inline-block;padding:18px 32px;background:#2a0f18;color:#fff;letter-spacing:.14em;font:600 20px Arial,sans-serif;border-radius:2px">${card.code}</span></p><p>À saisir dans le champ « Carte cadeau » au moment du paiement, sur <a href="https://www.onaecosmetics.fr/panier.html" style="color:#b88a5a">onaecosmetics.fr</a>. Utilisable en plusieurs fois jusqu'à épuisement du solde, valable jusqu'au <b>${expires}</b>.</p><p style="color:#6f5e66">À très vite,<br>L'équipe Onaé</p></div>` };
+  return { subject: `Votre carte cadeau Onaé de ${amount} € ✦`, html: `<div style="max-width:560px;margin:auto;font:15px/1.7 Georgia,serif;color:#1a1216;padding:30px"><p style="font:600 11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b88a5a">Onaé Paris</p><h1 style="font-weight:400;font-size:28px;margin:6px 0 16px">Votre carte cadeau est prête.</h1><p>Merci pour votre commande. Voici votre carte cadeau Onaé d'une valeur de <b>${amount} €</b>, à utiliser vous-même ou à offrir.</p><p style="margin:26px 0;text-align:center"><span style="display:inline-block;padding:18px 32px;background:#2a0f18;color:#fff;letter-spacing:.14em;font:600 20px Arial,sans-serif;border-radius:2px">${card.code}</span></p><p>À saisir dans le champ « Carte cadeau » au moment du paiement, sur <a href="https://www.onaeparis.fr/panier.html" style="color:#b88a5a">onaeparis.fr</a>. Utilisable en plusieurs fois jusqu'à épuisement du solde, valable jusqu'au <b>${expires}</b>.</p><p style="color:#6f5e66">À très vite,<br>L'équipe Onaé</p></div>` };
 }
 
 /* Téléphone facultatif saisi sur paiement.html (Stripe ne le collecte plus) : gardé 3 jours, relu à l'enregistrement de la commande */
@@ -627,7 +627,7 @@ function saveOrder(session, dataDir) {
     fs.writeFileSync(ordersFile, JSON.stringify(orders, null, 2));
     console.log(`Onaé: commande ${number} enregistrée (${order.email})`);
     try { require('./guide').sendOrderMail(order).catch(() => {}); } catch (_) {}
-    try { require('./notify').sendMail({ subject: `Nouvelle commande ${number}${order.provider === 'paypal' ? ' (PayPal)' : ''} · ${order.total.toFixed(2).replace('.', ',')} €`, html: `<p><b>Nouvelle commande ${number}</b> de ${order.name || order.email} (${order.email}), ${order.total.toFixed(2).replace('.', ',')} €.</p><ul>${items.map(i => `<li>${i.qty} × ${String(i.name).replace(/</g, '&lt;')}</li>`).join('')}</ul><p>À préparer depuis l'espace admin : https://www.onaecosmetics.fr/admin/commandes</p>` }); } catch (_) {}
+    try { require('./notify').sendMail({ subject: `Nouvelle commande ${number}${order.provider === 'paypal' ? ' (PayPal)' : ''} · ${order.total.toFixed(2).replace('.', ',')} €`, html: `<p><b>Nouvelle commande ${number}</b> de ${order.name || order.email} (${order.email}), ${order.total.toFixed(2).replace('.', ',')} €.</p><ul>${items.map(i => `<li>${i.qty} × ${String(i.name).replace(/</g, '&lt;')}</li>`).join('')}</ul><p>À préparer depuis l'espace admin : https://www.onaeparis.fr/admin/commandes</p>` }); } catch (_) {}
     return number;
   } catch(err) {
     console.error('Erreur saveOrder:', err);
@@ -670,7 +670,7 @@ async function stripeDiagnostic() {
   /* Apple Pay / Google Pay sur la page de paiement du site : le domaine doit être déclaré chez Stripe */
   await safe('domaines_wallets', async () => {
     const l = await stripeGet('payment_method_domains?limit=20'); const have = (l.data || []).map(d => d.domain_name);
-    for (const d of ['www.onaecosmetics.fr', 'onaecosmetics.fr']) if (!have.includes(d)) { try { await stripePost('payment_method_domains', { domain_name: d }); have.push(d + ' (ajouté)'); } catch (e) { have.push(d + ' : ' + (e.message || 'erreur')); } }
+    for (const d of ['www.onaeparis.fr', 'onaeparis.fr']) if (!have.includes(d)) { try { await stripePost('payment_method_domains', { domain_name: d }); have.push(d + ' (ajouté)'); } catch (e) { have.push(d + ' : ' + (e.message || 'erreur')); } }
     const l2 = await stripeGet('payment_method_domains?limit=20');
     return (l2.data || []).map(d => ({ domaine: d.domain_name, actif: d.enabled, apple_pay: d.apple_pay && d.apple_pay.status, google_pay: d.google_pay && d.google_pay.status }));
   });
