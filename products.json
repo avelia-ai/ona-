@@ -3648,7 +3648,92 @@
       "name": "Crème de Jour"
      }
     ]
-   }
+   },
+   "texture": {
+    "img": "texture-creme-anti-age-peptides",
+    "title": "Une crème fondante, qui enveloppe sans alourdir.",
+    "text": "Riche au toucher, elle fond dès qu'elle rencontre la peau et laisse un fini velouté, jamais gras.",
+    "chips": [
+     "Onctueuse & fondante",
+     "En massage ascendant",
+     "Matin et/ou soir"
+    ],
+    "drop": "--dr1:#fff4f4;--dr2:#f4d3d3;--dr3:#dba3a8;--drs:rgba(219,163,168,.35);--drr:rgba(219,163,168,.45);--drb:rgba(255,255,255,.7)"
+   },
+   "science": [
+    {
+     "name": "Hexapeptide-11",
+     "inci": "Hexapeptide-11",
+     "tag": "Le peptide signature",
+     "c": "#c98a3a",
+     "x": 42,
+     "y": 46,
+     "role": "Une courte chaîne de 6 acides aminés, isolée à l'origine dans la levure.",
+     "study": "Sur des cellules de peau humaine, il active les systèmes de nettoyage et de défense antioxydante des fibroblastes, et les protège du vieillissement prématuré lié au stress oxydatif. Chez des volontaires, il a amélioré l'élasticité de la peau.",
+     "kind": "Étude en laboratoire + mesures sur volontaires",
+     "feel": "Une peau qui paraît plus ferme, plus rebondie.",
+     "ref": {
+      "label": "Sklirou et al., Redox Biology, 2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4434199/"
+     },
+     "short": "Sur des cellules de peau, il renforce leurs défenses face au stress oxydatif ; chez des volontaires, la peau a gagné en élasticité.",
+     "bar": "Peptide"
+    },
+    {
+     "name": "Acide hyaluronique",
+     "inci": "Hyaluronate de sodium + Acide hyaluronique hydrolysé",
+     "tag": "Deux tailles de molécule",
+     "c": "#6f9fd6",
+     "x": 62,
+     "y": 58,
+     "role": "La grande molécule retient l'eau à la surface ; la petite, plus fine, pénètre mieux les couches superficielles de l'épiderme.",
+     "study": "Dans une étude contrôlée contre placebo, des crèmes à 0,1 % d'acide hyaluronique ont amélioré l'hydratation et l'élasticité de la peau ; les formes de petite taille ont aussi réduit la profondeur des rides.",
+     "kind": "Étude sur volontaires contre placebo",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     },
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "bar": "Hyaluronique"
+    },
+    {
+     "name": "Vitamines C & E",
+     "inci": "Palmitate d'ascorbyle + Tocophérol",
+     "tag": "Le duo antioxydant",
+     "c": "#e0745f",
+     "x": 30,
+     "y": 66,
+     "role": "La vitamine E est le principal antioxydant naturel de la peau ; la vitamine C l'aide à se régénérer, elles travaillent en duo.",
+     "study": "Une revue scientifique rapporte les propriétés antioxydantes de la vitamine E appliquée sur la peau, et son rôle dans le soutien de la barrière cutanée face au stress oxydatif.",
+     "kind": "Revue de la littérature scientifique",
+     "feel": "Un teint plus lumineux, moins terne.",
+     "ref": {
+      "label": "Thiele et al., Dermatologic Surgery, 2005",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
+     },
+     "short": "Antioxydants de référence de la peau, elles soutiennent sa barrière face au stress oxydatif.",
+     "bar": "Vit. C & E"
+    },
+    {
+     "name": "Glycérine",
+     "inci": "Glycérine (issue de l'agriculture biologique)",
+     "tag": "L'hydratant de la barrière",
+     "c": "#b58bc9",
+     "x": 72,
+     "y": 38,
+     "role": "Un humectant que la peau produit elle-même : il attire l'eau et la garde dans les couches superficielles.",
+     "study": "Une revue publiée dans le British Journal of Dermatology rapporte que la glycérine appliquée sur la peau améliore l'hydratation de la couche cornée, la fonction barrière et la protection face aux agents irritants.",
+     "kind": "Revue de la littérature scientifique",
+     "feel": "Une peau désaltérée, qui ne tiraille plus.",
+     "ref": {
+      "label": "Fluhr et al., British Journal of Dermatology, 2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+     },
+     "short": "Elle améliore l'hydratation de la couche superficielle de la peau, soutient sa barrière et l'aide à mieux supporter les irritants.",
+     "bar": "Glycérine"
+    }
+   ]
   },
   {
    "id": "serum-gelee-prebiotiques",
