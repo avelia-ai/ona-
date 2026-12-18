@@ -649,6 +649,10 @@ async function stripeDiagnostic() {
   await safe('compte', async () => { const a = await stripeGet('account');
     return { nom: a.business_profile && a.business_profile.name, pays: a.country, devise: a.default_currency, paiements_actives: a.charges_enabled, virements_actives: a.payouts_enabled, dossier_complet: a.details_submitted,
       a_fournir: (a.requirements && a.requirements.currently_due) || [], motif_blocage: a.requirements && a.requirements.disabled_reason }; });
+  /* 18/12 : nouveau domaine → l'adresse du webhook suit (même endpoint, donc même secret whsec_) */
+  await safe('webhook_domaine', async () => { const l = await stripeGet('webhook_endpoints?limit=20'); const done = [];
+    for (const w of (l.data || [])) if (/onaecosmetics\.fr/.test(w.url || '')) { const url = w.url.replace(/https?:\/\/[^/]+/, 'https://www.onaeparis.fr'); await stripePost('webhook_endpoints/' + w.id, { url }); done.push(w.url + ' -> ' + url); }
+    return done.length ? done : 'deja a jour'; });
   await safe('webhooks', async () => { const l = await stripeGet('webhook_endpoints?limit=20');
     return (l.data || []).map(w => ({ url: w.url, statut: w.status, evenements: w.enabled_events, reel: w.livemode })); });
   await safe('dernieres_sessions', async () => { const l = await stripeGet('checkout/sessions?limit=10');
