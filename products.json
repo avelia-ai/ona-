@@ -4271,7 +4271,56 @@
       "name": "Sérum Hydratant"
      }
     ]
-   }
+   },
+   "texture": {
+    "img": "texture-serum-booster-cafeine",
+    "title": "Un gel d'eau, frais comme un réveil.",
+    "text": "Un gel limpide et bullé qui fond en un instant : une sensation de fraîcheur, sans film ni effet collant.",
+    "chips": [
+     "Gel frais & limpide",
+     "1 à 2 pressions",
+     "Le matin, de préférence"
+    ],
+    "drop": "--dr1:#eef5ff;--dr2:#bcd4f2;--dr3:#7fa6d6;--drs:rgba(80,125,190,.45);--drr:rgba(95,140,205,.5);--drb:rgba(95,140,205,.25)"
+   },
+   "science": [
+    {
+     "name": "Caféine",
+     "inci": "Caféine (1 %)",
+     "tag": "L'actif qui réveille",
+     "c": "#5b8fd6",
+     "x": 55,
+     "y": 47,
+     "role": "Une molécule bien connue en cosmétique pour donner au visage et au contour des yeux un air plus reposé.",
+     "study": "Dans un essai en simple aveugle contre placebo sur 11 femmes, un patch sous les yeux à 3 % de caféine et 1 % de vitamine K a atténué en 4 semaines la profondeur des ridules et des cernes mesurées.",
+     "kind": "Petite étude sur volontaires contre placebo",
+     "feel": "Un regard qui paraît plus reposé.",
+     "ref": {
+      "label": "Ahmadraji et Shatalebi, Advanced Biomedical Research, 2015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25625116/"
+     },
+     "short": "Contre placebo, un soin sous les yeux à la caféine (associée à la vitamine K) a atténué en 4 semaines ridules et cernes mesurés, sur 11 femmes.",
+     "bar": "Caféine"
+    },
+    {
+     "name": "Glycérine",
+     "inci": "Glycérine (issue de l'agriculture biologique)",
+     "tag": "L'hydratant de la barrière",
+     "c": "#c98a3a",
+     "x": 30,
+     "y": 64,
+     "role": "Un humectant que la peau produit elle-même : il attire l'eau et la garde dans les couches superficielles.",
+     "study": "Une revue publiée dans le British Journal of Dermatology rapporte que la glycérine appliquée sur la peau améliore l'hydratation de la couche cornée, la fonction barrière et la protection face aux agents irritants.",
+     "kind": "Revue de la littérature scientifique",
+     "feel": "Une peau désaltérée, qui ne tiraille plus.",
+     "ref": {
+      "label": "Fluhr et al., British Journal of Dermatology, 2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+     },
+     "short": "Elle améliore l'hydratation de la couche superficielle de la peau, soutient sa barrière et l'aide à mieux supporter les irritants.",
+     "bar": "Glycérine"
+    }
+   ]
   },
   {
    "id": "serum-vitamine-c-boost",
