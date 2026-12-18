@@ -7781,6 +7781,73 @@
       "name": "Sérum Vitamine C"
      }
     ]
+   },
+   "science": [
+    {
+     "name": "Acide lactique",
+     "inci": "Acide lactique (AHA)",
+     "tag": "L'AHA doux",
+     "c": "#d06b8a",
+     "x": 40,
+     "y": 42,
+     "role": "Un acide de fruits parmi les plus doux : il détache les cellules mortes de la surface pour révéler une peau plus nette et plus lisse.",
+     "study": "Des volontaires ont appliqué une lotion à l'acide lactique deux fois par jour pendant 3 mois : à 12 %, la peau est devenue plus lisse, plus ferme, avec des ridules moins visibles ; à 5 %, les effets se sont limités à la surface de la peau.",
+     "kind": "Étude sur volontaires",
+     "feel": "Une peau qui semble repartir de zéro.",
+     "ref": {
+      "label": "Smith, Journal of the American Academy of Dermatology, 1996",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8784274/"
+     },
+     "short": "Appliqué 3 mois par des volontaires, il a rendu la peau plus lisse et plus ferme, avec des ridules moins visibles.",
+     "bar": "Acide lactique"
+    },
+    {
+     "name": "Acide hyaluronique",
+     "inci": "Hyaluronate de sodium",
+     "tag": "Deux tailles de molécule",
+     "c": "#6f9fd6",
+     "x": 62,
+     "y": 58,
+     "role": "Une molécule qui retient l'eau à la surface de la peau : elle garde le confort pendant que l'AHA exfolie.",
+     "study": "Dans une étude contrôlée contre placebo, des crèmes à 0,1 % d'acide hyaluronique ont amélioré l'hydratation et l'élasticité de la peau ; les formes de petite taille ont aussi réduit la profondeur des rides.",
+     "kind": "Étude sur volontaires contre placebo",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     },
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "bar": "Hyaluronique"
+    },
+    {
+     "name": "Glycérine",
+     "inci": "Glycérine (issue de l'agriculture biologique)",
+     "tag": "L'hydratant de la barrière",
+     "c": "#b58bc9",
+     "x": 48,
+     "y": 70,
+     "role": "Un humectant que la peau produit elle-même : il attire l'eau et la garde dans les couches superficielles.",
+     "study": "Une revue publiée dans le British Journal of Dermatology rapporte que la glycérine appliquée sur la peau améliore l'hydratation de la couche cornée, la fonction barrière et la protection face aux agents irritants.",
+     "kind": "Revue de la littérature scientifique",
+     "feel": "Une peau désaltérée, qui ne tiraille plus.",
+     "ref": {
+      "label": "Fluhr et al., British Journal of Dermatology, 2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+     },
+     "short": "Elle améliore l'hydratation de la couche superficielle de la peau, soutient sa barrière et l'aide à mieux supporter les irritants.",
+     "bar": "Glycérine"
+    }
+   ],
+   "texture": {
+    "img": "texture-peeling-visage-aha",
+    "title": "Une eau de soin, limpide comme un nouveau départ.",
+    "text": "Un gel fluide et transparent qui se pose en quelques gouttes et ne se rince pas : il agit pendant la nuit, vous vous réveillez avec une peau neuve.",
+    "chips": [
+     "Fluide & limpide",
+     "Quelques gouttes",
+     "Le soir, 1 à 2 fois / sem."
+    ],
+    "drop": "--dr1:#fff2f5;--dr2:#f4c6d3;--dr3:#d98aa3;--drs:rgba(170,70,105,.40);--drr:rgba(190,85,120,.45);--drb:rgba(190,85,120,.22)"
    }
   },
   {
