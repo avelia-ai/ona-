@@ -417,7 +417,9 @@ http.createServer((req, res) => {
   { const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0].toLowerCase();
     const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
     /* l'adresse technique Railway servait une copie complète du site : tout renvoie vers l'adresse officielle (hors API) */
-    const apex = host === 'onaecosmetics.fr' || (/\.up\.railway\.app$/.test(host) && !req.url.startsWith('/api/'));
+    /* 18/12/2026 : domaine supprimé par IONOS (période de rédemption Afnic) → l'adresse Railway sert de nouveau le site,
+       sinon tout renverrait vers un domaine mort. Remettre le renvoi Railway → www une fois le domaine restauré. */
+    const apex = host === 'onaecosmetics.fr' || (process.env.RAILWAY_TO_WWW === '1' && /\.up\.railway\.app$/.test(host) && !req.url.startsWith('/api/'));
     const plain = proto === 'http' && /(^|\.)onaecosmetics\.fr$/.test(host);
     const idx = urlPath === '/index.html' || urlPath === '/index';
     if (apex || plain || idx) {
