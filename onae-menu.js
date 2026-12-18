@@ -222,7 +222,7 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
     <div class="om-tick" aria-hidden="true"><div>${Array(2).fill('<span>Livraison offerte en France et en Europe</span><span>Formules naturelles & vegan</span><span>Marque élaborée en France</span><span>50 éclats offerts avec Onaé Privilège</span>').join('')}</div></div>
     <div class="om-top">
       <div class="l"><a class="om-ib" href="panier.html" aria-label="Panier">${svg('<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>')}<b id="omCart"></b></a><a class="om-ib" href="mon-compte.html" aria-label="Mon compte">${svg(IC.user)}</a></div>
-      <a class="om-logo" href="index.html" aria-label="Accueil Onaé"><img src="${logo}" alt="ONAĒ"></a>
+      <a class="om-logo" href="/" aria-label="Accueil Onaé"><img src="${logo}" alt="ONAĒ"></a>
       <div class="r"><button class="om-ib" type="button" id="omSB" aria-label="Rechercher" aria-expanded="false">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>')}</button><button class="om-ib om-x" type="button" data-x aria-label="Fermer le menu">${svg('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>
     </div>
     <div class="om-srch" id="omS"><div><label class="om-sf">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>')}<input id="omQ" type="search" placeholder="Un soin, un actif, un besoin…" autocomplete="off" aria-label="Rechercher un soin"></label><div class="om-res" id="omR"></div></div></div>
@@ -305,7 +305,7 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
       const nav = document.querySelector('nav.nav'); if (!nav || document.querySelector('.header')) return !!nav;
       const ic = p => `<svg class="hico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">${p}</svg>`;
       const h = document.createElement('header'); h.className = 'header dk-gen';
-      h.innerHTML = `<a href="index.html" class="logo"><img src="logo-onae.svg" alt="ONAĒ"></a><div class="hactions">
+      h.innerHTML = `<a href="/" class="logo"><img src="logo-onae.svg" alt="ONAĒ"></a><div class="hactions">
         <a href="#" aria-label="Recherche">${ic('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/>')}</a>
         <a href="mon-compte.html" aria-label="Compte">${ic('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>')}</a>
         <a href="panier.html" class="cart-btn" aria-label="Panier">${ic('<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>')}<span class="cart-n">${window.OnaeCart && OnaeCart.count ? OnaeCart.count() : 0}</span></a></div>`;

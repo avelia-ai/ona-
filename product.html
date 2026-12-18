@@ -1531,7 +1531,7 @@ function render(p) {
       </a>
       <div class="nav-links"><a href="soins-visage.html">Soins visage</a><a href="soins-yeux.html">Soins yeux</a><a href="soins-cheveux.html">Soins cheveux</a><a href="nouveautes.html">Nouveautés</a><a href="carte-cadeau.html">Cadeaux</a></div>
       </div>
-      <a href="index.html" class="nav-brand">ONAĒ</a>
+      <a href="/" class="nav-brand">ONAĒ</a>
       <div class="nav-icons">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <a href="panier.html" class="cart-badge" aria-label="Panier">
@@ -1542,7 +1542,7 @@ function render(p) {
     </nav>
 
     <!-- Buy box -->
-    <p class="pd-crumb"><a href="index.html">Accueil</a> · <a href="${p.category === 'cheveux' ? 'soins-cheveux.html' : p.category === 'yeux' ? 'soins-yeux.html' : 'soins-visage.html'}">${p.category === 'cheveux' ? 'Soins cheveux' : p.category === 'yeux' ? 'Soins yeux' : 'Soins visage'}</a> · <span>${esc(p.seo_h1 || (p.name + " " + (p.name_line2 || "")).trim())}</span></p>
+    <p class="pd-crumb"><a href="/">Accueil</a> · <a href="${p.category === 'cheveux' ? 'soins-cheveux.html' : p.category === 'yeux' ? 'soins-yeux.html' : 'soins-visage.html'}">${p.category === 'cheveux' ? 'Soins cheveux' : p.category === 'yeux' ? 'Soins yeux' : 'Soins visage'}</a> · <span>${esc(p.seo_h1 || (p.name + " " + (p.name_line2 || "")).trim())}</span></p>
     <div class="buybox" id="buy-box">
       <div class="pd-media">
       ${(() => { const imgs = (p.gallery && p.gallery.length) ? p.gallery : (p.image ? [p.image] : []);
@@ -3432,4 +3432,4 @@ init();
 </html>
 <script src="cart.js?v=14"></script>
 <script src="perf.js?v=1" defer></script>
-<script src="onae-menu.js?v=55" defer></script>
+<script src="onae-menu.js?v=56" defer></script>
