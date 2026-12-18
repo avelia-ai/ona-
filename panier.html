@@ -1389,7 +1389,7 @@ body{background:#fbf7f8}
 #ppBtn{min-height:48px;position:relative;z-index:1}
 .pp-msg{font-size:12.5px;color:var(--accent);text-align:center;margin:8px 0 0;min-height:0}
 .pp-msg:empty{display:none}
-.pp-4x{margin:8px 0 2px;min-height:20px}.pp-4x[hidden]{display:none}
+.pp-4x{margin:10px 0 4px;padding:11px 14px;border:1px solid #e8cba0;border-radius:14px;background:linear-gradient(135deg,#fff 0%,#fbf2ee 100%);min-height:22px}.pp-4x[hidden]{display:none}
 .pp-busy #ppBtn{opacity:.45;pointer-events:none}
 </style>
 <script>
@@ -1414,7 +1414,7 @@ body{background:#fbf7f8}
           if (!C.count() || v < 20) { box.hidden = true; last = 0; return; }
           if (Math.abs(v - last) < 0.005) return; last = v;
           window.paypal.Messages({ amount: v, placement: 'cart', currency: 'EUR',
-            style: { layout: 'text', logo: { type: 'inline' }, text: { color: 'black', size: 13 } },
+            style: { layout: 'text', logo: { type: 'primary', position: 'left' }, text: { color: 'black', size: 14 } },
             onRender: function(){ box.hidden = false; } }).render('#pp4x').catch(function(){});
         };
         draw(); new MutationObserver(draw).observe(tot, { childList: true, characterData: true, subtree: true });
