@@ -2488,8 +2488,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
     const add = (d, n) => { const x = new Date(d); while (n > 0) { x.setDate(x.getDate() + 1); if (work(x)) n--; } return x; };
     const a = add(P, 3), b = add(P, 4);
     const J = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'], f = d => J[d.getDay()] + ' ' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
-    const xmas = b.getFullYear() === 2026 && b.getMonth() === 11 && b.getDate() <= 24;
-    el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg><span>Expédié sous 24 h, chez vous <b>entre le ' + f(a) + ' et le ' + f(b) + '</b>' + (xmas ? ' · <em>livré avant Noël</em>' : '') + ' <i>(France)</i></span>';
+    el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg><span>Expédié sous 24 h, chez vous <b>entre le ' + f(a) + ' et le ' + f(b) + '</b> <i>(France)</i></span>';
   })();
 
   // Init sticky
