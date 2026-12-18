@@ -8113,6 +8113,55 @@
       "name": "Sérum Vitamine C"
      }
     ]
+   },
+   "science": [
+    {
+     "name": "Niacinamide",
+     "inci": "Niacinamide (5 %, vitamine B3)",
+     "tag": "La vitamine B3",
+     "c": "#d06b8a",
+     "x": 42,
+     "y": 40,
+     "role": "Une forme de vitamine B3 parmi les mieux étudiées en cosmétique : elle aide la peau à paraître plus nette, plus unifiée et plus lisse.",
+     "study": "Dans un essai en double aveugle, 50 femmes ont appliqué 5 % de niacinamide sur une moitié du visage et une base sans actif sur l'autre, deux fois par jour pendant 12 semaines : le côté niacinamide présentait moins de ridules, de taches, de rougeurs et un teint moins terne.",
+     "kind": "Étude sur volontaires contre placebo",
+     "feel": "Un teint plus net, plus uniforme.",
+     "ref": {
+      "label": "Bissett et al., Dermatologic Surgery, 2005",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16029679/"
+     },
+     "short": "À 5 %, comme dans notre sérum : moins de ridules, de taches et de rougeurs en 12 semaines, contre placebo, sur 50 femmes.",
+     "bar": "Niacinamide"
+    },
+    {
+     "name": "Glycérine",
+     "inci": "Glycérine (issue de l'agriculture biologique)",
+     "tag": "L'hydratant de la barrière",
+     "c": "#b58bc9",
+     "x": 60,
+     "y": 66,
+     "role": "Un humectant que la peau produit elle-même : il attire l'eau et la garde dans les couches superficielles.",
+     "study": "Une revue publiée dans le British Journal of Dermatology rapporte que la glycérine appliquée sur la peau améliore l'hydratation de la couche cornée, la fonction barrière et la protection face aux agents irritants.",
+     "kind": "Revue de la littérature scientifique",
+     "feel": "Une peau désaltérée, qui ne tiraille plus.",
+     "ref": {
+      "label": "Fluhr et al., British Journal of Dermatology, 2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+     },
+     "short": "Elle améliore l'hydratation de la couche superficielle de la peau, soutient sa barrière et l'aide à mieux supporter les irritants.",
+     "bar": "Glycérine"
+    }
+   ],
+   "texture": {
+    "img": "texture-serum-niacinamide",
+    "title": "Un gel d'eau, net comme un nouveau teint.",
+    "text": "Un gel fluide et transparent qui se répartit en un geste et pénètre aussitôt, sans film ni effet collant : la peau respire.",
+    "chips": [
+     "Gel fluide & limpide",
+     "1 à 2 pressions",
+     "Matin et/ou soir"
+    ],
+    "drop": "--dr1:#fff2f5;--dr2:#f4c6d3;--dr3:#d98aa3;--drs:rgba(170,70,105,.40);--drr:rgba(190,85,120,.45);--drb:rgba(190,85,120,.22)"
    }
   },
   {
