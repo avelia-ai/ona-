@@ -874,7 +874,7 @@ body{background:#fbf7f8}
       <div class="sum-row save" id="svRow" hidden><span>Vos économies sur cette commande</span><b id="svAmt"></b></div>
       <div class="sum-total"><span>Total</span><b id="sumTotal">0,00 €</b></div>
       <p class="sum-tax">TVA incluse</p>
-      <div class="pp-4x" id="pp4x" hidden></div>
+      <div class="x4" id="pp4xW" hidden><div class="x4-top"><div><span class="x4-k">✦ Facilité de paiement</span><span class="x4-h">Réglez <i>en 4 fois.</i></span></div><span class="x4-tag">Avec PayPal</span></div><div class="x4-tl" aria-hidden="true"><div class="x4-s"><b>1</b><span>Aujourd'hui</span></div><div class="x4-s"><b>2</b><span>Dans 1 mois</span></div><div class="x4-s"><b>3</b><span>Dans 2 mois</span></div><div class="x4-s"><b>4</b><span>Dans 3 mois</span></div></div><div class="x4-msg" id="pp4x"></div></div>
       <div class="pe" id="pe" hidden></div>
       <details class="promo">
         <summary>Code avantage ou carte cadeau</summary>
@@ -1390,6 +1390,33 @@ body{background:#fbf7f8}
 .pp-msg{font-size:12.5px;color:var(--accent);text-align:center;margin:8px 0 0;min-height:0}
 .pp-msg:empty{display:none}
 .pp-4x{margin:10px 0 4px;padding:11px 14px;border:1px solid #e8cba0;border-radius:14px;background:linear-gradient(135deg,#fff 0%,#fbf2ee 100%);min-height:22px}.pp-4x[hidden]{display:none}
+
+/* 4X PayPal premium (18/12) : écrin velours bordeaux, frise des 4 échéances, message officiel PayPal en blanc */
+.x4{position:relative;overflow:hidden;isolation:isolate;margin:14px 0 14px;padding:18px 18px 14px;border-radius:18px;color:#fff;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(232,203,160,.22) 0%,rgba(232,203,160,0) 55%),linear-gradient(140deg,#5a1530 0%,#3a0d1f 55%,#24070f 100%);
+  box-shadow:0 18px 40px -22px rgba(58,13,31,.75),inset 0 0 0 1px rgba(232,203,160,.38)}
+.x4[hidden]{display:none}
+.x4::before{content:"";position:absolute;inset:5px;border-radius:14px;border:1px solid rgba(232,203,160,.22);pointer-events:none}
+.x4::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,240,215,.16) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:130% 0;animation:x4sh 6.5s ease-in-out infinite}
+@keyframes x4sh{0%,55%{background-position:130% 0}85%,100%{background-position:-30% 0}}
+.x4-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.x4-k{font:600 10px/1 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e8cba0}
+.x4-h{font:400 21px/1.15 'DM Serif Display',Georgia,serif;color:#fff;margin-top:6px;display:block}
+.x4-h i{font-style:italic;color:#f3dcb4}
+.x4-tag{font:600 10.5px/1 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2a0f18;background:linear-gradient(135deg,#f6e2bd,#d9b27a);padding:7px 11px;border-radius:999px;white-space:nowrap;align-self:center}
+.x4-tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:4px 0 12px}
+.x4-tl::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:1px;background:linear-gradient(90deg,#e8cba0,rgba(232,203,160,.35));transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .2s}
+.x4.in .x4-tl::before{transform:scaleX(1)}
+.x4-s{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
+.x4.in .x4-s{opacity:1;transform:none}
+.x4.in .x4-s:nth-child(2){transition-delay:.35s}.x4.in .x4-s:nth-child(3){transition-delay:.7s}.x4.in .x4-s:nth-child(4){transition-delay:1.05s}
+.x4-s b{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font:400 14px/1 'DM Serif Display',Georgia,serif;color:#e8cba0;background:#3a0d1f;box-shadow:inset 0 0 0 1px rgba(232,203,160,.6)}
+.x4-s:first-child b{color:#2a0f18;background:linear-gradient(135deg,#f6e2bd,#d9b27a);box-shadow:0 0 0 4px rgba(232,203,160,.18)}
+.x4-s span{font:500 10.5px/1.2 'DM Sans',sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.78);text-align:center}
+.x4-s:first-child span{color:#f3dcb4}
+.x4-msg{position:relative;padding-top:11px;border-top:1px solid rgba(232,203,160,.22);min-height:20px}
+@media (prefers-reduced-motion:reduce){.x4::after{animation:none}.x4-tl::before,.x4-s{transition:none}}
+@media (max-width:420px){.x4{padding:16px 14px 12px}.x4-h{font-size:19px}.x4-tag{font-size:9.5px;padding:6px 9px}}
 .pp-busy #ppBtn{opacity:.45;pointer-events:none}
 </style>
 <script>
@@ -1407,15 +1434,15 @@ body{background:#fbf7f8}
       const show = () => { wrap.hidden = !C.count(); };
       show(); C.onChange(show);
       (function(){ /* Paiement en 4X sous le total (message officiel PayPal, mis à jour avec le total) */
-        var box = document.getElementById('pp4x'), tot = document.getElementById('sumTotal'), last = 0;
-        if (!box || !tot || !window.paypal.Messages) return;
+        var box = document.getElementById('pp4x'), W = document.getElementById('pp4xW'), tot = document.getElementById('sumTotal'), last = 0;
+        if (!box || !W || !tot || !window.paypal.Messages) return;
         var draw = function(){
           var v = Number(String(tot.textContent).replace(/[^\d,]/g, '').replace(',', '.')) || 0;
-          if (!C.count() || v < 20) { box.hidden = true; last = 0; return; }
+          if (!C.count() || v < 20) { W.hidden = true; last = 0; return; }
           if (Math.abs(v - last) < 0.005) return; last = v;
           window.paypal.Messages({ amount: v, placement: 'cart', currency: 'EUR',
-            style: { layout: 'text', logo: { type: 'primary', position: 'left' }, text: { color: 'black', size: 14 } },
-            onRender: function(){ box.hidden = false; } }).render('#pp4x').catch(function(){});
+            style: { layout: 'text', logo: { type: 'primary', position: 'left' }, text: { color: 'white', size: 13 } },
+            onRender: function(){ if (W.hidden) { W.hidden = false; if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.disconnect();}});},{threshold:.3}).observe(W);}else W.classList.add('in'); } } }).render('#pp4x').catch(function(){});
         };
         draw(); new MutationObserver(draw).observe(tot, { childList: true, characterData: true, subtree: true });
       })();
