@@ -43,6 +43,8 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
+**18/12/2026 — « Vos bénéfices » (`.bnf`) se fond dans le blanc de « L'actif star » (Guillaume)** : `.bnf-bg::after` (voile blanc sur le bas, au-dessus des halos), filets dorés `.bnf::after` effacés plus tôt, liseré `border-top` de `.psa` retiré (règles juste après `html .psa{background:#fff}`).
+
 **18/12/2026 — « Face au burn-out cutané · L'actif star » (`.psa`, `.psa--tx`) sur fond blanc pur sur toutes les fiches (Guillaume)** : règle `html .psa,html .psa.psa--tx{background:#fff!important}` juste après `.psa--tx` dans product.html (les anciens dégradés ivoire/rose restent dans la feuille, écrasés).
 
 **18/12/2026 — « Pensés aussi pour vous » (`.pd-fit`) retiré des 36 fiches (Guillaume : « ne sert à rien »)** : un `return ''` en tête du bloc dans product.html ; `fit.alt` reste dans products.json et `scratchpad/fit_alt.py` reste (pour le remettre : supprimer cette ligne). Ne pas reproposer.
