@@ -213,7 +213,7 @@ ARTICLES = [
  "Les patchs hydrogel sont un vrai coup de pouce pour le regard : en quinze minutes, la peau du contour de l’œil est réhydratée, rafraîchie, et le visage paraît plus reposé.",
  "Choisis selon votre besoin, gardés au frais et utilisés quelques fois par semaine, ils deviennent un petit rituel de bien-être autant qu’un soin."
 ],
-"more": [("Tous les soins yeux", "/soins-yeux.html"), ("Cernes et poches", "/blog-cernes-et-poches.html"), ("Nouveautés", "/nouveautes.html"), ("Composer ma routine", "/bar-a-routines.html")],
+"more": [("Tous les soins yeux", "/soins-yeux.html"), ("Cernes et poches", "/blog-cernes-et-poches.html"), ("Composer ma routine", "/bar-a-routines.html")],
 "faq": [
  ("Combien de temps garder des patchs pour les yeux ?", "15 à 20 minutes. Au-delà, le gel commence à sécher et perd de son intérêt."),
  ("Peut-on utiliser des patchs yeux tous les jours ?", "Oui, en période de fatigue. En routine, deux à trois fois par semaine suffisent en complément d’un soin contour des yeux quotidien."),

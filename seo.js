@@ -45,7 +45,6 @@ const COLLECTIONS = {
   '/soins-visage.html':    { label: 'Soins visage', filter: p => (p.category || 'visage') === 'visage' },
   '/soins-yeux.html':      { label: 'Soins yeux', filter: p => p.category === 'yeux', grid: 'catalog-grid' },
   '/soins-cheveux.html':   { label: 'Soins cheveux', filter: p => p.category === 'cheveux' },
-  '/nouveautes.html':      { label: 'Nouveautés', filter: p => /^Nouv/.test(p.badge || '') || /^Nouv/.test(p.badge2 || '') },
   '/gamme-boost.html':     { label: 'Gamme o·boost', filter: GAMME('o·boost'), grid: 'gmGrid' },
   '/gamme-care.html':      { label: 'Gamme o·care', filter: GAMME('o·care'), grid: 'gmGrid' },
   '/gamme-hydraline.html': { label: 'Gamme o·hydraline', filter: GAMME('o·hydraline'), grid: 'gmGrid' },
@@ -337,7 +336,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
         const loc = f === 'index.html' ? SITE + '/' : `${SITE}/${f}`;
         const ja = jmap.get(f);
         if (ja) { urls.push({ loc, lastmod: ja.updated || ja.date, pri: '0.7', images: [img(ja.img)], title: ja.title }); continue; }
-        const pri = f === 'index.html' ? '1.0' : /^(soins-|makeup|homme|box|nouveautes|nos-gammes|gamme-|routine-peptides|alternatives-retinol|serum-peptides|carte-cadeau|bar-a-routines|coffrets-duos)/.test(f) ? '0.8' : /^blog/.test(f) ? '0.6' : '0.4';
+        const pri = f === 'index.html' ? '1.0' : /^(soins-|makeup|homme|box|nos-gammes|gamme-|routine-peptides|alternatives-retinol|serum-peptides|carte-cadeau|bar-a-routines|coffrets-duos)/.test(f) ? '0.8' : /^blog/.test(f) ? '0.6' : '0.4';
         urls.push({ loc, lastmod: day(stat(f)), pri });
       }
       const pm = day(stat('products.json'));
@@ -441,7 +440,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     if (m && !/\.(jpg|png|webp|js|json)$/i.test(m[1])) { const h = decodeURIComponent(m[1]).toLowerCase(); const p = find(RETIRED[h] || h) || bestProduct(h); return p ? `/produits/${encodeURIComponent(p.slug || p.id)}` : catOf(h); }
     if (urlPath === '/products') return '/nos-gammes.html';
     m = urlPath.match(/^\/collections(?:\/([^/]+))?$/);
-    if (m) { const h = (m[1] || 'all').toLowerCase(); if (/^(all|frontpage|tous|bestsellers?|best-sellers?)$/.test(h)) return h.startsWith('best') ? '/#products' : '/nos-gammes.html'; if (/nouveau/.test(h)) return '/nouveautes.html'; if (/box|coffret|duo/.test(h)) return '/coffrets-duos.html'; if (/cadeau|gift/.test(h)) return '/carte-cadeau.html'; if (/homme|men/.test(h)) return '/homme.html'; return catOf(h); }
+    if (m) { const h = (m[1] || 'all').toLowerCase(); if (/^(all|frontpage|tous|bestsellers?|best-sellers?)$/.test(h)) return h.startsWith('best') ? '/#products' : '/nos-gammes.html'; if (/nouveau/.test(h)) return '/soins-visage.html'; if (/box|coffret|duo/.test(h)) return '/coffrets-duos.html'; if (/cadeau|gift/.test(h)) return '/carte-cadeau.html'; if (/homme|men/.test(h)) return '/homme.html'; return catOf(h); }
     m = urlPath.match(/^\/pages\/([^/]+)$/);
     if (m) { const h = m[1].toLowerCase(); const map = [[/contact/, '/contact.html'], [/faq|question/, '/faq.html'], [/propos|histoire|marque|about|story/, '/notre-histoire.html'], [/livraison|expedition|retour|shipping/, '/livraison-retours.html'], [/cgv|vente|terms/, '/cgv.html'], [/mention|legal/, '/mentions-legales.html'], [/suivi|track/, '/suivi-commande.html'], [/ingredient/, '/nos-ingredients.html'], [/engagement/, '/nos-engagements.html'], [/presse|partenaire/, '/presse-partenariats.html'], [/fidelite|privilege|rewards?/, '/fidelite.html'], [/diagnostic/, '/diagnostic.html'], [/routine/, '/routine.html']]; for (const [re, to] of map) if (re.test(h)) return to; return '/'; }
     m = urlPath.match(/^\/policies\/([^/]+)$/);
@@ -455,6 +454,8 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     return null;
   }
   const route = function seo(req, res, urlPath) {
+    /* 19/12 : page Nouveautés supprimée (Guillaume) */
+    if (urlPath === '/nouveautes.html' || urlPath === '/nouveautes') { res.writeHead(301, { Location: '/soins-visage.html', 'Cache-Control': 'public, max-age=86400' }); res.end(); return true; }
     if (urlPath === '/box.html' || urlPath === '/box') { res.writeHead(301, { Location: '/coffrets-duos.html', 'Cache-Control': 'public, max-age=86400' }); res.end(); return true; }
     const send = (type, body, cc = 'public, max-age=3600') => { res.writeHead(200, { 'Content-Type': type, 'Cache-Control': cc }); res.end(body); };
     { const to = legacy(urlPath, req); if (to) { res.writeHead(301, { Location: to, 'Cache-Control': 'public, max-age=86400' }); res.end(); return true; } }

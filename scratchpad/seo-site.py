@@ -34,8 +34,6 @@ META = {
    "Peau en burn-out qui tiraille ? La gamme o·hydraline hydrate : soins alternatifs au rétinol, crème de jour, et routine cheveux bouclés."),
  'gamme-repare.html': ("Gamme o·répare : soins réparateurs peau et cheveux | Onaé",
    "La gamme o·répare accompagne les peaux en burn-out et les cheveux abîmés : peeling AHA, niacinamide, crèmes, patchs yeux, masque kératine."),
- 'nouveautes.html': ("Nouveautés Onaé : les derniers soins visage, yeux, cheveux",
-   "Patchs yeux hydrogel, soins cheveux, contour des yeux : les derniers soins Onaé pour les peaux en burn-out et les cheveux mis à rude épreuve."),
  'coffrets-duos.html': ("Coffrets et duos de soins visage et cheveux | Onaé",
    "Duos et rituels de soins pensés pour fonctionner ensemble : visage, regard et cheveux, à prix doux. Livraison offerte en France et en Europe. Idéal à offrir."),
  'bar-a-routines.html': ("Bar à routines : composez votre routine sur mesure | Onaé",
@@ -88,7 +86,6 @@ H1K = {
  'gamme-care.html': '— gamme o·care, soins équilibrants peau et cheveux',
  'gamme-hydraline.html': '— gamme o·hydraline, soins hydratants peau et cheveux',
  'gamme-repare.html': '— gamme o·répare, soins réparateurs peau et cheveux',
- 'nouveautes.html': 'soins visage, yeux et cheveux Onaé',
  'coffrets-duos.html': '— coffrets et duos de soins Onaé',
  'bar-a-routines.html': '— composez votre routine de soins sur mesure',
  'carte-cadeau.html': '— la carte cadeau Onaé',
@@ -117,7 +114,6 @@ JBLOCK = {
  'gamme-care.html': ['microbiome-cutane', 'acide-hyaluronique-guide', 'cuir-chevelu-gras-pellicules'],
  'gamme-hydraline.html': ['alternative-retinol', 'routine-cheveux-boucles', 'peau-deshydratee-ou-peau-seche'],
  'gamme-repare.html': ['burn-out-de-la-peau', 'peeling-aha-exfoliation-douce', 'keratine-cheveux-abimes'],
- 'nouveautes.html': ['patchs-yeux-mode-emploi', 'cuir-chevelu-gras-pellicules', 'keratine-cheveux-abimes'],
  'coffrets-duos.html': ['ordre-application-soins-visage', 'routine-cheveux-boucles', 'routine-matin-soir'],
  'bar-a-routines.html': ['ordre-application-soins-visage', 'routine-matin-soir', 'peau-deshydratee-ou-peau-seche'],
  'serum-peptides.html': ['peptides-anti-age', 'burn-out-de-la-peau', 'lire-une-liste-inci'],
@@ -152,7 +148,7 @@ FOOTER = ('<!-- FOOTER-SEO -->\n<footer class="ofoot" aria-label="Plan du site O
   'pensés en routines simples de trois gestes. Quatre gammes — o·boost, o·care, o·hydraline et o·répare — pour retrouver équilibre et éclat. Marque élaborée en France.</p>'
   '<p class="of-m"><a href="mailto:contact@onaeparis.fr">contact@onaeparis.fr</a><br>Livraison dans toute l’Europe, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège · offerte en France et en Europe</p></div>'
   + col('Nos soins', [('Soins visage', '/soins-visage.html'), ('Soins contour des yeux', '/soins-yeux.html'), ('Soins cheveux', '/soins-cheveux.html'), ('Onaé Homme', '/homme.html'),
-                      ('Nouveautés', '/nouveautes.html'), ('Coffrets & duos', '/coffrets-duos.html'), ('Bar à routines', '/bar-a-routines.html'), ('Carte cadeau', '/carte-cadeau.html')])
+                      ('Coffrets & duos', '/coffrets-duos.html'), ('Bar à routines', '/bar-a-routines.html'), ('Carte cadeau', '/carte-cadeau.html')])
   + col('Nos gammes', [('o·boost — énergie & éclat', '/gamme-boost.html'), ('o·care — équilibre', '/gamme-care.html'), ('o·hydraline — hydratation', '/gamme-hydraline.html'),
                        ('o·répare — réparation', '/gamme-repare.html'), ('Toutes nos gammes', '/nos-gammes.html'), ('Sérum aux peptides', '/serum-peptides.html'),
                        ('Routine anti-âge peptides', '/routine-peptides.html'), ('Alternatives au rétinol', '/alternatives-retinol.html'), ('Nos routines', '/routine.html')])
