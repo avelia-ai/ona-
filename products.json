@@ -4872,7 +4872,74 @@
       "name": "Peeling AHA"
      }
     ]
-   }
+   },
+   "texture": {
+    "img": "texture-serum-correcteur-pigmentation",
+    "title": "Un voile nacré, qui fond sans briller.",
+    "text": "Une texture souple et satinée qui glisse sur les zones de taches et pénètre vite, sans laisser de film gras.",
+    "chips": [
+     "Satinée & fondante",
+     "1 à 2 pressions",
+     "Matin et/ou soir"
+    ],
+    "drop": "--dr1:#fbf7f1;--dr2:#e8dccb;--dr3:#c9b597;--drs:rgba(150,125,90,.40);--drr:rgba(170,145,110,.45);--drb:rgba(170,145,110,.22)"
+   },
+   "science": [
+    {
+     "name": "Alpha-arbutine",
+     "inci": "Alpha-arbutine",
+     "tag": "L'actif unifiant",
+     "c": "#c4688a",
+     "x": 52,
+     "y": 50,
+     "role": "Une molécule d'origine végétale qui freine l'enzyme (la tyrosinase) à l'origine du pigment responsable des taches.",
+     "study": "En laboratoire, sur un modèle de peau humaine reconstituée, l'alpha-arbutine a réduit la production de mélanine à 40 % de celle du témoin, sans nuire à la viabilité des cellules.",
+     "kind": "Étude en laboratoire (modèle de peau humaine reconstituée)",
+     "feel": "Un teint qui paraît plus net, plus uniforme.",
+     "ref": {
+      "label": "Sugimoto et al., Biological & Pharmaceutical Bulletin, 2004",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15056856/"
+     },
+     "short": "Sur un modèle de peau humaine reconstituée, elle a ramené la production de mélanine à 40 % de celle du témoin.",
+     "bar": "Arbutine"
+    },
+    {
+     "name": "Vitamines C & E",
+     "inci": "Palmitate d'ascorbyle + Tocophérol",
+     "tag": "Le duo antioxydant",
+     "c": "#e0a33a",
+     "x": 36,
+     "y": 66,
+     "role": "La vitamine E est le principal antioxydant naturel de la peau ; la vitamine C l'aide à se régénérer, elles travaillent en duo.",
+     "study": "Une revue scientifique rapporte les propriétés antioxydantes de la vitamine E appliquée sur la peau, et son rôle dans le soutien de la barrière cutanée face au stress oxydatif.",
+     "kind": "Revue de la littérature scientifique",
+     "feel": "Un teint plus lumineux, moins terne.",
+     "ref": {
+      "label": "Thiele et al., Dermatologic Surgery, 2005",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
+     },
+     "short": "Antioxydants de référence de la peau, elles soutiennent sa barrière face au stress oxydatif.",
+     "bar": "Vit. C & E"
+    },
+    {
+     "name": "Acide hyaluronique",
+     "inci": "Hyaluronate de sodium + Acide hyaluronique hydrolysé",
+     "tag": "Deux tailles de molécule",
+     "c": "#6f9fd6",
+     "x": 68,
+     "y": 36,
+     "role": "La grande molécule retient l'eau à la surface ; la petite, plus fine, pénètre mieux les couches superficielles de l'épiderme.",
+     "study": "Dans une étude contrôlée contre placebo, des crèmes à 0,1 % d'acide hyaluronique ont amélioré l'hydratation et l'élasticité de la peau ; les formes de petite taille ont aussi réduit la profondeur des rides.",
+     "kind": "Étude sur volontaires contre placebo",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     },
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "bar": "Hyaluronique"
+    }
+   ]
   },
   {
    "id": "serum-alternatif-retinol",
