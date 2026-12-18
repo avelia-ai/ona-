@@ -43,6 +43,8 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
+**18/12/2026 — « Face au burn-out cutané · L'actif star » (`.psa`, `.psa--tx`) sur fond blanc pur sur toutes les fiches (Guillaume)** : règle `html .psa,html .psa.psa--tx{background:#fff!important}` juste après `.psa--tx` dans product.html (les anciens dégradés ivoire/rose restent dans la feuille, écrasés).
+
 **18/12/2026 — « Pensés aussi pour vous » (`.pd-fit`) retiré des 36 fiches (Guillaume : « ne sert à rien »)** : un `return ''` en tête du bloc dans product.html ; `fit.alt` reste dans products.json et `scratchpad/fit_alt.py` reste (pour le remettre : supprimer cette ligne). Ne pas reproposer.
 
 **18/12/2026 — Paiement en 4X PayPal affiché (Guillaume)** : message **officiel** PayPal (SDK `components=messages`, mentions/éligibilité 20–3 000 € gérées par PayPal ; jamais de texte « 4X » écrit à la main, c'est un crédit) : fiche produit `#pd4x` dans un encart ivoire à filet doré **juste au-dessus du bouton « J'ajoute au panier »**, montant = **formule cochée** (Solo/Duo/Routine, recalculé par `selectBundle` → `window.__pp4x`) — v2 du 18/12 (Guillaume : « ne se voit pas assez, calculé que sur le solo ») ; v1 était sous le prix du haut, SDK chargé après la page (namespace `paypalMsg`) ; panier `#pp4x` sous le Total, re-rendu quand `#sumTotal` change (SDK du bouton passé en `components=buttons,messages`). Rien ne s'affiche si PayPal n'est pas configuré ou ne répond pas. Placement sous le prix (et non sous le bouton) décidé avec Guillaume. Non vérifiable dans le bac à sable (paypal.com bloqué) → contrôle visuel en ligne.
