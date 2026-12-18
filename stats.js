@@ -146,7 +146,7 @@ function botHit(req, p){
     push({ t: Date.now(), e: 'bot', b: b[0], p: String(p).slice(0, 200) });
   } catch (_) {}
 }
-const MAIL = /(^mail\.|webmail|outlook|gmail|yahoo\.com\/mail|orange\.fr|laposte|free\.fr|sfr\.fr|proton|brevo|sendibt|em\.onaecosmetics)/i;
+const MAIL = /(^mail\.|webmail|outlook|gmail|yahoo\.com\/mail|orange\.fr|laposte|free\.fr|sfr\.fr|proton|brevo|sendibt|em\.onaecosmetics|em\.onaeparis)/i;
 function channel(host, us, um){
   const S = String(us || '').toLowerCase(), M = String(um || '').toLowerCase();
   if (/mail|newsletter/.test(M) || /brevo|newsletter|e-?mail|sendinblue/.test(S)) return 'E-mail';
