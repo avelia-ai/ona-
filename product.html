@@ -1171,6 +1171,7 @@ html body .pd-trust{display:none}
 }
 
 /* ═══ FICHE CONVERSION v2 (10/12) : date de livraison, objections ═══ */
+.pd-4x{margin:-2px 0 12px;min-height:20px}.pd-4x[hidden]{display:none}
 .pd-day{margin:-4px 0 10px;font-size:12.5px;color:var(--ink-mid)}.pd-day b{color:#7a2443;font-weight:600}
 .pd-deliv{display:flex;align-items:flex-start;gap:9px;margin:-6px 0 12px;font-size:12.5px;line-height:1.45;color:var(--ink-mid)}
 .pd-deliv svg{flex:0 0 18px;height:18px;margin-top:1px;fill:none;stroke:#2f7a52;stroke-width:1.5;stroke-linejoin:round}
@@ -1517,6 +1518,7 @@ function render(p) {
       <h1 class="prod-title">${esc(p.seo_h1 || (p.name + " " + (p.name_line2 || "")).trim())}</h1>
 
       <div class="pd-top-price" id="pdTopPrice">${(() => { const b0 = p.bundles.find(b => b.price_raw > 0) || defaultBundle || {}; const o = Number(b0.original_price_raw), v = Number(b0.price_raw); const pc = o > v ? Math.floor((1 - v / o) * 100) : 0; return `<b id="ptpNow">${esc(b0.price || '')}</b>${pc ? `<s id="ptpWas">${esc(b0.original_price)}</s><i id="ptpPct">−${pc} %</i>` : '<s id="ptpWas" hidden></s><i id="ptpPct" hidden></i>'}<span class="ptp-ship">${p.virtual ? 'Envoyée par e-mail' : 'Livraison offerte en France &amp; Europe · 30 jours pour changer d’avis'}</span>`; })()}</div>
+      ${p.virtual ? '' : (() => { const b0 = p.bundles.find(b => b.price_raw > 0); return b0 ? `<div class="pd-4x" id="pd4x" data-amount="${Number(b0.price_raw).toFixed(2)}" hidden></div>` : ''; })()}
       ${p.days ? (() => { const sb = p.bundles.find(b => b.price_raw > 0); const d = Math.ceil(sb.price_raw / p.days * 100) / 100; return `<p class="pd-day">Le soin seul revient à <b>${d.toFixed(2).replace('.', ',')}&nbsp;€ par jour</b> : un flacon dure environ ${Math.round(p.days / 30)} mois.</p>`; })() : ''}
       <div class="stars-row">
         ${Array.isArray(p.reviews) && p.reviews.length > 0 && Number(p.review_count) > 0 && Number(p.rating) > 0
@@ -3341,6 +3343,33 @@ init();
 })();
 </script>
 <!-- /ACCORD -->
+<script>
+/* Paiement en 4X PayPal sous le prix (18/12) : message officiel PayPal (montant, mentions et éligibilité gérés par PayPal).
+   Chargé après la page, seulement si PayPal est configuré ; rien ne s'affiche si le SDK ne répond pas. */
+(function(){
+  function go(){
+    var el = document.getElementById('pd4x');
+    if (!el) { if ((go.n = (go.n||0) + 1) < 40) setTimeout(go, 250); return; }
+    fetch('/api/paypal/config', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(cfg){
+      if (!cfg || !cfg.enabled || !cfg.clientId) return;
+      var s = document.createElement('script');
+      s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=EUR&locale=fr_FR&components=messages';
+      s.setAttribute('data-namespace', 'paypalMsg');
+      s.onload = function(){
+        var P = window.paypalMsg; if (!P || !P.Messages) return;
+        P.Messages({
+          amount: Number(el.getAttribute('data-amount')), placement: 'product', currency: 'EUR',
+          style: { layout: 'text', logo: { type: 'inline' }, text: { color: 'black', size: 13 } },
+          onRender: function(){ el.hidden = false; }
+        }).render('#pd4x').catch(function(){});
+      };
+      document.head.appendChild(s);
+    }).catch(function(){});
+  }
+  function later(){ setTimeout(function(){ if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2000 }); else go(); }, 600); }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+})();
+</script>
 </body>
 </html>
 <script src="cart.js?v=14"></script>

@@ -874,6 +874,7 @@ body{background:#fbf7f8}
       <div class="sum-row save" id="svRow" hidden><span>Vos économies sur cette commande</span><b id="svAmt"></b></div>
       <div class="sum-total"><span>Total</span><b id="sumTotal">0,00 €</b></div>
       <p class="sum-tax">TVA incluse</p>
+      <div class="pp-4x" id="pp4x" hidden></div>
       <div class="pe" id="pe" hidden></div>
       <details class="promo">
         <summary>Code avantage ou carte cadeau</summary>
@@ -1388,6 +1389,7 @@ body{background:#fbf7f8}
 #ppBtn{min-height:48px;position:relative;z-index:1}
 .pp-msg{font-size:12.5px;color:var(--accent);text-align:center;margin:8px 0 0;min-height:0}
 .pp-msg:empty{display:none}
+.pp-4x{margin:8px 0 2px;min-height:20px}.pp-4x[hidden]{display:none}
 .pp-busy #ppBtn{opacity:.45;pointer-events:none}
 </style>
 <script>
@@ -1399,11 +1401,24 @@ body{background:#fbf7f8}
   fetch('/api/paypal/config', { cache: 'no-store' }).then(r => r.json()).then(cfg => {
     if (!cfg || !cfg.enabled || !cfg.clientId) return;
     const sdk = document.createElement('script');
-    sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=EUR&intent=capture&locale=fr_FR&components=buttons&disable-funding=card,sepa,bancontact,blik,eps,giropay,ideal,mybank,p24,sofort';
+    sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=EUR&intent=capture&locale=fr_FR&components=buttons,messages&disable-funding=card,sepa,bancontact,blik,eps,giropay,ideal,mybank,p24,sofort';
     sdk.onload = () => {
       if (!window.paypal || !window.paypal.Buttons) return;
       const show = () => { wrap.hidden = !C.count(); };
       show(); C.onChange(show);
+      (function(){ /* Paiement en 4X sous le total (message officiel PayPal, mis à jour avec le total) */
+        var box = document.getElementById('pp4x'), tot = document.getElementById('sumTotal'), last = 0;
+        if (!box || !tot || !window.paypal.Messages) return;
+        var draw = function(){
+          var v = Number(String(tot.textContent).replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+          if (!C.count() || v < 20) { box.hidden = true; last = 0; return; }
+          if (Math.abs(v - last) < 0.005) return; last = v;
+          window.paypal.Messages({ amount: v, placement: 'cart', currency: 'EUR',
+            style: { layout: 'text', logo: { type: 'inline' }, text: { color: 'black', size: 13 } },
+            onRender: function(){ box.hidden = false; } }).render('#pp4x').catch(function(){});
+        };
+        draw(); new MutationObserver(draw).observe(tot, { childList: true, characterData: true, subtree: true });
+      })();
       window.paypal.Buttons({
         style: { layout: 'horizontal', color: 'gold', shape: 'rect', label: 'paypal', height: 48, tagline: false },
         createOrder: async () => {
