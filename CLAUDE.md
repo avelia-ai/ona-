@@ -43,7 +43,7 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
-**18/12/2026 — Bloc 4X PayPal en écrin premium (Guillaume : « pas premium, pas désirable »)** : fiche `#pd4xW` et panier `#pp4xW` (classe `.x4`) = velours bordeaux à filets dorés, reflet, sur-titre « ✦ Facilité de paiement », titre serif « Votre rituel, en 4 fois. » (panier « Réglez en 4 fois. »), pastille « Avec PayPal », frise animée des 4 échéances (Aujourd'hui / 1 / 2 / 3 mois, **sans montant écrit par nous**), puis message officiel PayPal en blanc (`text.color:white`) dans `#pd4x`/`#pp4x`. L'écrin reste masqué tant que PayPal n'a pas affiché son message.
+**18/12/2026 — Bloc 4X PayPal en écrin premium (Guillaume : « pas premium, pas désirable »)** : fiche `#pd4xW` et panier `#pp4xW` (classe `.x4`, version compacte du 18/12 11 h 20 : sans sur-titre, titre 16 px, frise 19 px, ~140 px de haut sur mobile) = velours bordeaux à filets dorés, reflet, sur-titre « ✦ Facilité de paiement », titre serif « Votre rituel, en 4 fois. » (panier « Réglez en 4 fois. »), pastille « Avec PayPal », frise animée des 4 échéances (Aujourd'hui / 1 / 2 / 3 mois, **sans montant écrit par nous**), puis message officiel PayPal en blanc (`text.color:white`) dans `#pd4x`/`#pp4x`. L'écrin reste masqué tant que PayPal n'a pas affiché son message.
 
 **18/12/2026 — « Vos bénéfices » (`.bnf`) se fond dans le blanc de « L'actif star » (Guillaume)** : `.bnf-bg::after` (voile blanc sur le bas, au-dessus des halos), filets dorés `.bnf::after` effacés plus tôt, liseré `border-top` de `.psa` retiré (règles juste après `html .psa{background:#fff}`).
 
