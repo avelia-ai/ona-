@@ -419,8 +419,10 @@ http.createServer((req, res) => {
     /* l'adresse technique Railway servait une copie complète du site : tout renvoie vers l'adresse officielle (hors API) */
     /* 18/12/2026 : domaine supprimé par IONOS (période de rédemption Afnic) → l'adresse Railway sert de nouveau le site,
        sinon tout renverrait vers un domaine mort. Remettre le renvoi Railway → www une fois le domaine restauré. */
+    /* 19/12/2026 (audit SEO) : www.onaeparis.fr en ligne → le renvoi Railway → www est de nouveau actif par défaut
+       (copie complète du site indexable sinon). RAILWAY_TO_WWW=0 pour le couper en urgence. */
     /* 18/12/2026 : nouveau domaine onaeparis.fr (OVH). L'ancien onaecosmetics.fr (s'il revient) renvoie entièrement vers lui. */
-    const apex = host === 'onaeparis.fr' || /(^|\.)onaecosmetics\.fr$/.test(host) || (process.env.RAILWAY_TO_WWW === '1' && /\.up\.railway\.app$/.test(host) && !req.url.startsWith('/api/'));
+    const apex = host === 'onaeparis.fr' || /(^|\.)onaecosmetics\.fr$/.test(host) || (process.env.RAILWAY_TO_WWW !== '0' && /\.up\.railway\.app$/.test(host) && !req.url.startsWith('/api/'));
     const plain = proto === 'http' && /(^|\.)onaeparis\.fr$/.test(host);
     const idx = urlPath === '/index.html' || urlPath === '/index';
     if (apex || plain || idx) {

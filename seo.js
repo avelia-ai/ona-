@@ -182,6 +182,8 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       verifyTags(),
       robots ? `<meta name="robots" content="${robots}">` : '',
       canonical ? `<link rel="canonical" href="${esc(canonical)}">` : '',
+      canonical ? `<link rel="alternate" hreflang="fr-FR" href="${esc(canonical)}">\n<link rel="alternate" hreflang="x-default" href="${esc(canonical)}">` : '',
+      `<link rel="alternate" type="application/rss+xml" title="Onaé Paris — catalogue" href="${SITE}/feeds/produits.xml">`,
       `<meta property="og:site_name" content="${BRAND}">`,
       `<meta property="og:locale" content="fr_FR">`,
       `<meta property="og:type" content="${type}">`,
@@ -311,7 +313,11 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     // Les robots de recherche IA sont explicitement bienvenus : c'est ce qui permet d'être cité par ChatGPT, Perplexity, Claude, Gemini…
     const ai = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'PerplexityBot', 'Perplexity-User',
       'Google-Extended', 'Applebot', 'Applebot-Extended', 'Bingbot', 'MistralAI-User', 'Meta-ExternalAgent', 'Meta-ExternalFetcher',
-      'Amazonbot', 'DuckAssistBot', 'YouBot', 'cohere-ai', 'PetalBot', 'facebookexternalhit', 'Twitterbot', 'LinkedInBot', 'Pinterestbot', 'TikTokSpider'];
+      'Amazonbot', 'DuckAssistBot', 'YouBot', 'cohere-ai', 'PetalBot', 'facebookexternalhit', 'Twitterbot', 'LinkedInBot', 'Pinterestbot', 'TikTokSpider',
+      /* 19/12/2026 (audit SEO/IA) : moteurs français et européens, autres assistants IA et jeux de données qui nourrissent les modèles */
+      'Googlebot', 'Googlebot-Image', 'GoogleOther', 'Google-CloudVertexBot', 'Storebot-Google', 'Qwantbot', 'YandexBot', 'SeznamBot', 'Ecosia',
+      'CCBot', 'anthropic-ai', 'Claude-Web', 'ChatGPT Agent', 'Bytespider', 'MistralAI', 'DeepSeekBot', 'Ai2Bot', 'Diffbot', 'Kagibot',
+      'cohere-training-data-crawler', 'Timpibot', 'ImagesiftBot', 'Brightbot', 'WhatsApp', 'Snapchat', 'Discordbot', 'Slackbot', 'TelegramBot'];
     const dis = ['/api/', '/panier.html', '/checkout.html', '/paiement.html', '/compte.html', '/mon-compte.html', '/suivi-commande.html'];
     const block = dis.map(d => `Disallow: ${d}`).join('\n');
     return `# Onaé Paris — ${SITE}\nUser-agent: *\nAllow: /\n${block}\n\n` +
@@ -408,7 +414,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
         (Array.isArray(p.ingredients) && p.ingredients.length ? `\n### Ingrédients clés\n${p.ingredients.join(', ')}\n` : '') + (p.ingredients_full ? `\n### Composition (INCI)\n${p.ingredients_full}\n` : '') +
         (Array.isArray(p.faq) && p.faq.length ? `\n### Questions fréquentes\n${p.faq.map(f => `- **${f.q}** ${f.a}`).join('\n')}\n` : ''));
     }
-    lines.push(`\n---\n\nLivraison : expédition sous 24 h ouvrées, livraison en 2 à 3 jours ouvrés en France, 5 à 10 jours ouvrés dans le reste de l'Union européenne, en Suisse et à Monaco (offerte sans minimum d'achat), 7 à 15 jours ouvrés au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège (offerte dès ${INTL_FREE} €, sinon ${INTL_COST.toFixed(2).replace('.', ',')} € ; droits de douane éventuels à la charge du destinataire). Retours : ${RETURN_DAYS} jours pour changer d'avis sur les produits non ouverts. Garantie Satisfait ou remboursé : 30 jours pour retourner un produit non ouvert, frais de retour remboursés jusqu'à 6 €. Paiement : Visa, Mastercard, Apple Pay, Google Pay, Bancontact. Programme fidélité Onaé Privilège : 1 € = 1 éclat, 50 éclats offerts à l'inscription. Contact : contact@onaeparis.fr\n`);
+    lines.push(`\n---\n\nLivraison : expédition sous 24 h ouvrées, livraison en 2 à 3 jours ouvrés en France, 5 à 10 jours ouvrés dans le reste de l'Union européenne, en Suisse et à Monaco (offerte sans minimum d'achat), 7 à 15 jours ouvrés au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège (offerte dès ${INTL_FREE} €, sinon ${INTL_COST.toFixed(2).replace('.', ',')} € ; droits de douane éventuels à la charge du destinataire). Retours : ${RETURN_DAYS} jours pour changer d'avis sur les produits non ouverts. Frais de retour remboursés jusqu'à 6 €. Paiement : Visa, Mastercard, Apple Pay, Google Pay, Bancontact, PayPal (y compris en 4 fois, selon l'éligibilité PayPal). Programme fidélité Onaé Privilège : 1 € = 1 éclat, 50 éclats offerts à l'inscription. Contact : contact@onaeparis.fr\n`);
     return lines.join('');
   }
 
