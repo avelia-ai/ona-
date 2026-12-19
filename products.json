@@ -8432,7 +8432,92 @@
       "name": "Sérum Caféine"
      }
     ]
-   }
+   },
+   "texture": {
+    "img": "texture-serum-hydratant-reparateur",
+    "title": "Un voile rose, léger comme l'air.",
+    "text": "Fluide et soyeux, il glisse sur la peau, fond en quelques secondes et laisse un fini frais, jamais gras.",
+    "chips": [
+     "Fluide & soyeux",
+     "1 à 2 pressions",
+     "Matin et/ou soir"
+    ],
+    "drop": "--dr1:#fff4f6;--dr2:#f7d3d8;--dr3:#e3a7b0;--drs:rgba(227,167,176,.35);--drr:rgba(227,167,176,.45);--drb:rgba(255,255,255,.7)"
+   },
+   "science": [
+    {
+     "name": "Bisabolol",
+     "inci": "Bisabolol (issu de l'agriculture biologique)",
+     "tag": "L'actif apaisant",
+     "c": "#d98fa0",
+     "x": 34,
+     "y": 60,
+     "role": "La molécule apaisante de la camomille, utilisée depuis longtemps en cosmétique pour les peaux sensibles.",
+     "study": "Une revue de la littérature scientifique rapporte les propriétés apaisantes de l'alpha-bisabolol et explique pourquoi il est si présent dans les soins pour peaux sensibles.",
+     "kind": "Revue de la littérature scientifique",
+     "feel": "Une peau qui se détend, plus calme, moins tiraillée.",
+     "ref": {
+      "label": "Kamatou et Viljoen, Journal of the American Oil Chemists' Society, 2010",
+      "url": "https://link.springer.com/article/10.1007/s11746-009-1483-3"
+     },
+     "short": "La molécule apaisante de la camomille, reconnue en cosmétique pour calmer les peaux sensibles.",
+     "bar": "Bisabolol"
+    },
+    {
+     "name": "Acide hyaluronique",
+     "inci": "Hyaluronate de sodium + Acide hyaluronique hydrolysé",
+     "tag": "Deux tailles de molécule",
+     "c": "#6f9fd6",
+     "x": 52,
+     "y": 48,
+     "role": "La grande molécule retient l'eau à la surface ; la petite, plus fine, pénètre mieux les couches superficielles de l'épiderme.",
+     "study": "Dans une étude contrôlée contre placebo, des crèmes à 0,1 % d'acide hyaluronique ont amélioré l'hydratation et l'élasticité de la peau ; les formes de petite taille ont aussi réduit la profondeur des rides.",
+     "kind": "Étude sur volontaires contre placebo",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     },
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "bar": "Hyaluronique"
+    },
+    {
+     "name": "Aloe vera",
+     "inci": "Jus de feuille d'Aloe Barbadensis",
+     "tag": "1er ingrédient de la formule",
+     "c": "#7fae7c",
+     "x": 68,
+     "y": 40,
+     "role": "La base du sérum est du jus d'aloès, pas de l'eau : c'est l'ingrédient le plus présent de la formule.",
+     "study": "Des formules contenant de l'aloe vera ont amélioré l'hydratation de la peau mesurée chez des volontaires, grâce à ses polysaccharides qui captent et retiennent l'eau.",
+     "kind": "Étude sur volontaires (mesures instrumentales)",
+     "feel": "Une sensation fraîche et apaisante dès la première goutte.",
+     "ref": {
+      "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+     },
+     "short": "Ses sucres naturels captent l'eau : l'hydratation de la peau, mesurée chez des volontaires, s'est améliorée.",
+     "bar": "Aloe vera"
+    },
+    {
+     "name": "Glycérine",
+     "inci": "Glycérine (issue de l'agriculture biologique)",
+     "tag": "L'hydratant de la barrière",
+     "c": "#b58bc9",
+     "x": 58,
+     "y": 62,
+     "role": "Un humectant que la peau produit elle-même : il attire l'eau et la garde dans les couches superficielles.",
+     "study": "Une revue publiée dans le British Journal of Dermatology rapporte que la glycérine appliquée sur la peau améliore l'hydratation de la couche cornée, la fonction barrière et la protection face aux agents irritants.",
+     "kind": "Revue de la littérature scientifique",
+     "feel": "Une peau désaltérée, qui ne tiraille plus.",
+     "ref": {
+      "label": "Fluhr et al., British Journal of Dermatology, 2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+     },
+     "short": "Elle améliore l'hydratation de la couche superficielle de la peau, soutient sa barrière et l'aide à mieux supporter les irritants.",
+     "bar": "Glycérine"
+    }
+   ]
   },
   {
    "id": "creme-onctueuse-nourrissante",
