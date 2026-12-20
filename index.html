@@ -1293,7 +1293,7 @@ html body section.testi-section::after{height:120px}
         <p class="rx-p">Le sérum lisse, la crème raffermit, le contour défatigue le regard. Pensés pour agir ensemble, ils offrent à votre peau ce qu'aucun soin seul ne peut lui donner : <b>un visage reposé, en entier.</b></p>
       </div>
       <div class="rx-ph">
-        <picture><source media="(max-width:760px)" srcset="rituel-burnout-photo-m.webp"><img src="rituel-burnout-photo.webp" alt="Sérum Visage, Crème Anti-âge et Crème Contour des yeux aux Peptides Onaé" width="1800" height="1273" loading="lazy" decoding="async"></picture>
+        <picture><source media="(min-width:1024px)" srcset="rituel-burnout-photo-v.webp"><source media="(max-width:760px)" srcset="rituel-burnout-photo-m.webp"><img src="rituel-burnout-photo.webp" alt="Sérum Visage, Crème Anti-âge et Crème Contour des yeux aux Peptides Onaé" width="1800" height="1273" loading="lazy" decoding="async"></picture>
         <span class="rx-sig" aria-hidden="true"><small>Rituel</small><em>signature</em><small>✦ Peptides ✦</small></span>
         <span class="rx-off"><b id="mxO">−33 %</b><small>sur le rituel</small></span>
       </div>
@@ -2297,6 +2297,30 @@ html body #rituel .rt-dust{display:none}
 .rx-end{margin:44px auto 0;text-align:center;font:400 28px/1.35 var(--font-d,'DM Serif Display',serif);color:#2a0f18;max-width:900px}
 .rx-end em{color:#a8324f}
 .rx-note{margin:14px auto 0;text-align:center;font-size:12px;line-height:1.5;color:#857379;max-width:900px}
+/* sans arcs dorés autour du « ou » (20/12) */
+html body #rituel{box-shadow:none!important}
+html body #rituel::before{display:none!important}
+/* PC : 2 colonnes, photo à gauche, contenu à droite (20/12) */
+@media(min-width:1024px){
+  .rx{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:"ph head" "ph res" "ph buy";column-gap:48px;row-gap:26px;align-items:center;padding:40px}
+  .rx-head{grid-area:head;grid-template-columns:1fr;gap:12px;padding:0}
+  .rx-h{font-size:52px}
+  .rx-p{font-size:15px;line-height:1.6}
+  .rx-ph{grid-area:ph;max-width:none;margin:0;aspect-ratio:1/1;align-self:center}
+  .rx-ph img{object-fit:cover;object-position:50% 50%}
+  .rx-dy{display:none}
+  .rx-res{grid-area:res;max-width:none;margin:0;padding:18px 0;border-top:1px solid rgba(201,160,100,.35);border-bottom:1px solid rgba(201,160,100,.35)}
+  .rx-res>div{padding:0 12px;gap:4px}
+  .rx-res small{font-size:9.5px;letter-spacing:.14em}
+  .rx-res b{font-size:42px}
+  .rx-res p{font-size:12.5px;line-height:1.35}
+  .rx-res i{display:none}
+  .rx-buy{grid-area:buy;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"pr cta" "pk pk";gap:16px 24px;padding:22px 24px}
+  .rx-pr{grid-area:pr}.rx-pr p b{font-size:44px}
+  .rx-cta{grid-area:cta}
+  .rx-add{min-height:56px;padding:0 18px}
+  .rx-perks{grid-area:pk;flex-direction:row;flex-wrap:wrap;gap:4px 16px;padding:14px 0 0;border-left:0;border-top:1px solid rgba(201,160,100,.35);font-size:13px}
+}
 @media(max-width:1023px){
   .rx{padding:34px 26px 28px;gap:28px}
   .rx-head{grid-template-columns:1fr;gap:14px;padding:0 4px}
