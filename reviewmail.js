@@ -3,7 +3,7 @@
        5 jours après « Livrée », sinon 9 jours après « Expédiée », sinon 14 jours après la commande
    - envoi entre 10 h et 20 h (heure de Paris), 20 e-mails max par passage, adresses désinscrites ignorées
    - chaque soin de la commande a ses 5 étoiles cliquables → fiche produit, formulaire d'avis pré-rempli
-   - récompense : 50 éclats Onaé Privilège par avis publié, positif comme négatif, sur achat vérifié
+   - depuis le 20/12/2026 : lien vers Trustpilot, sans aucune récompense (règle Trustpilot)
      (créditée par loyalty.creditOrders → creditReviews)
    Données : DATA_DIR/review-requests.json                                                    */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -48,28 +48,26 @@ module.exports = function (DATA_DIR, ROOT) {
     return Date.parse(o.at) + 14 * DAY;
   }
 
+  /* 20/12/2026 : les avis se déposent sur Trustpilot (avis sur la boutique). Plus aucune récompense :
+     Trustpilot interdit toute contrepartie. Toutes les étoiles mènent à Trustpilot, sans filtrage. */
+  const TP_DOMAIN = process.env.TRUSTPILOT_DOMAIN || 'onaeparis.fr';
+  const tpUrl = n => `https://fr.trustpilot.com/evaluate/${TP_DOMAIN}${n ? '?stars=' + n : ''}`;
   function mail(o, prods) {
     const first = (o.name || '').trim().split(/\s+/)[0] || '';
-    const star = '<span style="font-size:30px;line-height:1;color:#c9a46a;text-decoration:none">★</span>';
-    const cards = prods.map(p => {
-      const q = n => `${SITE}/produits/${encodeURIComponent(p.id)}?note=${n}&e=${encodeURIComponent(norm(o.email))}${first ? '&n=' + encodeURIComponent(first) : ''}#avis`;
-      return `<tr><td style="padding:14px 0;border-bottom:1px solid #f1e4e0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td width="96" valign="top"><a href="${q(5)}"><img src="${SITE}/cart-${esc(p.id)}.jpg" width="84" alt="" style="display:block;width:84px;height:auto;border:0"></a></td>
-<td valign="middle" style="padding-left:14px;font:15px/1.45 Georgia,serif;color:#2a0f18"><p style="margin:0 0 8px">${esc(p.name)} ${esc(p.name_line2 || '')}</p>
-<p style="margin:0">${[1, 2, 3, 4, 5].map(n => `<a href="${q(n)}" title="${n} sur 5" style="text-decoration:none">${star}</a>`).join('&nbsp;')}</p>
-<p style="margin:6px 0 0;font:11px/1.4 Arial,sans-serif;color:#9a8a90">Touchez une étoile pour noter</p></td></tr></table></td></tr>`;
-    }).join('');
+    const star = '<span style="font-size:34px;line-height:1;color:#00b67a;text-decoration:none">★</span>';
+    const thumbs = prods.slice(0, 3).map(p => `<td align="center" style="padding:0 6px"><img src="${SITE}/cart-${esc(p.id)}.jpg" width="84" alt="${esc(p.name)}" style="display:block;width:84px;height:auto;border:0"></td>`).join('');
     const html = `<!doctype html><html lang="fr"><body style="margin:0;background:#f8ece9"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8ece9"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff">
 <tr><td align="center" style="background:#2a0f18;padding:30px 20px 26px"><img src="${SITE}/email-logo-clair.png" width="150" alt="Onaé Paris" style="display:block;width:150px;height:auto;border:0"><p style="margin:12px 0 0;font:700 9px/1 Arial,sans-serif;letter-spacing:.42em;color:#e8cba0;text-transform:uppercase">Votre avis compte</p></td></tr>
-<tr><td style="padding:36px 38px 8px;font:15px/1.7 Georgia,serif;color:#2a0f18"><h1 style="margin:0 0 14px;font:400 30px/1.2 Georgia,serif">Comment se passe votre rituel ?</h1><p style="margin:0 0 12px">Bonjour${first ? ' ' + esc(first) : ''},</p><p style="margin:0 0 12px">Cela fait quelques jours que vos soins Onaé font partie de votre quotidien. Votre ressenti, qu'il soit enthousiaste ou plus nuancé, aide d'autres personnes à choisir, et nous aide à faire encore mieux.</p></td></tr>
-<tr><td style="padding:6px 38px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${cards}</table></td></tr>
-<tr><td style="padding:24px 38px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#7a2443,#2a0f18);background-color:#5a1830"><tr><td style="padding:20px 22px;font:14px/1.6 Georgia,serif;color:#fbeee8"><p style="margin:0 0 6px;font:700 9px/1 Arial,sans-serif;letter-spacing:.32em;color:#e8cba0;text-transform:uppercase">Notre merci ✦</p><p style="margin:0;font:400 19px/1.35 Georgia,serif;color:#fff">+${REWARD} éclats Onaé Privilège pour chaque avis publié</p><p style="margin:8px 0 0">Offerts que votre avis soit positif ou négatif, crédités dès sa publication sur votre compte Onaé Privilège (inscription gratuite). 100 éclats = 5 € offerts.</p></td></tr></table></td></tr>
-<tr><td style="padding:24px 38px 34px;font:13px/1.7 Georgia,serif;color:#6f5e66"><p style="margin:0">Chaque avis est relu avant publication et publié tel quel, sans retouche. Votre e-mail n'est jamais affiché.</p><p style="margin:18px 0 0">Avec toute notre gratitude,<br>L'équipe Onaé</p></td></tr>
+<tr><td style="padding:36px 38px 8px;font:15px/1.7 Georgia,serif;color:#2a0f18"><h1 style="margin:0 0 14px;font:400 30px/1.2 Georgia,serif">Comment se passe votre rituel ?</h1><p style="margin:0 0 12px">Bonjour${first ? ' ' + esc(first) : ''},</p><p style="margin:0 0 12px">Cela fait quelques jours que vos soins Onaé font partie de votre quotidien. Votre ressenti, qu'il soit enthousiaste ou plus nuancé, aide d'autres personnes à choisir, et nous aide à faire encore mieux.</p><p style="margin:0">Nous recueillons les avis sur <b>Trustpilot</b>, une plateforme indépendante : chaque avis y est publié tel quel.</p></td></tr>
+<tr><td align="center" style="padding:20px 38px 0"><table role="presentation" cellpadding="0" cellspacing="0"><tr>${thumbs}</tr></table></td></tr>
+<tr><td align="center" style="padding:22px 38px 0;font:15px/1.45 Georgia,serif;color:#2a0f18"><p style="margin:0 0 8px">Comment noteriez-vous votre expérience Onaé ?</p><p style="margin:0">${[1, 2, 3, 4, 5].map(n => `<a href="${tpUrl(n)}" title="${n} sur 5" style="text-decoration:none">${star}</a>`).join('&nbsp;')}</p><p style="margin:6px 0 0;font:11px/1.4 Arial,sans-serif;color:#9a8a90">Touchez une étoile pour donner votre avis sur Trustpilot</p></td></tr>
+<tr><td align="center" style="padding:24px 38px 0"><a href="${tpUrl(0)}" style="display:inline-block;background:#2a0f18;color:#fbeee8;font:700 12px/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:17px 28px">Donner mon avis sur Trustpilot</a></td></tr>
+<tr><td style="padding:26px 38px 34px;font:13px/1.7 Georgia,serif;color:#6f5e66"><p style="margin:0">Avec toute notre gratitude,<br>L'équipe Onaé</p></td></tr>
 <tr><td align="center" style="background:#f3e3df;padding:18px;font:11px/1.6 Arial,sans-serif;color:#8a7a80">Onaé Paris · Marque élaborée en France · contact@onaeparis.fr<br>Commande ${esc(o.number)} · <a href="${unsubUrl(o.email)}" style="color:#8a7a80">Ne plus recevoir nos e-mails</a></td></tr>
 </table></td></tr></table></body></html>`;
-    const text = `Bonjour ${first},\n\nComment se passe votre rituel ? Donnez votre avis sur vos soins Onaé (+${REWARD} éclats par avis publié, positif ou négatif) :\n` + prods.map(p => `- ${p.name} : ${SITE}/produits/${p.id}#avis`).join('\n') + `\n\nL'équipe Onaé`;
-    return { subject: prods.length > 1 ? 'Vos soins Onaé vous plaisent ? Dites-le-nous ✦' : `Votre ${prods[0].name} vous plaît ? ✦`, html, text, headers: { 'List-Unsubscribe': `<${unsubUrl(o.email)}>` } };
+    const text = `Bonjour ${first},\n\nComment se passe votre rituel ? Donnez votre avis sur Onaé, sur Trustpilot (plateforme indépendante, avis publiés tels quels) :\n${tpUrl(0)}\n\nL'équipe Onaé`;
+    return { subject: 'Comment se passe votre rituel Onaé ? ✦', html, text, headers: { 'List-Unsubscribe': `<${unsubUrl(o.email)}>` } };
   }
 
   let running = false;

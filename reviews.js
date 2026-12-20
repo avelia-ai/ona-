@@ -29,9 +29,31 @@ module.exports = function (DATA_DIR, ROOT) {
     return Array.isArray(orders) && orders.some(o => norm(o.email) === email && o.status !== 'Annulée' && (o.items || []).some(i => norm(i.name).includes(n) || comps(i, C).includes(product.id)));
     } catch (_) { return false; }
   }
+  /* 20/12/2026 : avis du site remplacés par Trustpilot. SITE_REVIEWS=1 les réaffiche. */
+  const ON = () => process.env.SITE_REVIEWS === '1';
+  /* sauvegarde complète (avis + photos en base64), aussi écrite dans DATA_DIR/backups une fois par jour */
+  function backup() {
+    const l = read();
+    return { exported_at: new Date().toISOString(), count: l.length, reviews: l.map(r => ({ ...r, photos_data: (r.photos || []).map(f => { try { return { file: f, jpeg_base64: fs.readFileSync(path.join(PHOTOS, f)).toString('base64') }; } catch (_) { return { file: f, missing: true }; } }) })) };
+  }
+  try { const d = path.join(DATA_DIR, 'backups'), f = path.join(d, 'reviews-' + new Date().toISOString().slice(0, 10) + '.json'); if (!fs.existsSync(f)) { fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(f, JSON.stringify(backup(), null, 2)); } } catch (e) { console.error('[avis] sauvegarde', e.message); }
+  function exportAll(req, res) {
+    if (!keyOk(req)) { res.writeHead(403); res.end('Forbidden'); return; }
+    const fmt = new URL(req.url, 'http://x').searchParams.get('fmt'), day = new Date().toISOString().slice(0, 10);
+    const names = Object.fromEntries(catalog().map(p => [p.id, (p.name + ' ' + (p.name_line2 || '')).trim()]));
+    if (fmt === 'csv') {
+      const c = require('./security').csvCell;
+      const rows = [['Date', 'Produit', 'Note', 'Titre', 'Avis', 'Prénom', 'E-mail', 'Type de peau', 'Statut', 'Achat vérifié', 'Produit offert', 'Photos']].concat(read().map(r => [r.at, names[r.productId] || r.productId, r.rating, r.title, r.text, r.name, r.email, r.skin || '', r.status, r.verified ? 'oui' : 'non', r.gifted ? 'oui' : 'non', (r.photos || []).join(' ')]));
+      res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="avis-onae-${day}.csv"`, 'Cache-Control': 'no-store' });
+      return res.end('\uFEFF' + rows.map(l => l.map(c).join(';')).join('\r\n'));
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': `attachment; filename="avis-onae-${day}.json"`, 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify({ ...backup(), product_names: names }, null, 2));
+  }
   const pub = r => ({ id: r.id, name: r.name, rating: r.rating, title: r.title, text: r.text, skin: r.skin || '', date: r.at, verified: !!r.verified, gifted: !!r.gifted, photos: (r.photos || []).map(f => '/api/reviews/photo/' + f) });
 
   function list(req, res) {
+    if (!ON()) return send(res, 200, { count: 0, avg: 0, bars: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 }, reviews: [], moved: 'trustpilot' });
     const pid = new URL(req.url, 'http://x').searchParams.get('product');
     const rs = read().filter(r => r.productId === pid && r.status === 'publie').sort((a, b) => b.at.localeCompare(a.at));
     const bars = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 }; rs.forEach(r => bars[r.rating]++);
@@ -40,6 +62,7 @@ module.exports = function (DATA_DIR, ROOT) {
   }
 
   function create(req, res) {
+    if (!ON()) return send(res, 410, { error: 'reviews_moved', to: 'trustpilot' });
     const ip = require('./security').clientIp(req);
     const now = Date.now(), h = (hits.get(ip) || []).filter(t => now - t < 3600e3);
     if (h.length >= 5) return send(res, 429, { error: 'too_many' });
@@ -109,7 +132,7 @@ ${title ? `<p style="font-family:Georgia,serif;font-size:18px;margin:12px 0 4px"
       if (r.status !== 'publie' && d.status === 'publie' && !r.verified) r.verified = verified(r.email, catalog().find(p => p.id === r.productId) || { name: '\u0000', id: r.productId });
       r.status = d.status; r.moderatedAt = new Date().toISOString(); write(l);
       let eclats = 0;   /* merci : 50 éclats par avis publié sur achat vérifié (positif comme négatif), crédités si membre Onaé Privilège */
-      if (d.status === 'publie' && r.verified) { try { eclats = require('./loyalty')(DATA_DIR).creditOrders(r.email) || 0; } catch (e) { console.error('[avis] éclats', e.message); } }
+      if (d.status === 'publie' && r.verified && String(r.at || '') < '2026-12-20T17:00') { try { eclats = require('./loyalty')(DATA_DIR).creditOrders(r.email) || 0; } catch (e) { console.error('[avis] éclats', e.message); } }
       send(res, 200, { ok: true, eclats });
     });
   }
@@ -141,6 +164,7 @@ ${title ? `<p style="font-family:Georgia,serif;font-size:18px;margin:12px 0 4px"
     if (urlPath === '/api/reviews' && req.method === 'POST') return create(req, res), true;
     if (urlPath === '/api/reviews/moderate' && req.method === 'POST') return moderate(req, res), true;
     if (urlPath === '/api/reviews/admin' && req.method === 'GET') return admin(req, res), true;
+    if (urlPath === '/api/reviews/export' && req.method === 'GET') return exportAll(req, res), true;
     if (urlPath.startsWith('/api/reviews/photo/') && req.method === 'GET') return photo(req, res, urlPath), true;
     return false;
   };

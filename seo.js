@@ -212,6 +212,8 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
   }
   function inject(html, tags) {
     const px = pixelTag(); if (px && !html.includes('window.ONAE_PX')) tags = px + '\n' + tags;
+    /* Trustpilot (20/12) : TRUSTPILOT_BU = identifiant du profil (TrustBox), TRUSTPILOT_DOMAIN (défaut onaeparis.fr), TRUSTPILOT_TEMPLATE (défaut Mini) */
+    if (html.includes('data-tp') && !html.includes('window.ONAE_TP')) { const ok = v => /^[A-Za-z0-9.-]{4,60}$/.test(String(v || '').trim()) ? String(v).trim() : ''; tags = `<script>window.ONAE_TP=${JSON.stringify({ bu: ok(process.env.TRUSTPILOT_BU), domain: ok(process.env.TRUSTPILOT_DOMAIN) || 'onaeparis.fr', mini: ok(process.env.TRUSTPILOT_TEMPLATE) })}</script>\n` + tags; }
     if (!html.includes('onae-cookies.js')) tags += '\n<script src="/onae-cookies.js?v=6" defer></script>';
     if (!html.includes('onae-stats.js')) tags += '\n<script src="/onae-stats.js?v=4" defer></script>';
     if (!html.includes('onae-round.css')) tags += '\n<link rel="stylesheet" href="/onae-round.css?v=1">';   /* arrondis de tout le site (scratchpad/round) */

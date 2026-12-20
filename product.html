@@ -1336,6 +1336,29 @@ html .bundle-card .bc-comp em{font-style:normal;color:var(--ink-light);font-size
 @media(min-width:1024px){html .bundle-card.has-comp{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"radio body price"}}
 @media(max-width:1023px){html .bundle-card .bc-comp li{font-size:12px}html .bundle-card .bc-comp img{width:28px;height:35px}}
 </style>
+<style>
+/* ═══ Trustpilot : remplace les avis du site (20/12) ═══ */
+.tp-sec .sec-eyebrow,.tp-sec .sec-h2{text-align:center}
+section.testi-section .tpx{padding-bottom:64px}
+.tpx{position:relative;z-index:3;max-width:860px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.tpx-logo{display:inline-flex;align-items:center;gap:8px;font:600 17px/1 'DM Sans',system-ui,sans-serif;letter-spacing:-.01em;color:#191919}
+.tpx-logo i{display:inline-grid;place-items:center;width:24px;height:24px;background:#00b67a;color:#fff;font-style:normal;font-size:15px;line-height:1}
+.tpx-p{margin:0;max-width:560px;font-size:14.5px;line-height:1.65;color:#6d5c63}
+.tpx-box{width:100%;max-width:520px}
+.tpx-box:not(.tp-on){display:none}
+.tpx-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px}
+.tpx-cta a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--r-btn,14px);font:700 11.5px 'DM Sans',sans-serif;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;transition:transform .25s}
+.tpx-cta a:hover{transform:translateY(-2px)}
+.tpx-cta a.w{background:linear-gradient(135deg,#4a1428,#2a0f18);color:#f7ecef}
+.tpx-cta a.r{border:1px solid rgba(42,15,24,.25);color:#2a0f18;background:#fff}
+.tpx-note{margin:2px 0 0;font-size:11.5px;color:#8a7a80}
+.tpx--dark .tpx-logo{color:#fff}
+.tpx--dark .tpx-p{color:rgba(251,238,232,.82)}
+.tpx--dark .tpx-cta a.w{background:#fbeee8;color:#2a0f18}
+.tpx--dark .tpx-cta a.r{border-color:rgba(251,238,232,.4);color:#fbeee8;background:transparent}
+.tpx--dark .tpx-note{color:rgba(251,238,232,.6)}
+</style>
+<script src="/onae-tp.js?v=1" defer></script>
 </head>
 <body>
 
@@ -1590,7 +1613,7 @@ function render(p) {
       <div class="pd-top-price" id="pdTopPrice">${(() => { const b0 = p.bundles.find(b => b.price_raw > 0) || defaultBundle || {}; const o = Number(b0.original_price_raw), v = Number(b0.price_raw); const pc = o > v ? Math.floor((1 - v / o) * 100) : 0; return `<b id="ptpNow">${esc(b0.price || '')}</b>${pc ? `<s id="ptpWas">${esc(b0.original_price)}</s><i id="ptpPct">−${pc} %</i>` : '<s id="ptpWas" hidden></s><i id="ptpPct" hidden></i>'}<span class="ptp-ship">${p.virtual ? 'Envoyée par e-mail' : 'Livraison offerte en France &amp; Europe · 30 jours pour changer d’avis'}</span>`; })()}</div>
       ${p.days ? (() => { const sb = p.bundles.find(b => b.price_raw > 0); const d = Math.ceil(sb.price_raw / p.days * 100) / 100; return `<p class="pd-day">Le soin seul revient à <b>${d.toFixed(2).replace('.', ',')}&nbsp;€ par jour</b> : un flacon dure environ ${Math.round(p.days / 30)} mois.</p>`; })() : ''}
       <div class="stars-row">
-        ${Array.isArray(p.reviews) && p.reviews.length > 0 && Number(p.review_count) > 0 && Number(p.rating) > 0
+        ${Array.isArray(p.reviews) && p.reviews.length > 0 && Number(false) > 0 && Number(p.rating) > 0
           ? `<span class="stars">${stars(p.rating)}</span><span class="stars-count" onclick="document.getElementById('reviews').scrollIntoView({behavior:'smooth'})">${p.rating} / 5 · ${p.review_count} avis</span>`
           : (p.efficacy && p.efficacy.stats && p.efficacy.stats[0]
               ? `<span class="stars-count st-eff" onclick="(document.querySelector('.pd-eff,.eff,#efficacy')||document.getElementById('reviews')).scrollIntoView({behavior:'smooth'})"><b>${p.efficacy.stats[0].pct} %</b> constatent une amélioration ${esc(String(p.efficacy.stats[0].when || '').toLowerCase())} · test d'usage sur 50 volontaires</span>`
@@ -2296,21 +2319,16 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
       </div>
     </div>` : ''}
 
-    <section class="rv-car" id="reviews">
+    <section class="rv-car tp-sec" id="reviews">
       <p class="sec-eyebrow">Avis clients</p>
-      <h2 class="sec-h2" style="margin-bottom:20px">Ce qu'elles <span>disent</span></h2>
-      <div class="review-summary"${p.review_count ? '' : ' hidden'}>
-        <div>
-          <div class="review-big-num">${p.rating}</div>
-          <div style="color:var(--accent);font-size:18px;margin-top:4px">${stars(p.rating)}</div>
-          <div style="font-size:11px;color:var(--ink-light);margin-top:2px">${p.review_count} avis</div>
-        </div>
-        <div class="review-bars">${rbarsHTML}</div>
+      <h2 class="sec-h2" style="margin-bottom:18px">Vos avis, <span>en toute transparence</span></h2>
+      <div class="tpx">
+        <span class="tpx-logo"><i>★</i>Trustpilot</span>
+        <p class="tpx-p">Nous recueillons vos avis sur Trustpilot, une plateforme indépendante : ils y sont publiés tels quels, positifs comme négatifs.</p>
+        <div class="tpx-box" data-tp="mini" data-tp-theme="light"></div>
+        <div class="tpx-cta"><a class="w" data-tp-link="write" href="https://fr.trustpilot.com/evaluate/onaeparis.fr" target="_blank" rel="noopener">Donner mon avis</a><a class="r" data-tp-link="read" href="https://fr.trustpilot.com/review/onaeparis.fr" target="_blank" rel="noopener">Lire les avis</a></div>
+        <p class="tpx-note">Vous avez commandé chez Onaé ? Votre retour aide d'autres personnes à choisir.</p>
       </div>
-      <div class="rv-rail-wrap">
-        <div class="rv-rail" id="rvRail">${fullReviewsHTML || '<p class="pd-noreview">Ce soin vient d\'arriver : partagez le premier avis après l\'avoir essayé.</p>'}</div>
-      </div>
-      <div class="rv-nav"><div class="rv-bar" aria-hidden="true"><i></i></div><div class="rv-arw"><button type="button" data-dir="-1" aria-label="Avis précédents">←</button><button type="button" data-dir="1" aria-label="Avis suivants">→</button></div></div>
     </section>
 
     <section class="bnf${(p.benefits || []).some(b => b && b.sci) ? ' bnf--sci' : ''}" id="bienfaits" style="--aura:${/^#[0-9a-f]{6}$/i.test(p.page_bg || '') ? p.page_bg : '#f3dfe6'}" aria-labelledby="bnfT">
@@ -3261,7 +3279,7 @@ init();
     }).catch(() => {});
     if(location.hash === '#avis') setTimeout(open, 600);
   }
-  (function wait(){ if(product && document.getElementById('reviews')) load(); else setTimeout(wait, 150); })();
+  /* avis du site remplacés par Trustpilot (20/12) : plus de chargement ni de formulaire */
 })();
 </script>
 
