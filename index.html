@@ -1283,26 +1283,36 @@ html body section.testi-section::after{height:120px}
       <h3 class="rt-h">La beauté en <em>3 gestes.</em></h3>
       
     </div>
-    <!-- 3 · la routine complète -->
-    <div class="rt-offer" data-rv>
-      <div class="rt-trio" aria-hidden="true">
-        <img src="rituel-serum-peptides-m.webp" alt="" loading="lazy" decoding="async" class="t1">
-        <img src="rituel-creme-peptides-m.webp" alt="" loading="lazy" decoding="async" class="t2">
-        <img src="rituel-contour-peptides-m.webp" alt="" loading="lazy" decoding="async" class="t3">
+    <!-- 3 · la routine complète (V3 « écrin photo », 20/12) -->
+    <article class="rx">
+      <div class="rx-head">
+        <div>
+          <p class="rx-k"><span></span>Le rituel peau en burn-out</p>
+          <h3 class="rx-h">Les 3 gestes, <em>réunis.</em></h3>
+        </div>
+        <p class="rx-p">Le sérum lisse, la crème raffermit, le contour défatigue le regard. Pensés pour agir ensemble, ils offrent à votre peau ce qu'aucun soin seul ne peut lui donner : <b>un visage reposé, en entier.</b></p>
       </div>
-      <div class="rt-ob">
-        <p class="rt-k">Sérum + crème + contour des yeux</p>
-        <h3>Les 3 gestes, <em>réunis.</em></h3>
-        <p class="rt-ob-p">Sérum, crème et contour des yeux aux peptides, pensés pour agir ensemble. Le plus bel écrin pour une peau qui se repose enfin.</p>
-        <ul class="rt-perks"><li>Livraison offerte en France et en Europe</li><li>Guide Beauté offert</li><li>Bombe de bain offerte</li></ul>
+      <div class="rx-ph">
+        <picture><source media="(max-width:760px)" srcset="rituel-burnout-photo-m.webp"><img src="rituel-burnout-photo.webp" alt="Sérum Visage, Crème Anti-âge et Crème Contour des yeux aux Peptides Onaé" width="1800" height="1273" loading="lazy" decoding="async"></picture>
+        <span class="rx-sig" aria-hidden="true"><small>Rituel</small><em>signature</em><small>✦ Peptides ✦</small></span>
+        <span class="rx-off"><b id="mxO">−33 %</b><small>sur le rituel</small></span>
       </div>
-      <div class="rt-buy">
-        <span class="rt-price"><b id="mxP">74,99 €</b><s id="mxR">112,97 €</s><i id="mxO">−33 %</i></span>
-        <span class="rt-save" id="rtSave"></span>
-        <button type="button" class="rt-add" data-add-to-cart="serum-anti-age-peptides--routine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>J'adopte le rituel</button>
-        <a class="rt-more" href="/routine-peptides.html">Découvrir la routine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="rx-res">
+        <div><small>01 · Le sérum</small><b><span data-eff="serum-anti-age-peptides">97</span> %</b><p>constatent une peau améliorée*</p><i>Rides atténuées, peau repulpée, teint ravivé.</i></div>
+        <div><small>02 · La crème</small><b><span data-eff="creme-anti-age-peptides">99</span> %</b><p>constatent une peau améliorée*</p><i>Les actifs scellés, une peau plus ferme et éclatante.</i></div>
+        <div><small>03 · Le contour<span class="rx-dy"> des yeux</span></small><b><span data-eff="creme-contour-yeux-peptides">99</span> %</b><p>constatent un regard amélioré*</p><i>Pattes d'oie atténuées, regard défatigué.</i></div>
       </div>
-    </div>
+      <div class="rx-buy">
+        <div class="rx-pr"><p><b id="mxP">74,99 €</b><s id="mxR">112,97 €</s></p><span id="rtSave">Vous économisez 37,98 €</span></div>
+        <ul class="rx-perks"><li>Guide Beauté Onaé offert</li><li>Bombe de bain offerte</li><li>Livraison offerte en France et en Europe</li></ul>
+        <div class="rx-cta">
+          <button type="button" class="rx-add" data-add-to-cart="serum-anti-age-peptides--routine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>J'adopte le rituel</button>
+          <a class="rx-more" href="/routine-peptides.html">Découvrir la routine <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </article>
+    <p class="rx-end">Un soin seul traite une zone. <em>Le rituel prend soin de tout votre visage.</em></p>
+    <p class="rx-note">*Tests d'usage menés sur chaque soin, 50 volontaires par soin, auto-évaluation après 2 mois d'utilisation. Les résultats peuvent varier d'une personne à l'autre.</p>
   </div>
 </div>
 <script>
@@ -1325,6 +1335,7 @@ html body section.testi-section::after{height:120px}
     if(bb&&bb.price_raw>0){const P=bb.price_raw,R=bb.original_price_raw;document.getElementById('mxP').textContent=eur(P);
       const r=document.getElementById('mxR'),o=document.getElementById('mxO'),sv=document.getElementById('rtSave');
       if(R>P){if(r)r.textContent=eur(R);if(o)o.textContent='−'+Math.floor((1-P/R)*100)+' %';if(sv)sv.textContent='Vous économisez '+eur(R-P)}else{r&&r.remove();o&&o.remove()}}
+    document.querySelectorAll('[data-eff]').forEach(el=>{const q=(d.products||d).find(x=>x.id===el.dataset.eff),st=q&&q.efficacy&&q.efficacy.stats;if(st&&st.length&&st[st.length-1].pct)el.textContent=st[st.length-1].pct});
     if(!document.getElementById('mxsP'))return;
     const p=(d.products||d).find(x=>x.id==='serum-anti-age-peptides');if(!p)return;
     const b=(p.bundles||[])[0]||{},pr=b.price_raw,rf=b.original_price_raw;
@@ -2240,6 +2251,83 @@ html body #rituel .rt-offer{box-shadow:0 0 0 1px rgba(201,160,100,.5),0 28px 56p
 /* NOTRE HISTOIRE compacte (10/12) */
 html body #histoire .hs-stats,html body #histoire .hs-q{display:none!important}
 @media(max-width:899px){html body #histoire .hs-p+.hs-p{margin-top:12px}html body #histoire{padding-top:46px;padding-bottom:46px}}
+</style>
+<style>
+/* RITUEL COMPLET V3 « écrin photo » sur fond blanc (20/12) */
+html body #rituel{background:#fff!important;padding-bottom:84px}
+html body #rituel .rt-dust{display:none}
+.rx{--gd:rgba(201,160,100,.55);position:relative;max-width:1200px;margin:0 auto;box-sizing:border-box;border-radius:32px;background:#fff;box-shadow:0 0 0 1px var(--gd),0 60px 110px -60px rgba(122,36,67,.5);padding:44px 40px 40px;display:flex;flex-direction:column;gap:36px;color:#2a0f18}
+.rx::before{content:"";position:absolute;inset:9px;border-radius:25px;border:1px solid rgba(201,160,100,.3);pointer-events:none}
+.rx-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;padding:0 12px}
+.rx-k{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:11px;letter-spacing:.26em;font-weight:700;text-transform:uppercase;color:#a8794a}
+.rx-k span{width:32px;height:1px;background:#c9a46a}
+.rx-h{margin:0;font:400 64px/1 var(--font-d,'DM Serif Display',serif);letter-spacing:-.01em;color:#2a0f18}
+.rx-h em{font-style:italic;color:#7a2443}
+.rx-p{margin:0;font-size:16px;line-height:1.7;color:#6d5c63}
+.rx-p b{font-weight:500;color:#2a0f18}
+.rx-ph{position:relative;aspect-ratio:16/9.4;border-radius:24px;overflow:hidden;background:#f3e6de;box-shadow:inset 0 0 0 1px rgba(201,160,100,.35)}
+.rx-ph picture,.rx-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.rx-sig{position:absolute;top:28px;left:28px;width:118px;height:118px;border-radius:50%;border:1px solid rgba(168,121,74,.55);background:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.rx-sig small{font-size:9px;letter-spacing:.22em;font-weight:700;text-transform:uppercase;color:#a8794a}
+.rx-sig em{font:italic 400 24px/1 var(--font-d,'DM Serif Display',serif);color:#7a2443}
+.rx-off{position:absolute;top:28px;right:28px;width:104px;height:104px;border-radius:50%;background:#2a0f18;color:#f7ecef;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 5px rgba(255,255,255,.9),0 0 0 6px rgba(201,160,100,.7),0 20px 30px -14px rgba(42,15,24,.6)}
+.rx-off b{font:400 28px/1 var(--font-d,'DM Serif Display',serif)}
+.rx-off small{font-size:9px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:#e2be86;margin-top:5px}
+.rx-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:-8px}
+.rx-res>div{padding:4px 28px 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.rx-res>div+div{border-left:1px solid rgba(201,160,100,.4)}
+.rx-res small{font-size:11px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;color:#a8794a}
+.rx-res b{font:italic 400 58px/1 var(--font-d,'DM Serif Display',serif);color:#7a2443}
+.rx-res p{margin:0;font-size:14.5px;line-height:1.5;color:#2a0f18}
+.rx-res i{font-style:normal;font-size:13.5px;line-height:1.5;color:#6d5c63}
+.rx-buy{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(280px,auto);gap:40px;align-items:center;padding:28px 32px;border-radius:22px;background:#fbf6f2;box-shadow:inset 0 0 0 1px rgba(201,160,100,.4)}
+.rx-pr p{display:flex;align-items:baseline;gap:12px;margin:0 0 6px;white-space:nowrap}
+.rx-pr p b{font:400 52px/1 var(--font-d,'DM Serif Display',serif);color:#2a0f18}
+.rx-pr p s{font-size:16px;color:#857379}
+.rx-pr span{font-size:13.5px;font-weight:600;color:#a8794a}
+.rx-perks{list-style:none;margin:0;padding:0 0 0 36px;border-left:1px solid rgba(201,160,100,.45);display:flex;flex-direction:column;gap:9px;font-size:14px;color:#5c4a51}
+.rx-perks li::before{content:"✦";color:#c9a46a;margin-right:9px}
+.rx-cta{display:flex;flex-direction:column;gap:10px}
+.rx-add{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:0 28px;border:0;border-radius:var(--r-btn,14px);cursor:pointer;overflow:hidden;font:700 12.5px var(--font-b,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#f7ecef;background:linear-gradient(135deg,#4a1428,#2a0f18);box-shadow:0 22px 40px -20px rgba(42,15,24,.8);transition:transform .3s}
+.rx-add::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-70%;background:linear-gradient(100deg,transparent,rgba(240,217,176,.45),transparent);transform:skewX(-20deg);animation:mxBtn 4.5s ease-in-out infinite}
+.rx-add svg{width:17px;height:17px;color:#e2be86}
+.rx-add:hover{transform:translateY(-2px)}
+.rx-more{align-self:center;display:inline-flex;align-items:center;gap:8px;padding:6px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7a2443;text-decoration:none}
+.rx-more svg{width:14px;height:14px;transition:transform .4s}.rx-more:hover svg{transform:translateX(4px)}
+.rx-end{margin:44px auto 0;text-align:center;font:400 28px/1.35 var(--font-d,'DM Serif Display',serif);color:#2a0f18;max-width:900px}
+.rx-end em{color:#a8324f}
+.rx-note{margin:14px auto 0;text-align:center;font-size:12px;line-height:1.5;color:#857379;max-width:900px}
+@media(max-width:1023px){
+  .rx{padding:34px 26px 28px;gap:28px}
+  .rx-head{grid-template-columns:1fr;gap:14px;padding:0 4px}
+  .rx-h{font-size:48px}
+  .rx-buy{grid-template-columns:auto minmax(0,1fr);gap:24px}
+  .rx-cta{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .rx{padding:26px 14px 16px;gap:22px;border-radius:24px}
+  .rx::before{inset:6px;border-radius:19px}
+  .rx-k{font-size:9.5px;letter-spacing:.22em;margin-bottom:10px;gap:8px}.rx-k span{width:20px}
+  .rx-h{font-size:38px}
+  .rx-p{font-size:13.5px;line-height:1.6}
+  .rx-ph{aspect-ratio:6250/4419;border-radius:16px}
+  .rx-ph img{object-position:50% 50%}
+  .rx-sig{top:10px;left:10px;width:70px;height:70px;gap:2px}.rx-sig small{font-size:6.5px;letter-spacing:.16em}.rx-sig em{font-size:15px}
+  .rx-off{top:10px;right:10px;width:68px;height:68px;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 4px rgba(201,160,100,.7)}.rx-off b{font-size:18px}.rx-off small{font-size:6.5px;letter-spacing:.12em;margin-top:3px}
+  .rx-res{margin-top:-4px}
+  .rx-res>div{padding:2px 6px 0;gap:5px}
+  .rx-res small{font-size:8px;letter-spacing:.14em}
+  .rx-res b{font-size:36px}
+  .rx-res p{font-size:11.5px;line-height:1.35}
+  .rx-res i,.rx-dy{display:none}
+  .rx-buy{grid-template-columns:1fr;gap:16px;padding:20px 18px;text-align:center}
+  .rx-pr p{justify-content:center}.rx-pr p b{font-size:40px}
+  .rx-perks{border-left:0;padding:0;align-items:center;font-size:12.5px;gap:6px}
+  .rx-add{min-height:56px;font-size:11.5px}
+  .rx-end{margin-top:30px;font-size:21px;padding:0 8px}
+  .rx-note{font-size:10.5px;padding:0 10px}
+}
+@media(prefers-reduced-motion:reduce){.rx-add::after{animation:none}}
 </style>
 <!-- CARTES COMPACTES + COMMANDES DE CARROUSEL (accueil) -->
 <style>
