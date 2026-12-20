@@ -59,7 +59,7 @@ body{font-family:var(--font-b);background:var(--bg);color:var(--ink);font-size:1
 .gallery-prev{left:14px}.gallery-next{right:14px}
 .gallery .badge-pill{z-index:3}
 /* infographie « La science au service de votre peau » : l'étiquette cacherait le titre */
-.gallery .badge-pill{transition:opacity .4s}.gallery:has(.gallery-slide.active img[src*="-science."]) .badge-pill{opacity:0}
+.gallery .badge-pill{transition:opacity .4s}.gallery:has(.gallery-slide.active img[src*="-science."]) .badge-pill,.gallery:has(.gallery-slide.active img[src*="-benefices."]) .badge-pill{opacity:0}.gallery:has(.gallery-slide.active img[src*="-benefices."]) .gallery-dots{bottom:6px}
 @media (hover:none){.gallery-prev,.gallery-next{opacity:.85}}
 @media (prefers-reduced-motion:reduce){.gallery-slide,.gallery-slide img{transition:none}.gallery-slide img{transform:none}}
 .badge-pill{position:absolute;top:16px;left:16px;background:var(--accent);color:#fff;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px}
@@ -1567,11 +1567,11 @@ function render(p) {
     <p class="pd-crumb"><a href="/">Accueil</a> · <a href="${p.category === 'cheveux' ? 'soins-cheveux.html' : p.category === 'yeux' ? 'soins-yeux.html' : 'soins-visage.html'}">${p.category === 'cheveux' ? 'Soins cheveux' : p.category === 'yeux' ? 'Soins yeux' : 'Soins visage'}</a> · <span>${esc(p.seo_h1 || (p.name + " " + (p.name_line2 || "")).trim())}</span></p>
     <div class="buybox" id="buy-box">
       <div class="pd-media">
-      ${(() => { const imgs = (p.gallery && p.gallery.length) ? p.gallery : (p.image ? [p.image] : []);
+      ${(() => { const imgs = [].concat(p.gallery_lead || [], (p.gallery && p.gallery.length) ? p.gallery : (p.image ? [p.image] : []));
         return imgs.length > 1 ? `<div class="pd-thumbs">${imgs.map((src,i)=>`<button type="button" class="${i===0?'on':''}" data-thumb="${i}" aria-label="Photo ${i+1}"><img decoding="async" src="${esc(src)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''; })()}
       <div class="gallery" id="gallery">
         ${(() => {
-          const imgs = (p.gallery && p.gallery.length) ? p.gallery : (p.image ? [p.image] : []);
+          const imgs = [].concat(p.gallery_lead || [], (p.gallery && p.gallery.length) ? p.gallery : (p.image ? [p.image] : []));
           const slides = imgs.map((src, i) => `<div class="gallery-slide${i===0?' active':''}" data-index="${i}" style="background:${p.page_bg || p.gallery_gradient}">
               <img src="${esc(src)}" alt="${esc(galAlt(src, p, i))}" style="width:100%;height:100%;object-fit:cover">
             </div>`).join('');
@@ -3005,7 +3005,7 @@ function init() {
   const params = new URLSearchParams(window.location.search);
   const fromPath = (location.pathname.match(/^\/produits\/([^/]+)/) || [])[1];
   const id = params.get('id') || (fromPath && decodeURIComponent(fromPath)) || 'serum-anti-age-peptides';
-  fetch('/products.json?v=308')
+  fetch('/products.json?v=309')
     .then(r => r.json())
     .then(data => {
       window.__PRODS = data.products;
