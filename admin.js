@@ -185,8 +185,6 @@ ${adminNav('dash', ORD.read().filter(o => (o.status || 'Confirmée') === 'Confir
     ${exp('/api/contact/export', 'Messages de contact', 'Fichier des demandes (CSV)')}
     ${exp('/api/partner/export', 'Partenariats', 'Demandes presse et influence (CSV)')}
     ${exp('/api/loyalty/export', 'Fidélité', 'Membres Onaé Privilège (CSV)')}
-    ${exp('/api/reviews/export', 'Avis clients (sauvegarde)', 'Tous les avis du site avec leurs photos (JSON)')}
-    ${exp('/api/reviews/export?fmt=csv', 'Avis clients (tableur)', 'Tous les avis du site (CSV)')}
   </div>
 </main>
 <script>

@@ -390,7 +390,7 @@ const SECURITY_HEADERS = {
   'Content-Security-Policy': "frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
   'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
 };
-const PUBLIC_JS = new Set(['onae-noel.js', 'cart.js', 'onae-menu.js', 'onae-exit.js', 'onae-lea.js', 'bar.js', 'pump3d.js', 'coffret3d.js', 'drop3d.js', 'banner-ctl.js', 'perf.js', 'onae-stats.js', 'onae-cookies.js', 'onae-tp.js']);
+const PUBLIC_JS = new Set(['onae-noel.js', 'cart.js', 'onae-menu.js', 'onae-exit.js', 'onae-lea.js', 'bar.js', 'pump3d.js', 'coffret3d.js', 'drop3d.js', 'banner-ctl.js', 'perf.js', 'onae-stats.js', 'onae-cookies.js']);
 const PUBLIC_JSON = new Set(['products.json', 'journal.json']);
 const PRIVATE_DIRS = new Set(['data', 'scratchpad', 'node_modules', 'uploads', 'reviews-photos', 'tdata', 'private']);
 function safePath(raw){
@@ -476,7 +476,7 @@ http.createServer((req, res) => {
   if (urlPath === '/products.json' && req.method === 'GET') {          // catalogue + notes réelles (avis publiés), pour toutes les cartes du site
     try {
       const cat = JSON.parse(fs.readFileSync(path.join(__dirname, 'products.json'), 'utf8'));
-      const pub = process.env.SITE_REVIEWS === '1' ? readReviews().filter(r => r.status === 'publie') : [], agg = {};   /* avis du site remplacés par Trustpilot (20/12) */
+      const pub = readReviews().filter(r => r.status === 'publie'), agg = {};
       pub.forEach(r => { const a = agg[r.productId] || (agg[r.productId] = { n: 0, s: 0 }); a.n++; a.s += r.rating; });
       (cat.products || []).forEach(p => { const a = agg[p.id]; p.rating = a ? Math.round(a.s / a.n * 10) / 10 : 0; p.review_count = a ? a.n : 0; });
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
