@@ -107,9 +107,18 @@
       var fromCart = C && C.info && C.info(line.id);
       if (fromCart) info = Object.assign({}, info, fromCart);
     } catch (_) {}
+    /* Sur les soins vendus seuls, le catalogue sépare le nom en deux champs.
+       Les fusionner ici aligne add_to_cart sur le nom complet envoyé par view_item.
+       Les bundles/routines gardent leur propre nom commercial. */
+    var itemName = String(info.name || line.id || 'Soin Onaé').trim();
+    var isBundleLine = String(line.id || '').indexOf('--') !== -1;
+    var nameSuffix = String(info.sub || '').trim();
+    if (!isBundleLine && nameSuffix && itemName.toLowerCase().indexOf(nameSuffix.toLowerCase()) === -1) {
+      itemName = (itemName + ' ' + nameSuffix).trim();
+    }
     var item = {
       item_id: String(line.id || '').slice(0, 100),
-      item_name: String(info.name || line.id || 'Soin Onaé').slice(0, 150),
+      item_name: itemName.slice(0, 150),
       item_brand: 'Onaé',
       price: Math.max(0, Number(info.price) || 0),
       quantity: Math.max(1, Math.min(9, Number(line.qty) || 1))
