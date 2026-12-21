@@ -416,7 +416,7 @@ async function handleSessionGet(req, res, dataDir) {
     let o = null; try { o = JSON.parse(fs.readFileSync(path.join(dataDir, 'orders.json'), 'utf8')).find(x => x.stripe_session_id === id); } catch (_) {}
     if (!o) return send(404, { error: 'not_found' });
     const c = n => Math.round((Number(n) || 0) * 100);
-    return send(200, { id, status: 'complete', payment_status: 'paid', customer_email: o.email || '', customer_name: o.name || '', amount_total: c(o.total), currency: 'eur',
+    return send(200, { id, status: 'complete', payment_status: 'paid', livemode: o.livemode === true, customer_email: o.email || '', customer_name: o.name || '', amount_total: c(o.total), currency: 'eur',
       shipping: o.address ? { name: o.name || '', address: o.address } : null,
       line_items: (o.items || []).filter(i => !i.gift).map(i => ({ description: i.name, quantity: i.qty, amount: c(i.price * i.qty), product_id: i.id || '', bundle: i.bundle || '' }))
         .concat(o.shipping ? [{ description: 'Livraison Onaé', quantity: 1, amount: c(o.shipping), product_id: '', bundle: '' }] : []) });
@@ -429,6 +429,7 @@ async function handleSessionGet(req, res, dataDir) {
       id: session.id,
       status: session.status,
       payment_status: session.payment_status,
+      livemode: session.livemode === true,
       customer_email: session.customer_details?.email || session.customer_email || '',
       customer_name:  session.customer_details?.name  || '',
       amount_total:   session.amount_total,
