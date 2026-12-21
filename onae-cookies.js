@@ -52,13 +52,20 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', GA_ID, {
+    var gaConfig = {
       send_page_view: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       cookie_expires: 34128000,
       cookie_update: false
-    });
+    };
+    /* Un retour depuis Stripe ne doit pas devenir une nouvelle source d'acquisition.
+       L'ignorer uniquement sur cette page conserve la source initiale de la session. */
+    try {
+      var referrerHost = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : '';
+      if (/(^|\.)stripe\.com$/.test(referrerHost)) gaConfig.ignore_referrer = true;
+    } catch (_) {}
+    window.gtag('config', GA_ID, gaConfig);
 
     var script = document.createElement('script');
     script.async = true;
