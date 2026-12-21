@@ -63,7 +63,7 @@
        L'ignorer uniquement sur cette page conserve la source initiale de la session. */
     try {
       var referrerHost = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : '';
-      if (/(^|\\.)stripe\\.com$/.test(referrerHost)) gaConfig.ignore_referrer = true;
+      if (/(^|\.)stripe\.com$/.test(referrerHost)) gaConfig.ignore_referrer = true;
     } catch (_) {}
     window.gtag('config', GA_ID, gaConfig);
 
