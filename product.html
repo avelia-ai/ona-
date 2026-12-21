@@ -1587,7 +1587,7 @@ function render(p) {
       <p class="prod-label">${esc(p.gamme)} — ${esc(p.gamme_label)}</p>
       <h1 class="prod-title">${esc(p.seo_h1 || (p.name + " " + (p.name_line2 || "")).trim())}</h1>
 
-      <div class="pd-top-price" id="pdTopPrice">${(() => { const b0 = p.bundles.find(b => b.price_raw > 0) || defaultBundle || {}; const o = Number(b0.original_price_raw), v = Number(b0.price_raw); const pc = o > v ? Math.floor((1 - v / o) * 100) : 0; return `<b id="ptpNow">${esc(b0.price || '')}</b>${pc ? `<s id="ptpWas">${esc(b0.original_price)}</s><i id="ptpPct">−${pc} %</i>` : '<s id="ptpWas" hidden></s><i id="ptpPct" hidden></i>'}<span class="ptp-ship">${p.virtual ? 'Envoyée par e-mail' : 'Livraison offerte en France &amp; Europe · 30 jours pour changer d’avis'}</span>`; })()}</div>
+      <div class="pd-top-price" id="pdTopPrice">${(() => { const b0 = defaultBundle || p.bundles.find(b => b.price_raw > 0) || {}; const o = Number(b0.original_price_raw), v = Number(b0.price_raw); const pc = o > v ? Math.floor((1 - v / o) * 100) : 0; return `<b id="ptpNow">${esc(b0.price || '')}</b>${pc ? `<s id="ptpWas">${esc(b0.original_price)}</s><i id="ptpPct">−${pc} %</i>` : '<s id="ptpWas" hidden></s><i id="ptpPct" hidden></i>'}<span class="ptp-ship">${p.virtual ? 'Envoyée par e-mail' : 'Livraison offerte en France &amp; Europe · 30 jours pour changer d’avis'}</span>`; })()}</div>
       ${p.days ? (() => { const sb = p.bundles.find(b => b.price_raw > 0); const d = Math.ceil(sb.price_raw / p.days * 100) / 100; return `<p class="pd-day">Le soin seul revient à <b>${d.toFixed(2).replace('.', ',')}&nbsp;€ par jour</b> : un flacon dure environ ${Math.round(p.days / 30)} mois.</p>`; })() : ''}
       <div class="stars-row">
         ${Array.isArray(p.reviews) && p.reviews.length > 0 && Number(p.review_count) > 0 && Number(p.rating) > 0
@@ -2870,8 +2870,12 @@ function selectBundle(id) {
   if (pd2) pd2.textContent = b.price;
   document.getElementById('sticky-price').textContent = b.price;
   document.getElementById('sticky-label').textContent = b.name;
-  if (false) { const n = document.getElementById('ptpNow'), w = document.getElementById('ptpWas'), c = document.getElementById('ptpPct'); const o = Number(b.original_price_raw), v = Number(b.price_raw); const pc = o > v ? Math.floor((1 - v / o) * 100) : 0;
-    if (n) n.textContent = b.price; if (w) { w.hidden = !pc; w.textContent = b.original_price || ''; } if (c) { c.hidden = !pc; c.textContent = '−' + pc + ' %'; } }
+  const n = document.getElementById('ptpNow'), w = document.getElementById('ptpWas'), c = document.getElementById('ptpPct');
+  const o = Number(b.original_price_raw), v = Number(b.price_raw);
+  const pc = o > v ? Math.floor((1 - v / o) * 100) : 0;
+  if (n) n.textContent = b.price;
+  if (w) { w.hidden = !pc; w.textContent = b.original_price || ''; }
+  if (c) { c.hidden = !pc; c.textContent = pc ? '−' + pc + ' %' : ''; }
   updateShipGift(true);
   updatePrivilege(true);
   if (window.__pp4x) window.__pp4x();
