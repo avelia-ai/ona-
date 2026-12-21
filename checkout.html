@@ -339,7 +339,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 
       /* GA4 purchase : uniquement après confirmation Stripe "paid", avec des données produit non personnelles. */
       const trackPurchase = () => {
-        if (data.payment_status !== 'paid' || !data.id || !window.OnaeStats || !window.OnaeStats.purchase) return;
+        if (data.payment_status !== 'paid' || data.livemode !== true || !data.id || !window.OnaeStats || !window.OnaeStats.purchase) return;
         const purchaseKey = 'onae_ga4_purchase_' + data.id;
         try { if (sessionStorage.getItem(purchaseKey) === '1') return; } catch (_) {}
         const purchasedLines = (data.line_items || []).filter(li => !li.description?.startsWith('Livraison'));
