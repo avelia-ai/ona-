@@ -101,6 +101,8 @@ module.exports = function (ROOT) {
     const t = enProducts()[p.id];
     if (!t) return p;
     const out = Object.assign({}, p, t);
+    const labels = { 'Gamme o·boost':'o·boost Collection', 'Gamme o·répare':'o·répare Collection', 'Gamme o·hydraline':'o·hydraline Collection', 'Gamme o·care':'o·care Collection', 'Carte cadeau':'Gift Card', 'Sélection Onaé':'Onaé Selection', 'Nouveau':'New', 'Nouveauté':'New', 'Bestseller':'Bestseller', 'En stock — expédition sous 24h':'In Stock — Ships Within 24 Hours', 'En stock':'In Stock' };
+    ['gamme_label','badge','stock_label'].forEach(k => { if (typeof out[k] === 'string') out[k] = labels[out[k]] || out[k]; });
     if (!t.fatigue_active) { delete out.fatigue_active; delete out.texture; delete out.science; }
     if (!t.efficacy) { out.efficacy = null; out.projection = null; }
     if (!t.ingredients_full) out.ingredients_full = '';
