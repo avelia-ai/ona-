@@ -28,7 +28,7 @@ function checkScript(source, label) {
 }
 
 const jsFiles = [
-  'server.js', 'seo.js', 'stripe.js', 'paypal.js',
+  'server.js', 'seo.js', 'stripe.js', 'paypal.js', 'english-render.js',
   'cart.js', 'onae-i18n-en.js'
 ];
 for (const file of jsFiles) checkScript(read(file), file);
@@ -42,6 +42,12 @@ for (const file of ['product.html', 'panier.html', 'paiement.html', 'checkout.ht
     checkScript(body, file + ' inline script #' + (i + 1));
   }
 }
+
+const englishRender = require('../english-render');
+const renderedSample = englishRender('<html lang="fr"><body><p>Votre panier est vide</p><script type="application/ld+json">{"inLanguage":"fr-FR","name":"Accueil"}</script></body></html>');
+assert(renderedSample.includes('Your bag is empty'), 'Server-side English rendering does not translate first-paint HTML');
+assert(renderedSample.includes('"inLanguage":"en-GB"'), 'Server-side English rendering does not localize JSON-LD language');
+assert(renderedSample.includes('"name":"Home"'), 'Server-side English rendering does not localize JSON-LD text');
 
 const catalogue = parseJson('products.json');
 const englishProducts = parseJson('en-products.json');
