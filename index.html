@@ -2613,7 +2613,10 @@ html body #manifeste{padding-top:40px}
 /* 16/12 : ordre manifeste → Nos soins → Notre histoire → routines (4 gammes) → lettre : l'arc bordeaux de #pourquoi se pose sur le bas du rituel (#rituel) */
 html body #rituel{padding-bottom:calc(92px + 64px)}
 html body #histoire{padding-bottom:56px!important}
-html body #routines.rtc{padding-top:64px!important;padding-bottom:72px!important;background:linear-gradient(180deg,#f7e9e6 0%,#fdf6f8 22%,#fff 50%,#fff 78%,#f3dde1 100%)}
+html body #routines.rtc{padding-top:64px!important;padding-bottom:72px!important;background:#fff}
+/* 22/12 : routines sur fond blanc pur, « Notre histoire » se fond dans le blanc */
+html body #routines.rtc::before{display:none}
+html body #histoire{background:radial-gradient(70% 90% at 85% 40%,#f6dfe2 0%,rgba(246,223,226,0) 70%),linear-gradient(180deg,#fbf4f1 0%,#f7e9e6 62%,#fcf6f5 86%,#fff 100%)}
 @media(max-width:760px){html body #rituel{padding-bottom:calc(38px + 52px)}}
 @media(max-width:699px){html body #routines.rtc{padding-top:44px!important;padding-bottom:48px!important}html body #histoire{padding-bottom:40px!important}}
 html body :is(#products,#nouveautes) .pname em::before{content:" "}
