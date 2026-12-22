@@ -483,6 +483,130 @@ http.createServer((req, res) => {
       res.end(JSON.stringify(cat)); return;
     } catch (e) { console.error('products.json', e); }
   }
+  // English storefront: same product catalogue and templates, under stable /en/ URLs.
+  if (urlPath === '/en' || urlPath === '/en/' || urlPath.startsWith('/en/')) {
+    let sourcePath = urlPath === '/en' || urlPath === '/en/' ? '/' : urlPath.slice(3);
+    if (!sourcePath.startsWith('/')) sourcePath = '/' + sourcePath;
+    if (seoRoute(req, res, sourcePath, 'en')) return;
+
+    let supportedMeta = {};
+    try { supportedMeta = JSON.parse(fs.readFileSync(path.join(__dirname, 'en-page-meta.json'), 'utf8')); } catch (_) {}
+    let supportedPath = sourcePath;
+    if (supportedPath !== '/' && !path.extname(supportedPath)) supportedPath += '.html';
+    if (!Object.prototype.hasOwnProperty.call(supportedMeta, supportedPath === '/index.html' ? '/' : supportedPath)) {
+      const queryAt = String(req.url || '').indexOf('?');
+      const query = queryAt >= 0 ? String(req.url).slice(queryAt) : '';
+      res.writeHead(302, { Location: sourcePath + query, 'Cache-Control': 'no-store' });
+      res.end(); return;
+    }
+
+    let relative = sourcePath === '/' ? 'index.html' : sourcePath.slice(1);
+    let normalizedPath = sourcePath;
+    if (!path.extname(relative)) {
+      if (fs.existsSync(path.join(__dirname, relative + '.html'))) {
+        relative += '.html';
+        normalizedPath += '.html';
+      }
+    }
+    const englishFile = path.resolve(__dirname, relative);
+    if (!englishFile.startsWith(path.resolve(__dirname) + path.sep) || !fs.existsSync(englishFile) || path.extname(englishFile).toLowerCase() !== '.html') {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Not found'); return;
+    }
+    fs.readFile(englishFile, 'utf8', (err, html) => {
+      if (err) { res.writeHead(404); res.end('Not found'); return; }
+      html = seoRoute.enhance(html, normalizedPath);
+      let metas = {};
+      try { metas = JSON.parse(fs.readFileSync(path.join(__dirname, 'en-page-meta.json'), 'utf8')); } catch (_) {}
+      const meta = metas[normalizedPath] || metas[sourcePath] || (normalizedPath === '/index.html' ? metas['/'] : null);
+      const frPath = normalizedPath === '/index.html' ? '/' : normalizedPath;
+      const enPath = '/en' + (frPath === '/' ? '/' : frPath);
+      const frCanonical = 'https://www.onaeparis.fr' + frPath;
+      const enCanonical = 'https://www.onaeparis.fr' + enPath;
+      const escHtml = value => String(value || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+      if (meta && meta.title) {
+        html = html.replace(/<title>[^<]*<\/title>/i, '<title>' + escHtml(meta.title) + '</title>');
+        html = html.replace(/<meta property="og:title" content="[^"]*">/i, '<meta property="og:title" content="' + escHtml(meta.title) + '">');
+        html = html.replace(/<meta name="twitter:title" content="[^"]*">/i, '<meta name="twitter:title" content="' + escHtml(meta.title) + '">');
+      }
+      if (meta && meta.description) {
+        const tag = '<meta name="description" content="' + escHtml(meta.description) + '">';
+        if (/<meta name="description" content="[^"]*">/i.test(html)) html = html.replace(/<meta name="description" content="[^"]*">/i, tag);
+        else html = html.replace('</title>', '</title>\n' + tag);
+        html = html.replace(/<meta property="og:description" content="[^"]*">/i, '<meta property="og:description" content="' + escHtml(meta.description) + '">');
+        html = html.replace(/<meta name="twitter:description" content="[^"]*">/i, '<meta name="twitter:description" content="' + escHtml(meta.description) + '">');
+      }
+      html = html.replace(/<html([^>]*)lang=["']fr["']/i, '<html$1lang="en"');
+      /* enhancePage peut ajouter le hreflang EN réciproque côté FR ; on le reconstruit ici avec l'URL EN exacte. */
+      html = html.replace(/<link rel="alternate" hreflang="en" href="[^"]+">\s*/ig, '');
+      html = html.replace(/<link rel="canonical" href="[^"]+">/i, '<link rel="canonical" href="' + enCanonical + '">');
+      html = html.replace(/<link rel="alternate" hreflang="fr-FR" href="[^"]+">/i, '<link rel="alternate" hreflang="fr-FR" href="' + frCanonical + '">');
+      html = html.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/i, '<link rel="alternate" hreflang="x-default" href="' + frCanonical + '">');
+      html = html.replace('<link rel="alternate" hreflang="x-default" href="' + frCanonical + '">', '<link rel="alternate" hreflang="en" href="' + enCanonical + '">\n<link rel="alternate" hreflang="x-default" href="' + frCanonical + '">');
+      html = html.replace(/<meta property="og:url" content="[^"]*">/i, '<meta property="og:url" content="' + enCanonical + '">');
+      html = html.replace(/<meta property="og:locale" content="[^"]*">/i, '<meta property="og:locale" content="en_GB">');
+      if (!/<base\s/i.test(html)) html = html.replace('</title>', '</title>\n<base href="/">');
+      /* Keep structured data aligned with the English canonical and on-page metadata. */
+      let enProductTranslations = {}, productCatalog = [];
+      try { enProductTranslations = JSON.parse(fs.readFileSync(path.join(__dirname, 'en-products.json'), 'utf8')); } catch (_) {}
+      try { productCatalog = JSON.parse(fs.readFileSync(path.join(__dirname, 'products.json'), 'utf8')).products || []; } catch (_) {}
+      const enProductsByUrl = {};
+      productCatalog.forEach(p => {
+        const slug = p.slug || p.id;
+        const t = enProductTranslations[p.id];
+        if (t) enProductsByUrl['/produits/' + encodeURIComponent(slug)] = { name: [t.name, t.name_line2].filter(Boolean).join(' '), url: 'https://www.onaeparis.fr/en/produits/' + encodeURIComponent(slug) };
+      });
+      const crumbLabels = {
+        'Accueil':'Home','Nos gammes':'Our collections','Soins visage':'Face care',
+        'Soins contour des yeux':'Eye care','Soins yeux':'Eye care','Soins cheveux':'Hair care',
+        'Coffrets & duos':'Gift sets & duos','Le Journal':'The Journal','Notre histoire':'Our story'
+      };
+      const localizeSchema = value => {
+        if (Array.isArray(value)) return value.map(localizeSchema);
+        if (!value || typeof value !== 'object') return value;
+        const type = value['@type'];
+        if (typeof value.inLanguage === 'string') value.inLanguage = 'en-GB';
+        if (type === 'CollectionPage' || type === 'WebPage' || type === 'AboutPage' || type === 'ContactPage') {
+          if (meta && meta.title) value.name = meta.title;
+          if (meta && meta.description) value.description = meta.description;
+          value.url = enCanonical;
+          if (value['@id']) value['@id'] = enCanonical + '#webpage';
+        }
+        if (typeof value.name === 'string') {
+          if (crumbLabels[value.name]) value.name = crumbLabels[value.name];
+          if (meta && value.name === (meta.title || '')) value.name = meta.title;
+        }
+        ['url','item','mainEntityOfPage'].forEach(key => {
+          if (typeof value[key] !== 'string') return;
+          try {
+            const u = new URL(value[key]);
+            if (u.origin !== 'https://www.onaeparis.fr') return;
+            const product = enProductsByUrl[u.pathname];
+            if (product) {
+              value[key] = product.url;
+              if (value.name && /ListItem/.test(type || '')) value.name = product.name;
+              return;
+            }
+            const localPath = u.pathname === '/' ? '/' : u.pathname;
+            if (Object.prototype.hasOwnProperty.call(supportedMeta, localPath)) {
+              value[key] = 'https://www.onaeparis.fr/en' + (localPath === '/' ? '/' : localPath);
+            }
+          } catch (_) {}
+        });
+        Object.keys(value).forEach(key => { if (key !== 'item' && key !== '@id') value[key] = localizeSchema(value[key]); });
+        if (value.item && typeof value.item === 'object') value.item = localizeSchema(value.item);
+        return value;
+      };
+      html = html.replace(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi, (whole, raw) => {
+        try { return whole.replace(raw, JSON.stringify(localizeSchema(JSON.parse(raw)))); } catch (_) { return whole; }
+      });
+      if (!html.includes('/onae-i18n-en.js')) html = html.replace('</title>', '</title>\n<script src="/onae-i18n-en.js?v=3"></script>');
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+      res.end(html);
+    });
+    return;
+  }
+
   if (seoRoute(req, res, urlPath)) return;          // robots.txt, sitemap.xml, llms.txt, /produits/<slug>
 
   if ((urlPath === '/api/guide' || urlPath === '/api/me/guide') && require('./guide').route(req, res, urlPath, accountsRoute)) return;
