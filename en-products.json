@@ -3,61 +3,605 @@
     "name": "Age-Defying Face Serum",
     "name_line2": "with Peptides",
     "subtitle": "Natural peptides + hyaluronic acid + antioxidants. Plumper-looking skin and softened fine lines.",
-    "description": "A peptide-powered face serum that helps skin look smoother, plumper and more radiant. Its formula combines Hexapeptide-11, hyaluronic acid, blueberry seed oil and antioxidant-rich botanical extracts."
+    "description": "A peptide-powered face serum that helps skin look smoother, plumper and more radiant. Its formula combines Hexapeptide-11, hyaluronic acid, blueberry seed oil and antioxidant-rich botanical extracts.",
+    "benefits": [
+      {
+        "title": "Skin that looks visibly younger",
+        "desc": "Peptides help smooth the look of wrinkles and fine lines, so your reflection looks refreshed."
+      },
+      {
+        "title": "A plumper, more vibrant-looking face",
+        "desc": "Hyaluronic acid helps replenish skin with moisture for a plumper-looking feel."
+      },
+      {
+        "title": "The firmness of your best years",
+        "desc": "Organic blueberry and antioxidants help maintain skin's natural suppleness."
+      },
+      {
+        "title": "A glow that gets noticed",
+        "desc": "Vitamin C and ginkgo help revive radiance and brighten the look of the complexion."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to a clean, dry face in the morning and/or evening."
+      },
+      {
+        "title": "Apply",
+        "desc": "Dispense 2–3 pumps onto your fingertips and gently pat over the face and neck."
+      },
+      {
+        "title": "Massage",
+        "desc": "Massage in upward circular motions until fully absorbed."
+      },
+      {
+        "title": "Finish",
+        "desc": "Allow to absorb before applying your usual moisturiser. Avoid the eye area."
+      }
+    ],
+    "faq": [
+      {
+        "q": "From what age can I use this serum?",
+        "a": "This serum is suitable from age 25, when the first visible signs of ageing may begin to appear. It is suitable for all skin types."
+      },
+      {
+        "q": "How long does it take to see results?",
+        "a": "The first improvements in hydration and radiance may be visible after 2 weeks. For a more complete anti-ageing routine, regular use over 4–8 weeks is recommended."
+      },
+      {
+        "q": "Can I use it with other skincare products?",
+        "a": "Yes. Apply the serum after cleansing and before your moisturiser. It pairs well with the Onaé peptide eye cream."
+      },
+      {
+        "q": "Is the serum suitable for sensitive skin?",
+        "a": "The formula is gentle and enriched with soothing organic aloe vera. If your skin is very reactive, test it on a small area first."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "huile-fortifiante-romarin": {
     "name": "Strengthening Hair & Scalp Oil",
     "name_line2": "with Rosemary",
     "subtitle": "Rosemary + peppermint + 8 botanical oils. Nourishes the scalp, strengthens hair and boosts shine.",
-    "description": "A nourishing blend of rosemary, peppermint and eight botanical oils, designed to care for the scalp while leaving hair softer, stronger-looking and shinier."
+    "description": "A nourishing blend of rosemary, peppermint and eight botanical oils, designed to care for the scalp while leaving hair softer, stronger-looking and shinier.",
+    "benefits": [
+      {
+        "title": "Stronger-looking hair, day after day",
+        "desc": "Rosemary and nettle support hair that looks stronger and more resilient."
+      },
+      {
+        "title": "Mirror-like shine",
+        "desc": "Argan and hemp oils help coat the hair fibre for softness and shine."
+      },
+      {
+        "title": "A nourished, cared-for scalp",
+        "desc": "Avocado, olive and organic sweet almond oils nourish the scalp."
+      },
+      {
+        "title": "An invigorating massage ritual",
+        "desc": "Peppermint provides a refreshing sensation during your scalp massage."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Apply",
+        "desc": "Use the dropper to apply a few drops directly to the scalp, section by section, or through the lengths."
+      },
+      {
+        "title": "Massage",
+        "desc": "Massage with your fingertips in small circles for 2–3 minutes to distribute the oil."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for at least 15 minutes, or overnight for a more intensive treatment."
+      },
+      {
+        "title": "Wash",
+        "desc": "Wash with your usual shampoo. Use 1–3 times a week."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is it suitable for all hair types?",
+        "a": "Yes, the formula is suitable for all hair types. For fine hair, focus on the scalp and wash out after 15–30 minutes."
+      },
+      {
+        "q": "How long should I leave it on?",
+        "a": "Leave it on for at least 15 minutes before shampooing. You can also leave it overnight for a more intensive treatment."
+      },
+      {
+        "q": "How often should I use it?",
+        "a": "Use 1–3 times a week, massaging it into the scalp. Consistency is key."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "masque-cheveux-keratine": {
     "name": "Intensive Keratin Hair Mask",
     "name_line2": "Repairing Treatment",
     "subtitle": "Keratin + wheat proteins + vitamin E. Helps repair, strengthen and rehydrate hair while restoring shine.",
-    "description": "An intensive hair mask formulated with keratin, wheat proteins and vitamin E to help smooth, nourish and strengthen dry or damaged-looking hair."
+    "description": "An intensive hair mask formulated with keratin, wheat proteins and vitamin E to help smooth, nourish and strengthen dry or damaged-looking hair.",
+    "benefits": [
+      {
+        "title": "Salon-like hair, at home",
+        "desc": "Keratin helps care for weakened areas of the hair, leaving lengths and ends looking smoother."
+      },
+      {
+        "title": "Less breakage, more length",
+        "desc": "Helps hair feel more resilient and reduces the look of breakage and split ends."
+      },
+      {
+        "title": "Softness you'll want to touch",
+        "desc": "Shea, avocado and organic coconut oils nourish dry-feeling hair."
+      },
+      {
+        "title": "Brilliant shine",
+        "desc": "Vitamin E and minerals help restore softness, shine and luminosity."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wash",
+        "desc": "After shampooing, gently squeeze excess water from your hair with a towel."
+      },
+      {
+        "title": "Apply",
+        "desc": "Distribute generously through the lengths and ends, focusing on damaged areas."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for 5–10 minutes while the keratin cares for the hair fibre."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly with lukewarm water. Use 1–2 times a week."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "Suitable for dry, damaged, fragile hair or hair with split ends, whether straight, wavy, curly or coily."
+      },
+      {
+        "q": "How often should I use it?",
+        "a": "Use 1–2 times a week after shampooing, in place of your usual conditioner."
+      },
+      {
+        "q": "Can I combine it with other Onaé products?",
+        "a": "Yes. Use the Scalp Scrub once a week, apply the mask through the lengths, and finish with the Keratin Hair Mist for everyday care."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "shampoing-keratine": {
     "name": "Nourishing & Volumising Shampoo",
     "name_line2": "with Keratin",
     "subtitle": "Hydrolysed keratin + moisturising complex. Hair feels fuller, stronger, smoother, softer and protected.",
-    "description": "A nourishing shampoo with hydrolysed keratin and a moisturising complex to cleanse hair while helping it feel softer, smoother and fuller."
+    "description": "A nourishing shampoo with hydrolysed keratin and a moisturising complex to cleanse hair while helping it feel softer, smoother and fuller.",
+    "benefits": [
+      {
+        "title": "Volume from the first wash",
+        "desc": "Keratin helps coat each strand for hair that looks fuller."
+      },
+      {
+        "title": "Stronger, more resilient hair",
+        "desc": "Helps reinforce the hair fibre and reduce the look of breakage."
+      },
+      {
+        "title": "Smooth, manageable softness",
+        "desc": "Organic rosemary and mint help leave hair feeling soft and manageable."
+      },
+      {
+        "title": "Natural-looking shine",
+        "desc": "Hair looks smoother, softer and more luminous with every wash."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wet",
+        "desc": "Thoroughly wet your hair with lukewarm water."
+      },
+      {
+        "title": "Apply",
+        "desc": "Work a small amount into a lather, gently massaging the scalp before moving through the lengths."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly with lukewarm water. Repeat if needed."
+      },
+      {
+        "title": "Complete",
+        "desc": "For best results, pair with the Onaé Keratin Repairing Hair Mask 1–2 times a week."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "Suitable for all hair types, especially fragile, brittle, damaged or fine hair lacking volume. It can also be used on coloured hair."
+      },
+      {
+        "q": "How often should I use it?",
+        "a": "Use with each wash in place of your usual shampoo. For a complete routine, pair it with the Onaé Keratin Repairing Hair Mask."
+      },
+      {
+        "q": "Can I use it with the Onaé mask?",
+        "a": "Yes. This is an ideal routine: shampoo with each wash, then apply the mask through the lengths 1–2 times a week."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "shampoing-boucles": {
     "name": "Hydrating Shampoo",
     "name_line2": "for Curly Hair",
     "subtitle": "Aloe vera & argan oil. Helps redefine, rehydrate and protect curls while enhancing their shine.",
-    "description": "A curl-friendly shampoo with aloe vera and argan oil, created to cleanse gently while helping curls feel hydrated, defined and supple."
+    "description": "A curl-friendly shampoo with aloe vera and argan oil, created to cleanse gently while helping curls feel hydrated, defined and supple.",
+    "benefits": [
+      {
+        "title": "Curls that feel like you",
+        "desc": "Argan oil and aloe vera help redefine curls from the first wash."
+      },
+      {
+        "title": "Soft, hydrated curls",
+        "desc": "Glycerin and flaxseed help hydrate curls so they feel soft and lively."
+      },
+      {
+        "title": "Easier detangling",
+        "desc": "Helps detangle without weighing hair down, making styling easier."
+      },
+      {
+        "title": "Gentle care",
+        "desc": "A gentle cleansing base with coco-glucoside, in a vegan formula."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wet",
+        "desc": "Thoroughly wet your curly hair with lukewarm water."
+      },
+      {
+        "title": "Apply",
+        "desc": "Work a small amount between your palms and gently massage the scalp, then the lengths and ends."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly with lukewarm water. Repeat if needed."
+      },
+      {
+        "title": "Complete",
+        "desc": "For more defined, nourished curls, apply the Onaé Hair Mask through the lengths after shampooing, 1–2 times a week."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "This shampoo is specially formulated for curly, dehydrated, dull or hard-to-style hair. It is also suitable for wavy hair."
+      },
+      {
+        "q": "How often should I use it?",
+        "a": "Use with each wash in place of your usual shampoo. For extra care, pair it with the Onaé Hair Mask 1–2 times a week."
+      },
+      {
+        "q": "Does it contain sulphates?",
+        "a": "No. The formula uses coco-glucoside and cocamidopropyl betaine, mild cleansing agents of natural origin that cleanse without harshly stripping curly hair."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "apres-shampoing-hydratant": {
     "name": "Hydrating Conditioner",
     "name_line2": "with Argan Oil",
     "subtitle": "Argan oil & wheat proteins. Helps rehydrate and strengthen hair, care for the ends and restore volume and shine.",
-    "description": "A hydrating conditioner with argan oil and wheat proteins to soften lengths, ease detangling and leave hair feeling nourished."
+    "description": "A hydrating conditioner with argan oil and wheat proteins to soften lengths, ease detangling and leave hair feeling nourished.",
+    "benefits": [
+      {
+        "title": "Silky-soft hair",
+        "desc": "Argan and coconut oils help smooth the ends for an irresistibly soft feel."
+      },
+      {
+        "title": "Hydrated, stronger-feeling hair",
+        "desc": "Aloe vera and wheat proteins help restore moisture and strength."
+      },
+      {
+        "title": "Movement and shine",
+        "desc": "Helps detangle without weighing hair down, preserving movement and shine."
+      },
+      {
+        "title": "A natural, vegan formula",
+        "desc": "Made with aloe vera juice and organic ingredients in a vegan formula."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wash",
+        "desc": "After using your Onaé shampoo, gently squeeze excess water from your hair."
+      },
+      {
+        "title": "Apply",
+        "desc": "Work a small amount through the lengths and ends, avoiding the roots."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for a few minutes, gently detangling with your fingers or a wide-tooth comb."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly with lukewarm water for soft, lightweight, luminous hair."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "Suitable for all hair types, especially fragile, dehydrated or dull hair, and hair with dry or brittle ends."
+      },
+      {
+        "q": "How often should I use it?",
+        "a": "Use after every shampoo. For more intensive care, pair it with the Onaé Hair Mask 1–2 times a week."
+      },
+      {
+        "q": "Will it weigh my hair down?",
+        "a": "When applied to the lengths and ends and rinsed thoroughly, it nourishes and detangles without weighing hair down."
+      },
+      {
+        "q": "Does it contain gluten?",
+        "a": "The formula contains hydrolysed wheat protein. If you have a known sensitivity, test on a small area before first use."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "shampoing-sec-quick-refresh": {
     "name": "Quick Refresh Dry Shampoo",
     "name_line2": "",
     "subtitle": "Rice starch & botanical extracts. Refreshes hair and adds lightness and volume in seconds, with no rinsing.",
-    "description": "A no-rinse dry shampoo with rice starch and botanical extracts, designed to refresh roots and add a feeling of lightness between washes."
+    "description": "A no-rinse dry shampoo with rice starch and botanical extracts, designed to refresh roots and add a feeling of lightness between washes.",
+    "benefits": [
+      {
+        "title": "Fresh-looking hair in 30 seconds",
+        "desc": "Rice starch absorbs excess sebum without water or rinsing."
+      },
+      {
+        "title": "Volume when you're in a hurry",
+        "desc": "Flat-looking hair gains body from the roots."
+      },
+      {
+        "title": "A soothed-feeling scalp",
+        "desc": "Echinacea and panthenol help care for a scalp prone to discomfort."
+      },
+      {
+        "title": "Your bag essential",
+        "desc": "A fine, non-aerosol mist to keep in your bag. Vegan."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Shake",
+        "desc": "Shake the bottle well before each use."
+      },
+      {
+        "title": "Spray",
+        "desc": "On dry hair, spray about 20 cm from the roots, section by section."
+      },
+      {
+        "title": "Massage",
+        "desc": "Gently massage with your fingertips to distribute the product, then leave for a few moments."
+      },
+      {
+        "title": "Style",
+        "desc": "Brush or style to remove any excess. Hair feels fresh, light and full of volume."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "Suitable for all hair types, including curly hair. Ideal between washes or to refresh flat-looking hair."
+      },
+      {
+        "q": "Does it leave white marks?",
+        "a": "The fine mist is designed to distribute evenly. Shake well, spray from a distance and brush after application for an invisible-looking finish."
+      },
+      {
+        "q": "Can it replace shampoo?",
+        "a": "It helps extend freshness between washes but does not replace a regular shampoo. Alternate with your Onaé shampoo."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "apres-shampoing-agrumes": {
     "name": "Refreshing Citrus Conditioner",
     "name_line2": "",
     "subtitle": "Natural citrus extracts & wheat protein. Nourishes hair, smooths the ends and helps restore softness, shine and manageability.",
-    "description": "A refreshing conditioner with citrus extracts and wheat protein to nourish lengths, smooth the ends and make detangling easier."
+    "description": "A refreshing conditioner with citrus extracts and wheat protein to nourish lengths, smooth the ends and make detangling easier.",
+    "benefits": [
+      {
+        "title": "A burst of vitality",
+        "desc": "Lemon and sweet orange bring a lively scent and help hair look luminous."
+      },
+      {
+        "title": "Soft, supple hair",
+        "desc": "Betaine and panthenol help restore softness and vitality to dry-feeling hair."
+      },
+      {
+        "title": "Smoother-looking ends",
+        "desc": "Wheat protein helps coat and smooth damaged-looking ends."
+      },
+      {
+        "title": "Easy detangling",
+        "desc": "A creamy texture that helps detangle instantly."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wash",
+        "desc": "After shampooing, gently squeeze out excess water."
+      },
+      {
+        "title": "Apply",
+        "desc": "Work a small amount through the lengths and ends, avoiding the roots."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for 1–3 minutes so the ingredients can care for the hair fibre."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly with lukewarm water. Hair feels soft, smooth and easy to detangle."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "Suitable for all hair types, especially dull, dry or damaged hair and hair prone to split ends."
+      },
+      {
+        "q": "Can I use it every day?",
+        "a": "Yes, use after each shampoo. Apply through the lengths and ends, avoiding the roots."
+      },
+      {
+        "q": "Which shampoo should I pair it with?",
+        "a": "It complements all Onaé shampoos for a complete routine, from cleansing to care."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Free delivery in France and Europe."
+      }
+    ]
   },
   "shampoing-doux-hydratant": {
     "name": "Gentle Hydrating Shampoo",
     "name_line2": "",
     "subtitle": "Aloe vera juice & botanical extracts. Helps rehydrate and soften hair while restoring natural-looking shine.",
-    "description": "A gentle shampoo based on aloe vera juice and botanical extracts, created to cleanse while leaving hair feeling soft and hydrated."
+    "description": "A gentle shampoo based on aloe vera juice and botanical extracts, created to cleanse while leaving hair feeling soft and hydrated.",
+    "benefits": [
+      {
+        "title": "Hydration from root to tip",
+        "desc": "Organic aloe vera juice and sodium PCA help replenish moisture throughout the hair fibre."
+      },
+      {
+        "title": "Softness with every wash",
+        "desc": "Gentle cleansing agents leave hair feeling supple and easy to detangle."
+      },
+      {
+        "title": "Luminous-looking hair",
+        "desc": "Ginkgo, burdock and sea kale extracts help enhance shine."
+      },
+      {
+        "title": "A natural, vegan formula",
+        "desc": "Made with aloe vera juice and organic ingredients in a vegan formula."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wet",
+        "desc": "Thoroughly wet your hair with lukewarm water."
+      },
+      {
+        "title": "Apply",
+        "desc": "Place a small amount in your palm and gently massage the scalp, then distribute through the lengths."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly with lukewarm water. Repeat if needed."
+      },
+      {
+        "title": "Complete",
+        "desc": "For softer lengths, follow with the Onaé Hydrating Conditioner."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "Suitable for all hair types, especially dull, dehydrated, fragile or brittle hair."
+      },
+      {
+        "q": "Can I use it every day?",
+        "a": "Yes, its gentle formula is suitable for frequent use. Pair it with the Onaé Hydrating Conditioner for a complete routine."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "gommage-cuir-chevelu-romarin-menthe": {
     "name": "Rosemary & Mint Scalp Scrub",
     "name_line2": "",
     "subtitle": "Exfoliating and cleansing care with natural rosemary and mint for a refreshed-feeling scalp and glossy-looking hair.",
-    "description": "A scalp exfoliating treatment with rosemary and mint to help lift away product build-up and leave the scalp feeling fresh."
+    "description": "A scalp exfoliating treatment with rosemary and mint to help lift away product build-up and leave the scalp feeling fresh.",
+    "benefits": [
+      {
+        "title": "A fresh-feeling scalp",
+        "desc": "Helps lift away the build-up that can weigh down the scalp."
+      },
+      {
+        "title": "Helps remove flakes and impurities",
+        "desc": "Cherry stone powder and kaolin help remove flakes and impurities."
+      },
+      {
+        "title": "A soothing wave of freshness",
+        "desc": "Mint and shea butter help soothe the feeling of irritation and dryness."
+      },
+      {
+        "title": "Energised-looking roots",
+        "desc": "Rosemary and peppermint bring a revitalising, refreshing feel to the roots."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wet",
+        "desc": "Thoroughly wet your hair and scalp."
+      },
+      {
+        "title": "Massage",
+        "desc": "Take a small amount and massage the scalp with your fingertips in small circular motions, section by section."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for 5–15 minutes to let the rosemary and mint work."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly, then wash with your usual shampoo. Use 1–2 times a week."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is it suitable for all hair types?",
+        "a": "Yes, the formula is suitable for all hair and scalp types, including dry scalps or scalps prone to itching."
+      },
+      {
+        "q": "How often should I use it?",
+        "a": "Use 1–2 times a week, in place of or before your usual shampoo. Consistency matters more than frequent use."
+      },
+      {
+        "q": "Can I pair it with the Strengthening Oil?",
+        "a": "Yes. The scrub helps cleanse and prepare the scalp, while the strengthening oil nourishes it afterwards."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "brume-capillaire-keratine": {
     "name": "Keratin Hair Mist",
