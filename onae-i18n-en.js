@@ -993,7 +993,7 @@
     '/nos-gammes.html', '/gamme-boost.html', '/gamme-care.html', '/gamme-hydraline.html',
     '/gamme-repare.html', '/coffrets-duos.html', '/routine.html', '/routine-peptides.html',
     '/notre-histoire.html', '/nos-engagements.html', '/nos-ingredients.html', '/faq.html',
-    '/livraison-retours.html', '/cgv.html', '/mentions-legales.html', '/contact.html', '/blog.html', '/bar-a-routines.html',
+    '/livraison-retours.html', '/cgv.html', '/mentions-legales.html', '/serum-peptides.html', '/contact.html', '/blog.html', '/bar-a-routines.html',
     '/fidelite.html', '/homme.html', '/panier.html', '/checkout.html', '/paiement.html',
     '/mon-compte.html', '/compte.html', '/suivi-commande.html',
     '/alternatives-retinol.html', '/blog-acide-hyaluronique-guide.html', '/blog-alternative-retinol.html',
