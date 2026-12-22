@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const N = require('./notify');
+const renderEnglish = require('./english-render');
 
 const SITE = 'https://www.onaeparis.fr';
 const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -22,6 +23,24 @@ module.exports = function (DATA_DIR, ROOT) {
   const F = n => path.join(DATA_DIR, n);
   const read = (n, d) => { try { return JSON.parse(fs.readFileSync(F(n), 'utf8')); } catch (_) { return d; } };
   const write = (n, v) => { fs.mkdirSync(DATA_DIR, { recursive: true }); fs.writeFileSync(F(n), JSON.stringify(v, null, 2)); };
+
+  /* Localize service/automated emails from the page where the customer signed up. */
+  function localizeMail(mail, language) {
+    if (language !== 'en' || !mail) return mail;
+    const localizeUrl = raw => {
+      const match = String(raw).match(/^(https:\/\/www\\.onaeparis\\.fr)(\/[^?#]*)?([?#].*)?$/i);
+      if (!match) return raw;
+      const origin = match[1], pathname = match[2] || '/', suffix = match[3] || '';
+      if (/^\/(?:api|admin|desinscription)(?:\/|$)/i.test(pathname) || /^\/en(?:\/|$)/i.test(pathname)) return raw;
+      return origin + '/en' + (pathname === '/' ? '/' : pathname) + suffix;
+    };
+    let html = typeof mail.html === 'string' ? renderEnglish(mail.html) : mail.html;
+    if (typeof html === 'string') html = html.replace(/\bhref=(["'])(https:\/\/www\\.onaeparis\\.fr[^"']*)\1/gi,
+      (whole, quote, url) => 'href=' + quote + localizeUrl(url) + quote);
+    let text = typeof mail.text === 'string' ? renderEnglish.translate(mail.text) : mail.text;
+    if (typeof text === 'string') text = text.replace(/https:\/\/www\\.onaeparis\\.fr[^\\s)<>]*/gi, localizeUrl);
+    return { ...mail, subject: renderEnglish.translate(mail.subject || ''), html, text };
+  }
 
   /* ---------- désinscription ---------- */
   const SECRET = () => process.env.MAIL_SECRET || process.env.NEWSLETTER_KEY || process.env.STRIPE_WEBHOOK_SECRET || 'onae-mail';
@@ -526,7 +545,7 @@ Bonne chance !`,
   };
   const AUTO_LABEL = { newsletter: 'Inscription à la lettre (accueil, pied de page…)', makeup: 'Liste d\'attente Onaé Makeup', homme: 'Liste d\'attente Onaé Homme', code: 'Code −10 % des pop-ups (avec Privilège si coché)', privilege: 'Adhésion Onaé Privilège (page fidélité)', concours: 'Participation au jeu-concours' };
   const TRANSAC = { code: 'Vous recevez cet e-mail car vous avez demandé votre code de bienvenue sur onaeparis.fr.', concours: 'Vous recevez cet e-mail car vous avez participé au jeu-concours Onaé.' };
-  function autoMail(kind, email, name, vars) {
+  function autoMail(kind, email, name, vars, language) {
     email = norm(email); if (!AUTO[kind] || !okMail(email)) return;
     const log = read('mail-auto.json', {}), key = kind === 'code' ? `${email}|code|${(vars || {}).code}` : `${email}|${kind}`;
     if (log[key]) return;
@@ -536,14 +555,14 @@ Bonne chance !`,
     const seg = { newsletter: 'newsletter', makeup: 'makeup', homme: 'homme', privilege: 'privilege' }[kind] || 'newsletter';
     const r0 = { email, name: first(name), segs: [seg] };
     const m = WELCOME[kind] ? renderWelcome(WELCOME[kind](vars || {}, cap(first(name))), r0, { seg, why: TRANSAC[kind] }) : render(AUTO[kind](vars || {}), r0, TRANSAC[kind] ? { transactional: true, why: TRANSAC[kind], noUnsub: kind === 'concours' } : {});
-    N.sendMail({ ...m, to: email, headers: listHeaders(email), tags: ['auto-' + kind] }).then(ok => { if (!ok) { const l = read('mail-auto.json', {}); delete l[key]; try { write('mail-auto.json', l); } catch (_) {} } }).catch(() => {});
+    N.sendMail({ ...localizeMail(m, language), to: email, headers: listHeaders(email), tags: ['auto-' + kind] }).then(ok => { if (!ok) { const l = read('mail-auto.json', {}); delete l[key]; try { write('mail-auto.json', l); } catch (_) {} } }).catch(() => {});
   }
   /* ---------- bienvenue à la création d'un compte client (avec le lien de confirmation de l'adresse) ----------
      E-mail de service : part même si l'adresse s'est désinscrite de la lettre (la confirmation protège le compte). */
-  function accountWelcome(email, name, link) {
+  function accountWelcome(email, name, link, language) {
     email = norm(email); if (!okMail(email) || !N.canSend()) return Promise.resolve(false);
     const m = renderWelcome(WELCOME.compte({ link }, cap(first(name))), { email, name: first(name) }, { why: 'Vous recevez cet e-mail car vous venez de créer votre compte sur onaeparis.fr.', noUnsub: true });
-    return N.sendMail({ ...m, to: email, tags: ['auto-compte'] }).catch(() => false);
+    return N.sendMail({ ...localizeMail(m, language), to: email, tags: ['auto-compte'] }).catch(() => false);
   }
 
   /* ---------- rappel d'un panier laissé (envoyé à la main depuis /admin/stats, une seule fois par personne et par semaine) ---------- */
@@ -909,5 +928,5 @@ ${REL_JS}
     json(404, { error: 'not_found' }); return true;
   }
 
-  return { route, setCoder, setRelCode, autoMail, accountWelcome, audience, render, unsubscribe, launchState, _tick: tick, PRESETS, AUTO, cartReminder, cartReminderMail, relCodeFor, isUnsub: e => unsubbed().has(norm(e)), canSend: () => N.canSend() };
+  return { route, setCoder, setRelCode, autoMail, accountWelcome, audience, render, unsubscribe, launchState, _tick: tick, PRESETS, AUTO, cartReminder, cartReminderMail, relCodeFor, localizeMail, isUnsub: e => unsubbed().has(norm(e)), canSend: () => N.canSend() };
 };
