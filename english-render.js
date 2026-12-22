@@ -45,8 +45,8 @@ module.exports = function renderEnglish(html) {
   };
 
   // JSON-LD is localized as data; executable scripts and CSS are preserved byte-for-byte.
-  html = html.replace(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi, (whole, attrs, body) => {
-    if (/application\\/ld\\+json/i.test(attrs)) {
+  html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (whole, attrs, body) => {
+    if (/application\/ld\+json/i.test(attrs)) {
       try {
         const data = localizeStructuredData(JSON.parse(body), translate);
         return '<script' + attrs + '>' + JSON.stringify(data) + '</script>';
@@ -54,14 +54,14 @@ module.exports = function renderEnglish(html) {
     }
     return keep(whole);
   });
-  html = html.replace(/<style\\b[\\s\\S]*?<\\/style>/gi, keep);
+  html = html.replace(/<style\b[\s\S]*?<\/style>/gi, keep);
 
   // Translate visible text nodes without touching markup, scripts, styles or JSON-LD.
   html = html.replace(/>([^<>]+)</g, (whole, text) => '>' + translate(text) + '<');
   // Translate user-facing accessibility and form attributes as well.
-  html = html.replace(/\\b(placeholder|aria-label|title|alt|value)="([^"]*)"/gi,
+  html = html.replace(/\b(placeholder|aria-label|title|alt|value)="([^"]*)"/gi,
     (whole, attr, value) => attr + '="' + translate(value) + '"');
 
-  html = html.replace(/%%ONAE_EN_PRESERVE_(\\d+)%%/g, (whole, index) => preserved[Number(index)] || whole);
+  html = html.replace(/%%ONAE_EN_PRESERVE_(\d+)%%/g, (whole, index) => preserved[Number(index)] || whole);
   return html;
 };
