@@ -62,19 +62,31 @@ module.exports = function createAccounts(DATA_DIR, readMembers, writeMembers, on
   const sha = t => crypto.createHash('sha256').update(String(t)).digest('hex');
   const verifyMail = require('./security').limiter(4, 60 * 60e3);
   /* E-mail de confirmation de l'adresse : prouve que la cliente possède bien cette boîte (protège ses commandes et ses éclats) */
-  function sendVerify(u, welcome){
+  function requestLanguage(req){ try { return /^\/en(?:\/|$)/.test(new URL(String(req.headers.referer || ''), 'https://www.onaeparis.fr').pathname) ? 'en' : 'fr'; } catch(_) { return 'fr'; } }
+  function sendVerify(u, welcome, language){
     if (!u.email) return false;
     const token = crypto.randomBytes(32).toString('hex');
     u.verify = { h: sha(token), exp: Date.now() + 48 * 3600e3, email: u.email };
     const link = SITE + '/api/auth/verify?t=' + token;
     /* création de compte : e-mail de bienvenue complet (avec le bouton de confirmation) ; repli sur l'e-mail simple s'il échoue */
-    if (welcome && mails.welcome) { mails.welcome(u.email, u.firstName, link).then(ok => { if (!ok) plainVerify(u, link); }).catch(() => plainVerify(u, link)); return true; }
+    if (welcome && mails.welcome) { mails.welcome(u.email, u.firstName, link, language).then(ok => { if (!ok) plainVerify(u, link, language); }).catch(() => plainVerify(u, link, language)); return true; }
     plainVerify(u, link); return true;
   }
-  function plainVerify(u, link){
-    sendMail({ to: u.email, subject: 'Confirmez votre adresse e-mail · Onaé',
-      text: `Bonjour ${u.firstName}, confirmez votre adresse e-mail pour sécuriser votre espace Onaé : ${link} (lien valable 48 h).`,
-      html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#1c1418"><p style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#c9556e">Onaé Paris</p><h2 style="font-family:Georgia,serif;font-weight:400">Bonjour ${String(u.firstName).replace(/[<>&"]/g, '')},</h2><p style="line-height:1.6">Confirmez votre adresse e-mail pour sécuriser votre espace client : vos commandes et vos éclats Onaé Privilège y sont rattachés.</p><p style="margin:28px 0"><a href="${link}" style="background:#1c1418;color:#fff;text-decoration:none;padding:14px 26px;font-size:13px;letter-spacing:.14em;text-transform:uppercase">Confirmer mon adresse</a></p><p style="color:#888;font-size:12px">Lien valable 48 heures. Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail.</p></div>` }).catch(() => {});
+  function plainVerify(u, link, language){
+    const en = language === 'en';
+    const name = String(u.firstName || '').replace(/[<>&"]/g, '');
+    const subject = en ? 'Confirm your email address · Onaé' : 'Confirmez votre adresse e-mail · Onaé';
+    const greeting = en ? 'Hello' : 'Bonjour';
+    const intro = en
+      ? 'Confirm your email address to secure your customer account. Your orders and Onaé Rewards points are linked to it.'
+      : 'Confirmez votre adresse e-mail pour sécuriser votre espace client : vos commandes et vos éclats Onaé Privilège y sont rattachés.';
+    const button = en ? 'Confirm my email address' : 'Confirmer mon adresse';
+    const note = en
+      ? 'This link is valid for 48 hours. If you did not request this, simply ignore this email.'
+      : "Lien valable 48 heures. Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail.";
+    sendMail({ to: u.email, subject,
+      text: `${greeting} ${name}, ${intro} ${link} (${note})`,
+      html: `<!doctype html><html lang="${en ? 'en' : 'fr'}"><div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#1c1418"><p style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#c9556e">Onaé Paris</p><h2 style="font-family:Georgia,serif;font-weight:400">${greeting} ${name},</h2><p style="line-height:1.6">${intro}</p><p style="margin:28px 0"><a href="${link}" style="background:#1c1418;color:#fff;text-decoration:none;padding:14px 26px;font-size:13px;letter-spacing:.14em;text-transform:uppercase">${button}</a></p><p style="color:#888;font-size:12px">${note}</p></div></html>` }).catch(() => {});
   }
 
   // ---- sessions ----
@@ -147,7 +159,7 @@ module.exports = function createAccounts(DATA_DIR, readMembers, writeMembers, on
       const u = { id: crypto.randomUUID(), email: method === 'email' ? email : '', phone: method === 'phone' ? phone : '',
         firstName, lastName: clean(d.lastName, 60), birthday: '', pw: hashPw(pw), createdAt: new Date().toISOString(), emailVerified: false,
         addresses: [], skin: { type: '', concerns: [] }, prefs: { newsletter: d.newsletter === true, sms: false } };
-      if (u.email) sendVerify(u, true);
+      if (u.email) sendVerify(u, true, requestLanguage(req));
       users.push(u);
       try { write(ACC_FILE, users); } catch(e) { console.error('accounts write failed', e); return send(res, 500, { error: 'storage' }); }
       newSession(req, res, u.id);
@@ -195,7 +207,7 @@ module.exports = function createAccounts(DATA_DIR, readMembers, writeMembers, on
         if (e && !EMAIL_RE.test(e)) return send(res, 400, { error: 'invalid_email' });
         if (!e && !u.phone) return send(res, 400, { error: 'contact_required' });
         if (e && users.some(x => x.id !== u.id && x.email === e)) return send(res, 409, { error: 'email_taken' });
-        if (e !== u.email) { u.email = e; u.emailVerified = false; delete u.verify; if (e) sendVerify(u); }
+        if (e !== u.email) { u.email = e; u.emailVerified = false; delete u.verify; if (e) sendVerify(u, false, requestLanguage(req)); }
       }
       if ('phone' in d) {
         const raw = String(d.phone || '').trim(), p = normPhone(raw);
@@ -264,7 +276,7 @@ module.exports = function createAccounts(DATA_DIR, readMembers, writeMembers, on
     if (!members.some(m => m.email === u.email)) {
       members.push({ email: u.email, name: u.firstName, birthday: u.birthday || '', points: 50, tier: 'Rose', source: 'espace-client', at: new Date().toISOString() });
       try { writeMembers(members); } catch(e) { return send(res, 500, { error: 'storage' }); }
-      try { if (mails.privilege) mails.privilege(u.email, u.firstName); } catch(_) {}   // e-mail « Bienvenue dans Onaé Privilège »
+      try { if (mails.privilege) mails.privilege(u.email, u.firstName, requestLanguage(req)); } catch(_) {}   // e-mail « Bienvenue dans Onaé Privilège »
     }
     try { if (onJoin) onJoin(u.email); } catch(e) { console.error('loyalty credit failed', e); }
     send(res, 200, { ok: true, user: view(u) });
@@ -316,7 +328,7 @@ module.exports = function createAccounts(DATA_DIR, readMembers, writeMembers, on
       if (cur.emailVerified) { send(res, 200, { ok: true, already: true }); return true; }
       if (!canSend()) { send(res, 503, { error: 'mail_unavailable' }); return true; }
       if (verifyMail.take(cur.id)) { send(res, 429, { error: 'too_many' }); return true; }
-      const users = read(ACC_FILE, []), u = users.find(x => x.id === cur.id); sendVerify(u); write(ACC_FILE, users);
+      const users = read(ACC_FILE, []), u = users.find(x => x.id === cur.id); sendVerify(u, false, requestLanguage(req)); write(ACC_FILE, users);
       send(res, 200, { ok: true }); return true;
     }
     if (urlPath === '/api/auth/verify' && M === 'GET') {
