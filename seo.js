@@ -442,11 +442,36 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
   // ---------- IndexNow : prévient Bing (et donc la recherche ChatGPT / Copilot), Yandex, Seznam… à chaque mise en ligne ----------
   const INDEXNOW_KEY = process.env.INDEXNOW_KEY || crypto.createHash('sha256').update('onae-indexnow-' + SITE).digest('hex').slice(0, 32);
   function allUrls() { return [...sitemapXml().matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(/&amp;/g, '&')); }
+  /* Empreinte du contenu de chaque URL du plan du site : on ne prévient IndexNow que pour les pages nouvelles ou réellement
+     modifiées (avant : les 82 URL à chaque mise en ligne → 1 300 envois en 12 h le 22/12). Les numéros de version (?v=N)
+     sont ignorés, sinon un changement de products.json « modifierait » toutes les pages. État : <DATA_DIR>/indexnow-state.json */
+  function fingerprints() {
+    const h = t => crypto.createHash('sha1').update(String(t).replace(/\?v=\d+/g, '')).digest('hex').slice(0, 16);
+    const read = f => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (_) { return ''; } };
+    const tpl = h(read('product.html')), out = {};
+    const prods = new Map(real().map(p => [purl(p), p]));
+    for (const u of allUrls()) {
+      const p = prods.get(u);
+      if (p) { out[u] = h(tpl + JSON.stringify(p)); continue; }
+      const f = u === SITE + '/' ? 'index.html' : decodeURIComponent(new URL(u).pathname.slice(1));
+      out[u] = h(read(f));
+    }
+    return out;
+  }
   function pingIndexNow() {
     if (prelaunch() || !process.env.RAILWAY_ENVIRONMENT) return;           // seulement en production, boutique ouverte
-    const body = JSON.stringify({ host: new URL(SITE).host, key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: allUrls().slice(0, 10000) });
+    const stateFile = path.join(process.env.DATA_DIR || ROOT, 'indexnow-state.json');
+    let prev = {}; try { prev = JSON.parse(fs.readFileSync(stateFile, 'utf8')) || {}; } catch (_) {}
+    const now = fingerprints();
+    const urlList = Object.keys(now).filter(u => prev[u] !== now[u]).slice(0, 10000);
+    if (!urlList.length) { console.log('[indexnow] rien de nouveau'); return; }
+    const body = JSON.stringify({ host: new URL(SITE).host, key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList });
     const req = https.request({ hostname: 'api.indexnow.org', path: '/indexnow', method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': Buffer.byteLength(body) }, timeout: 15000 },
-      r => { console.log('[indexnow]', r.statusCode, JSON.parse(body).urlList.length, 'URL'); r.resume(); });
+      r => {
+        console.log('[indexnow]', r.statusCode, urlList.length, 'URL');
+        if (r.statusCode >= 200 && r.statusCode < 300) { try { fs.writeFileSync(stateFile, JSON.stringify(now)); } catch (e) { console.log('[indexnow] état non enregistré', e.message); } }
+        r.resume();
+      });
     req.on('error', e => console.log('[indexnow] erreur', e.message)); req.on('timeout', () => req.destroy()); req.end(body);
   }
   setTimeout(pingIndexNow, 45000).unref();
