@@ -16,6 +16,11 @@ function hasOrdered(email){
   try { return JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'orders.json'), 'utf8')).some(o => o.status !== 'annulée' && (String(o.email || '').toLowerCase() === email || String(o.loyalty_email || '').toLowerCase() === email)); } catch (_) { return false; }
 }
 
+function hasCoffret(email){
+  email = String(email || '').trim().toLowerCase(); if (!email) return false;
+  try { return JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'orders.json'), 'utf8')).some(o => o.status !== 'annulée' && (o.items || []).some(i => i.id === 'coffret-decouverte') && (String(o.email || '').toLowerCase() === email || String(o.loyalty_email || '').toLowerCase() === email)); } catch (_) { return false; }
+}
+
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.png':  'image/png',
@@ -492,7 +497,7 @@ http.createServer((req, res) => {
   if (urlPath === '/api/welcome/check' && req.method === 'GET') { if (welcomeCheckHits.take(clientIp(req))) { res.writeHead(429, { 'Content-Type': 'application/json' }); return res.end('{"ok":false,"error":"too_many"}'); } const r = welcome.check(new URL(req.url, 'http://x').searchParams.get('code')); res.writeHead(r.ok ? 200 : 404, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify(r.ok ? { ok: true, code: r.code, percent: r.percent, expires: r.expires, creator: !!r.creator, label: r.label || '' } : r)); }
   if (urlPath === '/api/giftcard/check' && req.method === 'GET') { if (giftcardCheckHits.take(clientIp(req))) { res.writeHead(429, { 'Content-Type': 'application/json' }); return res.end('{"ok":false,"error":"too_many"}'); } const r = giftcards.check(new URL(req.url, 'http://x').searchParams.get('code')); res.writeHead(r.ok ? 200 : 404, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify(r)); }
   if (urlPath === '/api/checkout' && req.method === 'POST') { if (checkoutHits.take(clientIp(req))) { res.writeHead(429, { 'Content-Type': 'application/json' }); return res.end('{"error":"too_many"}'); }
-    return handleCheckout(req, res, __dirname, { user: accountsRoute.currentUser(req), loyalty, welcome, giftcards, whatsapp, paypal, ownPoints: accountsRoute.ownPoints, hasOrdered }); }
+    return handleCheckout(req, res, __dirname, { user: accountsRoute.currentUser(req), loyalty, welcome, giftcards, whatsapp, paypal, ownPoints: accountsRoute.ownPoints, hasOrdered, hasCoffret }); }
   if (urlPath === '/api/checkout/session' && req.method === 'GET') return handleSessionGet(req, res, DATA_DIR);
   if (urlPath.startsWith('/api/paypal/')) { if (req.method === 'POST' && checkoutHits.take(clientIp(req))) { res.writeHead(429, { 'Content-Type': 'application/json' }); return res.end('{"error":"too_many"}'); }
     if (paypal.route(req, res, urlPath, { afterPaid, loyalty, welcome, whatsapp, giftcards })) return; }

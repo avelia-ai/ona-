@@ -933,7 +933,7 @@ body{background:#fbf7f8}
   </div>
 </div>
 
-<script src="cart.js?v=14"></script>
+<script src="cart.js?v=15"></script>
 <script src="perf.js?v=1" defer></script>
 <script>
 (function(){
@@ -1035,14 +1035,18 @@ body{background:#fbf7f8}
     const off = renderEclats(sub);
     /* code de bienvenue (pop-up de sortie) : non cumulable avec une récompense Privilège */
     /* −10 % de bienvenue : jamais sur une routine du Bar à routines (déjà −20 %) ; même calcul que stripe.js (arrondi au centime inférieur) */
-    const barSub = C.lines().filter(l => l.id.includes('--bar-')).reduce((s, l) => s + l.qty * ((C.info(l.id) || {}).price || 0), 0);
+    const barSub = C.lines().filter(l => l.id.includes('--bar-') || l.id === 'coffret-decouverte').reduce((s, l) => s + l.qty * ((C.info(l.id) || {}).price || 0), 0);
+    const barOnly = C.lines().some(l => l.id.includes('--bar-')); /* le coffret découverte est exclu des remises, sans message */
     const wBase = Math.round((sub - barSub) * 100);
     const wOff = (WC && !off && n) ? Math.floor(wBase * WC.percent / 100) / 100 : 0;
-    if (WC && !off && n && barSub > 0) $('promoMsg').textContent = wOff ? `Votre code s'applique à vos autres soins : votre routine sur mesure bénéficie déjà de −20 %.` : `Votre routine sur mesure bénéficie déjà de −20 % : votre code s'appliquera à vos autres soins.`;
+    if (WC && !off && n && barOnly) $('promoMsg').textContent = wOff ? `Votre code s'applique à vos autres soins : votre routine sur mesure bénéficie déjà de −20 %.` : `Votre routine sur mesure bénéficie déjà de −20 % : votre code s'appliquera à vos autres soins.`;
     /* carte cadeau : solde multi-usage, non cumulable avec une récompense Privilège ou le code de bienvenue, jamais sur une routine du Bar */
-    const gBase = Math.round((sub - barSub) * 100);
+    const rtSub = C.lines().filter(l => (C.info(l.id) || {}).routine).reduce((s, l) => s + l.qty * ((C.info(l.id) || {}).price || 0), 0);
+    const isBon = GC && GC.rule === 'routine';
+    const gBase = Math.round((isBon ? rtSub : sub - barSub) * 100);
     const gOff = (GC && !off && !wOff && n) ? Math.min(GC.balance, Math.max(0, gBase)) / 100 : 0;
-    if (GC && !off && !wOff && n && barSub > 0) $('promoMsg').textContent = gOff ? `Votre carte cadeau s'applique à vos autres soins : votre routine sur mesure bénéficie déjà de −20 %.` : `Votre routine sur mesure bénéficie déjà de −20 % : votre carte cadeau s'appliquera à vos autres soins.`;
+    if (isBon && !off && !wOff && n) $('promoMsg').textContent = gOff ? `Bon ${GC.code} appliqué : −10 € sur votre routine ✦` : `Ce bon s'utilise sur une routine (formule de 3 soins), hors Bar à routines. Ajoutez une routine à votre panier pour en profiter.`;
+    if (GC && !isBon && !off && !wOff && n && barOnly) $('promoMsg').textContent = gOff ? `Votre carte cadeau s'applique à vos autres soins : votre routine sur mesure bénéficie déjà de −20 %.` : `Votre routine sur mesure bénéficie déjà de −20 % : votre carte cadeau s'appliquera à vos autres soins.`;
     const giftOnly = n > 0 && C.lines().every(l => (C.info(l.id) || {}).virtual);
     const Z = C.zoneOf(C.getCountry());
     const free = sub >= Z.free || giftOnly;
@@ -1052,7 +1056,7 @@ body{background:#fbf7f8}
     $('svRow').hidden = !(saved > 0.004); $('svAmt').textContent = '−' + fmt(saved);
     $('rwRow').hidden = !off; $('rwAmt').textContent = off ? '−' + fmt(off) : '';
     $('wcRow').hidden = !wOff; $('wcLbl').textContent = WC ? (WC.creator ? `Code ${WC.code} · −${WC.percent} %` : `Bienvenue −${WC.percent} % · ${WC.code}`) : ''; $('wcAmt').textContent = wOff ? '−' + fmt(wOff) : '';
-    $('gcRow').hidden = !gOff; $('gcLbl').textContent = GC ? `Carte cadeau · ${GC.code}` : ''; $('gcAmt').textContent = gOff ? '−' + fmt(gOff) : '';
+    $('gcRow').hidden = !gOff; $('gcLbl').textContent = GC ? `${GC.rule === 'routine' ? 'Bon coffret découverte' : 'Carte cadeau'} · ${GC.code}` : ''; $('gcAmt').textContent = gOff ? '−' + fmt(gOff) : '';
     if (WC && off) $('promoMsg').textContent = 'Votre code n\'est pas cumulable avec une récompense Privilège.';
     if (GC && (off || wOff)) $('promoMsg').textContent = 'Votre carte cadeau n\'est pas cumulable avec une récompense Privilège ou un code de réduction.';
     $('sumShip').innerHTML = free ? '<span class="free">Offerte</span>' : `<b>${fmt(Z.cost)}</b>`;
@@ -1294,16 +1298,17 @@ body{background:#fbf7f8}
       const j = await r.json();
       if (!j.ok && j.error === 'pending') { if (!quiet) $('promoMsg').textContent = 'Cette carte cadeau est déjà en cours d\'utilisation dans un autre paiement.'; return; }
       if (!j.ok) { GC = null; try { localStorage.removeItem('onae_giftcard'); } catch(_) {} if (!quiet) $('promoMsg').textContent = j.error === 'expired' ? 'Cette carte cadeau a expiré.' : j.error === 'empty' ? 'Le solde de cette carte cadeau est épuisé.' : 'Ce code n\'est pas valide.'; renderSummary(); return; }
-      GC = { code: j.code, balance: j.balance, expires: j.expires };
+      GC = { code: j.code, balance: j.balance, expires: j.expires, rule: j.rule || '' };
       try { localStorage.setItem('onae_giftcard', JSON.stringify(GC)); } catch(_) {}
       $('promoIn').value = j.code;
-      $('promoMsg').textContent = `Carte cadeau ${j.code} appliquée : solde ${fmt(j.balance/100)} ✦`;
+      $('promoMsg').textContent = j.rule === 'routine' ? `Bon coffret découverte ${j.code} : −10 € sur votre routine ✦` : `Carte cadeau ${j.code} appliquée : solde ${fmt(j.balance/100)} ✦`;
       renderSummary();
     } catch(_) { if (!quiet) $('promoMsg').textContent = 'Vérification impossible, merci de réessayer.'; }
   }
-  $('promoForm').addEventListener('submit', e=>{ e.preventDefault(); const v = $('promoIn').value.trim(); if (!v) { $('promoMsg').textContent = 'Saisissez votre code.'; return; } if (/^CADEAU-/i.test(v)) applyGiftcard(v); else applyWelcome(v); });
+  $('promoForm').addEventListener('submit', e=>{ e.preventDefault(); const v = $('promoIn').value.trim(); if (!v) { $('promoMsg').textContent = 'Saisissez votre code.'; return; } if (/^(CADEAU|DECOUV)-/i.test(v)) applyGiftcard(v); else applyWelcome(v); });
   /* code reçu dans un lien d'e-mail (?code=…) : appliqué dès l'ouverture du panier */
   const urlCode = (() => { try { return (new URLSearchParams(location.search).get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 30); } catch(_) { return ''; } })();
+  if (urlCode && /^DECOUV-/i.test(urlCode)) applyGiftcard(urlCode); else
   if (urlCode && !/^CADEAU-/.test(urlCode)) applyWelcome(urlCode, true); else
   try { const w = JSON.parse(localStorage.getItem('onae_welcome') || 'null'); if (w && w.code) applyWelcome(w.code, true); } catch(_) {}
   try { const g = JSON.parse(localStorage.getItem('onae_giftcard') || 'null'); if (g && g.code) applyGiftcard(g.code, true); } catch(_) {}
@@ -1315,8 +1320,9 @@ body{background:#fbf7f8}
   /* messages d'erreur communs (code, carte cadeau, récompense…) ; true = message affiché */
   function payErr(data, reset){
       if (/^welcome_/.test(data.error || '')) { if (data.error !== 'welcome_not_on_bar' && data.error !== 'welcome_pending') { WC = null; try { localStorage.removeItem('onae_welcome'); } catch(_) {} } renderSummary(); $('promoMsg').textContent = data.error === 'welcome_used' ? 'Ce code a déjà été utilisé.' : data.error === 'welcome_not_on_bar' ? 'Votre routine sur mesure bénéficie déjà de −20 % : le code ne s\'y ajoute pas.' : data.error === 'welcome_pending' ? 'Ce code est déjà en cours d\'utilisation dans un autre paiement. Réessayez dans 30 minutes si ce paiement n\'a pas abouti.' : data.error === 'welcome_not_first' ? 'Le code de bienvenue est réservé à la première commande.' : data.error === 'welcome_expired' ? 'Ce code a expiré.' : 'Ce code n\'est pas valide.'; reset(); return true; }
-      if (/^giftcard_/.test(data.error || '')) { if (data.error !== 'giftcard_not_on_bar' && data.error !== 'giftcard_pending') { GC = null; try { localStorage.removeItem('onae_giftcard'); } catch(_) {} } renderSummary(); $('promoMsg').textContent = data.error === 'giftcard_expired' ? 'Cette carte cadeau a expiré.' : data.error === 'giftcard_empty' ? 'Le solde de cette carte cadeau est épuisé.' : data.error === 'giftcard_not_on_bar' ? 'Votre routine sur mesure bénéficie déjà de −20 % : la carte cadeau ne s\'y ajoute pas.' : data.error === 'giftcard_pending' ? 'Cette carte cadeau est déjà en cours d\'utilisation dans un autre paiement. Réessayez dans 30 minutes si ce paiement n\'a pas abouti.' : data.error === 'giftcard_too_small' ? 'Le montant restant à régler est trop faible pour appliquer cette carte cadeau.' : 'Ce code n\'est pas valide.'; reset(); return true; }
+      if (/^giftcard_/.test(data.error || '')) { if (data.error !== 'giftcard_not_on_bar' && data.error !== 'giftcard_pending' && data.error !== 'giftcard_routine_only') { GC = null; try { localStorage.removeItem('onae_giftcard'); } catch(_) {} } renderSummary(); $('promoMsg').textContent = data.error === 'giftcard_expired' ? 'Cette carte cadeau a expiré.' : data.error === 'giftcard_empty' ? 'Le solde de cette carte cadeau est épuisé.' : data.error === 'giftcard_not_on_bar' ? 'Votre routine sur mesure bénéficie déjà de −20 % : la carte cadeau ne s\'y ajoute pas.' : data.error === 'giftcard_pending' ? 'Cette carte cadeau est déjà en cours d\'utilisation dans un autre paiement. Réessayez dans 30 minutes si ce paiement n\'a pas abouti.' : data.error === 'giftcard_too_small' ? 'Le montant restant à régler est trop faible pour appliquer cette carte cadeau.' : data.error === 'giftcard_routine_only' ? 'Ce bon s\'utilise sur une routine (formule de 3 soins), hors Bar à routines.' : 'Ce code n\'est pas valide.'; reset(); return true; }
       if (/^(reward_|not_enough_eclats)/.test(data.error || '')) { $('promoMsg').textContent = data.error === 'not_enough_eclats' ? 'Éclats insuffisants pour cette récompense (une récompense peut déjà être réservée par un paiement en cours, ou votre adresse e-mail doit être confirmée dans votre espace client).' : 'Cette récompense ne peut pas s\'appliquer à ce panier.'; reset(); return true; }
+      if (data.error === 'coffret_already') { $('promoMsg').textContent = 'Le coffret découverte est limité à un par personne, et votre compte en a déjà reçu un. Retirez-le du panier pour continuer.'; reset(); return true; }
       if (data.error === 'too_many') { $('promoMsg').textContent = 'Trop de tentatives de paiement, réessayez dans quelques minutes.'; reset(); return true; }
       if (data.error === 'stripe_not_configured') { reset(); $('modal').classList.add('on'); return true; }
       return false;
@@ -1502,7 +1508,7 @@ html .x4[data-wait]{visibility:hidden;height:0!important;min-height:0!important;
 <div class="footer-simple">
   <p>© 2026 Onaé Paris · Tous droits réservés · <a href="mentions-legales.html" style="color:var(--accent)">Mentions légales</a></p>
 </div>
-<script src="onae-menu.js?v=57" defer></script>
+<script src="onae-menu.js?v=58" defer></script>
 <!-- barre de paiement collante (mobile) -->
 <style>
 #payDock{position:fixed;left:0;right:0;bottom:0;z-index:9960;display:none;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #ecd9dd;box-shadow:0 -10px 30px -18px rgba(42,15,24,.35);transform:translateY(110%);transition:transform .35s cubic-bezier(.16,1,.3,1)}

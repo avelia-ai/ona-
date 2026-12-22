@@ -147,13 +147,26 @@ function getCatalog(rootDir) {
 const BAR_OFF = 0.20;
 function barPriceCents(sumC) { const t = Math.floor(sumC * (1 - BAR_OFF)); return Math.floor((t + 1) / 100) * 100 - 1; }
 
+/* Coffret découverte (22/12/2026) : 4 mini formats, prix fixe, 1 par commande, jamais remisé ;
+   il n'est pas dans products.json pour ne pas apparaître dans les grilles, le Bar, Léa, le flux… */
+const COFFRET = { id: 'coffret-decouverte', cents: 1999, name: 'Coffret découverte · 4 soins signatures en mini',
+  desc: 'Sérum aux Peptides, Crème aux Peptides, Sérum Vitamine C, Correcteur de taches + 2 bons de 10 €' };
+
 function buildLineItems(items, catalog) {
   const prodMap = {};
   (catalog.products || []).forEach(p => { prodMap[p.id] = p; });
   const lineItems = [], rejected = [];
-  let subtotalCents = 0, barCents = 0, virtualCents = 0;
+  let subtotalCents = 0, barCents = 0, virtualCents = 0, routineCents = 0, coffretCents = 0;
   let physical = false;   /* les cartes cadeau (virtual) n'entraînent pas de livraison */
   for (const { id, qty } of items) {
+    if (String(id) === COFFRET.id) {
+      if (coffretCents) { rejected.push({ id, raison: 'un seul coffret découverte par commande' }); continue; }
+      physical = true; subtotalCents += COFFRET.cents; coffretCents = COFFRET.cents;
+      lineItems.push({ price_data: { currency: 'eur', product_data: { name: COFFRET.name, description: COFFRET.desc,
+        images: ['https://www.onaeparis.fr/checkout-coffret-decouverte.jpg'], metadata: { product_id: COFFRET.id, bundle: 'solo' } },
+        unit_amount: COFFRET.cents }, quantity: 1 });
+      continue;
+    }
     /* id "soin1--bar-soin1.soin2.soin3" : routine composée au Bar à routines */
     const bar = /^([a-z0-9-]+)--bar-([a-z0-9.-]+)$/.exec(String(id));
     if (bar) {
@@ -192,6 +205,7 @@ function buildLineItems(items, catalog) {
     if (!Number.isFinite(priceCents) || priceCents < 50) { rejected.push({ id, raison: 'prix invalide' }); continue; }
     if (!p.virtual) physical = true; else virtualCents += priceCents * q;
     subtotalCents += priceCents * q;
+    if (bundleId && (bundle.product_images || []).length >= 3) routineCents += priceCents * q; /* routine / rituel de 3 soins */
     lineItems.push({
       price_data: {
         currency: 'eur',
@@ -206,7 +220,7 @@ function buildLineItems(items, catalog) {
       quantity: q,
     });
   }
-  return { lineItems, subtotalCents, barCents, virtualCents, physical, rejected };
+  return { lineItems, subtotalCents, barCents, virtualCents, routineCents, coffretCents, physical, rejected };
 }
 
 /* ─── handlers ────────────────────────────────────────────────── */
@@ -235,11 +249,18 @@ async function handleCheckout(req, res, rootDir, ctx) {
   if (!items.length) return send(400, { error: 'empty_cart' });
   if (items.length > 30) return send(400, { error: 'too_many_items' });
 
-  const { lineItems, subtotalCents, barCents, virtualCents, physical, rejected } = buildLineItems(items, catalog);
+  const built = buildLineItems(items, catalog);
+  const { lineItems, subtotalCents, virtualCents, routineCents, coffretCents, physical, rejected } = built;
+  /* le coffret découverte n'est jamais remisé : il compte comme le Bar dans la base exclue des remises */
+  const barCents = built.barCents + coffretCents;
   /* un article introuvable n'est jamais retiré en silence : la cliente paierait un autre montant que celui affiché */
   if (rejected.length) { console.warn('Checkout refusé, articles invalides :', JSON.stringify(rejected)); return send(409, { error: 'items_unavailable', items: rejected }); }
 
   if (!lineItems.length) return send(400, { error: 'no_valid_items' });
+  if (coffretCents && ctx && ctx.hasCoffret) {
+    const em = [ctx.user && ctx.user.email, data.email].map(x => String(x || '').trim().toLowerCase()).filter(Boolean);
+    if (em.some(e => ctx.hasCoffret(e))) return send(409, { error: 'coffret_already' });
+  }
 
   /* Cadeau : Bombe de bain Menthe & Eucalyptus offerte avec chaque commande (hors cartes cadeau seules) */
   const gift = physical;
@@ -303,7 +324,9 @@ async function handleCheckout(req, res, rootDir, ctx) {
   if (data.giftcard && !reward && !welcomeOk && ctx && ctx.giftcards) {
     const g = ctx.giftcards.check(data.giftcard);
     if (!g.ok) return send(400, { error: 'giftcard_' + g.error });
-    const avail = discountBase - barCents; // jamais sur une routine du Bar (déjà −20 %) ni sur une autre carte cadeau
+    /* bon du coffret découverte : seulement avec une routine (3 soins) dans le panier, hors Bar à routines */
+    if (g.rule === 'routine' && routineCents < 1) return send(400, { error: 'giftcard_routine_only' });
+    const avail = g.rule === 'routine' ? routineCents : discountBase - barCents; // jamais sur une routine du Bar (déjà −20 %) ni sur une autre carte cadeau
     if (avail < 1) return send(400, { error: 'giftcard_not_on_bar' });
     let offCents = Math.min(g.balance, avail);
     const totalCandidate = subtotalCents + shippingCents;
@@ -326,7 +349,7 @@ async function handleCheckout(req, res, rootDir, ctx) {
     if (!PP || !PP.enabled()) { releaseHolds(); return send(503, { error: 'paypal_not_configured' }); }
     const waId = /^[a-f0-9]{16}$/.test(data.wa || '') ? data.wa : '';
     const meta = { source: 'onae_boutique', gift: gift ? 'bombe-bain-menthe-eucalyptus' : '', eclats_email: loyaltyEmail, uid: user && user.id ? String(user.id) : '', eclats_reward: reward ? String(reward.cost) : '', welcome_code: welcomeOk ? welcomeOk.code : '', giftcard_code: giftcardOk ? giftcardOk.code : '', giftcard_amount: giftcardOk ? String(giftcardOk.offCents) : '', expected_total: String(subtotalCents + shippingCents - discountCents), wa_id: waId, wa_items: waId ? [...new Set((data.items || []).map(i => String(i.id || '').split('--')[0]).filter(x => /^[a-z0-9-]+$/.test(x)))].join(',').slice(0, 490) : '' };
-    const discountLabel = reward ? `Onaé Privilège · ${reward.value} € offerts` : welcomeOk ? (welcomeOk.creator ? `Code ${welcomeOk.code}` : 'Bienvenue chez Onaé') : giftcardOk ? 'Carte cadeau Onaé' : '';
+    const discountLabel = reward ? `Onaé Privilège · ${reward.value} € offerts` : welcomeOk ? (welcomeOk.creator ? `Code ${welcomeOk.code}` : 'Bienvenue chez Onaé') : giftcardOk ? (/^DECOUV-/.test(giftcardOk.code) ? 'Bon coffret découverte' : 'Carte cadeau Onaé') : '';
     try {
       const r = await PP.createOrder({ lineItems, shippingCents, discountCents, discountLabel, totalCents: subtotalCents + shippingCents - discountCents, physical, countries: zone.countries, email: custEmail || '', meta });
       const ref = 'pp_' + r.id;
@@ -344,7 +367,7 @@ async function handleCheckout(req, res, rootDir, ctx) {
     let coupon = null;
     if (reward) coupon = await stripePost('coupons', { amount_off: reward.value * 100, currency: 'eur', duration: 'once', max_redemptions: 1, redeem_by: expiresAt + 600, name: `Onaé Privilège · ${reward.value} € offerts` });
     else if (welcomeOk) coupon = await stripePost('coupons', { amount_off: welcomeOk.offCents, currency: 'eur', duration: 'once', max_redemptions: 1, redeem_by: expiresAt + 600, name: (welcomeOk.creator ? `Code ${welcomeOk.code} · −${welcomeOk.percent} %` : `Bienvenue chez Onaé · −${welcomeOk.percent} %`) + (barCents ? ' (hors routine sur mesure)' : '') });
-    else if (giftcardOk) coupon = await stripePost('coupons', { amount_off: giftcardOk.offCents, currency: 'eur', duration: 'once', max_redemptions: 1, redeem_by: expiresAt + 600, name: `Carte cadeau Onaé · −${(giftcardOk.offCents / 100).toFixed(2).replace('.', ',')} €` });
+    else if (giftcardOk) coupon = await stripePost('coupons', { amount_off: giftcardOk.offCents, currency: 'eur', duration: 'once', max_redemptions: 1, redeem_by: expiresAt + 600, name: /^DECOUV-/.test(giftcardOk.code) ? `Bon coffret découverte · −${(giftcardOk.offCents / 100).toFixed(2).replace('.', ',')} €` : `Carte cadeau Onaé · −${(giftcardOk.offCents / 100).toFixed(2).replace('.', ',')} €` });
     const params = {
       mode: 'payment',
       line_items: lineItems,
@@ -517,7 +540,39 @@ async function afterPaid(full, dataDir, deps) {
     } catch (e) { console.error('Onaé Privilège error:', e); }
   }
   if (giftcards) { try { await issuePurchasedGiftcards(full, giftcards); } catch (e) { console.error('giftcard issue error:', e); } }
+  if (giftcards) { try { issueCoffretVouchers(full, giftcards, dataDir); } catch (e) { console.error('coffret vouchers error:', e); } }
   return number;
+}
+
+/* Coffret découverte payé : 2 bons de 10 € (30 et 60 jours) envoyés par e-mail.
+   Un seul coffret par personne : si l'e-mail ou l'adresse de livraison a déjà reçu un coffret,
+   aucun bon n'est émis et l'équipe est prévenue (commande à rembourser ou à garder, au choix). */
+function issueCoffretVouchers(session, giftcards, dataDir) {
+  const lines = session.line_items?.data || [];
+  const has = lines.some(li => { const md = (li.price && typeof li.price.product === 'object' && li.price.product.metadata) || {}; return md.product_id === COFFRET.id; });
+  if (!has) return;
+  const email = String(session.customer_details?.email || session.customer_email || '').toLowerCase();
+  const a = session.shipping_details?.address || {};
+  const addrKey = x => [x && x.line1, x && x.postal_code, x && x.country].map(v => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '')).join('|');
+  const me = addrKey(a);
+  let orders = []; try { orders = JSON.parse(fs.readFileSync(path.join(dataDir, 'orders.json'), 'utf8')); } catch (_) {}
+  const dup = orders.some(o => o.stripe_session_id !== session.id && o.status !== 'annulée' && (o.items || []).some(i => i.id === COFFRET.id) &&
+    ((email && String(o.email || '').toLowerCase() === email) || (me !== '||' && addrKey(o.address) === me)));
+  const N = require('./notify');
+  if (dup) {
+    console.warn('[coffret] déjà acheté par', email || me, '— aucun bon émis pour', session.id);
+    if (N.canSend() && process.env.NOTIFY_EMAIL) N.sendMail({ to: process.env.NOTIFY_EMAIL, subject: 'Coffret découverte en double', html: `<p>Commande ${session.id} : ${email} a déjà reçu un coffret découverte (même e-mail ou même adresse). Aucun bon n'a été émis.</p>` }).catch(() => {});
+    return;
+  }
+  const v1 = giftcards.issueVoucher(session.id + ':decouv:1', 1000, email, 30);
+  const v2 = giftcards.issueVoucher(session.id + ':decouv:2', 1000, email, 60);
+  if (email && N.canSend()) N.sendMail({ ...coffretMail(v1, v2), to: email }).catch(() => {});
+}
+
+function coffretMail(v1, v2) {
+  const d = x => new Date(x.expires).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const bon = (v, n) => `<td style="padding:6px"><div style="border:1px solid #c9a46a;border-radius:14px;padding:18px 14px;text-align:center;background:#fff8ec"><div style="font:600 10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8a6234">Bon n°${n}</div><div style="font-size:30px;color:#3a1220;margin:6px 0">10 €</div><div style="font:600 16px Arial,sans-serif;letter-spacing:.12em;color:#2a0f18">${v.code}</div><div style="font:12px Arial,sans-serif;color:#6b4a3a;margin-top:6px">valable jusqu'au ${d(v)}</div></div></td>`;
+  return { subject: 'Vos 2 bons de 10 € du coffret découverte ✦', html: `<div style="max-width:560px;margin:auto;font:15px/1.7 Georgia,serif;color:#1a1216;padding:30px"><p style="font:600 11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b88a5a">Onaé Paris</p><h1 style="font-weight:400;font-size:28px;margin:6px 0 16px">Votre coffret découverte est en route.</h1><p>Merci pour votre commande. Pendant que vous découvrez nos 4 soins signatures, voici vos <b>2 bons de 10 €</b> pour adopter votre rituel complet.</p><table role="presentation" width="100%" style="margin:22px 0"><tr>${bon(v1, 1)}${bon(v2, 2)}</tr></table><p>À saisir dans le champ « Code avantage ou carte cadeau » du <a href="https://www.onaeparis.fr/panier.html" style="color:#b88a5a">panier</a>, sur une commande qui contient une routine. Un bon par commande, non valable sur le Bar à routines, non cumulable avec une autre offre.</p><p style="color:#6f5e66">À très vite,<br>L'équipe Onaé</p></div>` };
 }
 
 /* Émet un code de carte cadeau par carte achetée (une par unité), puis l'envoie par e-mail à la cliente.

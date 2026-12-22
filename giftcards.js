@@ -13,10 +13,10 @@ module.exports = function (dataDir) {
   const read = () => { try { return JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (_) { return []; } };
   const write = l => { fs.mkdirSync(dataDir, { recursive: true }); fs.writeFileSync(FILE, JSON.stringify(l, null, 2)); };
   const norm = c => String(c || '').trim().toUpperCase().replace(/\s+/g, '');
-  const newCode = list => {
+  const newCode = (list, prefix) => {
     const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; /* sans 0/O/1/I : lisible */
     let c;
-    do { c = 'CADEAU-' + Array.from(crypto.randomBytes(5), b => A[b % A.length]).join(''); } while (list.some(x => x.code === c));
+    do { c = (prefix || 'CADEAU') + '-' + Array.from(crypto.randomBytes(5), b => A[b % A.length]).join(''); } while (list.some(x => x.code === c));
     return c;
   };
 
@@ -37,15 +37,30 @@ module.exports = function (dataDir) {
     return c;
   }
 
+  /* Bon du coffret découverte (22/12/2026) : 10 €, usage unique, valable `days` jours, uniquement sur
+     une commande qui contient une routine (formule de 3 soins), jamais sur le Bar à routines.
+     Idempotent par sourceKey, comme les cartes cadeau. */
+  function issueVoucher(sourceKey, amountCents, email, days) {
+    const list = read();
+    const already = list.find(x => x.sourceKey === sourceKey);
+    if (already) return already;
+    const c = { code: newCode(list, 'DECOUV'), balance: amountCents, initial: amountCents, currency: 'eur', kind: 'decouverte', rule: 'routine',
+      email: String(email || '').toLowerCase().slice(0, 254), sourceKey, at: new Date().toISOString(), expires: new Date(Date.now() + days * 864e5).toISOString(),
+      history: [], disabled: false };
+    list.push(c);
+    write(list);
+    return c;
+  }
+
   /* Vérifie un code au panier / au paiement */
   function check(code, ignoreRef) {
-    const c = norm(code); if (!/^CADEAU-[A-Z0-9]{5}$/.test(c)) return { ok: false, error: 'invalid' };
+    const c = norm(code); if (!/^(CADEAU|DECOUV)-[A-Z0-9]{5}$/.test(c)) return { ok: false, error: 'invalid' };
     const e = read().find(x => x.code === c);
     if (!e || e.disabled) return { ok: false, error: 'invalid' };
     if (Date.parse(e.expires) <= Date.now()) return { ok: false, error: 'expired' };
     if (e.balance < 1) return { ok: false, error: 'empty' };
     if (e.hold && e.hold.until > Date.now() && e.hold.ref !== ignoreRef) return { ok: false, error: 'pending' };
-    return { ok: true, code: c, balance: e.balance, expires: e.expires };
+    return { ok: true, code: c, balance: e.balance, expires: e.expires, kind: e.kind || 'carte', rule: e.rule || '' };
   }
 
   /* Réserve un montant (≤ solde) pour un paiement en cours — une carte n'est utilisable que dans
@@ -72,5 +87,5 @@ module.exports = function (dataDir) {
     write(list);
   }
 
-  return { issue, check, claim, rehold, release, debit, list: read };
+  return { issue, issueVoucher, check, claim, rehold, release, debit, list: read };
 };

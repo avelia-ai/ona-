@@ -76,10 +76,13 @@
             CATALOG[p.id + '--' + b.id] = {
               name: b.name, sub: p.name + ' ' + (p.name_line2 || ''), gamme: p.gamme_label || p.gamme || '',
               color: gc.color, deep: gc.deep, price: b.price_raw, ref: b.original_price_raw || 0, vol: b.description || p.volume || '',
-              img: 'cart-' + p.id + '.jpg', virtual: !!p.virtual,
+              img: 'cart-' + p.id + '.jpg', virtual: !!p.virtual, routine: (b.product_images || []).length >= 3,
             };
           });
         });
+        /* Coffret découverte (22/12/2026) : hors products.json, prix fixe, 1 par commande */
+        CATALOG['coffret-decouverte'] = { name: 'Coffret découverte', sub: '4 soins signatures en mini + 2 bons de 10 €', gamme: 'Édition découverte',
+          color: '#7a2443', deep: '#4b1328', price: 19.99, ref: 0, vol: '4 mini formats', img: 'cart-coffret-decouverte.jpg', virtual: false, max: 1 };
         catalogReady = true;
         /* Retire du panier les articles qui n'existent plus (formule supprimée…) : sinon ils seraient affichés mais non facturés */
         read().forEach(l => { const e = barEntry(l.id); if(e) CATALOG[l.id] = e; });
@@ -135,9 +138,9 @@
     count(){ return read().reduce((s,l) => s + l.qty, 0); },
     subtotal(){ return read().reduce((s,l) => s + l.qty * (info(l.id) || {price:0}).price, 0); },
     add(id, qty=1, snap){ if(!CATALOG[id] && !(snap && snap.name && snap.price > 0)) return false; const L = read().slice(); const f = L.find(l => l.id === id);
-      if(f) f.qty = Math.min(9, f.qty + qty); else L.push(CATALOG[id] ? {id, qty:Math.min(9, qty)} : {id, qty:Math.min(9, qty), p:snap}); write(L); return true; },
+      const mx = (CATALOG[id] && CATALOG[id].max) || 9; if(f) f.qty = Math.min(mx, f.qty + qty); else L.push(CATALOG[id] ? {id, qty:Math.min(mx, qty)} : {id, qty:Math.min(9, qty), p:snap}); write(L); return true; },
     set(id, qty){ let L = read().slice(); const f = L.find(l => l.id === id); if(!f) return;
-      if(qty <= 0) L = L.filter(l => l.id !== id); else f.qty = Math.min(9, qty); write(L); },
+      if(qty <= 0) L = L.filter(l => l.id !== id); else f.qty = Math.min((CATALOG[id] && CATALOG[id].max) || 9, qty); write(L); },
     remove(id){ write(read().filter(l => l.id !== id)); },
     restore(line, index){ const L = read().filter(l => l.id !== line.id); L.splice(Math.min(index, L.length), 0, line); write(L); },
     onChange(fn){ listeners.push(fn); },

@@ -23,6 +23,7 @@
         { t: 'O·Hydraline', s: 'Hydratation & douceur', img: 'gamme-hydraline.jpg', bg: G.hydra, href: 'gamme-hydraline.html', dot: '#a07d00' },
         { t: 'Répare', s: 'Réparation & fermeté', img: 'gamme-repare.jpg', bg: G.repare, href: 'gamme-repare.html', dot: '#a0659f' },
         { t: 'Toutes les gammes', s: 'Comparer les 4 univers', href: 'nos-gammes.html', more: 1 } ] },
+      { t: 'Coffret découverte', s: '4 minis · 20 € de bons offerts', img: 'pack-decouverte-serum-peptides-m.webp', bg: G.boost, href: 'coffret-decouverte.html', badge: '19,99 €', hot: 1 },
       { t: 'Bar à routines', s: 'Composez votre routine −20 %', img: 'bar-serum-anti-age-peptides-v2.jpg', bg: G.rose, href: 'bar-a-routines.html', badge: '−20 %', hot: 1 },
       { t: 'Onaé Homme', s: 'La collection homme arrive', img: 'homme-contour-yeux-menu.jpg', bg: '#dfe7ef', href: 'homme.html', badge: 'Bientôt', hot: 1 },
       { t: 'Routines', img: 'routine-boost-apres.jpg', bg: G.boost, badge: 'Sur-mesure', sub: [
@@ -329,9 +330,11 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
       <div class="dk-i" data-m="soins"><button class="dk-a${isCur(/^soins|product/)}" type="button" aria-expanded="false">Soins ${CH}</button></div>
       <div class="dk-i" data-m="gammes"><button class="dk-a${isCur(/gamme/)}" type="button" aria-expanded="false">Gammes ${CH}</button></div>
       <div class="dk-i" data-m="coffrets"><button class="dk-a${isCur(/coffrets/)}" type="button" aria-expanded="false">Coffrets &amp; Duos ${CH}</button></div>
+      <div class="dk-i"><a class="dk-a dk-kd${isCur(/coffret-decouverte/)}" href="coffret-decouverte.html">Découverte<i>19,99 €</i></a></div>
       <div class="dk-i"><a class="dk-a${isCur(/bar-a-routines/)}" href="bar-a-routines.html">Bar à routines</a></div>
       <div class="dk-i"><a class="dk-a${isCur(/^homme/)}" href="homme.html">Homme</a></div>
 `;
+    if (!document.getElementById('dk-kd-st')) { const s = document.createElement('style'); s.id = 'dk-kd-st'; s.textContent = '.dk-kd i{font-style:normal;font-size:10px;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:linear-gradient(145deg,#f3dcb4,#c9a46a);color:#3a1220;font-weight:500;margin-left:2px}@media (min-width:1025px) and (max-width:1400px){.dk-kd i{display:none}}'; document.head.appendChild(s); }
     const R = document.createElement('nav'); R.className = 'dk-r'; R.setAttribute('aria-label', 'Navigation secondaire');
     R.innerHTML = `
       <div class="dk-i"><a class="dk-a${isCur(/diagnostic/)}" href="diagnostic.html">Diagnostic</a></div>
