@@ -626,8 +626,11 @@ function saveOrder(session, dataDir) {
     const number = 'ON' + Date.now().toString(36).toUpperCase().slice(-6);
     const sourceLines = session.line_items?.data || [];
     const lineMetadata = li => (li.price && typeof li.price.product === 'object' && li.price.product.metadata) || {};
-    const isShippingLine = li => lineMetadata(li).type === 'shipping' ||
-      /^(?:Livraison|Onaé shipping|International shipping)\\b/i.test(li.description || '');
+    const isShippingLine = li => {
+      const description = String(li.description || '').trim().toLowerCase();
+      return lineMetadata(li).type === 'shipping' || description.startsWith('livraison') ||
+        description === 'onaé shipping' || description === 'international shipping';
+    };
     const items = sourceLines
       .filter(li => !isShippingLine(li))
       .map(li => {
