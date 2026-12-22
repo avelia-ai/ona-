@@ -520,6 +520,8 @@ http.createServer((req, res) => {
         else html = html.replace('</title>', '</title>\n' + tag);
       }
       html = html.replace(/<html([^>]*)lang=["']fr["']/i, '<html$1lang="en"');
+      /* enhancePage peut ajouter le hreflang EN réciproque côté FR ; on le reconstruit ici avec l'URL EN exacte. */
+      html = html.replace(/<link rel="alternate" hreflang="en" href="[^"]+">\s*/ig, '');
       html = html.replace(/<link rel="canonical" href="[^"]+">/i, '<link rel="canonical" href="' + enCanonical + '">');
       html = html.replace(/<link rel="alternate" hreflang="fr-FR" href="[^"]+">/i, '<link rel="alternate" hreflang="fr-FR" href="' + frCanonical + '">');
       html = html.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/i, '<link rel="alternate" hreflang="x-default" href="' + frCanonical + '">');
