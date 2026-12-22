@@ -104,6 +104,10 @@ assert(stripe.includes("lang === 'en' ? 'en' : 'fr'") &&
   'Stripe checkout does not preserve the selected language');
 assert(paypal.includes("o.lang === 'en' ? 'en-GB' : 'fr-FR'"),
   'PayPal locale is not configured from the selected language');
+assert(paypal.includes("md.type !== 'shipping'") && paypal.includes("Onaé shipping|International shipping"),
+  'PayPal must exclude localized shipping lines from merchandise items');
+assert(stripe.includes("metadata: { type: 'shipping' }"),
+  'Stripe checkout must mark shipping lines explicitly for PayPal reconciliation');
 
 if (errors.length) {
   console.error('English storefront validation failed (' + errors.length + ' issue(s), ' + checks + ' checks):');
