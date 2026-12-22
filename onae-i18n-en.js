@@ -284,7 +284,16 @@
     "Votre note":"Your rating","Titre de votre avis":"Review title","Votre expérience":"Your experience",
     "Votre type de peau":"Your skin type","Vos photos":"Your photos","Publier mon avis":"Submit my review",
     "achat vérifié":"verified purchase","Touchez une étoile":"Tap a star","20 caractères minimum":"At least 20 characters",
-    "Étude sur l'ingrédient, non sur le sérum":"Study on the ingredient, not on the serum"
+    "Étude sur l'ingrédient, non sur le sérum":"Study on the ingredient, not on the serum",
+    "Entrez dans le cercle.":"Join the Circle.","Votre premier rituel à −10 %.":"Get 10% off your first ritual.",
+    "Une lettre rare, pensée pour les peaux qui en ont assez de courir : nos rituels en avant-première, les conseils du Journal, et un code personnel dès votre inscription.":"A thoughtful note for skin that needs a slower pace: early access to our rituals, advice from The Journal, and a personal code when you sign up.",
+    "Votre bienvenue":"A welcome gift","sur votre première commande":"off your first order",
+    "−10 % sur votre 1re commande":"10% off your first order","Code envoyé par e-mail, valable 7 jours.":"Code sent by email, valid for 7 days.",
+    "Rituels en avant-première":"Early access to rituals","Nouveautés et éditions limitées en premier.":"Be first to hear about new arrivals and limited editions.",
+    "Les conseils du Journal":"Advice from The Journal","Deux lettres par mois, jamais plus.":"Two emails a month, never more.",
+    "Recevoir mon −10 %":"Get my 10% off","Désinscription en un clic. Code réservé à une 1re commande, hors routine sur mesure.":"Unsubscribe in one click. Offer valid on a first order, excluding custom routines.",
+    "Onaé Privilège : vos achats deviennent des éclats, +50 éclats en nous rejoignant":"Onaé Privilege: your purchases earn points, plus 50 points when you join",
+    "Votre e-mail":"Your email","Recevoir mon −10&nbsp;%":"Get my 10% off"
   });
   Object.assign(DICT, {
     "Regard · Le burn-out cutané se lit aussi ici":"Eye area · signs of skin stress show here too",
@@ -402,11 +411,9 @@
     else if (Array.isArray(p.ingredients)) out.ingredients = p.ingredients.map(translateText);
     if (!t.ingredients_full) delete out.ingredients_full;
     /* Do not reintroduce French-only editorial/science panels after the English page hydrates. */
-    if (!t.fatigue_active) {
-      delete out.fatigue_active;
-      delete out.texture;
-      delete out.science;
-    }
+    if (!t.fatigue_active) delete out.fatigue_active;
+    if (!t.texture) delete out.texture;
+    if (!t.science) delete out.science;
     if (!t.efficacy) out.efficacy = null;
     if (!t.projection) out.projection = null;
     if (Array.isArray(out.efficacy_when)) out.efficacy_when = out.efficacy_when.map(translateText);
