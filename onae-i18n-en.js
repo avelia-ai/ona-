@@ -83,6 +83,35 @@
     "Peaux sensibles":"Sensitive skin","En savoir plus":"Learn More"
   };
 
+  Object.assign(DICT, {
+    "Dernière étape":"Final step",
+    "Votre rituel":"Your ritual","vous attend":"is waiting for you",
+    "Quelques informations, et nous préparons votre colis avec le plus grand soin.":"Just a few details, and we will carefully prepare your parcel.",
+    "Paiement express":"Express checkout","ou poursuivez ci-dessous":"or continue below",
+    "France & Europe":"France & Europe","Chiffré de bout en bout":"End-to-end encrypted",
+    "Préparée avec soin et expédiée sous 24 h ouvrées. Livraison en 2 à 3 jours ouvrés en France, 5 à 10 jours ouvrés dans le reste de l'Europe.":"Carefully prepared and dispatched within 24 business hours. Delivery takes 2–3 business days in France and 5–10 business days elsewhere in Europe.",
+    "Un cadeau glissé dans votre colis":"A gift in your parcel",
+    "Votre Bombe de bain Menthe & Eucalyptus esprit SPA, offerte.":"Your complimentary Mint & Eucalyptus spa bath bomb.",
+    "Payer":"Pay now","Paiement chiffré":"Encrypted payment","et sécurisé":"and secure",
+    "Expédition sous 24 h":"Dispatch within 24 hours",
+    "Marque élaborée en France":"Brand developed in France",
+    "Paiement traité par Stripe : vos coordonnées bancaires ne transitent jamais par nos serveurs.":"Payments are processed by Stripe. Your card details never pass through our servers.",
+    "En validant votre commande, vous acceptez nos":"By placing your order, you agree to our",
+    "conditions générales de vente":"Terms and Conditions",
+    "Votre peau est en burn-out ?":"Is your skin feeling burnt out?",
+    "Rendez-lui son équilibre.":"Restore its balance.",
+    "Merci pour":"Thank you for","votre ":"your ","confiance":"trust",
+    "Commande":"Order","Statut":"Status","E-mail":"Email",
+    "Sous-total":"Subtotal","Livraison":"Delivery","Offerte":"Free",
+    "Adresse de livraison":"Shipping address","Que se passe-t-il":"What happens",
+    "ensuite ?":"next?","Confirmation par e-mail":"Email confirmation",
+    "Un récapitulatif de votre commande vous est envoyé à l'adresse renseignée lors du paiement.":"An order summary will be sent to the email address provided at checkout.",
+    "Préparation de votre colis":"Preparing your parcel",
+    "Notre équipe prépare et contrôle votre commande dans les 24 h (jours ouvrés).":"Our team prepares and checks your order within 24 business hours.",
+    "Expédition & suivi":"Dispatch & tracking",
+    "Vous recevez un e-mail avec votre numéro de suivi dès que votre colis est confié au transporteur.":"You will receive an email with your tracking number as soon as your parcel is handed to the carrier.",
+    "Découvrir nos gammes":"Explore our collections","Suivre ma commande":"Track your order"
+  });
   var DICT_KEYS = Object.keys(DICT).sort(function(a,b){return b.length-a.length;});
   function translateText(value) {
     if (!value) return value;
