@@ -2668,7 +2668,8 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
   if (prj && p && p.projection) {
     const PS = p.projection.steps || [];
     const ST = (p.efficacy && p.efficacy.stats) || [];
-    const MO = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    const isEn = !!window.OnaeI18n;
+    const MO = isEn ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
     const dateIn = n => { const d = new Date(); d.setDate(d.getDate() + (+n || 0)); return (isEn ? 'Around ' : 'Vers le ') + d.getDate() + ' ' + MO[d.getMonth()]; };
     const q = s => prj.querySelector(s);
     const phs = prj.querySelectorAll('.prj-ph'), dots = prj.querySelectorAll('.prj-dot'), labs = prj.querySelectorAll('.prj-lab');
