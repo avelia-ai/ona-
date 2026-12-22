@@ -2647,7 +2647,93 @@
       "Organic Shea Butter",
       "Organic Cocoa Butter",
       "Vitamin E"
-    ]
+    ],
+    "texture": {
+      "img": "texture-creme-onctueuse-nourrissante",
+      "title": "A rich cream that melts like a balm.",
+      "text": "Rich to the touch, it warms between your fingers, wraps skin in a nourishing veil and leaves a satin finish — never greasy.",
+      "chips": [
+        "Rich & velvety",
+        "Melts into skin",
+        "Morning and/or evening"
+      ],
+      "drop": "--dr1:#ffffff;--dr2:#f1ece8;--dr3:#d9cfc8;--drs:rgba(190,175,165,.35);--drr:rgba(190,175,165,.45);--drb:rgba(255,255,255,.75)"
+    },
+    "science": [
+      {
+        "name": "Sunflower Oil",
+        "inci": "Huile de graines de tournesol (issue de l'agriculture biologique)",
+        "tag": "The formula's first active",
+        "c": "#d9a441",
+        "x": 46,
+        "y": 48,
+        "role": "Rich in linoleic acid, a fatty acid skin uses to build its protective barrier.",
+        "study": "In 19 adult volunteers, sunflower oil applied twice daily for 4 weeks preserved skin-barrier integrity and improved hydration without causing redness. The study used pure oil, not our cream.",
+        "kind": "Study in volunteers (pure oil)",
+        "feel": "Skin that feels supple and comfortable on waking.",
+        "ref": {
+          "label": "Danby et al., Pediatric Dermatology, 2013",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22995032/"
+        },
+        "short": "Applied for 4 weeks by volunteers, it preserved the skin barrier and improved hydration.",
+        "bar": "Sunflower"
+      },
+      {
+        "name": "Shea Butter & Argan Oil",
+        "inci": "Beurre de karité + Huile d'argan (issus de l'agriculture biologique)",
+        "tag": "Nourishing comfort",
+        "c": "#b07a4f",
+        "x": 60,
+        "y": 64,
+        "role": "A butter and an oil rich in fatty acids and antioxidant compounds that nourish the upper layers of the skin.",
+        "study": "A scientific review of plant oils applied to the skin reports beneficial effects of argan oil and shea butter on hydration, the skin barrier and elasticity.",
+        "kind": "Scientific literature review",
+        "feel": "The comfort of nourished, soft-feeling skin.",
+        "ref": {
+          "label": "Lin et al., International Journal of Molecular Sciences, 2017",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/"
+        },
+        "short": "A scientific review reports benefits for hydration and the skin barrier.",
+        "bar": "Shea & argan"
+      },
+      {
+        "name": "Vitamins C & E",
+        "inci": "Palmitate d'ascorbyle + Tocophérol",
+        "tag": "The antioxidant duo",
+        "c": "#e0745f",
+        "x": 34,
+        "y": 62,
+        "role": "Vitamin E is one of the skin's main natural antioxidants; vitamin C helps regenerate it. They work together.",
+        "study": "A scientific review reports the antioxidant properties of topical vitamin E and its role in supporting the skin barrier against oxidative stress.",
+        "kind": "Scientific literature review",
+        "feel": "A brighter-looking complexion, with less dullness.",
+        "ref": {
+          "label": "Thiele et al., Dermatologic Surgery, 2005",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
+        },
+        "short": "Well-known skin antioxidants, they help support the skin barrier against oxidative stress.",
+        "bar": "Vitamins C & E"
+      },
+      {
+        "name": "Glycerin",
+        "inci": "Glycérine (issue de l'agriculture biologique)",
+        "tag": "The skin-barrier hydrator",
+        "c": "#b58bc9",
+        "x": 70,
+        "y": 40,
+        "role": "A humectant naturally present in skin: it attracts water and helps keep it in the upper layers.",
+        "study": "A review in the British Journal of Dermatology reports that topical glycerin improves stratum-corneum hydration, skin-barrier function and protection against irritants.",
+        "kind": "Scientific literature review",
+        "feel": "Skin that feels hydrated and comfortable.",
+        "ref": {
+          "label": "Fluhr et al., British Journal of Dermatology, 2008",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+        },
+        "short": "It improves surface hydration, supports the skin barrier and helps skin tolerate irritants.",
+        "bar": "Glycerin"
+      }
+    ],
+    "image_alt": "Rich Nourishing Face Cream — Onaé Paris"
   },
   "creme-alternative-retinol": {
     "name": "Retinol-Alternative Hydrating Face Cream",
@@ -2729,7 +2815,93 @@
       "Organic Jojoba",
       "Organic Sea Buckthorn",
       "Organic Mango Butter"
-    ]
+    ],
+    "texture": {
+      "img": "texture-creme-alternative-retinol",
+      "title": "A melting cream that feels weightless.",
+      "text": "Silky to the touch, it glides over skin, nourishes with mango butter and jojoba, then melts away to leave a soft, comfortable finish — never greasy.",
+      "chips": [
+        "Melting & silky",
+        "1–2 pumps",
+        "Morning and/or evening"
+      ],
+      "drop": "--dr1:#ffffff;--dr2:#f1ece8;--dr3:#d9cfc8;--drs:rgba(190,175,165,.35);--drr:rgba(190,175,165,.45);--drb:rgba(255,255,255,.75)"
+    },
+    "science": [
+      {
+        "name": "Bidens Pilosa",
+        "inci": "Extrait de Bidens Pilosa",
+        "tag": "A plant-based retinol alternative",
+        "c": "#b58bd0",
+        "x": 40,
+        "y": 50,
+        "role": "A tropical plant studied as a gentle alternative to retinol. It targets similar visible signs of ageing, without being a retinoid.",
+        "study": "In human skin cells and laboratory skin fragments, a Bidens pilosa extract increased collagen, elastin and other skin-supporting components, with effects compared to retinol. This was a laboratory study on a specific extract, not on our cream.",
+        "kind": "Laboratory study on human skin cells and skin fragments",
+        "feel": "Skin that looks smoother, gently.",
+        "ref": {
+          "label": "Dieamant et al., Evidence-Based Complementary and Alternative Medicine, 2015",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4391488/"
+        },
+        "short": "In laboratory studies, its extract stimulated collagen and elastin in human skin, with effects compared to retinol.",
+        "bar": "Bidens Pilosa"
+      },
+      {
+        "name": "Aloe Vera",
+        "inci": "Jus de feuille d'Aloe Barbadensis",
+        "tag": "The formula's first ingredient",
+        "c": "#7fae7c",
+        "x": 58,
+        "y": 40,
+        "role": "The cream's base is aloe leaf juice, not water: it is the most abundant ingredient in the formula.",
+        "study": "Formulas containing aloe vera improved skin hydration measured in volunteers, thanks to polysaccharides that capture and retain water.",
+        "kind": "Study in volunteers (instrumental measurements)",
+        "feel": "A fresh, soothing sensation from the first application.",
+        "ref": {
+          "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+        },
+        "short": "Its natural sugars capture water; skin hydration improved in measurements taken from volunteers.",
+        "bar": "Aloe vera"
+      },
+      {
+        "name": "Hyaluronic Acid",
+        "inci": "Hyaluronate de sodium + Acide hyaluronique hydrolysé",
+        "tag": "Two molecular sizes",
+        "c": "#6f9fd6",
+        "x": 66,
+        "y": 58,
+        "role": "The larger molecule helps retain water at the surface; the smaller form is finer and penetrates the upper layers of the epidermis more easily.",
+        "study": "In a placebo-controlled study, creams containing 0.1% hyaluronic acid improved skin hydration and elasticity; smaller forms also reduced wrinkle depth.",
+        "kind": "Placebo-controlled study in volunteers",
+        "feel": "Supple, plump-feeling skin that stays comfortable throughout the day.",
+        "ref": {
+          "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+        },
+        "short": "Compared with placebo, it improved skin hydration and elasticity; the smaller form reduced wrinkle depth.",
+        "bar": "Hyaluronic acid"
+      },
+      {
+        "name": "Vitamins C & E",
+        "inci": "Palmitate d'ascorbyle + Tocophérol",
+        "tag": "The antioxidant duo",
+        "c": "#e0745f",
+        "x": 30,
+        "y": 64,
+        "role": "Vitamin E is one of the skin's main natural antioxidants; vitamin C helps regenerate it. They work together.",
+        "study": "A scientific review reports the antioxidant properties of topical vitamin E and its role in supporting the skin barrier against oxidative stress.",
+        "kind": "Scientific literature review",
+        "feel": "A brighter-looking complexion, with less dullness.",
+        "ref": {
+          "label": "Thiele et al., Dermatologic Surgery, 2005",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
+        },
+        "short": "Well-known skin antioxidants, they help support the skin barrier against oxidative stress.",
+        "bar": "Vitamins C & E"
+      }
+    ],
+    "image_alt": "Retinol-Alternative Hydrating Face Cream — Onaé Paris"
   },
   "soin-hydratant-cheveux-boucles": {
     "name": "3-in-1 Hydrating Curl Treatment",
