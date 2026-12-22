@@ -539,7 +539,7 @@ ${wBtn('Confirmer mon adresse', v.link)}` } }),
       cta: 'Lire le rituel des fêtes', url: '/blog-peau-fetes-de-fin-d-annee.html', hero: '',
       layout: 'noel', noel: false, topline: '',
       products: ['patchs-yeux-hydrogel-anti-fatigue', 'patchs-yeux-cafeine-vitamine-c', 'serum-anti-age-peptides'], gifts: true, personal_code: false,
-      segments: ['newsletter', 'concours', 'privilege', 'comptes'],
+      segments: ['newsletter', 'concours', 'concours_tous', 'privilege', 'comptes'],
     },
     journal: {
       label: 'Lettre du Journal · Burn-out de la peau (14/12)',
@@ -977,7 +977,7 @@ function create(at){var n=$('aud').textContent;if(!confirm((at?'Programmer':'Env
 $('sched').onclick=function(){if(!$('at').value){$('msg').textContent='Choisissez la date et l\\u2019heure.';return}create(new Date($('at').value).toISOString())};$('now').onclick=function(){create(null)};
 document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){api('/api/admin/mail/action',{id:b.dataset.id,action:b.dataset.a}).then(function(){location.reload()})}});
 document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){var a=b.dataset.l,d={action:a};if(a==='schedule'){if(!$('lAt').value){$('lMsg').textContent='Choisissez la date et l\\u2019heure.';return}d.at=new Date($('lAt').value).toISOString()}if(a==='open'&&!confirm('Ouvrir la boutique au public maintenant ?'))return;api('/api/admin/launch',d).then(function(r){if(r.ok)location.reload();else $('lMsg').textContent=r.error})}});
-load('journal');
+load($('preset').value||'noel');
 ${REL_JS}
 </script>`;
   }
