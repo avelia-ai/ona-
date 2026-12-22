@@ -8786,7 +8786,92 @@
       "name": "Crème Acide hyaluronique"
      }
     ]
-   }
+   },
+   "texture": {
+    "img": "texture-creme-onctueuse-nourrissante",
+    "title": "Une crème riche, qui fond comme un baume.",
+    "text": "Généreuse au toucher, elle se réchauffe entre les doigts, enveloppe la peau d'un voile nourrissant et laisse un fini satiné, jamais gras.",
+    "chips": [
+     "Riche & onctueuse",
+     "Fond sur la peau",
+     "Matin et/ou soir"
+    ],
+    "drop": "--dr1:#ffffff;--dr2:#f1ece8;--dr3:#d9cfc8;--drs:rgba(190,175,165,.35);--drr:rgba(190,175,165,.45);--drb:rgba(255,255,255,.75)"
+   },
+   "science": [
+    {
+     "name": "Huile de tournesol",
+     "inci": "Huile de graines de tournesol (issue de l'agriculture biologique)",
+     "tag": "Le premier actif de la formule",
+     "c": "#d9a441",
+     "x": 46,
+     "y": 48,
+     "role": "Riche en acide linoléique, un acide gras que la peau utilise pour construire sa barrière.",
+     "study": "Chez 19 volontaires adultes, l'huile de tournesol appliquée deux fois par jour pendant 4 semaines a préservé l'intégrité de la barrière cutanée et amélioré l'hydratation, sans provoquer de rougeur. Étude menée avec l'huile pure, pas avec notre crème.",
+     "kind": "Étude sur volontaires (huile pure)",
+     "feel": "Une peau qui ne tiraille plus, souple au réveil.",
+     "ref": {
+      "label": "Danby et al., Pediatric Dermatology, 2013",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22995032/"
+     },
+     "short": "Chez des volontaires, appliquée 4 semaines, elle a préservé la barrière de la peau et amélioré son hydratation.",
+     "bar": "Tournesol"
+    },
+    {
+     "name": "Karité & argan",
+     "inci": "Beurre de karité + Huile d'argan (issus de l'agriculture biologique)",
+     "tag": "Le cocon nourrissant",
+     "c": "#b07a4f",
+     "x": 60,
+     "y": 64,
+     "role": "Un beurre et une huile riches en acides gras et en composés antioxydants, qui nourrissent les couches superficielles de la peau.",
+     "study": "Une revue scientifique des huiles végétales appliquées sur la peau rapporte, pour l'huile d'argan et le beurre de karité, des effets favorables sur l'hydratation, la barrière cutanée et l'élasticité.",
+     "kind": "Revue de la littérature scientifique",
+     "feel": "Le confort d'une peau nourrie, douce au toucher.",
+     "ref": {
+      "label": "Lin et al., International Journal of Molecular Sciences, 2017",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/"
+     },
+     "short": "Une revue scientifique leur attribue des effets favorables sur l'hydratation et la barrière de la peau.",
+     "bar": "Karité & argan"
+    },
+    {
+     "name": "Vitamines C & E",
+     "inci": "Palmitate d'ascorbyle + Tocophérol",
+     "tag": "Le duo antioxydant",
+     "c": "#e0745f",
+     "x": 34,
+     "y": 62,
+     "role": "La vitamine E est le principal antioxydant naturel de la peau ; la vitamine C l'aide à se régénérer, elles travaillent en duo.",
+     "study": "Une revue scientifique rapporte les propriétés antioxydantes de la vitamine E appliquée sur la peau, et son rôle dans le soutien de la barrière cutanée face au stress oxydatif.",
+     "kind": "Revue de la littérature scientifique",
+     "feel": "Un teint plus lumineux, moins terne.",
+     "ref": {
+      "label": "Thiele et al., Dermatologic Surgery, 2005",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
+     },
+     "short": "Antioxydants de référence de la peau, elles soutiennent sa barrière face au stress oxydatif.",
+     "bar": "Vit. C & E"
+    },
+    {
+     "name": "Glycérine",
+     "inci": "Glycérine (issue de l'agriculture biologique)",
+     "tag": "L'hydratant de la barrière",
+     "c": "#b58bc9",
+     "x": 70,
+     "y": 40,
+     "role": "Un humectant que la peau produit elle-même : il attire l'eau et la garde dans les couches superficielles.",
+     "study": "Une revue publiée dans le British Journal of Dermatology rapporte que la glycérine appliquée sur la peau améliore l'hydratation de la couche cornée, la fonction barrière et la protection face aux agents irritants.",
+     "kind": "Revue de la littérature scientifique",
+     "feel": "Une peau désaltérée, qui ne tiraille plus.",
+     "ref": {
+      "label": "Fluhr et al., British Journal of Dermatology, 2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+     },
+     "short": "Elle améliore l'hydratation de la couche superficielle de la peau, soutient sa barrière et l'aide à mieux supporter les irritants.",
+     "bar": "Glycérine"
+    }
+   ]
   },
   {
    "id": "creme-alternative-retinol",
