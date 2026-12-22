@@ -48,7 +48,7 @@ const createMailing = require('../mailing');
 const testMailer = createMailing(path.join('/tmp', 'onae-english-email-test'), root);
 const sampleEmail = {
   subject: 'Bienvenue dans le cercle Onaé.',
-  html: '<!doctype html><html lang="fr"><body><p>Merci de nous rejoindre. Vous recevrez nos conseils de soin, nos nouveautés en avant-première et nos offres exclusives, sans jamais encombrer votre boîte.</p><a href="https://www.onaeparis.fr/bar-a-routines.html">Le Bar à routines</a></body></html>',
+  html: '<!doctype html><html lang="fr"><body><p>Merci de nous rejoindre. Vous recevrez nos conseils de soin, nos nouveautés en avant-première et nos offres exclusives, sans jamais encombrer votre boîte.</p><a href="https://www.onaeparis.fr/bar-a-routines.html">Le Bar à routines</a><a href="https://www.onaeparis.fr/desinscription?e=test%40example.com&amp;t=abc123">Se désinscrire</a></body></html>',
   text: 'Bienvenue dans le cercle Onaé.'
 };
 const localizedEmail = testMailer.localizeMail(sampleEmail, 'en');
@@ -56,6 +56,8 @@ assert(localizedEmail.subject === 'Welcome to the Onaé circle.', 'Automated ema
 assert(localizedEmail.html.includes('Thank you for joining us'), 'Automated email HTML body is not translated');
 assert(localizedEmail.html.includes('https://www.onaeparis.fr/en/bar-a-routines.html'), 'Automated email links do not lead to the English storefront');
 assert(localizedEmail.text === 'Welcome to the Onaé circle.', 'Automated email plain-text alternative is not translated');
+assert(localizedEmail.html.includes('href="https://www.onaeparis.fr/desinscription?e=test%40example.com&amp;t=abc123&amp;lang=en"'),
+  'English marketing email unsubscribe link does not preserve English language');
 const frenchEmail = testMailer.localizeMail(sampleEmail, 'fr');
 assert(frenchEmail.subject === sampleEmail.subject && frenchEmail.html === sampleEmail.html, 'French email fallback should remain unchanged');
 
@@ -171,6 +173,12 @@ assert(mailingSource.includes("localizeMail(m, language)") && mailingSource.incl
 assert(statsSource.includes("lang: info.lang === 'en' ? 'en' : 'fr'") && statsSource.includes("replace(/^\\/en(?=\\/|$)/, '')"), 'Analytics do not normalize English routes and retain checkout language');
 assert(statsSource.includes('data-lang=') && statsSource.includes('mailer.cartReminder(em, d.nm, lines, lang)'), 'Abandoned-cart follow-ups do not preserve the visitor language');
 assert(mailingSource.includes('function cartReminderMail(email, name, lines, tpl, w, language)') && mailingSource.includes('cartReminderMail(x.em, x.nm || \'\', lines, x.tpl, x.w, x.lang)'), 'Abandoned-cart emails and previews do not use the saved locale');
+
+assert(mailingSource.includes("function unsubPage(e, t, done, language)") &&
+       mailingSource.includes("'Unsubscribe'") &&
+       mailingSource.includes("q.get('lang') === 'en' ? 'en' : 'fr'"),
+  'Unsubscribe confirmation page does not preserve English on display and form submission');
+
 if (errors.length) {
   console.error('English storefront validation failed (' + errors.length + ' issue(s), ' + checks + ' checks):');
   for (const error of errors) console.error(' - ' + error);
