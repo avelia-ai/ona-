@@ -70,7 +70,7 @@ module.exports = function createAccounts(DATA_DIR, readMembers, writeMembers, on
     const link = SITE + '/api/auth/verify?t=' + token;
     /* création de compte : e-mail de bienvenue complet (avec le bouton de confirmation) ; repli sur l'e-mail simple s'il échoue */
     if (welcome && mails.welcome) { mails.welcome(u.email, u.firstName, link, language).then(ok => { if (!ok) plainVerify(u, link, language); }).catch(() => plainVerify(u, link, language)); return true; }
-    plainVerify(u, link); return true;
+    plainVerify(u, link, language); return true;
   }
   function plainVerify(u, link, language){
     const en = language === 'en';
