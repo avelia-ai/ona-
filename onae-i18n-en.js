@@ -483,7 +483,7 @@
   }
   function addLanguageSwitch() {
     if (document.querySelector('.onae-lang-switch')) return;
-    var host = document.querySelector('.header .hactions') || document.querySelector('header.header') || document.querySelector('.header') || document.querySelector('.ph-sec');
+    var host = document.querySelector('.header .hactions') || document.querySelector('header.header') || document.querySelector('.header') || document.querySelector('.ph-sec') || document.querySelector('.nav-icons');
     if (!host) return;
     var wrap = document.createElement('nav');
     wrap.className = 'onae-lang-switch';
