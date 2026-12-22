@@ -80,11 +80,13 @@ function keyCheck(res, key, req){
 }
 
 // ---------- Jeu-concours pré-lancement (data/concours.json) ----------
+const CC_CLOSED_AT = Date.parse('2026-11-16T18:00:00+01:00');
 const CC_FILE = path.join(DATA_DIR, 'concours.json');
 const ccHits = new Map();
 function readEntries(){ try { return JSON.parse(fs.readFileSync(CC_FILE, 'utf8')); } catch(_) { return []; } }
 function handleConcours(req, res){
   const send = (code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(obj)); };
+  if (Date.now() >= CC_CLOSED_AT) { req.resume(); return send(410, { error: 'closed' }); }
   const ip = require('./security').clientIp(req);
   const now = Date.now(), hits = (ccHits.get(ip) || []).filter(t => now - t < 3600e3);
   if (hits.length >= 10) return send(429, { error: 'too_many' });
