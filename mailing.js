@@ -28,17 +28,17 @@ module.exports = function (DATA_DIR, ROOT) {
   function localizeMail(mail, language) {
     if (language !== 'en' || !mail) return mail;
     const localizeUrl = raw => {
-      const match = String(raw).match(/^(https:\/\/www\\.onaeparis\\.fr)(\/[^?#]*)?([?#].*)?$/i);
+      const match = String(raw).match(/^(https:\/\/www\.onaeparis\.fr)(\/[^?#]*)?([?#].*)?$/i);
       if (!match) return raw;
       const origin = match[1], pathname = match[2] || '/', suffix = match[3] || '';
       if (/^\/(?:api|admin|desinscription)(?:\/|$)/i.test(pathname) || /^\/en(?:\/|$)/i.test(pathname)) return raw;
       return origin + '/en' + (pathname === '/' ? '/' : pathname) + suffix;
     };
     let html = typeof mail.html === 'string' ? renderEnglish(mail.html) : mail.html;
-    if (typeof html === 'string') html = html.replace(/\bhref=(["'])(https:\/\/www\\.onaeparis\\.fr[^"']*)\1/gi,
+    if (typeof html === 'string') html = html.replace(/\bhref=(["'])(https:\/\/www\.onaeparis\.fr[^"']*)\1/gi,
       (whole, quote, url) => 'href=' + quote + localizeUrl(url) + quote);
     let text = typeof mail.text === 'string' ? renderEnglish.translate(mail.text) : mail.text;
-    if (typeof text === 'string') text = text.replace(/https:\/\/www\\.onaeparis\\.fr[^\\s)<>]*/gi, localizeUrl);
+    if (typeof text === 'string') text = text.replace(/https:\/\/www\.onaeparis\.fr[^\s)<>]*/gi, localizeUrl);
     return { ...mail, subject: renderEnglish.translate(mail.subject || ''), html, text };
   }
 
