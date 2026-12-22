@@ -144,12 +144,12 @@ if (pageMeta) {
     'reglement-concours.html'
   ]);
   const publicHtml = fs.readdirSync(root, { withFileTypes: true })
-    .filter(entry => entry.isFile() && /\\.html$/i.test(entry.name) &&
+    .filter(entry => entry.isFile() && /\.html$/i.test(entry.name) &&
       !entry.name.startsWith('banniere-') &&
       !entry.name.startsWith('apercu-banniere-') &&
       !excludedHtml.has(entry.name))
     .map(entry => entry.name);
-  const metadataFiles = new Set(keys.map(key => key === '/' ? 'index.html' : key.replace(/^\\//, '')));
+  const metadataFiles = new Set(keys.map(key => key === '/' ? 'index.html' : key.slice(1)));
   const publicPagesMissingMetadata = publicHtml.filter(file => !metadataFiles.has(file));
   const metadataWithoutPublicPage = [...metadataFiles].filter(file => !publicHtml.includes(file));
   assert(publicPagesMissingMetadata.length === 0,
