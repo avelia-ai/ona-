@@ -141,6 +141,24 @@
     var t = translations && translations[p.id];
     if (!t) return p;
     var out = Object.assign({}, p, t);
+    var englishName = [out.name, out.name_line2].filter(Boolean).join(' ').trim();
+    out.seo_h1 = englishName;
+    out.seo_title = englishName + ' | Onaé';
+    out.seo_description = out.description || out.subtitle || ('Discover ' + englishName + ' by Onaé.');
+    out.image_alt = t.image_alt || (englishName + ' — Onaé Paris');
+    ['gamme_label','badge','stock_label','origin'].forEach(function(k) {
+      if (typeof out[k] === 'string') out[k] = translateText(out[k]);
+    });
+    if (Array.isArray(p.ingredients)) out.ingredients = p.ingredients.map(translateText);
+    /* Do not reintroduce French-only editorial/science panels after the English page hydrates. */
+    if (!t.fatigue_active) {
+      delete out.fatigue_active;
+      delete out.texture;
+      delete out.science;
+    }
+    if (!t.efficacy) out.efficacy = null;
+    if (!t.projection) out.projection = null;
+    if (Array.isArray(out.efficacy_when)) out.efficacy_when = out.efficacy_when.map(translateText);
     if (Array.isArray(p.bundles)) {
       out.bundles = p.bundles.map(function(b) {
         var bt = t.bundles && t.bundles[b.id] || {};
