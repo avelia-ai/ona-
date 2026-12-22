@@ -2308,6 +2308,18 @@ html body .cc-side .cc-prv{margin-top:8px}
  html body .cc-act{flex-direction:column;align-items:stretch;gap:10px;margin-top:18px}
  html body .cc-act .cc-form{flex:none;max-width:none}
 }
+/* v3 (22/12, Guillaume : section pleine, sans encadré) */
+html body .cc{padding:0;background:#fff;border-top:1px solid rgba(201,160,110,.28);border-bottom:1px solid rgba(201,160,110,.28)}
+html body .cc-card{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;background:#fff;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}
+html body .cc-card::after{display:none}
+html body .cc-vis{min-height:520px}
+html body .cc-txt{padding:56px max(56px,calc((100vw - 1560px)/2 + 56px)) 52px 64px;align-self:center}
+@media(max-width:1100px) and (min-width:901px){html body .cc-card{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}html body .cc-txt{padding:44px 36px}}
+@media(max-width:900px){
+ html body .cc-card{grid-template-columns:1fr}
+ html body .cc-vis{min-height:0;height:320px}
+ html body .cc-txt{padding:28px 20px 34px}
+}
 </style>
 
 <style>
