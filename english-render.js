@@ -35,6 +35,8 @@ function localizeStructuredData(value, translate) {
   return out;
 }
 
+module.exports.translate = function translateEnglishText(value) { return getTranslator()(String(value == null ? '' : value)); };
+
 module.exports = function renderEnglish(html) {
   const translate = getTranslator();
   const preserved = [];
