@@ -373,8 +373,6 @@
   Object.assign(DICT, {
   "Informations légales": "Legal information",
   "Mentions légales": "Legal Notice",
-  "Mentions": "Legal",
-  "légales": "notice",
   "Conditions générales de vente": "Terms and Conditions of Sale",
   "Conditions Générales de Vente": "Terms and Conditions of Sale",
   "Vente en ligne": "Online sales",
@@ -650,7 +648,7 @@
   "Votre commande a bien été enregistrée. Un e-mail de confirmation vous sera envoyé prochainement.": "Your order has been recorded. A confirmation email will be sent shortly.",
   "Les présentes CGV": "These Terms"
 });
-  Object.assign(DICT, {"Conditions":"Terms and","Générales":"Conditions","de Vente":"of Sale","&amp; retours":"&amp; Returns","Mentions légales et confidentialité | Onaé":"Legal Notice & Privacy | Onaé"});
+  Object.assign(DICT, {"&amp; retours":"&amp; Returns","Mentions légales et confidentialité | Onaé":"Legal Notice & Privacy | Onaé"});
   Object.assign(DICT, {
   "Bienvenue dans la lettre Onaé ✦": "Welcome to the Onaé letter ✦",
   "Conseils de soin, nouveautés et avant-premières : vous êtes des nôtres.": "Skincare tips, new launches and early access: you are part of the circle.",
