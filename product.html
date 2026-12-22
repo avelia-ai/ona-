@@ -3007,10 +3007,11 @@ function toggleFaq(el) {
 /* PRODUCTS_DATA est chargé depuis le serveur — plus de copie inline */
 function init() {
   const params = new URLSearchParams(window.location.search);
-  const fromPath = (location.pathname.match(/^\/produits\/([^/]+)/) || [])[1];
+  const fromPath = (location.pathname.match(/^\/(?:en\/)?produits\/([^/]+)/) || [])[1];
   const id = params.get('id') || (fromPath && decodeURIComponent(fromPath)) || 'serum-anti-age-peptides';
   fetch('/products.json?v=311')
     .then(r => r.json())
+    .then(data => window.OnaeI18n ? window.OnaeI18n.localizeCatalog(data.products).then(products => { data.products = products; return data; }) : data)
     .then(data => {
       window.__PRODS = data.products;
       product = data.products.find(p => p.id === id || p.slug === id)
