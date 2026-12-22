@@ -32,7 +32,7 @@ module.exports = function (DATA_DIR, ROOT) {
       if (!match) return raw;
       const origin = match[1], pathname = match[2] || '/', suffix = match[3] || '';
       if (pathname === '/desinscription') {
-        const unsubscribe = new URL(raw);
+        const unsubscribe = new URL(raw.replace(/&amp;/gi, '&'));
         unsubscribe.searchParams.set('lang', 'en');
         return unsubscribe.toString();
       }
@@ -42,7 +42,7 @@ module.exports = function (DATA_DIR, ROOT) {
     let html = typeof mail.html === 'string' ? renderEnglish(mail.html) : mail.html;
     if (typeof html === 'string') html = html.replace(/Bonjour(?:\s+([^,<]{1,60}))?,/gi, (whole, name) => 'Hello' + (name ? ' ' + name : '') + ',');
     if (typeof html === 'string') html = html.replace(/\bhref=(["'])(https:\/\/www\.onaeparis\.fr[^"']*)\1/gi,
-      (whole, quote, url) => 'href=' + quote + localizeUrl(url) + quote);
+      (whole, quote, url) => 'href=' + quote + localizeUrl(url).replace(/&/g, '&amp;') + quote);
     let text = typeof mail.text === 'string' ? renderEnglish.translate(mail.text) : mail.text;
     if (typeof text === 'string') text = text.replace(/Bonjour(?:\s+([^,\n]{1,60}))?,/gi, (whole, name) => 'Hello' + (name ? ' ' + name : '') + ',');
     if (typeof text === 'string') text = text.replace(/https:\/\/www\.onaeparis\.fr[^\s)<>]*/gi, localizeUrl);
