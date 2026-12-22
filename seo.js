@@ -137,7 +137,7 @@ module.exports = function (ROOT) {
     if (p.volume) product.size = p.volume;
     if (Array.isArray(p.ingredients) && p.ingredients.length) product.additionalProperty = [{ '@type': 'PropertyValue', name: lang === 'en' ? 'Key Ingredients' : 'Ingrédients clés', value: p.ingredients.join(', ') }];
     if (o) product.offers = {
-      '@type': 'Offer', url: purl(p), priceCurrency: 'EUR', price: o.price_raw.toFixed(2),
+      '@type': 'Offer', url: productUrl, priceCurrency: 'EUR', price: o.price_raw.toFixed(2),
       availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', priceValidUntil: until(),
       seller: { '@id': SITE + '/#organization' }, shippingDetails: shippingAll(o.price_raw), hasMerchantReturnPolicy: RETURN_POLICY,
     };
@@ -165,12 +165,12 @@ module.exports = function (ROOT) {
 <nav style="font-size:12px;color:#888"><a href="${en ? '/en/' : '/'}" style="color:inherit">${en ? 'Home' : 'Accueil'}</a> › <a href="${catUrl}" style="color:inherit">${esc(catLabel)}</a></nav>
 <img src="${esc(p.image)}" alt="${esc(p.image_alt || fullName(p))}" width="560" height="700" style="width:100%;max-width:420px;height:auto;margin:18px 0;border-radius:16px">
 <p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#888">${esc(p.gamme_label || '')}${p.volume ? ' · ' + esc(p.volume) : ''}</p>
-<h1 style="font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:32px;line-height:1.15">${esc(p.seo_h1 || fullName(p))}</h1>
+<h1 style="font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:32px;line-height:1.15">${esc(en ? fullName(p) : (p.seo_h1 || fullName(p)))}</h1>
 <p>${esc(p.subtitle || '')}</p>
 ${o ? `<p style="font-size:22px;margin:10px 0">${esc(o.price)}</p>` : ''}
 ${p.description ? `<h2 style="font-size:18px;margin-top:22px">Description</h2><p>${esc(p.description)}</p>` : ''}
 ${list(p.benefits, b => `<h3 style="font-size:15px;margin-top:12px">${esc(b.title)}</h3><p>${esc(b.desc)}</p>`) ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'Benefits' : 'Bienfaits'}</h2>` + list(p.benefits, b => `<h3 style="font-size:15px;margin-top:12px">${esc(b.title)}</h3><p>${esc(b.desc)}</p>`) : ''}
-${p.fatigue_active ? `<h2 style="font-size:18px;margin-top:22px">${p.category === 'cheveux' ? 'Le soin ciblé' : 'Face au burn-out cutané'} : ${esc(p.fatigue_active.name)}</h2><p>${esc(p.fatigue_active.intro)}</p><ul>${list(p.fatigue_active.actions, a => `<li>${esc(a.damage)} : ${esc(a.text)}</li>`)}</ul>` : ''}
+${!en && p.fatigue_active ? `<h2 style="font-size:18px;margin-top:22px">${p.category === 'cheveux' ? 'Le soin ciblé' : 'Face au burn-out cutané'} : ${esc(p.fatigue_active.name)}</h2><p>${esc(p.fatigue_active.intro)}</p><ul>${list(p.fatigue_active.actions, a => `<li>${esc(a.damage)} : ${esc(a.text)}</li>`)}</ul>` : ''}
 ${list(p.how_to_use, s => `<li>${esc(s.title)} : ${esc(s.desc)}</li>`) ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'How to Use' : "Conseils d'utilisation"}</h2><ol>${list(p.how_to_use, s => `<li>${esc(s.title)} : ${esc(s.desc)}</li>`)}</ol>` : ''}
 ${Array.isArray(p.ingredients) && p.ingredients.length ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'Key Ingredients' : 'Ingrédients clés'}</h2><p>${esc(p.ingredients.join(', '))}</p>` : ''}
 ${p.ingredients_full ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'Full Ingredients (INCI)' : 'Composition (INCI)'}</h2><p>${esc(p.ingredients_full)}</p>` : ''}
@@ -235,9 +235,10 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
 
   function renderProduct(html, p, lang = 'fr') {
     const o = mainOffer(p);
-    const title = p.seo_title || (() => { const n = fullName(p); let s = `${n} — ${BRAND}`; if (s.length <= 60) return s; s = `${n} | Onaé`; if (s.length <= 60) return s;
-      const room = 60 - 8, words = n.split(' '); let o = ''; for (const w of words) { if ((o + ' ' + w).trim().length > room) break; o = (o + ' ' + w).trim(); } return `${o.replace(/[\s&,—-]+$/, '').replace(/\s(à|au|aux|de|du|des|la|le|les|et|&|pour|alternatif|alternative)$/i, '')} | Onaé`; })();
-    const description = cut(p.seo_description || `${p.subtitle || ''}${o ? ' ' + o.price + '.' : ''} Découvrez ce soin Onaé.`, 158);
+    const title = lang === 'en' ? cut(fullName(p) + ' | Onaé', 60) : (p.seo_title || (fullName(p) + ' — ' + BRAND));
+    const description = cut(lang === 'en'
+      ? (p.description || p.subtitle || ('Discover ' + fullName(p) + ' by Onaé.'))
+      : (p.seo_description || ((p.subtitle || '') + (o ? ' ' + o.price + '.' : '') + ' Découvrez ce soin Onaé.')), 158);
     const robots = DEMO.has(p.id) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
     const canonical = lang === 'en' ? SITE + '/en/produits/' + encodeURIComponent(p.slug || p.id) : purl(p);
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>\n<base href="/">\n<meta name="description" content="${esc(description)}">`);
@@ -247,11 +248,12 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     if (lang === 'en') {
       const frUrl = purl(p), enUrl = canonical;
       html = html.replace(/<html([^>]*)lang="fr"/i, '<html$1lang="en"');
+      html = html.replace(/<meta property="og:locale" content="fr_FR">/i, '<meta property="og:locale" content="en_GB">');
       html = html.split(frUrl).join(enUrl);
       html = html.replace(/<link rel="alternate" hreflang="fr-FR" href="[^"]+">/, '<link rel="alternate" hreflang="fr-FR" href="' + frUrl + '">');
       html = html.replace(/<link rel="alternate" hreflang="fr-FR" href="[^"]+">/, '<link rel="alternate" hreflang="fr-FR" href="' + frUrl + '">\n<link rel="alternate" hreflang="en" href="' + enUrl + '">');
       html = html.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/, '<link rel="alternate" hreflang="x-default" href="' + frUrl + '">');
-      html = html.replace('</title>', '</title>\n<script src="/onae-i18n-en.js?v=1"></script>');
+      html = html.replace('</title>', '</title>\n<script src="/onae-i18n-en.js?v=2"></script>');
     }
     return html;
   }
