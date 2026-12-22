@@ -254,6 +254,10 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       html = html.replace(/<link rel="alternate" hreflang="fr-FR" href="[^"]+">/, '<link rel="alternate" hreflang="fr-FR" href="' + frUrl + '">\n<link rel="alternate" hreflang="en" href="' + enUrl + '">');
       html = html.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/, '<link rel="alternate" hreflang="x-default" href="' + frUrl + '">');
       html = html.replace('</title>', '</title>\n<script src="/onae-i18n-en.js?v=2"></script>');
+    } else if (Object.prototype.hasOwnProperty.call(enProducts(), p.id)) {
+      const enUrl = SITE + '/en/produits/' + encodeURIComponent(p.slug || p.id);
+      html = html.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/,
+        '<link rel="alternate" hreflang="en" href="' + enUrl + '">\n<link rel="alternate" hreflang="x-default" href="' + purl(p) + '">');
     }
     return html;
   }
@@ -329,7 +333,18 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       extra = ld(wp) + '\n' + ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs });
     }
     const robots = (NOINDEX.has(page) || hardNoindex) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
-    return inject(html, headTags({ title, description, canonical, image: ogImg ? img(ogImg) : undefined, imageAlt: ogImg ? title : undefined, type: page.startsWith('/blog-') ? 'article' : 'website', robots, extra }));
+    let enhanced = inject(html, headTags({ title, description, canonical, image: ogImg ? img(ogImg) : undefined, imageAlt: ogImg ? title : undefined, type: page.startsWith('/blog-') ? 'article' : 'website', robots, extra }));
+    if (!NOINDEX.has(page)) {
+      let enMeta = {};
+      try { enMeta = JSON.parse(fs.readFileSync(path.join(ROOT, 'en-page-meta.json'), 'utf8')); } catch (_) {}
+      const key = page === '/index.html' ? '/' : page;
+      if (Object.prototype.hasOwnProperty.call(enMeta, key)) {
+        const enUrl = SITE + '/en' + (key === '/' ? '/' : key);
+        enhanced = enhanced.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/,
+          '<link rel="alternate" hreflang="en" href="' + enUrl + '">\\n<link rel="alternate" hreflang="x-default" href="' + canonical + '">');
+      }
+    }
+    return enhanced;
   }
 
   // ---------- robots.txt / sitemap.xml / llms.txt ----------
