@@ -1,0 +1,114 @@
+#!/usr/bin/env node
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = process.cwd();
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const errors = [];
+let checks = 0;
+
+function assert(condition, message) {
+  checks++;
+  if (!condition) errors.push(message);
+}
+function parseJson(file) {
+  try { return JSON.parse(read(file)); }
+  catch (error) {
+    errors.push(file + ' is not valid JSON: ' + error.message);
+    return null;
+  }
+}
+function checkScript(source, label) {
+  checks++;
+  try { new vm.Script(source, { filename: label }); }
+  catch (error) { errors.push(label + ': ' + error.message); }
+}
+
+const jsFiles = [
+  'server.js', 'seo.js', 'stripe.js', 'paypal.js',
+  'cart.js', 'onae-i18n-en.js'
+];
+for (const file of jsFiles) checkScript(read(file), file);
+
+for (const file of ['product.html', 'panier.html', 'paiement.html', 'checkout.html']) {
+  const html = read(file);
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+  for (let i = 0; i < scripts.length; i++) {
+    const [, attrs, body] = scripts[i];
+    if (!body.trim() || /\bsrc\s*=|application\/ld\+json/i.test(attrs)) continue;
+    checkScript(body, file + ' inline script #' + (i + 1));
+  }
+}
+
+const catalogue = parseJson('products.json');
+const englishProducts = parseJson('en-products.json');
+const pageMeta = parseJson('en-page-meta.json');
+
+if (catalogue && englishProducts) {
+  const products = Array.isArray(catalogue.products) ? catalogue.products : [];
+  assert(products.length > 0, 'products.json contains no products');
+  const missing = products.filter(p => !p.virtual && !englishProducts[p.id]);
+  assert(missing.length === 0, 'Missing English translations for: ' + missing.map(p => p.id).join(', '));
+  const invalid = Object.entries(englishProducts).filter(([, p]) =>
+    !p || typeof p.name !== 'string' || !p.name.trim() ||
+    typeof p.description !== 'string' || !p.description.trim()
+  );
+  assert(invalid.length === 0, 'Incomplete English product translations: ' + invalid.map(([id]) => id).join(', '));
+  const orphaned = Object.keys(englishProducts).filter(id => !products.some(p => p.id === id));
+  assert(orphaned.length === 0, 'Orphan English product translations: ' + orphaned.join(', '));
+}
+
+if (pageMeta) {
+  const keys = Object.keys(pageMeta);
+  assert(keys.length > 0, 'en-page-meta.json contains no page metadata');
+  const missingFiles = keys.map(key => key === '/' ? 'index.html' : key.replace(/^\//, ''))
+    .filter(file => !fs.existsSync(path.join(root, file)));
+  assert(missingFiles.length === 0, 'English page metadata points to missing files: ' + missingFiles.join(', '));
+  const incomplete = keys.filter(key => !pageMeta[key] ||
+    typeof pageMeta[key].title !== 'string' || !pageMeta[key].title.trim() ||
+    typeof pageMeta[key].description !== 'string' || !pageMeta[key].description.trim()
+  );
+  assert(incomplete.length === 0, 'Incomplete English page metadata: ' + incomplete.join(', '));
+}
+
+const server = read('server.js');
+const seo = read('seo.js');
+const basket = read('panier.html');
+const stripe = read('stripe.js');
+const paypal = read('paypal.js');
+const productPage = read('product.html');
+const i18n = read('onae-i18n-en.js');
+
+assert(server.includes("urlPath === '/en'") && server.includes("sourcePath, 'en'"),
+  'server.js does not register the English storefront routes');
+assert(server.includes("onae-i18n-en.js?v=3") && seo.includes("onae-i18n-en.js?v=3"),
+  'English translation script cache version is inconsistent');
+assert(server.includes("supportedMeta") && server.includes("Location: sourcePath + query"),
+  'Unsupported English pages are not redirected to their French equivalent');
+assert(seo.includes("SITE + '/en/produits/'") && seo.includes("hreflang=\"en\""),
+  'English product canonicals or hreflang alternates are missing');
+assert(seo.includes("SITE + '/en' + (key === '/' ? '/' : key)"),
+  'English static pages are not included in the sitemap logic');
+assert(i18n.includes('function localizeCatalog') && i18n.includes("'/en' +"),
+  'English catalog localization or URL rewriting is missing');
+assert(productPage.includes('/(?:en\\/)?produits/') && productPage.includes('localizeCatalog'),
+  'Product pages do not load products from the English catalogue layer');
+assert(basket.includes("lang: langPrefix ? 'en' : 'fr'") &&
+       basket.includes("langPrefix + '/checkout.html?success=1"),
+  'Basket does not preserve the English locale through checkout');
+assert(stripe.includes("lang === 'en' ? 'en' : 'fr'") &&
+       stripe.includes("langPrefix + '/checkout.html?success=1"),
+  'Stripe checkout does not preserve the selected language');
+assert(paypal.includes("o.lang === 'en' ? 'en-GB' : 'fr-FR'"),
+  'PayPal locale is not configured from the selected language');
+
+if (errors.length) {
+  console.error('English storefront validation failed (' + errors.length + ' issue(s), ' + checks + ' checks):');
+  for (const error of errors) console.error(' - ' + error);
+  process.exitCode = 1;
+} else {
+  console.log('English storefront validation passed: ' + checks + ' checks.');
+}
