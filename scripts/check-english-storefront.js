@@ -144,8 +144,9 @@ assert(stripe.includes("lang === 'en' ? 'en' : 'fr'") &&
        stripe.includes("langPrefix + '/checkout.html?success=1"),
   'Stripe checkout does not preserve the selected language');
 assert(paypal.includes("o.lang === 'en' ? 'en-GB' : 'fr-FR'"),
-assert(paypal.includes("const meta = { source: 'onae_boutique', lang, gift:") && paypal.includes('metadata: p.meta || {}'), 'PayPal capture does not retain the selected storefront language');
   'PayPal locale is not configured from the selected language');
+assert(paypal.includes("const meta = { source: 'onae_boutique', lang, gift:") && paypal.includes('metadata: p.meta || {}'),
+  'PayPal capture does not retain the selected storefront language');
 assert(paypal.includes("md.type !== 'shipping'") && paypal.includes("Onaé shipping|International shipping"),
   'PayPal must exclude localized shipping lines from merchandise items');
 assert(stripe.includes("metadata: { type: 'shipping' }"),
