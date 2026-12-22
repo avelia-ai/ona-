@@ -31,7 +31,12 @@ module.exports = function (DATA_DIR, ROOT) {
       const match = String(raw).match(/^(https:\/\/www\.onaeparis\.fr)(\/[^?#]*)?([?#].*)?$/i);
       if (!match) return raw;
       const origin = match[1], pathname = match[2] || '/', suffix = match[3] || '';
-      if (/^\/(?:api|admin|desinscription)(?:\/|$)/i.test(pathname) || /^\/en(?:\/|$)/i.test(pathname)) return raw;
+      if (pathname === '/desinscription') {
+        const unsubscribe = new URL(raw);
+        unsubscribe.searchParams.set('lang', 'en');
+        return unsubscribe.toString();
+      }
+      if (/^\/(?:api|admin)(?:\/|$)/i.test(pathname) || /^\/en(?:\/|$)/i.test(pathname)) return raw;
       return origin + '/en' + (pathname === '/' ? '/' : pathname) + suffix;
     };
     let html = typeof mail.html === 'string' ? renderEnglish(mail.html) : mail.html;
@@ -790,13 +795,44 @@ $('rReset').onclick=function(){if(!confirm('Revenir au texte d\\u2019origine ?')
   setInterval(() => { autoResume(); tick(); }, 15e3).unref();
 
   /* ---------- pages ---------- */
-  function unsubPage(e, t, done) {
+  function unsubPage(e, t, done, language) {
+    const en = language === 'en';
     const ok = okMail(norm(e)) && sigOk(e, t);
-    const inner = !ok ? `<h1>Lien incomplet</h1><p>Ce lien de désinscription n'est pas valide. Écrivez-nous à <a href="mailto:contact@onaeparis.fr">contact@onaeparis.fr</a> et nous vous retirerons de la liste.</p>`
-      : done === 'out' ? `<h1>C'est fait.</h1><p>L'adresse <b>${esc(norm(e))}</b> ne recevra plus nos lettres ni nos offres. Les e-mails liés à vos commandes restent envoyés.</p><form method="post"><input type="hidden" name="e" value="${esc(norm(e))}"><input type="hidden" name="t" value="${esc(t)}"><input type="hidden" name="a" value="in"><button class="ghost">C'était une erreur, me réinscrire</button></form>`
-      : done === 'in' ? `<h1>Bon retour parmi nous.</h1><p>L'adresse <b>${esc(norm(e))}</b> recevra de nouveau la lettre Onaé.</p><a class="b" href="/">Retour à la boutique</a>`
-      : `<h1>Se désinscrire</h1><p>Vous ne recevrez plus la lettre Onaé ni nos offres à l'adresse <b>${esc(norm(e))}</b>.</p><form method="post"><input type="hidden" name="e" value="${esc(norm(e))}"><input type="hidden" name="t" value="${esc(t)}"><input type="hidden" name="a" value="out"><button>Confirmer la désinscription</button></form><a class="l" href="/">Finalement, je reste</a>`;
-    return `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Désinscription · Onaé</title>
+    const email = esc(norm(e));
+    const shop = en ? '/en/' : '/';
+    const labels = en ? {
+      invalidTitle: 'Invalid link',
+      invalidBody: 'This unsubscribe link is not valid. Please email <a href="mailto:contact@onaeparis.fr">contact@onaeparis.fr</a> and we will remove your address from the list.',
+      doneTitle: 'You are unsubscribed.',
+      doneBody: 'The address <b>' + email + '</b> will no longer receive our newsletter or marketing offers. Emails relating to your orders will still be sent.',
+      resubscribe: 'I did not mean to unsubscribe',
+      backTitle: 'Welcome back.',
+      backBody: 'The address <b>' + email + '</b> will receive the Onaé newsletter again.',
+      shopLink: 'Back to the store',
+      title: 'Unsubscribe',
+      intro: 'You will no longer receive the Onaé newsletter or marketing offers at <b>' + email + '</b>.',
+      confirm: 'Confirm unsubscribe',
+      stay: 'I would rather stay'
+    } : {
+      invalidTitle: 'Lien incomplet',
+      invalidBody: 'Ce lien de désinscription n\'est pas valide. Écrivez-nous à <a href="mailto:contact@onaeparis.fr">contact@onaeparis.fr</a> et nous vous retirerons de la liste.',
+      doneTitle: 'C\'est fait.',
+      doneBody: 'L\'adresse <b>' + email + '</b> ne recevra plus nos lettres ni nos offres. Les e-mails liés à vos commandes restent envoyés.',
+      resubscribe: 'C\'était une erreur, me réinscrire',
+      backTitle: 'Bon retour parmi nous.',
+      backBody: 'L\'adresse <b>' + email + '</b> recevra de nouveau la lettre Onaé.',
+      shopLink: 'Retour à la boutique',
+      title: 'Se désinscrire',
+      intro: 'Vous ne recevrez plus la lettre Onaé ni nos offres à l\'adresse <b>' + email + '</b>.',
+      confirm: 'Confirmer la désinscription',
+      stay: 'Finalement, je reste'
+    };
+    const hidden = `<input type="hidden" name="e" value="${email}"><input type="hidden" name="t" value="${esc(t)}"><input type="hidden" name="lang" value="${en ? 'en' : 'fr'}">`;
+    const inner = !ok ? `<h1>${labels.invalidTitle}</h1><p>${labels.invalidBody}</p>`
+      : done === 'out' ? `<h1>${labels.doneTitle}</h1><p>${labels.doneBody}</p><form method="post">${hidden}<input type="hidden" name="a" value="in"><button class="ghost">${labels.resubscribe}</button></form>`
+      : done === 'in' ? `<h1>${labels.backTitle}</h1><p>${labels.backBody}</p><a class="b" href="${shop}">${labels.shopLink}</a>`
+      : `<h1>${labels.title}</h1><p>${labels.intro}</p><form method="post">${hidden}<input type="hidden" name="a" value="out"><button>${labels.confirm}</button></form><a class="l" href="${shop}">${labels.stay}</a>`;
+    return `<!doctype html><html lang="${en ? 'en' : 'fr'}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${en ? 'Unsubscribe · Onaé' : 'Désinscription · Onaé'}</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(80% 60% at 50% 0%,#6e1e3a 0%,#2a0f18 70%);font:16px/1.65 Georgia,'Times New Roman',serif;color:#3b2a31;box-sizing:border-box}
 .c{width:min(480px,100%);background:#fffaf8;padding:46px 38px 40px;text-align:center;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);outline:1px solid #b88a5a;outline-offset:-10px}
 img{width:130px;margin-bottom:26px}h1{font-weight:400;font-size:30px;color:#2a0f18;margin:0 0 12px}p{margin:0 0 24px}a{color:#7a2443}
@@ -896,8 +932,14 @@ ${REL_JS}
     const json = (c, o) => { res.writeHead(c, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(o)); };
     const html = (c, h) => { res.writeHead(c, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }); res.end(h); };
     if (urlPath === '/desinscription') {
-      if (req.method === 'POST') { const q = new URLSearchParams(await body(req, 2000)); const e = q.get('e'), t = q.get('t'), a = q.get('a'); if (okMail(norm(e)) && sigOk(e, t)) { a === 'in' ? resubscribe(e) : unsubscribe(e, 'page'); } html(200, unsubPage(e, t, a === 'in' ? 'in' : 'out')); return true; }
-      const q = new URL(req.url, 'http://x').searchParams; html(200, unsubPage(q.get('e'), q.get('t'))); return true;
+      if (req.method === 'POST') {
+        const q = new URLSearchParams(await body(req, 2000));
+        const e = q.get('e'), t = q.get('t'), a = q.get('a'), language = q.get('lang') === 'en' ? 'en' : 'fr';
+        if (okMail(norm(e)) && sigOk(e, t)) { a === 'in' ? resubscribe(e) : unsubscribe(e, 'page'); }
+        html(200, unsubPage(e, t, a === 'in' ? 'in' : 'out', language)); return true;
+      }
+      const q = new URL(req.url, 'http://x').searchParams;
+      html(200, unsubPage(q.get('e'), q.get('t'), null, q.get('lang') === 'en' ? 'en' : 'fr')); return true;
     }
     if (urlPath === '/api/unsubscribe' && req.method === 'POST') {   /* désinscription en un clic (Gmail, Apple Mail…) */
       const q = new URL(req.url, 'http://x').searchParams; await body(req, 2000);
