@@ -250,7 +250,6 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       html = html.replace(/<html([^>]*)lang="fr"/i, '<html$1lang="en"');
       html = html.replace(/<meta property="og:locale" content="fr_FR">/i, '<meta property="og:locale" content="en_GB">');
       html = html.split(frUrl).join(enUrl);
-      html = html.replace(/<link rel="alternate" hreflang="fr-FR" href="[^"]+">/, '<link rel="alternate" hreflang="fr-FR" href="' + frUrl + '">');
       html = html.replace(/<link rel="alternate" hreflang="fr-FR" href="[^"]+">/, '<link rel="alternate" hreflang="fr-FR" href="' + frUrl + '">\n<link rel="alternate" hreflang="en" href="' + enUrl + '">');
       html = html.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/, '<link rel="alternate" hreflang="x-default" href="' + frUrl + '">');
       html = html.replace('</title>', '</title>\n<script src="/onae-i18n-en.js?v=3"></script>');
