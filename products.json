@@ -9147,7 +9147,92 @@
       "name": "Crème Onctueuse"
      }
     ]
-   }
+   },
+   "texture": {
+    "img": "texture-creme-alternative-retinol",
+    "title": "Une crème fondante, qui se fait oublier.",
+    "text": "Soyeuse au toucher, elle glisse sur la peau, la nourrit au beurre de mangue et au jojoba, puis disparaît en laissant un fini doux et confortable, jamais gras.",
+    "chips": [
+     "Fondante & soyeuse",
+     "1 à 2 pressions",
+     "Matin et/ou soir"
+    ],
+    "drop": "--dr1:#ffffff;--dr2:#f1ece8;--dr3:#d9cfc8;--drs:rgba(190,175,165,.35);--drr:rgba(190,175,165,.45);--drb:rgba(255,255,255,.75)"
+   },
+   "science": [
+    {
+     "name": "Bidens Pilosa",
+     "inci": "Extrait de Bidens Pilosa",
+     "tag": "L'alternative végétale au rétinol",
+     "c": "#b58bd0",
+     "x": 40,
+     "y": 50,
+     "role": "Une plante tropicale étudiée comme alternative douce au rétinol : elle vise les mêmes signes de l'âge, sans être un rétinoïde.",
+     "study": "Sur des cellules de peau humaine et des fragments de peau en laboratoire, un extrait de Bidens pilosa a augmenté le collagène, l'élastine et d'autres éléments de soutien de la peau, avec des effets comparés à ceux du rétinol (étude en laboratoire, sur un extrait spécifique, pas sur notre crème).",
+     "kind": "Étude en laboratoire sur cellules et fragments de peau humaine",
+     "feel": "Une peau qui paraît plus lisse, en douceur.",
+     "ref": {
+      "label": "Dieamant et al., Evidence-Based Complementary and Alternative Medicine, 2015",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4391488/"
+     },
+     "short": "En laboratoire, son extrait a stimulé le collagène et l'élastine de la peau humaine, avec des effets comparés à ceux du rétinol.",
+     "bar": "Bidens Pilosa"
+    },
+    {
+     "name": "Aloe vera",
+     "inci": "Jus de feuille d'Aloe Barbadensis",
+     "tag": "1er ingrédient de la formule",
+     "c": "#7fae7c",
+     "x": 58,
+     "y": 40,
+     "role": "La base de la crème est du jus d'aloès, pas de l'eau : c'est l'ingrédient le plus présent de la formule.",
+     "study": "Des formules contenant de l'aloe vera ont amélioré l'hydratation de la peau mesurée chez des volontaires, grâce à ses polysaccharides qui captent et retiennent l'eau.",
+     "kind": "Étude sur volontaires (mesures instrumentales)",
+     "feel": "Une sensation fraîche et apaisante dès l'application.",
+     "ref": {
+      "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+     },
+     "short": "Ses sucres naturels captent l'eau : l'hydratation de la peau, mesurée chez des volontaires, s'est améliorée.",
+     "bar": "Aloe vera"
+    },
+    {
+     "name": "Acide hyaluronique",
+     "inci": "Hyaluronate de sodium + Acide hyaluronique hydrolysé",
+     "tag": "Deux tailles de molécule",
+     "c": "#6f9fd6",
+     "x": 66,
+     "y": 58,
+     "role": "La grande molécule retient l'eau à la surface ; la petite, plus fine, pénètre mieux les couches superficielles de l'épiderme.",
+     "study": "Dans une étude contrôlée contre placebo, des crèmes à 0,1 % d'acide hyaluronique ont amélioré l'hydratation et l'élasticité de la peau ; les formes de petite taille ont aussi réduit la profondeur des rides.",
+     "kind": "Étude sur volontaires contre placebo",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     },
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "bar": "Hyaluronique"
+    },
+    {
+     "name": "Vitamines C & E",
+     "inci": "Palmitate d'ascorbyle + Tocophérol",
+     "tag": "Le duo antioxydant",
+     "c": "#e0745f",
+     "x": 30,
+     "y": 64,
+     "role": "La vitamine E est le principal antioxydant naturel de la peau ; la vitamine C l'aide à se régénérer, elles travaillent en duo.",
+     "study": "Une revue scientifique rapporte les propriétés antioxydantes de la vitamine E appliquée sur la peau, et son rôle dans le soutien de la barrière cutanée face au stress oxydatif.",
+     "kind": "Revue de la littérature scientifique",
+     "feel": "Un teint plus lumineux, moins terne.",
+     "ref": {
+      "label": "Thiele et al., Dermatologic Surgery, 2005",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
+     },
+     "short": "Antioxydants de référence de la peau, elles soutiennent sa barrière face au stress oxydatif.",
+     "bar": "Vit. C & E"
+    }
+   ]
   },
   {
    "id": "soin-hydratant-cheveux-boucles",
