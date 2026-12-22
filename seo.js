@@ -90,6 +90,26 @@ module.exports = function (ROOT) {
   const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; };
   const fullName = p => [p.name, p.name_line2].filter(Boolean).join(' ');
   const mainOffer = p => (p.bundles || []).find(b => b.id === 'solo' && b.price_raw > 0) || (p.bundles || []).find(b => b.price_raw > 0);
+  let enProductsCache = { mtime: 0, data: {} };
+  function enProducts() {
+    const file = path.join(ROOT, 'en-products.json');
+    try { const m = fs.statSync(file).mtimeMs; if (m !== enProductsCache.mtime) enProductsCache = { mtime: m, data: JSON.parse(fs.readFileSync(file, 'utf8')) }; } catch (_) {}
+    return enProductsCache.data;
+  }
+  const EN_INGREDIENTS = {"Aloe Barbadensis (Aloès) bio":"Organic Aloe Barbadensis (Aloe)","Glycérine":"Glycerin","Huile de Jojoba bio":"Organic Jojoba Oil","Hexapeptide-11":"Hexapeptide-11","Acide Hyaluronique Hydrolysé":"Hydrolyzed Hyaluronic Acid","Hyaluronate de Sodium":"Sodium Hyaluronate","Huile de Myrtille bio":"Organic Blueberry Seed Oil","Huile de Fraise":"Strawberry Seed Oil","Extrait de Ginkgo Biloba":"Ginkgo Biloba Extract","Palmitate d'Ascorbyle (Vitamine C)":"Ascorbyl Palmitate (Vitamin C)","Tocophérol (Vitamine E)":"Tocopherol (Vitamin E)","Dipalmitoyl Hydroxyproline":"Dipalmitoyl Hydroxyproline","Phytostérols":"Phytosterols","Huile de tournesol bio":"Organic Sunflower Oil","Huile de ricin bio":"Organic Castor Oil","Huile d'amande douce bio":"Organic Sweet Almond Oil","Huile d'argan bio":"Organic Argan Oil","Huile de chanvre bio":"Organic Hemp Seed Oil","Huile d'olive bio":"Organic Olive Oil","Huile d'avocat bio":"Organic Avocado Oil","Huile essentielle de menthe poivrée bio":"Organic Peppermint Essential Oil","Huile essentielle de romarin bio":"Organic Rosemary Essential Oil","Extrait d'ortie bio":"Organic Nettle Extract","Kératine hydrolysée":"Hydrolyzed Keratin","Protéines de blé":"Wheat Proteins","Vitamine E":"Vitamin E","Karité bio":"Organic Shea Butter","Avocat bio":"Organic Avocado","Amande douce bio":"Organic Sweet Almond","Huile de romarin bio":"Organic Rosemary Oil","Huile de menthe poivrée bio":"Organic Peppermint Oil","Glycérine bio":"Organic Glycerin","Extrait de chanterelle bio":"Organic Chanterelle Extract","Complexe hydratant PCA":"Moisturising PCA Complex","Aloe Vera":"Aloe Vera","Huile d'argan":"Argan Oil","Extrait de graines de lin":"Flaxseed Extract","Extrait de noix de coco":"Coconut Extract","Inuline":"Inulin","Huile de coco":"Coconut Oil","Ginkgo biloba":"Ginkgo Biloba","Bardane":"Burdock","Amidon de riz":"Rice Starch","Panthénol":"Panthenol","Échinacée":"Echinacea","Rhodiola":"Rhodiola","Huile essentielle de citron":"Lemon Essential Oil","Huile essentielle d'orange douce":"Sweet Orange Essential Oil","Protéine de blé hydrolysée":"Hydrolyzed Wheat Protein","Bétaïne":"Betaine","Jus d'aloès":"Aloe Leaf Juice","Chou marin":"Sea Kale","Romarin":"Rosemary","Menthe poivrée":"Peppermint","Poudre de noyau de cerise":"Cherry Kernel Powder","Kaolin":"Kaolin","Beurre de karité":"Shea Butter","Acide lactique":"Lactic Acid","Extrait d'algue Furcellaria":"Furcellaria Algae Extract","Huiles essentielles d'orange et de citron":"Orange and Lemon Essential Oils","Hyaluronate de sodium":"Sodium Hyaluronate","Ortie bio":"Organic Nettle","Huile de jojoba":"Jojoba Oil","Acide hyaluronique hydrolysé":"Hydrolyzed Hyaluronic Acid","Beurre de mangue":"Mango Butter","Huiles de fraise & myrtille":"Strawberry & Blueberry Oils","Tocophérol (Vit. E)":"Tocopherol (Vitamin E)","Lysat de ferment de Lactobacillus":"Lactobacillus Ferment Lysate","PCA de sodium":"Sodium PCA","Alginate":"Alginate","Huile de patchouli":"Patchouli Oil","Caféine":"Caffeine","Gomme de cellulose":"Cellulose Gum","Huiles essentielles naturelles":"Natural Essential Oils","Vitamine C":"Vitamin C","Acide hyaluronique":"Hyaluronic Acid","Acide férulique":"Ferulic Acid","Huile d'argousier bio":"Organic Sea Buckthorn Oil","Huile d'églantier bio":"Organic Rosehip Oil","Huile de jojoba bio":"Organic Jojoba Oil","Alpha-arbutine":"Alpha-Arbutin","Palmitate d'ascorbyle (Vitamine C)":"Ascorbyl Palmitate (Vitamin C)","Extrait de Bidens pilosa":"Bidens Pilosa Extract","Beurre de murumuru":"Murumuru Butter","Bidens Pilosa":"Bidens Pilosa","Aloe vera bio":"Organic Aloe Vera","Argousier bio":"Organic Sea Buckthorn","Beurre de karité bio":"Organic Shea Butter","Marron d'Inde bio":"Organic Horse Chestnut","Thé noir bio":"Organic Black Tea","Thé blanc bio":"Organic White Tea","Sauge bio":"Organic Sage","Dipalmitoyl hydroxyproline":"Dipalmitoyl Hydroxyproline","Huile de bourrache bio":"Organic Borage Oil","Ginkgo biloba bio":"Organic Ginkgo Biloba","Marron d'Inde":"Horse Chestnut","Cannabidiol":"Cannabidiol","Annona Cherimola":"Annona Cherimola","Rooibos (Aspalathus linearis)":"Rooibos (Aspalathus linearis)","Konjac":"Konjac","Extrait de rose":"Rose Extract","Fleur de grenade":"Pomegranate Flower","Niacinamide":"Niacinamide","Aloe vera":"Aloe Vera","Acide lactique (AHA)":"Lactic Acid (AHA)","Niacinamide (vitamine B3)":"Niacinamide (Vitamin B3)","Bisabolol bio":"Organic Bisabolol","Mûre arctique bio":"Organic Arctic Bramble","Pivoine":"Peony","Beurre de cacao bio":"Organic Cocoa Butter","Jojoba bio":"Organic Jojoba","Beurre de mangue bio":"Organic Mango Butter","Protéine de riz hydrolysée":"Hydrolyzed Rice Protein","Extraits de lin et de raisin bio":"Organic Flax and Grape Extracts","Glycérine naturelle":"Natural Glycerin","Aloe Vera bio":"Organic Aloe Vera","Acide hyaluronique multi-moléculaire":"Multi-Molecular Hyaluronic Acid","Jojoba et karité bio":"Organic Jojoba and Shea Butter","Airelle rouge, cassis et sureau noir bio":"Organic Lingonberry, Blackcurrant and Elderberry","Prébiotiques (rhamnose, glucose, acide glucuronique)":"Prebiotics (rhamnose, glucose, glucuronic acid)","PCA de sodium et bétaïne":"Sodium PCA and Betaine","Karité et avocat bio":"Organic Shea Butter and Avocado"};
+  function withEnglishProduct(p) {
+    const t = enProducts()[p.id];
+    if (!t) return p;
+    const out = Object.assign({}, p, t);
+    const labels = { 'Gamme o·boost':'o·boost Collection', 'Gamme o·répare':'o·répare Collection', 'Gamme o·hydraline':'o·hydraline Collection', 'Gamme o·care':'o·care Collection', 'Carte cadeau':'Gift Card', 'Sélection Onaé':'Onaé Selection', 'Nouveau':'New', 'Nouveauté':'New', 'Bestseller':'Bestseller', 'En stock — expédition sous 24h':'In Stock — Ships Within 24 Hours', 'En stock':'In Stock' };
+    ['gamme_label','badge','stock_label'].forEach(k => { if (typeof out[k] === 'string') out[k] = labels[out[k]] || out[k]; });
+    if (!t.fatigue_active) { delete out.fatigue_active; delete out.texture; delete out.science; }
+    if (!t.efficacy) { out.efficacy = null; out.projection = null; }
+    if (!t.ingredients_full) out.ingredients_full = '';
+    if (!t.ingredients && Array.isArray(p.ingredients)) out.ingredients = p.ingredients.map(x => EN_INGREDIENTS[x] || x);
+    if (t.image_alt) out.image_alt = t.image_alt;
+    return out;
+  }
 
   const ORG = {
     '@context': 'https://schema.org', '@type': 'OnlineStore', '@id': SITE + '/#organization',
@@ -116,54 +136,59 @@ module.exports = function (ROOT) {
   const WEBSITE = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: BRAND, alternateName: ['Onaé', 'Onaé Cosmetics'], url: SITE + '/', inLanguage: 'fr-FR', publisher: { '@id': SITE + '/#organization' } };
 
   // ---------- Fiche produit rendue côté serveur ----------
-  function productLd(p) {
+  function productLd(p, lang = 'fr') {
     const o = mainOffer(p), cat = CAT[p.category || 'visage'] || CAT.visage;
+    const catLabel = lang === 'en' ? ({ visage: 'Face Care', yeux: 'Eye Care', cheveux: 'Hair Care' }[p.category || 'visage'] || cat.label) : cat.label;
+    const productUrl = lang === 'en' ? SITE + '/en/produits/' + encodeURIComponent(p.slug || p.id) : purl(p);
     const product = {
-      '@context': 'https://schema.org', '@type': 'Product', '@id': purl(p) + '#product',
-      name: p.seo_h1 || fullName(p), sku: p.id, mpn: p.id, url: purl(p),
+      '@context': 'https://schema.org', '@type': 'Product', '@id': productUrl + '#product',
+      name: lang === 'en' ? fullName(p) : (p.seo_h1 || fullName(p)), sku: p.id, mpn: p.id, url: productUrl,
       image: (p.gallery && p.gallery.length ? p.gallery : [p.image]).slice(0, 6).map(img),
-      description: cut(p.description || p.subtitle, 900),
-      brand: { '@type': 'Brand', name: BRAND }, category: cat.label,
+      description: cut(p.description || p.subtitle, 900), inLanguage: lang === 'en' ? 'en-GB' : 'fr-FR',
+      brand: { '@type': 'Brand', name: BRAND }, category: catLabel,
     };
     if (p.volume) product.size = p.volume;
-    if (Array.isArray(p.ingredients) && p.ingredients.length) product.additionalProperty = [{ '@type': 'PropertyValue', name: 'Ingrédients clés', value: p.ingredients.join(', ') }];
+    if (Array.isArray(p.ingredients) && p.ingredients.length) product.additionalProperty = [{ '@type': 'PropertyValue', name: lang === 'en' ? 'Key Ingredients' : 'Ingrédients clés', value: p.ingredients.join(', ') }];
     if (o) product.offers = {
-      '@type': 'Offer', url: purl(p), priceCurrency: 'EUR', price: o.price_raw.toFixed(2),
+      '@type': 'Offer', url: productUrl, priceCurrency: 'EUR', price: o.price_raw.toFixed(2),
       availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', priceValidUntil: until(),
       seller: { '@id': SITE + '/#organization' }, shippingDetails: shippingAll(o.price_raw), hasMerchantReturnPolicy: RETURN_POLICY,
     };
     // Pas d'aggregateRating tant qu'il n'y a pas de vrais avis vérifiés.
     const out = [product, {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE + '/' },
-        { '@type': 'ListItem', position: 2, name: cat.label, item: SITE + cat.url },
-        { '@type': 'ListItem', position: 3, name: p.seo_h1 || fullName(p), item: purl(p) },
+        { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Accueil', item: SITE + (lang === 'en' ? '/en/' : '/') },
+        { '@type': 'ListItem', position: 2, name: catLabel, item: SITE + (lang === 'en' ? '/en' + cat.url : cat.url) },
+        { '@type': 'ListItem', position: 3, name: lang === 'en' ? fullName(p) : (p.seo_h1 || fullName(p)), item: productUrl },
       ] }];
-    if (Array.isArray(p.faq) && p.faq.length) out.push({ '@context': 'https://schema.org', '@type': 'FAQPage',
+    if (Array.isArray(p.faq) && p.faq.length) out.push({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang === 'en' ? 'en-GB' : 'fr-FR',
       mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
     return out.map(ld).join('\n');
   }
 
   // Contenu identique à celui que le JavaScript affiche ensuite (pas de contenu caché) :
   // les robots qui n'exécutent pas le JS (GPTBot, ClaudeBot, PerplexityBot…) lisent la fiche complète.
-  function productBody(p) {
+  function productBody(p, lang = 'fr') {
     const o = mainOffer(p), cat = CAT[p.category || 'visage'] || CAT.visage;
+    const en = lang === 'en';
+    const catLabel = en ? ({ visage: 'Face Care', yeux: 'Eye Care', cheveux: 'Hair Care' }[p.category || 'visage'] || cat.label) : cat.label;
+    const catUrl = en ? '/en' + cat.url : cat.url;
     const list = (arr, f) => Array.isArray(arr) && arr.length ? arr.map(f).join('') : '';
     return `<article class="ssr-prod" style="max-width:760px;margin:0 auto;padding:28px 20px;font-family:'DM Sans',system-ui,sans-serif;color:#141414;line-height:1.6">
-<nav style="font-size:12px;color:#888"><a href="/" style="color:inherit">Accueil</a> › <a href="${cat.url}" style="color:inherit">${esc(cat.label)}</a></nav>
+<nav style="font-size:12px;color:#888"><a href="${en ? '/en/' : '/'}" style="color:inherit">${en ? 'Home' : 'Accueil'}</a> › <a href="${catUrl}" style="color:inherit">${esc(catLabel)}</a></nav>
 <img src="${esc(p.image)}" alt="${esc(p.image_alt || fullName(p))}" width="560" height="700" style="width:100%;max-width:420px;height:auto;margin:18px 0;border-radius:16px">
 <p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#888">${esc(p.gamme_label || '')}${p.volume ? ' · ' + esc(p.volume) : ''}</p>
-<h1 style="font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:32px;line-height:1.15">${esc(p.seo_h1 || fullName(p))}</h1>
+<h1 style="font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:32px;line-height:1.15">${esc(en ? fullName(p) : (p.seo_h1 || fullName(p)))}</h1>
 <p>${esc(p.subtitle || '')}</p>
 ${o ? `<p style="font-size:22px;margin:10px 0">${esc(o.price)}</p>` : ''}
 ${p.description ? `<h2 style="font-size:18px;margin-top:22px">Description</h2><p>${esc(p.description)}</p>` : ''}
-${list(p.benefits, b => `<h3 style="font-size:15px;margin-top:12px">${esc(b.title)}</h3><p>${esc(b.desc)}</p>`) ? `<h2 style="font-size:18px;margin-top:22px">Bienfaits</h2>` + list(p.benefits, b => `<h3 style="font-size:15px;margin-top:12px">${esc(b.title)}</h3><p>${esc(b.desc)}</p>`) : ''}
-${p.fatigue_active ? `<h2 style="font-size:18px;margin-top:22px">${p.category === 'cheveux' ? 'Le soin ciblé' : 'Face au burn-out cutané'} : ${esc(p.fatigue_active.name)}</h2><p>${esc(p.fatigue_active.intro)}</p><ul>${list(p.fatigue_active.actions, a => `<li>${esc(a.damage)} : ${esc(a.text)}</li>`)}</ul>` : ''}
-${list(p.how_to_use, s => `<li>${esc(s.title)} : ${esc(s.desc)}</li>`) ? `<h2 style="font-size:18px;margin-top:22px">Conseils d'utilisation</h2><ol>${list(p.how_to_use, s => `<li>${esc(s.title)} : ${esc(s.desc)}</li>`)}</ol>` : ''}
-${Array.isArray(p.ingredients) && p.ingredients.length ? `<h2 style="font-size:18px;margin-top:22px">Ingrédients clés</h2><p>${esc(p.ingredients.join(', '))}</p>` : ''}
-${p.ingredients_full ? `<h2 style="font-size:18px;margin-top:22px">Composition (INCI)</h2><p>${esc(p.ingredients_full)}</p>` : ''}
-${list(p.faq, f => `<h3 style="font-size:15px;margin-top:12px">${esc(f.q)}</h3><p>${esc(f.a)}</p>`) ? `<h2 style="font-size:18px;margin-top:22px">Questions fréquentes</h2>` + list(p.faq, f => `<h3 style="font-size:15px;margin-top:12px">${esc(f.q)}</h3><p>${esc(f.a)}</p>`) : ''}
-${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id)).slice(0, 4); return arts.length ? `<h2 style="font-size:18px;margin-top:22px">Nos conseils du Journal</h2><ul>${arts.map(a => `<li><a href="${esc(a.url)}">${esc(a.title)}</a></li>`).join('')}</ul>` : ''; })()}
+${list(p.benefits, b => `<h3 style="font-size:15px;margin-top:12px">${esc(b.title)}</h3><p>${esc(b.desc)}</p>`) ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'Benefits' : 'Bienfaits'}</h2>` + list(p.benefits, b => `<h3 style="font-size:15px;margin-top:12px">${esc(b.title)}</h3><p>${esc(b.desc)}</p>`) : ''}
+${p.fatigue_active ? `<h2 style="font-size:18px;margin-top:22px">${en ? (p.category === 'cheveux' ? 'Targeted hair care' : 'Skin under stress · featured active') : (p.category === 'cheveux' ? 'Le soin ciblé' : 'Face au burn-out cutané')} : ${esc(p.fatigue_active.name)}</h2><p>${esc(p.fatigue_active.intro)}</p><ul>${list(p.fatigue_active.actions, a => `<li>${esc(a.damage)} : ${esc(a.text)}</li>`)}</ul>` : ''}
+${list(p.how_to_use, s => `<li>${esc(s.title)} : ${esc(s.desc)}</li>`) ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'How to Use' : "Conseils d'utilisation"}</h2><ol>${list(p.how_to_use, s => `<li>${esc(s.title)} : ${esc(s.desc)}</li>`)}</ol>` : ''}
+${Array.isArray(p.ingredients) && p.ingredients.length ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'Key Ingredients' : 'Ingrédients clés'}</h2><p>${esc(p.ingredients.join(', '))}</p>` : ''}
+${p.ingredients_full ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'Full Ingredients (INCI)' : 'Composition (INCI)'}</h2><p>${esc(p.ingredients_full)}</p>` : ''}
+${list(p.faq, f => `<h3 style="font-size:15px;margin-top:12px">${esc(f.q)}</h3><p>${esc(f.a)}</p>`) ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'Frequently Asked Questions' : 'Questions fréquentes'}</h2>` + list(p.faq, f => `<h3 style="font-size:15px;margin-top:12px">${esc(f.q)}</h3><p>${esc(f.a)}</p>`) : ''}
+${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id)).slice(0, 4); return arts.length ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'From the Onaé Journal' : 'Nos conseils du Journal'}</h2><ul>${arts.map(a => `<li><a href="${esc(a.url)}">${esc(a.title)}</a></li>`).join('')}</ul>` : ''; })()}
 </article>`;
   }
 
@@ -221,16 +246,31 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     return html;
   }
 
-  function renderProduct(html, p) {
+  function renderProduct(html, p, lang = 'fr') {
     const o = mainOffer(p);
-    const title = p.seo_title || (() => { const n = fullName(p); let s = `${n} — ${BRAND}`; if (s.length <= 60) return s; s = `${n} | Onaé`; if (s.length <= 60) return s;
-      const room = 60 - 8, words = n.split(' '); let o = ''; for (const w of words) { if ((o + ' ' + w).trim().length > room) break; o = (o + ' ' + w).trim(); } return `${o.replace(/[\s&,—-]+$/, '').replace(/\s(à|au|aux|de|du|des|la|le|les|et|&|pour|alternatif|alternative)$/i, '')} | Onaé`; })();
-    const description = cut(p.seo_description || `${p.subtitle || ''}${o ? ' ' + o.price + '.' : ''} Découvrez ce soin Onaé.`, 158);
+    const title = lang === 'en' ? cut(fullName(p) + ' | Onaé', 60) : (p.seo_title || (fullName(p) + ' — ' + BRAND));
+    const description = cut(lang === 'en'
+      ? (p.description || p.subtitle || ('Discover ' + fullName(p) + ' by Onaé.'))
+      : (p.seo_description || ((p.subtitle || '') + (o ? ' ' + o.price + '.' : '') + ' Découvrez ce soin Onaé.')), 158);
     const robots = DEMO.has(p.id) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+    const canonical = lang === 'en' ? SITE + '/en/produits/' + encodeURIComponent(p.slug || p.id) : purl(p);
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>\n<base href="/">\n<meta name="description" content="${esc(description)}">`);
-    html = inject(html, headTags({ title, description, canonical: purl(p), image: ogImg(p), imageAlt: fullName(p) + ' — Onaé', type: 'product', robots,
-      extra: productLd(p) + (o ? `\n<meta property="product:price:amount" content="${o.price_raw.toFixed(2)}">\n<meta property="product:price:currency" content="EUR">\n<meta property="product:availability" content="in stock">\n<meta property="product:brand" content="${BRAND}">` : '') }));
-    html = html.replace(/<div id="app">[\s\S]*?<\/div>/, `<div id="app">${productBody(p)}</div>`);
+    html = inject(html, headTags({ title, description, canonical, image: ogImg(p), imageAlt: fullName(p) + ' — Onaé', type: 'product', robots,
+      extra: productLd(p, lang) + (o ? `\n<meta property="product:price:amount" content="${o.price_raw.toFixed(2)}">\n<meta property="product:price:currency" content="EUR">\n<meta property="product:availability" content="in stock">\n<meta property="product:brand" content="${BRAND}">` : '') }));
+    html = html.replace(/<div id="app">[\s\S]*?<\/div>/, `<div id="app">${productBody(p, lang)}</div>`);
+    if (lang === 'en') {
+      const frUrl = purl(p), enUrl = canonical;
+      html = html.replace(/<html([^>]*)lang="fr"/i, '<html$1lang="en"');
+      html = html.replace(/<meta property="og:locale" content="fr_FR">/i, '<meta property="og:locale" content="en_GB">');
+      html = html.split(frUrl).join(enUrl);
+      html = html.replace(/<link rel="alternate" hreflang="fr-FR" href="[^"]+">/, '<link rel="alternate" hreflang="fr-FR" href="' + frUrl + '">\n<link rel="alternate" hreflang="en" href="' + enUrl + '">');
+      html = html.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/, '<link rel="alternate" hreflang="x-default" href="' + frUrl + '">');
+      html = html.replace('</title>', '</title>\n<script src="/onae-i18n-en.js?v=3"></script>');
+    } else if (Object.prototype.hasOwnProperty.call(enProducts(), p.id)) {
+      const enUrl = SITE + '/en/produits/' + encodeURIComponent(p.slug || p.id);
+      html = html.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/,
+        '<link rel="alternate" hreflang="en" href="' + enUrl + '">\n<link rel="alternate" hreflang="x-default" href="' + purl(p) + '">');
+    }
     return html;
   }
 
@@ -305,7 +345,18 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       extra = ld(wp) + '\n' + ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs });
     }
     const robots = (NOINDEX.has(page) || hardNoindex) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
-    return inject(html, headTags({ title, description, canonical, image: ogImg ? img(ogImg) : undefined, imageAlt: ogImg ? title : undefined, type: page.startsWith('/blog-') ? 'article' : 'website', robots, extra }));
+    let enhanced = inject(html, headTags({ title, description, canonical, image: ogImg ? img(ogImg) : undefined, imageAlt: ogImg ? title : undefined, type: page.startsWith('/blog-') ? 'article' : 'website', robots, extra }));
+    if (!NOINDEX.has(page)) {
+      let enMeta = {};
+      try { enMeta = JSON.parse(fs.readFileSync(path.join(ROOT, 'en-page-meta.json'), 'utf8')); } catch (_) {}
+      const key = page === '/index.html' ? '/' : page;
+      if (Object.prototype.hasOwnProperty.call(enMeta, key)) {
+        const enUrl = SITE + '/en' + (key === '/' ? '/' : key);
+        enhanced = enhanced.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/,
+          '<link rel="alternate" hreflang="en" href="' + enUrl + '">\n<link rel="alternate" hreflang="x-default" href="' + canonical + '">');
+      }
+    }
+    return enhanced;
   }
 
   // ---------- robots.txt / sitemap.xml / llms.txt ----------
@@ -345,8 +396,26 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
         const pri = f === 'index.html' ? '1.0' : /^(soins-|makeup|homme|box|nos-gammes|gamme-|routine-peptides|alternatives-retinol|serum-peptides|carte-cadeau|bar-a-routines|coffrets-duos)/.test(f) ? '0.8' : /^blog/.test(f) ? '0.6' : '0.4';
         urls.push({ loc, lastmod: day(stat(f)), pri });
       }
+      /* English pages are included only when a dedicated EN title/description exists and the
+         matching public HTML page is present. Transactional pages remain noindex and excluded. */
+      let enMeta = {};
+      try { enMeta = JSON.parse(fs.readFileSync(path.join(ROOT, 'en-page-meta.json'), 'utf8')); } catch (_) {}
+      for (const key of Object.keys(enMeta)) {
+        const page = key === '/' ? '/index.html' : key;
+        const file = page.replace(/^\//, '');
+        if (!file.endsWith('.html') || NOINDEX.has(page) || !fs.existsSync(path.join(ROOT, file))) continue;
+        try { if (hasHardNoindex(fs.readFileSync(path.join(ROOT, file), 'utf8').slice(0, 4000))) continue; } catch (_) {}
+        const priority = key === '/' ? '1.0' : (/^(\/soins-|\/nos-gammes|\/gamme-|\/coffrets-duos|\/routine|\/bar-a-routines)/.test(key) ? '0.8' : '0.5');
+        urls.push({ loc: SITE + '/en' + (key === '/' ? '/' : key), lastmod: day(stat(file)), pri: priority });
+      }
       const pm = day(stat('products.json'));
-      for (const p of real()) urls.push({ loc: purl(p), lastmod: pm, pri: '0.9', images: [p.image, ...(p.gallery || [])].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 8).map(img), title: fullName(p) });
+      for (const p of real()) {
+        const images = [p.image, ...(p.gallery || [])].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 8).map(img);
+        urls.push({ loc: purl(p), lastmod: pm, pri: '0.9', images, title: fullName(p) });
+        if (Object.prototype.hasOwnProperty.call(enProducts(), p.id)) {
+          urls.push({ loc: SITE + '/en/produits/' + encodeURIComponent(p.slug || p.id), lastmod: pm, pri: '0.9', images, title: fullName(withEnglishProduct(p)) });
+        }
+      }
     }
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
       urls.map(u => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.pri}</priority>${(u.images || []).map(i => `<image:image><image:loc>${esc(i)}</image:loc><image:title>${esc(u.title)}</image:title></image:image>`).join('')}</url>`).join('\n') +
@@ -459,7 +528,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     if (urlPath === '/blogs' || urlPath === '/news') return '/blog.html';
     return null;
   }
-  const route = function seo(req, res, urlPath) {
+  const route = function seo(req, res, urlPath, lang = 'fr') {
     /* 19/12 : page Nouveautés supprimée (Guillaume) */
     if (urlPath === '/nouveautes.html' || urlPath === '/nouveautes') { res.writeHead(301, { Location: '/soins-visage.html', 'Cache-Control': 'public, max-age=86400' }); res.end(); return true; }
     if (urlPath === '/box.html' || urlPath === '/box') { res.writeHead(301, { Location: '/coffrets-duos.html', 'Cache-Control': 'public, max-age=86400' }); res.end(); return true; }
@@ -479,18 +548,19 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       if (p) {
         q.delete('id');
         const rest = q.toString();
-        res.writeHead(301, { Location: `/produits/${encodeURIComponent(p.slug || p.id)}${rest ? '?' + rest : ''}` }); res.end(); return true;
+        res.writeHead(301, { Location: `${lang === 'en' ? '/en' : ''}/produits/${encodeURIComponent(p.slug || p.id)}${rest ? '?' + rest : ''}` }); res.end(); return true;
       }
     }
     const m = urlPath.match(/^\/produits\/([a-z0-9-]+)$/);
     if (m) {
-      if (RETIRED_TO[m[1]]) { res.writeHead(301, { Location: RETIRED_TO[m[1]] }); res.end(); return true; }
-      if (RETIRED[m[1]]) { res.writeHead(301, { Location: `/produits/${RETIRED[m[1]]}` }); res.end(); return true; }
-      const p = find(m[1]);
-      if (!p) return false;
+      if (RETIRED_TO[m[1]]) { const target = RETIRED_TO[m[1]]; res.writeHead(301, { Location: lang === 'en' ? '/en' + target : target }); res.end(); return true; }
+      if (RETIRED[m[1]]) { res.writeHead(301, { Location: `${lang === 'en' ? '/en' : ''}/produits/${RETIRED[m[1]]}` }); res.end(); return true; }
+      const rawProduct = find(m[1]);
+      if (!rawProduct) return false;
+      const p = lang === 'en' ? withEnglishProduct(rawProduct) : rawProduct;
       fs.readFile(path.join(ROOT, 'product.html'), 'utf8', (err, html) => {
         if (err) { res.writeHead(500); res.end('Erreur'); return; }
-        send('text/html; charset=utf-8', renderProduct(html, p), 'no-cache');
+        send('text/html; charset=utf-8', renderProduct(html, p, lang), 'no-cache');
       });
       return true;
     }
