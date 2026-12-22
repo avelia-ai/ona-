@@ -527,7 +527,7 @@ http.createServer((req, res) => {
       html = html.replace(/<meta property="og:url" content="[^"]*">/i, '<meta property="og:url" content="' + enCanonical + '">');
       html = html.replace(/<meta property="og:locale" content="[^"]*">/i, '<meta property="og:locale" content="en_GB">');
       if (!/<base\s/i.test(html)) html = html.replace('</title>', '</title>\n<base href="/">');
-      if (!html.includes('/onae-i18n-en.js')) html = html.replace('</title>', '</title>\n<script src="/onae-i18n-en.js?v=1"></script>');
+      if (!html.includes('/onae-i18n-en.js')) html = html.replace('</title>', '</title>\n<script src="/onae-i18n-en.js?v=2"></script>');
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
       res.end(html);
     });
