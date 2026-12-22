@@ -398,7 +398,9 @@
     ['gamme_label','badge','stock_label','origin'].forEach(function(k) {
       if (typeof out[k] === 'string') out[k] = translateText(out[k]);
     });
-    if (Array.isArray(p.ingredients)) out.ingredients = p.ingredients.map(translateText);
+    if (Array.isArray(t.ingredients)) out.ingredients = t.ingredients.slice();
+    else if (Array.isArray(p.ingredients)) out.ingredients = p.ingredients.map(translateText);
+    if (!t.ingredients_full) delete out.ingredients_full;
     /* Do not reintroduce French-only editorial/science panels after the English page hydrates. */
     if (!t.fatigue_active) {
       delete out.fatigue_active;
