@@ -43,6 +43,8 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
+**22/12/2026 (13 h 35) — SEO du coffret découverte (Guillaume : « niveau SEO, IA… on est bons ? »)** : le coffret n'étant pas dans products.json, il manquait partout. `COFFRET_SEO` dans seo.js (nom, description, 5 visuels, 19,99 €) → JSON-LD `Product` + `Offer` (livraison, retours) sur coffret-decouverte.html, section « Pour découvrir Onaé » dans llms.txt, article dans le flux catalogue `/feeds/produits.xml` (`is_bundle`, 37 articles), lien « Coffret découverte » dans la colonne Nos soins du pied de page (seo-site.py relancé). **Si le prix ou le contenu du coffret change, mettre à jour `COFFRET_SEO` (seo.js) en plus de `COFFRET` (stripe.js).**
+
 **22/12/2026 (13 h 20) — Jonction « Notre histoire » → routines sans démarcation (Guillaume)** : voile blanc `#histoire::after` (260 px, z-index −1, sous le contenu) ; sur PC padding-bas de #histoire 120 px (l'ombre de la photo `.hs-ph` était coupée net par l'`overflow:hidden` de la section) et padding-haut de #routines 24 px.
 
 **22/12/2026 (13 h 10) — Accueil : routines par gamme (#routines) sur fond blanc pur (Guillaume)** : halo `.rtc::before` masqué, fin de « Notre histoire » (#histoire) fondue vers le blanc pour éviter une marche de couleur.

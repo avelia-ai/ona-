@@ -148,7 +148,7 @@ FOOTER = ('<!-- FOOTER-SEO -->\n<footer class="ofoot" aria-label="Plan du site O
   'pensés en routines simples de trois gestes. Quatre gammes — o·boost, o·care, o·hydraline et o·répare — pour retrouver équilibre et éclat. Marque élaborée en France.</p>'
   '<p class="of-m"><a href="mailto:contact@onaeparis.fr">contact@onaeparis.fr</a><br>Livraison dans toute l’Europe, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège · offerte en France et en Europe</p></div>'
   + col('Nos soins', [('Soins visage', '/soins-visage.html'), ('Soins contour des yeux', '/soins-yeux.html'), ('Soins cheveux', '/soins-cheveux.html'), ('Onaé Homme', '/homme.html'),
-                      ('Coffrets & duos', '/coffrets-duos.html'), ('Bar à routines', '/bar-a-routines.html'), ('Carte cadeau', '/carte-cadeau.html')])
+                      ('Coffret découverte', '/coffret-decouverte.html'), ('Coffrets & duos', '/coffrets-duos.html'), ('Bar à routines', '/bar-a-routines.html'), ('Carte cadeau', '/carte-cadeau.html')])
   + col('Nos gammes', [('o·boost — énergie & éclat', '/gamme-boost.html'), ('o·care — équilibre', '/gamme-care.html'), ('o·hydraline — hydratation', '/gamme-hydraline.html'),
                        ('o·répare — réparation', '/gamme-repare.html'), ('Toutes nos gammes', '/nos-gammes.html'), ('Sérum aux peptides', '/serum-peptides.html'),
                        ('Routine anti-âge peptides', '/routine-peptides.html'), ('Alternatives au rétinol', '/alternatives-retinol.html'), ('Nos routines', '/routine.html')])

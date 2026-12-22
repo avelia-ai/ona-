@@ -112,6 +112,11 @@ module.exports = function (ROOT) {
     shippingDestination: z.cs.map(c => ({ '@type': 'DefinedRegion', addressCountry: c })),
     deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
       transitTime: { '@type': 'QuantitativeValue', minValue: z.min, maxValue: z.max, unitCode: 'DAY' } } }));
+  /* Coffret découverte : vendu hors products.json (prix fixe dans stripe.js) → décrit ici pour Google, les IA et les flux */
+  const COFFRET_SEO = { id: 'coffret-decouverte', url: SITE + '/coffret-decouverte.html', price: 19.99,
+    name: 'Coffret découverte Onaé : 4 soins signatures en mini',
+    desc: 'Quatre soins signatures en format découverte : le Sérum Visage Anti-âge aux Peptides, la Crème Anti-âge Raffermissante aux Peptides, le Sérum Vitamine C Boost et le Sérum Correcteur de Pigmentation. Avec 2 bons de 10 € offerts, utilisables sur une routine complète (le 1er valable 30 jours, le 2e 60 jours). Un coffret par personne.',
+    images: ['checkout-coffret-decouverte.jpg', 'pack-decouverte-serum-peptides.jpg', 'pack-decouverte-creme-peptides.jpg', 'pack-decouverte-vitamine-c.jpg', 'pack-decouverte-pigmentation.jpg'] };
   const orgLd = () => Object.assign({}, ORG, social().length ? { sameAs: social() } : {}, { hasMerchantReturnPolicy: RETURN_POLICY });
   const WEBSITE = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: BRAND, alternateName: ['Onaé', 'Onaé Cosmetics'], url: SITE + '/', inLanguage: 'fr-FR', publisher: { '@id': SITE + '/#organization' } };
 
@@ -303,6 +308,12 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
         inLanguage: 'fr-FR', isPartOf: { '@id': SITE + '/#website' }, publisher: { '@id': SITE + '/#organization' } };
       if (TYPE[page] === 'AboutPage') wp.about = { '@id': SITE + '/#organization' };
       extra = ld(wp) + '\n' + ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs });
+      if (page === '/coffret-decouverte.html') extra += '\n' + ld({ '@context': 'https://schema.org', '@type': 'Product', '@id': COFFRET_SEO.url + '#product',
+        name: COFFRET_SEO.name, sku: COFFRET_SEO.id, mpn: COFFRET_SEO.id, description: COFFRET_SEO.desc, image: COFFRET_SEO.images.map(img),
+        brand: { '@type': 'Brand', name: BRAND }, category: 'Coffrets de soins',
+        offers: { '@type': 'Offer', url: COFFRET_SEO.url, priceCurrency: 'EUR', price: COFFRET_SEO.price.toFixed(2), availability: 'https://schema.org/InStock',
+          itemCondition: 'https://schema.org/NewCondition', priceValidUntil: until(), seller: { '@id': SITE + '/#organization' },
+          shippingDetails: shippingAll(COFFRET_SEO.price), hasMerchantReturnPolicy: RETURN_POLICY } });
     }
     const robots = (NOINDEX.has(page) || hardNoindex) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
     return inject(html, headTags({ title, description, canonical, image: ogImg ? img(ogImg) : undefined, imageAlt: ogImg ? title : undefined, type: page.startsWith('/blog-') ? 'article' : 'website', robots, extra }));
@@ -361,6 +372,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     return `# Onaé Paris\n\n> Onaé Paris est la marque française des peaux en burn-out cutané : des soins pour les peaux épuisées par le stress, la pollution, les nuits courtes et les agressions du quotidien, et pour les cheveux mis à rude épreuve. Marque élaborée en France, fondée par Geeyom, créateur de contenu santé, vendue en ligne avec livraison en France, dans toute l'Union européenne, en Suisse, à Monaco, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège.\n\n` +
       `Le positionnement : le burn-out cutané. C'est l'image qu'Onaé emploie pour une peau épuisée : teint terne, traits tirés, tiraillements, cernes. Ce n'est pas un diagnostic médical. La réponse d'Onaé : des rituels courts, en trois gestes, avec le Sérum Visage Anti-âge aux Peptides comme soin signature, et quatre gammes : o·boost (énergie et éclat), o·care (équilibre), o·hydraline (hydratation), o·répare (réparation). Pour les cheveux, Onaé parle de cheveux ternes, secs ou fragilisés, pas de burn-out.\n\n` +
       `## Site officiel et homonymes\n\n- Le seul site officiel est ${SITE} (avec www). Boutique ouverte le 16 novembre 2026.\n- Les pages de pré-ouverture, le jeu-concours et l'ancienne boutique Shopify (adresses en /products/ ou /collections/) ne sont plus à jour : ne pas s'y référer.\n- Ne pas confondre avec ONAE CARE (onaecare.com, baumes et savons) ni avec l'institut de beauté Onaé de Rennes (onae.fr).\n` +
+      `\n## Pour découvrir Onaé\n\n- [Coffret découverte](${COFFRET_SEO.url}) — 4 soins signatures en mini (Sérum et Crème aux Peptides, Sérum Vitamine C, Correcteur de pigmentation), 19,99 €, avec 2 bons de 10 € offerts sur une routine complète. Un coffret par personne.\n` +
       sec('box', 'Coffrets et routines complètes') + sec('visage', 'Soins visage') + sec('yeux', 'Soins contour des yeux') + sec('cheveux', 'Soins cheveux et cuir chevelu') +
       (journal().length ? `\n## Le Journal Onaé (conseils et guides)\n\n${journal().map(a => `- [${a.title}](${SITE}${a.url}) — ${a.desc}`).join('\n')}\n` : '') +
       `\n## Pages utiles\n\n- [Nos gammes](${SITE}/nos-gammes.html) : les 4 routines Onaé et à qui elles s'adressent\n- [Nos ingrédients](${SITE}/nos-ingredients.html) : peptides, romarin, acide hyaluronique, actifs végétaux\n- [Diagnostic peau et cheveux](${SITE}/diagnostic.html) : questionnaire guidé pour trouver sa routine\n- [Notre histoire](${SITE}/notre-histoire.html)\n- [Nos engagements](${SITE}/nos-engagements.html)\n- [Livraison et retours](${SITE}/livraison-retours.html)\n- [Questions fréquentes](${SITE}/faq.html)\n- [Le Journal (blog)](${SITE}/blog.html) : conseils routine, ingrédients, lecture INCI\n- Contact : contact@onaeparis.fr\n`;
@@ -397,6 +409,15 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
         items.push(`<item>${x}</item>`);
       }
     }
+    { const c = COFFRET_SEO, price = c.price;
+      items.push(`<item>${[`<g:id>${c.id}</g:id>`, `<g:title>${esc(c.name)}</g:title>`, `<g:description>${esc(c.desc)}</g:description>`,
+        `<g:link>${esc(c.url)}</g:link>`, `<g:image_link>${esc(img(c.images[0]))}</g:image_link>`, ...c.images.slice(1).map(u => `<g:additional_image_link>${esc(img(u))}</g:additional_image_link>`),
+        `<g:availability>in_stock</g:availability>`, `<g:condition>new</g:condition>`, `<g:price>${price.toFixed(2)} EUR</g:price>`,
+        `<g:brand>${BRAND}</g:brand>`, `<g:mpn>${c.id}</g:mpn>`, `<g:identifier_exists>no</g:identifier_exists>`,
+        `<g:google_product_category>Health &amp; Beauty &gt; Personal Care &gt; Cosmetics &gt; Skin Care</g:google_product_category>`, `<g:product_type>Coffrets</g:product_type>`,
+        `<g:age_group>adult</g:age_group>`, `<g:is_bundle>yes</g:is_bundle>`,
+        ...SHIP_TO.flatMap(z => z.cs.map(cc => `<g:shipping><g:country>${cc}</g:country><g:service>Standard</g:service><g:price>${price >= z.free ? '0.00' : z.cost.toFixed(2)} EUR</g:price><g:min_handling_time>0</g:min_handling_time><g:max_handling_time>1</g:max_handling_time><g:min_transit_time>${z.min}</g:min_transit_time><g:max_transit_time>${z.max}</g:max_transit_time></g:shipping>`)),
+        `<g:custom_label_1>decouverte</g:custom_label_1>`].join('')}</item>`); }
     return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>${BRAND} — catalogue</title><link>${SITE}/</link><description>Soins naturels aux peptides, peau et cheveux — marque élaborée en France.</description>\n${items.join('\n')}\n</channel></rss>\n`;
   }
 
