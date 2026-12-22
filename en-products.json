@@ -1239,61 +1239,625 @@
     "name": "Peptide Anti-Age Eye Cream",
     "name_line2": "",
     "subtitle": "Peptides + vitamins C & E. Helps soften the look of wrinkles and crow's feet for a fresher-looking eye area.",
-    "description": "A peptide eye cream with vitamins C and E, designed to moisturise and soften the appearance of fine lines around the eyes."
+    "description": "A peptide eye cream with vitamins C and E, designed to moisturise and soften the appearance of fine lines around the eyes.",
+    "benefits": [
+      {
+        "title": "Younger, more vibrant-looking eyes",
+        "desc": "Its peptide complex helps smooth the first visible signs of ageing."
+      },
+      {
+        "title": "Softer-looking crow's feet",
+        "desc": "Your smiles stay; the look of fine lines is softened."
+      },
+      {
+        "title": "A firmer, toned eye contour",
+        "desc": "With regular use, the eye contour looks firmer and more toned."
+      },
+      {
+        "title": "Bring the light back to your eyes",
+        "desc": "Vitamins C and E, borage and organic blueberry help revive radiance."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply morning and evening to clean, dry skin."
+      },
+      {
+        "title": "Dose",
+        "desc": "Place a small amount of cream on the tip of your ring finger."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Gently pat along the orbital bone, from the inner corner outwards, keeping away from the eyes."
+      },
+      {
+        "title": "Let absorb",
+        "desc": "Allow the cream to absorb for a few moments before applying make-up or going to bed."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both. Apply morning and evening to clean skin, before make-up in the morning."
+      },
+      {
+        "q": "At what age should I start using it?",
+        "a": "Use it when the first fine lines and crow's feet appear, and as part of a routine for mature skin. It is suitable for all skin types."
+      },
+      {
+        "q": "Is it suitable for sensitive skin?",
+        "a": "It contains fragrance made with natural essential oils. If your skin is very sensitive, test it on a small area for 24 hours first."
+      },
+      {
+        "q": "Can I wear contact lenses with it?",
+        "a": "Yes, as long as you apply it only along the orbital bone and keep it away from the eyes. If it gets into your eyes, rinse thoroughly with clean water."
+      },
+      {
+        "q": "Is it part of a routine?",
+        "a": "Yes. It is step 2 of the Onaé Peptide Anti-Age Gift Set, between the face serum and peptide face cream."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "serum-contour-yeux-retinol": {
     "name": "Retinol-Alternative Eye Serum",
     "name_line2": "",
     "subtitle": "Bidens pilosa + vitamins C & E + hyaluronic acid. Helps soften the look of lines, dark circles and puffiness.",
-    "description": "A gentle retinol-alternative eye serum with Bidens pilosa, vitamins C and E and hyaluronic acid to hydrate and smooth the eye contour."
+    "description": "A gentle retinol-alternative eye serum with Bidens pilosa, vitamins C and E and hyaluronic acid to hydrate and smooth the eye contour.",
+    "benefits": [
+      {
+        "title": "A gently smoothed eye contour",
+        "desc": "Bidens pilosa helps smooth the look of wrinkles and crow's feet."
+      },
+      {
+        "title": "Dark circles and puffiness look softer",
+        "desc": "Horse chestnut and escin help refresh the look of the eye area."
+      },
+      {
+        "title": "Bright-looking eyes",
+        "desc": "Hyaluronic acid and vitamins C and E help illuminate the eye contour."
+      },
+      {
+        "title": "Soothing freshness",
+        "desc": "Its lightweight texture brings a refreshing moment of care, morning and evening."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply morning and evening to clean, dry skin."
+      },
+      {
+        "title": "Dose",
+        "desc": "Place a small amount of serum on the tip of your ring finger."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Gently pat along the orbital bone, from the inner corner outwards, keeping away from the eyes."
+      },
+      {
+        "title": "Complete",
+        "desc": "Allow to absorb before applying your moisturiser. In the morning, finish with sunscreen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a retinol alternative?",
+        "a": "Bidens pilosa is a botanical active used as a retinol alternative. It targets visible signs of ageing such as wrinkles, fine lines and crow's feet in a gentle-feeling formula designed for the delicate eye area."
+      },
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both, on clean skin. In the morning, finish with sunscreen."
+      },
+      {
+        "q": "Can I wear contact lenses with it?",
+        "a": "Yes, as long as you apply it only along the orbital bone and keep it away from the eyes. If it gets into your eyes, rinse thoroughly with clean water."
+      },
+      {
+        "q": "Is it suitable for sensitive skin?",
+        "a": "It is suitable for all skin types. It contains fragrance made with natural essential oils, so if your skin is very sensitive, test it on a small area for 24 hours first."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "creme-contour-cannabidiol": {
     "name": "Soothing Cannabidiol Eye Cream",
     "name_line2": "",
     "subtitle": "Cannabidiol + hyaluronic acid. Helps soften the look of dark circles and puffiness for a fresh, rested appearance.",
-    "description": "A soothing eye cream with cannabidiol and hyaluronic acid to moisturise the delicate eye area and leave it feeling comfortable."
+    "description": "A soothing eye cream with cannabidiol and hyaluronic acid to moisturise the delicate eye area and leave it feeling comfortable.",
+    "benefits": [
+      {
+        "title": "A calmer, rested-looking gaze",
+        "desc": "Cannabidiol helps soothe feelings of discomfort and reduce the look of redness."
+      },
+      {
+        "title": "Dark circles and puffiness look softer",
+        "desc": "Horse chestnut and ginkgo help soften the appearance of dark circles."
+      },
+      {
+        "title": "Softer-looking fine lines",
+        "desc": "Hyaluronic acid helps hydrate and smooth the look of fine lines."
+      },
+      {
+        "title": "Skin cared for against daily aggressors",
+        "desc": "Vitamin E and vine extract help care for the delicate eye area."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin in the morning and/or evening."
+      },
+      {
+        "title": "Apply",
+        "desc": "Take a small amount of cream and gently pat it around the eye contour with your fingertips."
+      },
+      {
+        "title": "Let absorb",
+        "desc": "Allow to absorb without rubbing. Avoid direct contact with the eyes."
+      },
+      {
+        "title": "Complete",
+        "desc": "For best results, pair with an Onaé face serum from the o·répare collection."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types is it for?",
+        "a": "Suitable for all skin types, including sensitive skin. Its gentle cannabidiol formula is particularly suited to reactive or irritation-prone skin."
+      },
+      {
+        "q": "At what age should I start using it?",
+        "a": "Use it when the first visible signs of skin stress, dark circles or dehydration appear around the eyes. It can also be used preventively from age 25."
+      },
+      {
+        "q": "Can I use it morning and evening?",
+        "a": "Yes. It is designed for daily use in the morning and/or evening after cleansing."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "patchs-yeux-hydrogel-anti-fatigue": {
     "name": "Anti-Fatigue Hydrogel Eye Patches",
     "name_line2": "",
     "subtitle": "Annona cherimola + antioxidants. Helps reduce the appearance of dark circles and puffiness while hydrating the eye contour.",
-    "description": "Cooling hydrogel eye patches with Annona cherimola and antioxidants for a refreshing moment of care around the eyes."
+    "description": "Cooling hydrogel eye patches with Annona cherimola and antioxidants for a refreshing moment of care around the eyes.",
+    "benefits": [
+      {
+        "title": "15 minutes to refresh tired-looking eyes",
+        "desc": "Apply when your eyes look tired; remove when they look ready to shine."
+      },
+      {
+        "title": "Dark circles and puffiness look softer",
+        "desc": "Helps soften the appearance of dark circles and puffiness in just a few minutes."
+      },
+      {
+        "title": "A refreshing feel",
+        "desc": "Hydrogel cools and soothes for a spa-like moment at home."
+      },
+      {
+        "title": "Quenched-feeling skin",
+        "desc": "Glycerin, panthenol and hyaluronate help restore comfort and suppleness."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin."
+      },
+      {
+        "title": "Place",
+        "desc": "Open the sachet and gently place one patch under each eye, with the rounded edge facing down."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for 15–20 minutes while you relax."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Remove the patches and gently pat in any remaining serum with your fingertips."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types are they for?",
+        "a": "Suitable for all skin types, including sensitive skin around the eyes."
+      },
+      {
+        "q": "How many uses are in each box?",
+        "a": "Each box contains 7 pairs of patches, for 7 applications: enough for a week-long course or to keep for mornings when your eyes need a refresh."
+      },
+      {
+        "q": "How often should I use them?",
+        "a": "Use daily for a 7-day course or whenever your eyes look tired. Tip: store them in the fridge for an extra-refreshing feel."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "patchs-yeux-cafeine-vitamine-c": {
     "name": "Energising Hydrogel Eye Patches",
     "name_line2": "with Caffeine & Vitamin C",
     "subtitle": "Caffeine + vitamin C. Helps refresh the look of tired eyes and soften the appearance of dark circles and puffiness.",
-    "description": "Energising hydrogel eye patches with caffeine and vitamin C to refresh the eye contour and brighten its appearance."
+    "description": "Energising hydrogel eye patches with caffeine and vitamin C to refresh the eye contour and brighten its appearance.",
+    "benefits": [
+      {
+        "title": "A glow boost before heading out",
+        "desc": "Caffeine helps refresh the eye contour, softening the look of dark circles and puffiness from the first use."
+      },
+      {
+        "title": "Bright, sparkling-looking eyes",
+        "desc": "Vitamin C helps revive radiance under the eyes."
+      },
+      {
+        "title": "Tired-looking features refreshed",
+        "desc": "Energising hydrogel helps tone the eye contour."
+      },
+      {
+        "title": "Floral softness",
+        "desc": "Rose and pomegranate flower extracts bring a gentle feel to the eye area."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin."
+      },
+      {
+        "title": "Place",
+        "desc": "Open the sachet and gently place one patch under each eye, with the rounded edge facing down."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for around 15 minutes."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Remove the patches and gently pat in any remaining serum with your fingertips."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types are they for?",
+        "a": "Suitable for all skin types, including sensitive skin around the eyes."
+      },
+      {
+        "q": "How many uses are in each box?",
+        "a": "Each box contains 7 pairs, for 7 applications: a one-week course or a glow boost for mornings when you need one."
+      },
+      {
+        "q": "When should I use them?",
+        "a": "Ideally in the morning to refresh the look of your eyes, or before an event. Tip: store them in the fridge for an extra-refreshing feel."
+      },
+      {
+        "q": "How are they different from the o·répare Anti-Fatigue Patches?",
+        "a": "The Caffeine & Vitamin C patches are energising: they help refresh, tone and brighten the eye area. The o·répare Anti-Fatigue patches with Annona cherimola are more focused on soothing and rehydrating."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "patchs-yeux-niacinamide-acide-hyaluronique": {
     "name": "Anti-Age Hydrogel Eye Patches",
     "name_line2": "with Niacinamide & Hyaluronic Acid",
     "subtitle": "Niacinamide + hyaluronic acid. Helps smooth the look of fine lines and leave the eye contour looking toned and radiant.",
-    "description": "Hydrogel eye patches with niacinamide and hyaluronic acid to hydrate the eye contour and soften the appearance of fine lines."
+    "description": "Hydrogel eye patches with niacinamide and hyaluronic acid to hydrate the eye contour and soften the appearance of fine lines.",
+    "benefits": [
+      {
+        "title": "A smoother, refreshed-looking gaze",
+        "desc": "Hyaluronate helps plump the look of skin, softening the appearance of wrinkles and crow's feet."
+      },
+      {
+        "title": "Bright-looking eyes",
+        "desc": "Niacinamide helps revive radiance and soften the look of dark circles."
+      },
+      {
+        "title": "A toned look when you remove them",
+        "desc": "The eye contour looks more toned and firmer after use."
+      },
+      {
+        "title": "Hydrated comfort",
+        "desc": "Glycerin, panthenol and aloe vera help replenish moisture around the eyes."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin."
+      },
+      {
+        "title": "Place",
+        "desc": "Open the sachet and gently place one patch under each eye, with the rounded edge facing down."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for around 15 minutes."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Remove the patches and gently pat in any remaining serum with your fingertips."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types are they for?",
+        "a": "Suitable for all skin types, including sensitive skin around the eyes."
+      },
+      {
+        "q": "How many uses are in each box?",
+        "a": "Each box contains 7 pairs, for 7 applications: ideal for a one-week course."
+      },
+      {
+        "q": "At what age should I start using them?",
+        "a": "Use them when the first fine lines and signs of tired-looking eyes appear. They can also be used preventively from age 25."
+      },
+      {
+        "q": "How are they different from the other Onaé patches?",
+        "a": "The o·care Anti-Age patches target wrinkles, fine lines and loss of tone. The o·boost Caffeine & Vitamin C patches refresh and brighten, while the o·répare Anti-Fatigue patches soothe and rehydrate."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "peeling-visage-aha": {
     "name": "AHA Resurfacing Face Peel",
     "name_line2": "",
     "subtitle": "Lactic acid + hyaluronic acid. Helps soften the look of wrinkles and dark spots for a smoother, brighter complexion.",
-    "description": "A face peel with lactic acid and hyaluronic acid, designed to gently exfoliate and reveal a smoother-looking, more radiant complexion."
+    "description": "A face peel with lactic acid and hyaluronic acid, designed to gently exfoliate and reveal a smoother-looking, more radiant complexion.",
+    "benefits": [
+      {
+        "title": "Fresh-looking skin by morning",
+        "desc": "Lactic acid works overnight; in the morning, skin looks smooth and refreshed."
+      },
+      {
+        "title": "Dark spots look softer",
+        "desc": "Helps remove dead skin cells so dark spots look softer and skin tone more even."
+      },
+      {
+        "title": "The glow of a fresh complexion",
+        "desc": "Refined-looking texture and revived radiance for dull-looking skin."
+      },
+      {
+        "title": "Gentle softness, even after exfoliation",
+        "desc": "White tea and organic sage help soothe for effective yet considerate exfoliation."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Use in the evening on clean skin",
+        "desc": "Apply a few drops to clean, dry skin, avoiding the eye and lip contours."
+      },
+      {
+        "title": "Leave on overnight",
+        "desc": "Leave on overnight. Do not rinse."
+      },
+      {
+        "title": "Use 1–2 times a week",
+        "desc": "Use the peel no more than 1–2 times a week to give skin time to renew."
+      },
+      {
+        "title": "Protect the next day",
+        "desc": "Avoid direct sun exposure after use and always apply sunscreen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types is it for?",
+        "a": "Suitable for all skin types. If your skin is sensitive, start with one application a week."
+      },
+      {
+        "q": "How often should I use it?",
+        "a": "Use 1–2 times a week in the evening. More frequent use will not speed up results and may sensitise the skin."
+      },
+      {
+        "q": "Can I go out in the sun?",
+        "a": "AHAs can make skin more sensitive to the sun. Avoid direct exposure and apply sunscreen every morning during your course."
+      },
+      {
+        "q": "Can I combine it with other skincare products?",
+        "a": "Yes, on other evenings of the week. On peel nights, avoid combining it with another exfoliant or retinol."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "serum-niacinamide": {
     "name": "Correcting Niacinamide Face Serum",
     "name_line2": "",
     "subtitle": "Niacinamide + organic ginkgo biloba. Helps hydrate and smooth skin while softening the look of dark spots and fine lines.",
-    "description": "A niacinamide serum with organic ginkgo biloba to moisturise skin and promote a more even-looking, radiant complexion."
+    "description": "A niacinamide serum with organic ginkgo biloba to moisturise skin and promote a more even-looking, radiant complexion.",
+    "benefits": [
+      {
+        "title": "A naturally even-looking complexion",
+        "desc": "Niacinamide helps soften the appearance of dark spots and uneven tone."
+      },
+      {
+        "title": "Plump, comfortable skin",
+        "desc": "Its gel texture helps skin retain moisture and regain a plump feel."
+      },
+      {
+        "title": "Softer-looking fine lines",
+        "desc": "Skin looks smoother and the first visible signs of ageing appear softened."
+      },
+      {
+        "title": "A refreshed look",
+        "desc": "Organic ginkgo helps revive the complexion for a fresh, rested appearance."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin in the morning and/or evening."
+      },
+      {
+        "title": "Apply",
+        "desc": "Dispense 1–2 pumps into your palm and distribute over the face and neck."
+      },
+      {
+        "title": "Massage in",
+        "desc": "Gently massage from the centre of the face outwards until fully absorbed."
+      },
+      {
+        "title": "Complete",
+        "desc": "In the morning, finish with your moisturiser and sunscreen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types is it for?",
+        "a": "Suitable for all skin types, including combination to oily skin, thanks to its lightweight, non-greasy gel texture."
+      },
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both. Niacinamide can be used daily, morning and/or evening, on clean skin."
+      },
+      {
+        "q": "Can I combine it with other skincare products?",
+        "a": "Yes. Niacinamide pairs well with other active ingredients. On peel evenings, apply it after the AHA Face Peel to rehydrate skin."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "serum-hydratant-reparateur": {
     "name": "Hydrating & Restoring Face Serum",
     "name_line2": "",
     "subtitle": "Bisabolol + arctic blackberry + peony. Helps deeply hydrate, nourish and protect skin while restoring radiance.",
-    "description": "A comforting serum with bisabolol, arctic blackberry and peony, formulated to hydrate and nourish skin while helping it feel protected."
+    "description": "A comforting serum with bisabolol, arctic blackberry and peony, formulated to hydrate and nourish skin while helping it feel protected.",
+    "benefits": [
+      {
+        "title": "Skin that feels hydrated",
+        "desc": "Aloe vera and hyaluronic acid help restore suppleness and a plump feel from the first application."
+      },
+      {
+        "title": "Comfort for delicate-feeling skin",
+        "desc": "Bisabolol helps soothe tight-feeling skin so you can feel more comfortable."
+      },
+      {
+        "title": "Everyday care and protection",
+        "desc": "Organic jojoba and vitamins C and E provide antioxidant care."
+      },
+      {
+        "title": "A fresh, radiant-looking face",
+        "desc": "Arctic blackberry and peony help revive the look of the complexion."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin in the morning and/or evening."
+      },
+      {
+        "title": "Apply",
+        "desc": "Dispense 1–2 pumps into your palm and distribute over the face and neck."
+      },
+      {
+        "title": "Massage in",
+        "desc": "Gently massage from the centre of the face outwards. Its airy texture absorbs without a greasy feel."
+      },
+      {
+        "title": "Complete",
+        "desc": "Finish with your moisturiser, and in the morning with sunscreen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types is it for?",
+        "a": "Suitable for all skin types, especially dry, dehydrated or delicate-feeling skin. Its lightweight texture also works well for combination skin."
+      },
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both. Use daily, morning and/or evening, on clean skin before your moisturiser."
+      },
+      {
+        "q": "Does it contain fragrance?",
+        "a": "Yes, it contains fragrance based on natural essential oils. Naturally occurring fragrance allergens such as limonene, geraniol, coumarin and linalool are listed in the ingredients. If your skin is very reactive, test on the inner elbow first."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "creme-onctueuse-nourrissante": {
     "name": "Rich Nourishing Face Cream",
     "name_line2": "",
     "subtitle": "Arctic blackberry + argan oil + organic shea butter. Nourishes, soothes and protects skin while keeping it supple and radiant.",
-    "description": "A rich face cream with arctic blackberry, argan oil and organic shea butter to nourish dry-feeling skin and support lasting comfort."
+    "description": "A rich face cream with arctic blackberry, argan oil and organic shea butter to nourish dry-feeling skin and support lasting comfort.",
+    "benefits": [
+      {
+        "title": "A cocoon of softness for your skin",
+        "desc": "Organic cocoa and shea butters envelop dry-feeling skin in rich comfort."
+      },
+      {
+        "title": "Comfort all day long",
+        "desc": "Helps support the skin barrier and ease feelings of tightness throughout the day."
+      },
+      {
+        "title": "Exceptionally soft skin",
+        "desc": "Organic arctic blackberry helps leave skin feeling soft and supple."
+      },
+      {
+        "title": "A radiant, protected complexion",
+        "desc": "Vitamins E and C provide antioxidant care and help revive radiance."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin in the morning and/or evening."
+      },
+      {
+        "title": "Warm",
+        "desc": "Dispense one pump and warm the cream between your fingers for a few seconds."
+      },
+      {
+        "title": "Massage",
+        "desc": "Gently massage the face and neck in circular motions, from the centre outwards."
+      },
+      {
+        "title": "Target",
+        "desc": "Focus on dry areas that feel tight. Ideal as the final step in your routine."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types is it for?",
+        "a": "Ideal for dry, dehydrated and delicate-feeling skin, as well as areas that feel tight."
+      },
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both. In the evening, its rich texture creates a comforting cocoon; in the morning, it helps keep skin comfortable throughout the day."
+      },
+      {
+        "q": "Can I combine it with a serum?",
+        "a": "Yes. Apply your serum first, then the cream to help seal in moisture."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ]
   },
   "creme-alternative-retinol": {
     "name": "Retinol-Alternative Hydrating Face Cream",
