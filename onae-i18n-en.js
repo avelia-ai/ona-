@@ -13,7 +13,7 @@
     "Un soin, un actif, un besoin…":"A product, an ingredient or a concern…","Rechercher un soin":"Search products",
     "Aucun soin ne correspond à":"No products found for","Essayez":"Try","Bestsellers":"Bestsellers",
     "Coups de cœur":"Customer Favourites","Nouveau":"New","Notre histoire":"Our Story",
-    "Nos engagements":"Our Commitments","Nos ingrédients":"Our Ingredients","Contact":"Contact",
+    "Nos engagements":"Our Commitments","Nos ingrédients":"Our Ingredients","Contact":"Contact","Commande confirmée":"Order confirmed","Impossible de charger votre commande":"Unable to load your order","Merci pour":"Thank you for","Paiement annulé":"Payment cancelled","Retour au panier":"Back to bag","Votre commande a bien été enregistrée. Un e-mail de confirmation vous sera envoyé prochainement.":"Your order has been confirmed. A confirmation email will be sent shortly.","Votre paiement a été annulé. Votre panier a été conservé — vous pouvez reprendre votre commande quand vous le souhaitez.":"Your payment was cancelled. Your bag has been saved — you can resume your order whenever you are ready.","Adresse e-mail":"Email address","Téléphone (facultatif)":"Phone (optional)","Vos coordonnées":"Your details","Livraison":"Delivery","Confirmation":"Confirmation",
     "FAQ":"FAQ","Questions fréquentes":"Frequently Asked Questions","Livraison & retours":"Delivery & Returns",
     "Suivi de commande":"Track Your Order","Mon compte":"My Account","Compte":"Account","Panier":"Bag",
     "Votre panier":"Your Shopping Bag","Continuer mes achats":"Continue Shopping","Votre panier est vide":"Your bag is empty",
@@ -176,7 +176,7 @@
   }
   function addLanguageSwitch() {
     if (document.querySelector('.onae-lang-switch')) return;
-    var host = document.querySelector('.header .hactions') || document.querySelector('header.header') || document.querySelector('.header');
+    var host = document.querySelector('.header .hactions') || document.querySelector('header.header') || document.querySelector('.header') || document.querySelector('.ph-sec');
     if (!host) return;
     var wrap = document.createElement('nav');
     wrap.className = 'onae-lang-switch';
