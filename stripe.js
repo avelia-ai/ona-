@@ -287,7 +287,8 @@ async function handleCheckout(req, res, rootDir, ctx) {
       price_data: {
         currency: 'eur',
         product_data: { name: lang === 'en' ? (zone === SHIP_ZONES.intl ? 'International shipping' : 'Onaé shipping') : zone.label,
-          description: lang === 'en' ? (zone === SHIP_ZONES.intl ? 'Dispatch within 24 business hours · delivery in 7–15 business days' : 'Dispatch within 24 business hours · delivery in 2–3 business days in France, 5–10 in Europe') : zone.desc },
+          description: lang === 'en' ? (zone === SHIP_ZONES.intl ? 'Dispatch within 24 business hours · delivery in 7–15 business days' : 'Dispatch within 24 business hours · delivery in 2–3 business days in France, 5–10 in Europe') : zone.desc,
+          metadata: { type: 'shipping' } },
         unit_amount: shippingCents,
       },
       quantity: 1,
