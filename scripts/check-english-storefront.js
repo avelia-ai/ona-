@@ -134,6 +134,28 @@ if (pageMeta) {
     typeof pageMeta[key].description !== 'string' || !pageMeta[key].description.trim()
   );
   assert(incomplete.length === 0, 'Incomplete English page metadata: ' + incomplete.join(', '));
+
+  // Every public top-level HTML page must be localized. Exclude banner previews/assets,
+  // the dynamic product template (routed separately), and archived contest pages.
+  const excludedHtml = new Set([
+    'product.html',
+    'concours.html',
+    'mentions-legales-concours.html',
+    'reglement-concours.html'
+  ]);
+  const publicHtml = fs.readdirSync(root, { withFileTypes: true })
+    .filter(entry => entry.isFile() && /\\.html$/i.test(entry.name) &&
+      !entry.name.startsWith('banniere-') &&
+      !entry.name.startsWith('apercu-banniere-') &&
+      !excludedHtml.has(entry.name))
+    .map(entry => entry.name);
+  const metadataFiles = new Set(keys.map(key => key === '/' ? 'index.html' : key.replace(/^\\//, '')));
+  const publicPagesMissingMetadata = publicHtml.filter(file => !metadataFiles.has(file));
+  const metadataWithoutPublicPage = [...metadataFiles].filter(file => !publicHtml.includes(file));
+  assert(publicPagesMissingMetadata.length === 0,
+    'Public HTML pages missing English metadata: ' + publicPagesMissingMetadata.join(', '));
+  assert(metadataWithoutPublicPage.length === 0,
+    'English metadata does not map to a public page: ' + metadataWithoutPublicPage.join(', '));
 }
 
 const server = read('server.js');
