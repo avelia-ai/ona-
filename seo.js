@@ -341,7 +341,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       if (Object.prototype.hasOwnProperty.call(enMeta, key)) {
         const enUrl = SITE + '/en' + (key === '/' ? '/' : key);
         enhanced = enhanced.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/,
-          '<link rel="alternate" hreflang="en" href="' + enUrl + '">\\n<link rel="alternate" hreflang="x-default" href="' + canonical + '">');
+          '<link rel="alternate" hreflang="en" href="' + enUrl + '">\n<link rel="alternate" hreflang="x-default" href="' + canonical + '">');
       }
     }
     return enhanced;
@@ -400,7 +400,9 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       for (const p of real()) {
         const images = [p.image, ...(p.gallery || [])].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 8).map(img);
         urls.push({ loc: purl(p), lastmod: pm, pri: '0.9', images, title: fullName(p) });
-        urls.push({ loc: SITE + '/en/produits/' + encodeURIComponent(p.slug || p.id), lastmod: pm, pri: '0.9', images, title: fullName(withEnglishProduct(p)) });
+        if (Object.prototype.hasOwnProperty.call(enProducts(), p.id)) {
+          urls.push({ loc: SITE + '/en/produits/' + encodeURIComponent(p.slug || p.id), lastmod: pm, pri: '0.9', images, title: fullName(withEnglishProduct(p)) });
+        }
       }
     }
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
