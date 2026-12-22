@@ -539,7 +539,11 @@ http.createServer((req, res) => {
         html = html.replace(/<meta property="og:description" content="[^"]*">/i, '<meta property="og:description" content="' + escHtml(meta.description) + '">');
         html = html.replace(/<meta name="twitter:description" content="[^"]*">/i, '<meta name="twitter:description" content="' + escHtml(meta.description) + '">');
       }
-      html = html.replace(/<html([^>]*)lang=["']fr["']/i, '<html$1lang="en"');
+      html = html.replace(/<html\\b([^>]*)>/i, (tag, attrs) => {
+        const cleanAttrs = attrs.replace(/\\s+lang=["'][^"']*["']/i, '');
+        return '<html' + cleanAttrs + ' lang="en">';
+      });
+      html = html.replace(/<meta property="og:locale" content="fr_FR">/i, '<meta property="og:locale" content="en_GB">');
       /* enhancePage peut ajouter le hreflang EN réciproque côté FR ; on le reconstruit ici avec l'URL EN exacte. */
       html = html.replace(/<link rel="alternate" hreflang="en" href="[^"]+">\s*/ig, '');
       html = html.replace(/<link rel="canonical" href="[^"]+">/i, '<link rel="canonical" href="' + enCanonical + '">');
