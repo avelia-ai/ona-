@@ -61,7 +61,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Peptide Anti-Age Serum 30 ml"
+      },
+      "duo": {
+        "name": "Peptide Anti-Age Duo",
+        "description": "Peptide Serum + Firming Peptide Cream"
+      },
+      "routine": {
+        "name": "Peptide Anti-Age Routine",
+        "description": "Serum + Face Cream + Peptide Eye Cream"
+      }
+    }
   },
   "huile-fortifiante-romarin": {
     "name": "Strengthening Hair & Scalp Oil",
@@ -121,7 +135,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Rosemary Strengthening Oil 30 ml"
+      },
+      "duo-force-brillance": {
+        "name": "Strength & Shine Duo",
+        "description": "Rosemary Strengthening Oil + Keratin Repair Hair Mask"
+      },
+      "rituel-cuir-chevelu": {
+        "name": "Strength & Shine Ritual",
+        "description": "Rosemary Strengthening Oil + Revitalising Scalp Serum + Keratin Repair Hair Mask"
+      }
+    }
   },
   "masque-cheveux-keratine": {
     "name": "Intensive Keratin Hair Mask",
@@ -181,7 +209,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Intensive Keratin Repair Hair Mask 170 ml"
+      },
+      "duo-force-brillance": {
+        "name": "Strength & Shine Duo",
+        "description": "Keratin Repair Hair Mask + Rosemary Strengthening Oil"
+      },
+      "rituel-cuir-chevelu": {
+        "name": "Strength & Shine Ritual",
+        "description": "Keratin Repair Hair Mask + Revitalising Scalp Serum + Rosemary Strengthening Oil"
+      }
+    }
   },
   "shampoing-keratine": {
     "name": "Nourishing & Volumising Shampoo",
@@ -241,7 +283,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Nourishing & Volumising Keratin Shampoo 390 ml"
+      },
+      "duo-shampoing-masque-keratine": {
+        "name": "Keratin Volume & Repair Duo",
+        "description": "Nourishing & Volumising Keratin Shampoo + Intensive Keratin Repair Hair Mask"
+      },
+      "rituel-keratine-shampoing": {
+        "name": "Ultimate Keratin Ritual",
+        "description": "Nourishing & Volumising Keratin Shampoo + Intensive Keratin Repair Hair Mask + Keratin Hair Mist"
+      }
+    }
   },
   "shampoing-boucles": {
     "name": "Hydrating Shampoo",
@@ -301,7 +357,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Hydrating Curly Hair Shampoo 390 ml"
+      },
+      "duo-boucles": {
+        "name": "Hydrated Curls Duo",
+        "description": "Hydrating Curly Hair Shampoo + 3-in-1 Hydrating Curl Treatment"
+      },
+      "trio-boucles": {
+        "name": "Perfect Curls Ritual",
+        "description": "Hydrating Curly Hair Shampoo + 3-in-1 Hydrating Curl Treatment + Anti-Frizz Hair Mist"
+      }
+    }
   },
   "apres-shampoing-hydratant": {
     "name": "Hydrating Conditioner",
@@ -365,7 +435,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Hydrating Conditioner 290 ml"
+      },
+      "duo-hydratation-cheveux": {
+        "name": "Silky Hydration Duo",
+        "description": "Hydrating Conditioner + Gentle Hydrating Shampoo"
+      },
+      "rituel-hydratation-cheveux": {
+        "name": "Intense Hydration Ritual",
+        "description": "Hydrating Conditioner + Gentle Hydrating Shampoo + Revitalising Scalp Serum"
+      }
+    }
   },
   "shampoing-sec-quick-refresh": {
     "name": "Quick Refresh Dry Shampoo",
@@ -425,7 +509,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Quick Refresh Dry Shampoo 100 ml"
+      },
+      "duo-fraicheur-cuir-chevelu": {
+        "name": "Ultimate Freshness Duo",
+        "description": "Quick Refresh Dry Shampoo + Rosemary & Mint Scalp Scrub"
+      },
+      "rituel-fraicheur-cuir-chevelu": {
+        "name": "Scalp Care Ritual",
+        "description": "Quick Refresh Dry Shampoo + Rosemary & Mint Scalp Scrub + Revitalising Scalp Serum"
+      }
+    }
   },
   "apres-shampoing-agrumes": {
     "name": "Refreshing Citrus Conditioner",
@@ -485,7 +583,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Free delivery in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Refreshing Citrus Conditioner 370 ml"
+      },
+      "duo-agrumes-shampoing-sec": {
+        "name": "Express Freshness Duo",
+        "description": "Refreshing Citrus Conditioner + Quick Refresh Dry Shampoo"
+      },
+      "rituel-fraicheur-agrumes": {
+        "name": "Citrus Freshness Ritual",
+        "description": "Refreshing Citrus Conditioner + Quick Refresh Dry Shampoo + Rosemary & Mint Scalp Scrub"
+      }
+    }
   },
   "shampoing-doux-hydratant": {
     "name": "Gentle Hydrating Shampoo",
@@ -541,7 +653,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Gentle Hydrating Shampoo 290 ml"
+      },
+      "duo-hydratation-cheveux": {
+        "name": "Silky Hydration Duo",
+        "description": "Gentle Hydrating Shampoo + Hydrating Conditioner"
+      },
+      "rituel-hydratation-cheveux": {
+        "name": "Intense Hydration Ritual",
+        "description": "Gentle Hydrating Shampoo + Hydrating Conditioner + Revitalising Scalp Serum"
+      }
+    }
   },
   "gommage-cuir-chevelu-romarin-menthe": {
     "name": "Rosemary & Mint Scalp Scrub",
@@ -601,7 +727,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Rosemary & Mint Scalp Scrub 170 ml"
+      },
+      "duo-fraicheur-cuir-chevelu": {
+        "name": "Ultimate Freshness Duo",
+        "description": "Rosemary & Mint Scalp Scrub + Quick Refresh Dry Shampoo"
+      },
+      "rituel-fraicheur-agrumes": {
+        "name": "Citrus Freshness Ritual",
+        "description": "Rosemary & Mint Scalp Scrub + Refreshing Citrus Conditioner + Quick Refresh Dry Shampoo"
+      }
+    }
   },
   "brume-capillaire-keratine": {
     "name": "Keratin Hair Mist",
@@ -665,7 +805,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Keratin Hair Mist 100 ml"
+      },
+      "duo-brume-masque-keratine": {
+        "name": "Keratin Shine Duo",
+        "description": "Keratin Hair Mist + Keratin Repair Hair Mask"
+      },
+      "rituel-keratine": {
+        "name": "Complete Keratin Ritual",
+        "description": "Keratin Hair Mist + Keratin Repair Hair Mask + Nourishing & Volumising Keratin Shampoo"
+      }
+    }
   },
   "serum-cuir-chevelu-revitalisant": {
     "name": "Revitalising Scalp Serum",
@@ -729,7 +883,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Revitalising Scalp Serum 30 ml"
+      },
+      "duo-cuir-chevelu": {
+        "name": "Revitalised Scalp Duo",
+        "description": "Revitalising Scalp Serum + Rosemary Strengthening Oil"
+      },
+      "rituel-cuir-chevelu": {
+        "name": "Strength & Shine Ritual",
+        "description": "Revitalising Scalp Serum + Rosemary Strengthening Oil + Keratin Repair Hair Mask"
+      }
+    }
   },
   "creme-anti-age-peptides": {
     "name": "Firming Anti-Age Face Cream",
@@ -789,7 +957,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Peptide Anti-Age Cream 50 ml"
+      },
+      "duo": {
+        "name": "Peptide Anti-Age Duo",
+        "description": "Peptide Serum + Firming Peptide Cream"
+      },
+      "routine": {
+        "name": "Peptide Anti-Age Routine",
+        "description": "Serum + Face Cream + Peptide Eye Cream"
+      }
+    }
   },
   "serum-gelee-prebiotiques": {
     "name": "Bioactive Jelly Face Serum",
@@ -853,7 +1035,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Prebiotic Jelly Serum 30 ml"
+      },
+      "duo": {
+        "name": "Prebiotic Care Duo",
+        "description": "Prebiotic Jelly Serum + Prebiotic Face Mist"
+      },
+      "routine": {
+        "name": "Skin Protection Routine",
+        "description": "Prebiotic Serum + Hyaluronic Acid Anti-Wrinkle Cream + Prebiotic Mist"
+      }
+    }
   },
   "serum-booster-cafeine": {
     "name": "Caffeine Booster Face Serum",
@@ -917,7 +1113,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Caffeine Booster Serum 30 ml"
+      },
+      "duo": {
+        "name": "Radiance Duo",
+        "description": "Vitamin C Serum + Caffeine Booster Serum"
+      },
+      "trio": {
+        "name": "Radiance Trio",
+        "description": "Vitamin C Serum + Caffeine Booster Serum + Hydration Booster Eye Serum"
+      }
+    }
   },
   "serum-vitamine-c-boost": {
     "name": "Vitamin C Boost Face Serum",
@@ -977,7 +1187,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Vitamin C Boost Anti-Age Serum 30 ml"
+      },
+      "duo": {
+        "name": "Radiance Duo",
+        "description": "Vitamin C Serum + Caffeine Booster Serum"
+      },
+      "trio": {
+        "name": "Radiance Trio",
+        "description": "Vitamin C Serum + Caffeine Booster Serum + Hydration Booster Eye Serum"
+      }
+    }
   },
   "serum-correcteur-pigmentation": {
     "name": "Correcting Face Serum",
@@ -1041,7 +1265,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Uneven Tone Correcting Serum 30 ml"
+      },
+      "duo": {
+        "name": "Radiance Duo",
+        "description": "Uneven Tone Correcting Serum + Retinol-Alternative Eye Serum"
+      },
+      "trio": {
+        "name": "Radiance Trio",
+        "description": "Uneven Tone Correcting Serum + Retinol-Alternative Eye Serum + Hydrating Anti-Age Day Cream"
+      }
+    }
   },
   "serum-alternatif-retinol": {
     "name": "Retinol-Alternative Antioxidant Serum",
@@ -1105,7 +1343,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Retinol-Alternative Antioxidant Face Serum 30 ml"
+      },
+      "duo-serums-retinol": {
+        "name": "Retinol-Alternative Serum Duo",
+        "description": "Retinol-Alternative Face Serum + Retinol-Alternative Eye Serum"
+      },
+      "routine-retinol": {
+        "name": "Retinol-Alternative Routine",
+        "description": "Face Serum + Face Cream + Retinol-Alternative Eye Serum"
+      }
+    }
   },
   "creme-contour-yeux-lissante": {
     "name": "Smoothing Eye Cream",
@@ -1169,7 +1421,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Smoothing Eye Cream 15 ml"
+      },
+      "duo-peeling": {
+        "name": "Fresh Skin Duo",
+        "description": "AHA Face Peel + Smoothing Eye Cream"
+      },
+      "routine-peeling": {
+        "name": "Fresh Skin Routine",
+        "description": "AHA Face Peel + Smoothing Eye Cream + Correcting Niacinamide Face Serum"
+      }
+    }
   },
   "gel-contour-yeux-hydratation-booster": {
     "name": "Hydration Booster Eye Serum",
@@ -1233,7 +1499,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Hydration Booster Eye Serum 30 ml"
+      },
+      "duo-regard-eveil": {
+        "name": "Awake Eyes Duo",
+        "description": "Hydration Booster Eye Serum + Caffeine Booster Serum"
+      },
+      "trio": {
+        "name": "Radiance Trio",
+        "description": "Vitamin C Serum + Caffeine Booster Serum + Hydration Booster Eye Serum"
+      }
+    }
   },
   "creme-contour-yeux-peptides": {
     "name": "Peptide Anti-Age Eye Cream",
@@ -1301,7 +1581,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Peptide Anti-Age Eye Cream 15 ml"
+      },
+      "duo-yeux": {
+        "name": "Peptide Eye Duo",
+        "description": "Peptide Serum + Peptide Eye Cream"
+      },
+      "routine": {
+        "name": "Peptide Anti-Age Routine",
+        "description": "Serum + Face Cream + Peptide Eye Cream"
+      }
+    }
   },
   "serum-contour-yeux-retinol": {
     "name": "Retinol-Alternative Eye Serum",
@@ -1365,7 +1659,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Retinol-Alternative Eye Serum 15 ml"
+      },
+      "duo-retinol": {
+        "name": "Retinol-Alternative Duo",
+        "description": "Retinol-Alternative Face Cream + Retinol-Alternative Eye Serum"
+      },
+      "routine-retinol": {
+        "name": "Retinol-Alternative Routine",
+        "description": "Face Serum + Face Cream + Retinol-Alternative Eye Serum"
+      }
+    }
   },
   "creme-contour-cannabidiol": {
     "name": "Soothing Cannabidiol Eye Cream",
@@ -1425,7 +1733,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Soothing Cannabidiol Eye Cream 15 ml"
+      },
+      "duo-cocon": {
+        "name": "Comfort Duo",
+        "description": "Rich Nourishing Face Cream + Soothing Cannabidiol Eye Cream"
+      },
+      "routine-cocon": {
+        "name": "Comfort Ritual",
+        "description": "Soothing Cannabidiol Eye Cream + Rich Nourishing Face Cream + Hydrating & Restoring Face Serum"
+      }
+    }
   },
   "patchs-yeux-hydrogel-anti-fatigue": {
     "name": "Anti-Fatigue Hydrogel Eye Patches",
@@ -1485,7 +1807,13 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 box · 7 pairs of Anti-Fatigue Hydrogel Eye Patches"
+      }
+    }
   },
   "patchs-yeux-cafeine-vitamine-c": {
     "name": "Energising Hydrogel Eye Patches",
@@ -1549,7 +1877,13 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 box · 7 pairs of Energising Hydrogel Eye Patches with Caffeine & Vitamin C"
+      }
+    }
   },
   "patchs-yeux-niacinamide-acide-hyaluronique": {
     "name": "Anti-Age Hydrogel Eye Patches",
@@ -1613,7 +1947,13 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 box · 7 pairs of Anti-Age Hydrogel Eye Patches with Niacinamide & Hyaluronic Acid"
+      }
+    }
   },
   "peeling-visage-aha": {
     "name": "AHA Resurfacing Face Peel",
@@ -1677,7 +2017,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × AHA Resurfacing Face Peel 30 ml"
+      },
+      "duo-peeling": {
+        "name": "Fresh Skin Duo",
+        "description": "AHA Resurfacing Face Peel + Smoothing Eye Cream"
+      },
+      "routine-peeling": {
+        "name": "Fresh Skin Routine",
+        "description": "AHA Resurfacing Face Peel + Smoothing Eye Cream + Correcting Niacinamide Face Serum"
+      }
+    }
   },
   "serum-niacinamide": {
     "name": "Correcting Niacinamide Face Serum",
@@ -1737,7 +2091,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Correcting Niacinamide Face Serum 50 ml"
+      },
+      "duo-peeling-niacinamide": {
+        "name": "Even Tone Duo",
+        "description": "AHA Resurfacing Face Peel + Correcting Niacinamide Face Serum"
+      },
+      "routine-peeling": {
+        "name": "Fresh Skin Routine",
+        "description": "AHA Resurfacing Face Peel + Smoothing Eye Cream + Correcting Niacinamide Face Serum"
+      }
+    }
   },
   "serum-hydratant-reparateur": {
     "name": "Hydrating & Restoring Face Serum",
@@ -1797,7 +2165,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Hydrating & Restoring Face Serum 30 ml"
+      },
+      "duo-reparateur": {
+        "name": "Restoring Care Duo",
+        "description": "Hydrating & Restoring Face Serum + Soothing Cannabidiol Eye Cream"
+      },
+      "routine-cocon": {
+        "name": "Comfort Ritual",
+        "description": "Soothing Cannabidiol Eye Cream + Rich Nourishing Face Cream + Hydrating & Restoring Face Serum"
+      }
+    }
   },
   "creme-onctueuse-nourrissante": {
     "name": "Rich Nourishing Face Cream",
@@ -1857,7 +2239,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Rich Nourishing Face Cream 50 ml"
+      },
+      "duo-cocon": {
+        "name": "Comfort Duo",
+        "description": "Rich Nourishing Face Cream + Soothing Cannabidiol Eye Cream"
+      },
+      "routine-cocon": {
+        "name": "Comfort Ritual",
+        "description": "Soothing Cannabidiol Eye Cream + Rich Nourishing Face Cream + Hydrating & Restoring Face Serum"
+      }
+    }
   },
   "creme-alternative-retinol": {
     "name": "Retinol-Alternative Hydrating Face Cream",
@@ -1917,7 +2313,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Retinol-Alternative Hydrating Face Cream 50 ml"
+      },
+      "duo-retinol": {
+        "name": "Retinol-Alternative Duo",
+        "description": "Retinol-Alternative Face Cream + Retinol-Alternative Eye Serum"
+      },
+      "routine-retinol": {
+        "name": "Retinol-Alternative Routine",
+        "description": "Face Serum + Face Cream + Retinol-Alternative Eye Serum"
+      }
+    }
   },
   "soin-hydratant-cheveux-boucles": {
     "name": "3-in-1 Hydrating Curl Treatment",
@@ -1981,7 +2391,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × 3-in-1 Hydrating Curl Treatment 200 ml"
+      },
+      "duo-boucles": {
+        "name": "Hydrated Curls Duo",
+        "description": "3-in-1 Hydrating Curl Treatment + Hydrating Curly Hair Shampoo"
+      },
+      "trio-boucles": {
+        "name": "Perfect Curls Ritual",
+        "description": "3-in-1 Hydrating Curl Treatment + Hydrating Curly Hair Shampoo + Anti-Frizz Hair Mist"
+      }
+    }
   },
   "brume-capillaire-anti-frisottis": {
     "name": "Anti-Frizz Hair Mist",
@@ -2045,7 +2469,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Anti-Frizz Hair Mist 125 ml"
+      },
+      "duo-brume-soin": {
+        "name": "Defined Curls Duo",
+        "description": "Anti-Frizz Hair Mist + 3-in-1 Hydrating Curl Treatment"
+      },
+      "trio-boucles": {
+        "name": "Perfect Curls Ritual",
+        "description": "Anti-Frizz Hair Mist + Hydrating Curly Hair Shampoo + 3-in-1 Hydrating Curl Treatment"
+      }
+    }
   },
   "creme-anti-rides-acide-hyaluronique": {
     "name": "Hyaluronic Acid Anti-Wrinkle Face Cream",
@@ -2109,7 +2547,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Hyaluronic Acid Anti-Wrinkle Face Cream 50 ml"
+      },
+      "duo-creme": {
+        "name": "Anti-Wrinkle Duo",
+        "description": "Prebiotic Serum + Hyaluronic Acid Anti-Wrinkle Cream"
+      },
+      "routine": {
+        "name": "Skin Protection Routine",
+        "description": "Prebiotic Serum + Hyaluronic Acid Anti-Wrinkle Cream + Prebiotic Mist"
+      }
+    }
   },
   "brume-visage-prebiotiques-acide-hyaluronique": {
     "name": "Prebiotic & Hyaluronic Acid Face Mist",
@@ -2173,7 +2625,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Prebiotic & Hyaluronic Acid Face Mist 100 ml"
+      },
+      "duo": {
+        "name": "Prebiotic Care Duo",
+        "description": "Prebiotic Jelly Serum + Prebiotic Face Mist"
+      },
+      "routine": {
+        "name": "Skin Protection Routine",
+        "description": "Prebiotic Serum + Hyaluronic Acid Anti-Wrinkle Cream + Prebiotic Mist"
+      }
+    }
   },
   "creme-jour-hydratante-anti-age": {
     "name": "Hydrating Anti-Age Day Cream",
@@ -2233,7 +2699,21 @@
         "q": "What are the delivery times?",
         "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
       }
-    ]
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Hydrating Anti-Age Day Cream 50 ml"
+      },
+      "duo-regard": {
+        "name": "Day & Eyes Duo",
+        "description": "Hydrating Anti-Age Day Cream + Retinol-Alternative Eye Serum"
+      },
+      "trio": {
+        "name": "Radiance Trio",
+        "description": "Uneven Tone Correcting Serum + Retinol-Alternative Eye Serum + Hydrating Anti-Age Day Cream"
+      }
+    }
   },
   "carte-cadeau-50": {
     "name": "Onaé Gift Card",
@@ -2241,9 +2721,9 @@
     "subtitle": "Delivered by email. Valid for 12 months across the entire store.",
     "description": "Give the gift of choice with an Onaé digital gift card, delivered by email and valid for 12 months.",
     "bundles": {
-      "gift": {
+      "solo": {
         "name": "Gift Card",
-        "description": "Digital gift card delivered by email · valid for 12 months"
+        "description": "Onaé Gift Card €50"
       }
     }
   },
@@ -2253,9 +2733,9 @@
     "subtitle": "Delivered by email. Valid for 12 months across the entire store.",
     "description": "Give the gift of choice with an Onaé digital gift card, delivered by email and valid for 12 months.",
     "bundles": {
-      "gift": {
+      "solo": {
         "name": "Gift Card",
-        "description": "Digital gift card delivered by email · valid for 12 months"
+        "description": "Onaé Gift Card €75"
       }
     }
   },
@@ -2265,9 +2745,9 @@
     "subtitle": "Delivered by email. Valid for 12 months across the entire store.",
     "description": "Give the gift of choice with an Onaé digital gift card, delivered by email and valid for 12 months.",
     "bundles": {
-      "gift": {
+      "solo": {
         "name": "Gift Card",
-        "description": "Digital gift card delivered by email · valid for 12 months"
+        "description": "Onaé Gift Card €100"
       }
     }
   }
