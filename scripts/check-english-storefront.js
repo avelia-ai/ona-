@@ -144,6 +144,7 @@ assert(stripe.includes("lang === 'en' ? 'en' : 'fr'") &&
        stripe.includes("langPrefix + '/checkout.html?success=1"),
   'Stripe checkout does not preserve the selected language');
 assert(paypal.includes("o.lang === 'en' ? 'en-GB' : 'fr-FR'"),
+assert(paypal.includes("const meta = { source: 'onae_boutique', lang, gift:") && paypal.includes('metadata: p.meta || {}'), 'PayPal capture does not retain the selected storefront language');
   'PayPal locale is not configured from the selected language');
 assert(paypal.includes("md.type !== 'shipping'") && paypal.includes("Onaé shipping|International shipping"),
   'PayPal must exclude localized shipping lines from merchandise items');
@@ -151,6 +152,7 @@ assert(stripe.includes("metadata: { type: 'shipping' }"),
   'Stripe checkout must mark shipping lines explicitly for PayPal reconciliation');
 
 
+assert(stripe.includes("const m = giftcardMail(card, session.metadata && session.metadata.lang)"), 'Gift card emails do not retain the checkout language');
 assert(stripe.includes("lineMetadata(li).type === 'shipping'") && stripe.includes("description.startsWith('livraison')") && stripe.includes("description === 'onaé shipping'"),
   'Order storage does not reliably exclude localized shipping lines');
 assert(stripe.includes("lang: session.metadata && session.metadata.lang === 'en' ? 'en' : 'fr'"),
