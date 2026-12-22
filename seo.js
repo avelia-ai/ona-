@@ -369,8 +369,24 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
         const pri = f === 'index.html' ? '1.0' : /^(soins-|makeup|homme|box|nos-gammes|gamme-|routine-peptides|alternatives-retinol|serum-peptides|carte-cadeau|bar-a-routines|coffrets-duos)/.test(f) ? '0.8' : /^blog/.test(f) ? '0.6' : '0.4';
         urls.push({ loc, lastmod: day(stat(f)), pri });
       }
+      /* English pages are included only when a dedicated EN title/description exists and the
+         matching public HTML page is present. Transactional pages remain noindex and excluded. */
+      let enMeta = {};
+      try { enMeta = JSON.parse(fs.readFileSync(path.join(ROOT, 'en-page-meta.json'), 'utf8')); } catch (_) {}
+      for (const key of Object.keys(enMeta)) {
+        const page = key === '/' ? '/index.html' : key;
+        const file = page.replace(/^\//, '');
+        if (!file.endsWith('.html') || NOINDEX.has(page) || !fs.existsSync(path.join(ROOT, file))) continue;
+        try { if (hasHardNoindex(fs.readFileSync(path.join(ROOT, file), 'utf8').slice(0, 4000))) continue; } catch (_) {}
+        const priority = key === '/' ? '1.0' : (/^(\/soins-|\/nos-gammes|\/gamme-|\/coffrets-duos|\/routine|\/bar-a-routines)/.test(key) ? '0.8' : '0.5');
+        urls.push({ loc: SITE + '/en' + (key === '/' ? '/' : key), lastmod: day(stat(file)), pri: priority });
+      }
       const pm = day(stat('products.json'));
-      for (const p of real()) urls.push({ loc: purl(p), lastmod: pm, pri: '0.9', images: [p.image, ...(p.gallery || [])].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 8).map(img), title: fullName(p) });
+      for (const p of real()) {
+        const images = [p.image, ...(p.gallery || [])].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 8).map(img);
+        urls.push({ loc: purl(p), lastmod: pm, pri: '0.9', images, title: fullName(p) });
+        urls.push({ loc: SITE + '/en/produits/' + encodeURIComponent(p.slug || p.id), lastmod: pm, pri: '0.9', images, title: fullName(withEnglishProduct(p)) });
+      }
     }
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
       urls.map(u => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.pri}</priority>${(u.images || []).map(i => `<image:image><image:loc>${esc(i)}</image:loc><image:title>${esc(u.title)}</image:title></image:image>`).join('')}</url>`).join('\n') +
