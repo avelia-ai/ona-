@@ -517,7 +517,7 @@ http.createServer((req, res) => {
       html = seoRoute.enhance(html, normalizedPath);
       let metas = {};
       try { metas = JSON.parse(fs.readFileSync(path.join(__dirname, 'en-page-meta.json'), 'utf8')); } catch (_) {}
-      const meta = metas[normalizedPath] || metas[sourcePath] || null;
+      const meta = metas[normalizedPath] || metas[sourcePath] || (normalizedPath === '/index.html' ? metas['/'] : null);
       const frPath = normalizedPath === '/index.html' ? '/' : normalizedPath;
       const enPath = '/en' + (frPath === '/' ? '/' : frPath);
       const frCanonical = 'https://www.onaeparis.fr' + frPath;
@@ -576,7 +576,7 @@ http.createServer((req, res) => {
           if (crumbLabels[value.name]) value.name = crumbLabels[value.name];
           if (meta && value.name === (meta.title || '')) value.name = meta.title;
         }
-        ['url','item','@id','mainEntityOfPage'].forEach(key => {
+        ['url','item','mainEntityOfPage'].forEach(key => {
           if (typeof value[key] !== 'string') return;
           try {
             const u = new URL(value[key]);
@@ -600,7 +600,7 @@ http.createServer((req, res) => {
       html = html.replace(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi, (whole, raw) => {
         try { return whole.replace(raw, JSON.stringify(localizeSchema(JSON.parse(raw)))); } catch (_) { return whole; }
       });
-      if (!html.includes('/onae-i18n-en.js')) html = html.replace('</title>', '</title>\n<script src="/onae-i18n-en.js?v=2"></script>');
+      if (!html.includes('/onae-i18n-en.js')) html = html.replace('</title>', '</title>\n<script src="/onae-i18n-en.js?v=3"></script>');
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
       res.end(html);
     });
