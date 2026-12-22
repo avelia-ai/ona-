@@ -253,7 +253,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       html = html.replace(/<link rel="alternate" hreflang="fr-FR" href="[^"]+">/, '<link rel="alternate" hreflang="fr-FR" href="' + frUrl + '">');
       html = html.replace(/<link rel="alternate" hreflang="fr-FR" href="[^"]+">/, '<link rel="alternate" hreflang="fr-FR" href="' + frUrl + '">\n<link rel="alternate" hreflang="en" href="' + enUrl + '">');
       html = html.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/, '<link rel="alternate" hreflang="x-default" href="' + frUrl + '">');
-      html = html.replace('</title>', '</title>\n<script src="/onae-i18n-en.js?v=2"></script>');
+      html = html.replace('</title>', '</title>\n<script src="/onae-i18n-en.js?v=3"></script>');
     } else if (Object.prototype.hasOwnProperty.call(enProducts(), p.id)) {
       const enUrl = SITE + '/en/produits/' + encodeURIComponent(p.slug || p.id);
       html = html.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/,
