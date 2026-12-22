@@ -93,6 +93,7 @@ module.exports = function (DATA_DIR, ROOT) {
     const thanks = isEn ? 'With gratitude,<br>The Onaé team' : 'Avec toute notre gratitude,<br>L’équipe Onaé';
     const footer = isEn ? 'Onaé Paris · Developed in France ·' : 'Onaé Paris · Marque élaborée en France ·';
     const unsubscribe = isEn ? 'Unsubscribe' : 'Ne plus recevoir nos e-mails';
+    const unsubscribeHref = esc(unsubUrl(o.email, language));
     const orderLabel = isEn ? 'Order' : 'Commande';
     const html = '<!doctype html><html lang="' + language + '"><body style="margin:0;background:#f8ece9"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8ece9"><tr><td align="center" style="padding:28px 12px">' +
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff">' +
@@ -101,7 +102,7 @@ module.exports = function (DATA_DIR, ROOT) {
       '<tr><td style="padding:6px 38px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + cards + '</table></td></tr>' +
       '<tr><td style="padding:24px 38px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#7a2443,#2a0f18);background-color:#5a1830"><tr><td style="padding:20px 22px;font:14px/1.6 Georgia,serif;color:#fbeee8"><p style="margin:0 0 6px;font:700 9px/1 Arial,sans-serif;letter-spacing:.32em;color:#e8cba0;text-transform:uppercase">' + rewardEyebrow + '</p><p style="margin:0;font:400 19px/1.35 Georgia,serif;color:#fff">' + rewardTitle + '</p><p style="margin:8px 0 0">' + rewardText + '</p></td></tr></table></td></tr>' +
       '<tr><td style="padding:24px 38px 34px;font:13px/1.7 Georgia,serif;color:#6f5e66"><p style="margin:0">' + moderation + '</p><p style="margin:18px 0 0">' + thanks + '</p></td></tr>' +
-      '<tr><td align="center" style="background:#f3e3df;padding:18px;font:11px/1.6 Arial,sans-serif;color:#8a7a80">' + footer + ' contact@onaeparis.fr<br>' + orderLabel + ' ' + esc(o.number) + ' · <a href="' + unsubUrl(o.email, language) + '" style="color:#8a7a80">' + unsubscribe + '</a></td></tr>' +
+      '<tr><td align="center" style="background:#f3e3df;padding:18px;font:11px/1.6 Arial,sans-serif;color:#8a7a80">' + footer + ' contact@onaeparis.fr<br>' + orderLabel + ' ' + esc(o.number) + ' · <a href="' + unsubscribeHref + '" style="color:#8a7a80">' + unsubscribe + '</a></td></tr>' +
       '</table></td></tr></table></body></html>';
     const text = isEn
       ? 'Hello ' + first + ',\n\nHow is your routine going? Share your feedback on your Onaé products (+' + REWARD + ' Onaé Rewards points for every published review, positive or negative):\n' +
