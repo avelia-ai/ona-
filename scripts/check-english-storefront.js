@@ -172,7 +172,7 @@ assert(mailingSource.includes("localizeMail(m, language)") && mailingSource.incl
 
 assert(statsSource.includes("lang: info.lang === 'en' ? 'en' : 'fr'") && statsSource.includes("replace(/^\\/en(?=\\/|$)/, '')"), 'Analytics do not normalize English routes and retain checkout language');
 assert(statsSource.includes('data-lang=') && statsSource.includes('mailer.cartReminder(em, d.nm, lines, lang)'), 'Abandoned-cart follow-ups do not preserve the visitor language');
-assert(mailingSource.includes('function cartReminderMail(email, name, lines, tpl, w, language)') && mailingSource.includes('cartReminderMail(x.em, x.nm || \'\', lines, x.tpl, x.w, x.lang)'), 'Abandoned-cart emails and previews do not use the saved locale');
+assert(mailingSource.includes('function cartReminderMail(email, name, lines, tpl, w, language)') && mailingSource.includes('cartReminderMail(x.em, x.nm || \'\', l, x.tpl || REL_DEF, x.w, x.lang)'), 'Abandoned-cart emails and previews do not use the saved locale');
 
 assert(mailingSource.includes("function unsubPage(e, t, done, language)") &&
        mailingSource.includes("'Unsubscribe'") &&
