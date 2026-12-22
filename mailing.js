@@ -144,6 +144,7 @@ module.exports = function (DATA_DIR, ROOT) {
     /* code −10 % personnel (f.personal_code) : en aperçu / test, code d'exemple ; à l'envoi, personalize() a déjà mis le vrai code */
     if (f.personal_code && !f.code) f = withCode(f, { code: 'ONAE-7K2QX', expires: new Date(Date.now() + 7 * 864e5).toISOString() });
     if (f.layout === 'journal') return renderEditorial(f, r, opt);
+    if (f.layout === 'noel') return renderNoel(f, r, opt);
     /* paragraphes « ?code … » : affichés seulement si la personne a un code */
     f = { ...f, body: String(f.body || '').replace(/\r/g, '').split(/\n{2,}/).map(x => x.trim()).filter(x => !/^\?code /.test(x) || f.code).map(x => x.replace(/^\?code /, '')).join('\n\n') };
     const hero = f.hero === 'ouverture' ? `${SITE}/email-ouverture.jpg` : (/^https?:\/\//.test(f.hero || '') ? f.hero : (f.hero ? `${SITE}/${String(f.hero).replace(/^\//, '')}` : ''));
@@ -379,6 +380,114 @@ ${f.noel ? `<tr><td class="wpx" align="center" style="background:${W.berry};padd
       'Livraison offerte en France et en Europe · bombe de bain et Guide Beauté offerts.', f.noel ? "Commandé aujourd'hui, livré avant Noël en France." : '', '', "L'équipe Onaé · contact@onaeparis.fr", 'Se désinscrire : ' + unsubUrl(r.email)].filter(x => x !== undefined).join('\n').replace(/\n{3,}/g, '\n\n');
     return { subject: f.subject, html, text };
   }
+  /* ---------- lettre de Noël (layout: 'noel', 22/12/2026) : article « Les fêtes sans que ça se voie » + code NOELONAE ----------
+     f.noelCode (défaut NOELONAE), f.noelUntil (texte, défaut « 31 décembre »). Prix « avec le code » = même calcul que stripe.js (remise arrondie au centime inférieur). */
+  function renderNoel(f, r, opt) {
+    opt = opt || {}; r = r || { email: 'vous@exemple.fr', name: 'Camille', segs: ['newsletter'] };
+    const c = 'noel-fetes', name = r.name ? cap(r.name) : '', CODE = f.noelCode || 'NOELONAE', UNTIL = f.noelUntil || '31 décembre';
+    const q = (u, extra) => utm(u, c) + '&code=' + encodeURIComponent(CODE) + (extra || '');
+    const P = products(), by = id => P.find(p => p.id === id) || {};
+    const cents = n => Math.round(n * 100), withCode = n => (cents(n) - Math.floor(cents(n) * 0.10)) / 100;
+    const solo = p => (p.bundles || []).find(b => b.id === 'solo') || (p.bundles || [])[0] || {};
+    const last = p => { const s = ((p.efficacy || {}).stats || []); return s[s.length - 1] || null; };
+    const sp = by('serum-anti-age-peptides'), rt = (sp.bundles || []).find(b => b.id === 'routine') || {};
+    const rOff = rt.original_price_raw > rt.price_raw ? Math.floor((1 - rt.price_raw / rt.original_price_raw) * 100) : 0;
+    const why = `Vous recevez cet e-mail car ${WHY[(r.segs || [])[0]] || 'vous avez laissé votre adresse sur onaeparis.fr'}.`;
+    const kick = (t, col) => `<p style="margin:0 0 12px;font:700 10.5px/1.4 ${SANS};letter-spacing:.3em;text-transform:uppercase;color:${col || W.gold}">${t}</p>`;
+    const img = (src, alt, w, href, st) => `<a href="${esc(href)}"><img src="${SITE}/${src}" width="${w}" alt="${esc(alt)}" style="display:block;width:100%;max-width:${w}px;height:auto;border:0;${st || ''}"></a>`;
+    const moment = (n, t, s) => `<tr><td width="54" valign="top" style="padding:0 0 18px;font:400 30px/1 ${SERIF};color:${W.gold}">${n}</td><td valign="top" style="padding:2px 0 18px"><p style="margin:0 0 3px;font:700 10.5px/1.4 ${SANS};letter-spacing:.22em;text-transform:uppercase;color:${W.ink}">${t}</p><p style="margin:0;font:15.5px/1.55 ${SERIF};color:${W.text}">${s}</p></td></tr>`;
+    const ally = (id, when, line, idx) => {
+      const p = by(id), b = solo(p), st = ((p.efficacy || {}).stats || []), e = idx === undefined ? last(p) : st[idx]; if (!b.price_raw) return '';
+      return `<td class="wst" width="33%" valign="top" style="padding:0 6px 22px"><a href="${esc(q('/produits/' + id))}" style="text-decoration:none;display:block;background:#fff;border:1px solid #ecdcd8">
+<img src="${SITE}/card-${id}.jpg?v=9" width="176" alt="${esc(p.name || '')}" style="display:block;width:100%;max-width:320px;height:auto;border:0;margin:0 auto">
+<div style="padding:14px 14px 18px"><p style="margin:0 0 6px;font:700 9.5px/1.4 ${SANS};letter-spacing:.22em;text-transform:uppercase;color:${W.gold}">${when}</p>
+<p class="wgt" style="margin:0 0 6px;font:400 17px/1.25 ${SERIF};color:${W.ink}">${esc(line[0])}</p>
+<p style="margin:0 0 12px;font:12.5px/1.5 ${SANS};color:${W.mid}">${e ? `<b style="color:${W.ink}">${e.pct}&nbsp;%</b> ${esc(line[1])}` : esc(line[1])}</p>
+<p style="margin:0;font:400 19px/1 ${SERIF};color:${W.ink}">${euro(withCode(b.price_raw))} <s style="font:13px ${SANS};color:${W.mid}">${euro(b.price_raw)}</s></p>
+<p style="margin:6px 0 0;font:700 9.5px/1.4 ${SANS};letter-spacing:.16em;text-transform:uppercase;color:${W.rose}">avec ${esc(CODE)}</p></div></a></td>`;
+    };
+    const perk = (ic, t, s) => `<td class="wperk" width="33%" align="center" valign="top" style="padding:0 6px"><img src="${SITE}/${ic}" width="54" height="54" alt="" style="display:block;width:54px;height:54px;border:0;margin:0 auto 10px"><p style="margin:0 0 3px;font:700 10.5px/1.4 ${SANS};letter-spacing:.14em;text-transform:uppercase;color:${W.ink}">${t}</p><p style="margin:0;font:12.5px/1.45 ${SANS};color:${W.mid}">${s}</p></td>`;
+    const lightBtn = (label, href) => `<table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td style="border-radius:40px;background:#f6e4d6"><a class="wbtn" href="${esc(href)}" style="display:inline-block;padding:17px 38px;border-radius:40px;white-space:nowrap;font:700 12px/1 ${SANS};letter-spacing:.2em;text-transform:uppercase;color:${W.ink}">${esc(label)}</a></td></tr></table>`;
+    const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${esc(f.subject)}</title>
+<style>@media (max-width:620px){.wrap{width:100%!important}.wpx{padding-left:22px!important;padding-right:22px!important}.wst{display:block!important;width:100%!important;box-sizing:border-box;padding-left:0!important;padding-right:0!important}.wst img{max-width:100%!important}td.wtx{padding:28px 24px 34px!important;text-align:center}.wt1{font-size:40px!important}.wh2{font-size:30px!important}.wbtn{padding:15px 24px!important;letter-spacing:.12em!important}.wtop{font-size:9.5px!important;letter-spacing:.1em!important}.wperk{padding:0 2px!important}.wperk p{font-size:11px!important;letter-spacing:.03em!important}.wcd{font-size:30px!important;letter-spacing:.1em!important}.wbig{font-size:58px!important}}a{text-decoration:none}</style></head>
+<body style="margin:0;padding:0;background:#efe4e0;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(f.preheader || '')}${'&#8199;&#847; '.repeat(40)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#efe4e0"><tr><td align="center" style="padding:22px 8px">
+<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:${W.cream}">
+<tr><td class="wtop" align="center" style="background:${W.berry};padding:11px 16px;font:700 10px/1.5 ${SANS};letter-spacing:.2em;text-transform:uppercase;color:${W.gold2}">✦ −10&nbsp;% avec le code ${esc(CODE)} · jusqu'au ${esc(UNTIL)} ✦</td></tr>
+<tr><td align="center" style="background:${W.ink};padding:26px 20px 22px"><a href="${esc(q('/'))}"><img src="${SITE}/email-logo-clair.png" width="132" alt="Onaé Paris" style="display:block;width:132px;height:auto;border:0"></a></td></tr>
+
+<tr><td style="line-height:0;background:#f3a9c6">${img('email-noel-hero.jpg', 'Le rituel Onaé aux peptides dans un décor de Noël', 600, q('/blog-peau-fetes-de-fin-d-annee.html'))}</td></tr>
+<tr><td class="wpx" align="center" style="background:${W.ink};padding:40px 40px 44px">${kick('La lettre Onaé · Édition des fêtes', W.gold2)}
+<p class="wt1" style="margin:0;font:400 46px/1.05 ${SERIF};color:#fff">Les fêtes,</p><p class="wt1" style="margin:4px 0 0;font:italic 400 48px/1.05 ${SERIF};color:#f4b9c6">sans que ça se voie.</p>
+<p style="margin:22px auto 30px;max-width:450px;font:16.5px/1.65 ${SERIF};color:#ecdcd8">${name ? esc(name) + ', d' : 'D'}écembre nous offre les plus belles soirées de l'année, et nous rend au matin un visage qui raconte tout. Bonne nouvelle : <b style="color:#fff">inutile de renoncer à une seule fête.</b> Quelques gestes, au bon moment, suffisent.</p>
+${lightBtn('Lire le rituel des fêtes', q('/blog-peau-fetes-de-fin-d-annee.html'))}</td></tr>
+
+<tr><td class="wpx" style="background:${W.blush};padding:42px 38px 46px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff;border:1.5px solid ${W.ink};border-right:7px solid ${W.ink};border-bottom:7px solid ${W.ink}">
+<tr><td style="background:${W.ink};padding:12px 20px;font:700 11px/1.3 ${SANS};letter-spacing:.24em;text-transform:uppercase;color:${W.gold2}">✦&nbsp; Notre cadeau de fin d'année${name ? ', pour vous ' + esc(name) : ''}</td></tr>
+<tr><td align="center" style="padding:30px 22px 32px"><p class="wh2" style="margin:0 0 6px;font:400 40px/1.05 ${SERIF};color:${W.ink}">−10&nbsp;% <i style="color:${W.rose}">sur toute la boutique.</i></p>
+<p style="margin:10px 0 22px;font:15.5px/1.6 ${SERIF};color:${W.text}">Vos soins, vos duos, vos rituels complets : en plus des prix déjà remisés.<br>Un clic sur le bouton et le code s'applique tout seul au panier.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td align="center" style="border:2px dashed ${W.rose};background:${W.blush2};padding:16px 34px"><p class="wcd" style="margin:0;font:400 34px/1.1 ${SERIF};letter-spacing:.16em;color:${W.ink};white-space:nowrap">${esc(CODE)}</p></td></tr></table>
+<p style="margin:12px 0 24px;font:12.5px/1.5 ${SANS};color:${W.mid}">Valable jusqu'au ${esc(UNTIL)} inclus</p>
+${wBtn('J\'en profite', q('/'))}</td></tr></table></td></tr>
+
+<tr><td class="wpx" style="padding:48px 40px 14px">${kick('Le Journal · 10 min de lecture')}
+<p class="wh2" style="margin:0 0 14px;font:400 34px/1.12 ${SERIF};color:${W.ink}">Du réveillon au lendemain,<br><i style="color:${W.rose}">le rituel en trois temps.</i></p>
+<p style="margin:0 0 26px;font:16px/1.65 ${SERIF};color:${W.text}">Nuits courtes, froid dehors, chauffage dedans, maquillage porté jusqu'à 2 heures du matin : votre peau ne fait pas la fête, elle encaisse. Voici comment l'aider.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+${moment('01', 'La veille', 'Une crème plus riche que d\'habitude, et au lit plus tôt : le meilleur soin qui existe, et il est gratuit.')}
+${moment('02', 'Avant de sortir', '15 minutes de patchs sous les yeux, le temps de choisir votre tenue. Le regard paraît plus frais, le teint plus reposé.')}
+${moment('03', 'Le lendemain', 'La caféine pour réveiller le regard, les peptides pour repulper, et une brume dès que la peau tiraille.')}
+</table>
+<p style="margin:8px 0 0"><a href="${esc(q('/blog-peau-fetes-de-fin-d-annee.html'))}" style="font:700 12px/1 ${SANS};letter-spacing:.18em;text-transform:uppercase;color:${W.berry};border-bottom:1.5px solid ${W.berry};padding-bottom:4px">Lire l'article complet →</a></p></td></tr>
+
+<tr><td class="wpx" align="center" style="padding:46px 30px 6px">${kick('Vos alliés des fêtes')}
+<p class="wh2" style="margin:0 0 8px;font:400 34px/1.12 ${SERIF};color:${W.ink}">Trois soins,<br><i style="color:${W.rose}">trois moments.</i></p>
+<p style="margin:0 0 28px;font:15px/1.6 ${SERIF};color:${W.text}">Prix affichés avec votre code ${esc(CODE)}.</p></td></tr>
+<tr><td class="wpx" style="padding:0 26px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+${ally('patchs-yeux-hydrogel-anti-fatigue', 'Avant de sortir', ['Patchs Anti-fatigue', 'constatent un regard plus frais dès la 1re pose*'])}
+${ally('patchs-yeux-cafeine-vitamine-c', 'Le lendemain', ['Patchs Caféine', 'constatent un regard plus éveillé dès la 1re pose*'])}
+${ally('serum-anti-age-peptides', 'Tout l\'hiver', ['Sérum Peptides', 'constatent une peau améliorée dès 3 semaines*'], 0)}
+</tr></table></td></tr>
+<tr><td class="wpx" style="padding:0 40px 6px;font:11.5px/1.5 ${SANS};color:${W.mid}">* Tests d'usage sur 50 volontaires, auto-évaluation. Résultats individuels, qui peuvent varier.</td></tr>
+
+${rt.price_raw ? `<tr><td style="padding:34px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${W.blush2}"><tr>
+<td class="wst" width="50%" style="line-height:0">${img('email-noel-rituel.jpg', 'Le rituel complet aux peptides : sérum, crème et contour des yeux', 300, q('/produits/serum-anti-age-peptides', '&formule=routine'))}</td>
+<td class="wst wtx" width="50%" valign="middle" style="padding:30px 28px">${kick('Le plus beau des cadeaux')}
+<p style="margin:0 0 10px;font:400 26px/1.2 ${SERIF};color:${W.ink}">Le rituel complet<br><i style="color:${W.rose}">aux peptides.</i></p>
+<p style="margin:0 0 16px;font:14.5px/1.55 ${SERIF};color:${W.text}">Sérum, crème et contour des yeux : à offrir, ou à s'offrir pour commencer l'année reposée.</p>
+<p class="wbig" style="margin:0;font:400 44px/1 ${SERIF};color:${W.ink}">${euro(withCode(rt.price_raw))}</p>
+<p style="margin:8px 0 18px;font:13px/1.5 ${SANS};color:${W.mid}">au lieu de <s>${euro(rt.price_raw)}</s> avec ${esc(CODE)}</p>
+${wBtn('J\'adopte le rituel', q('/produits/serum-anti-age-peptides', '&formule=routine'))}</td></tr></table></td></tr>` : ''}
+
+<tr><td class="wpx" align="center" style="background:${W.berry};padding:38px 36px 42px"><p style="margin:0 0 6px;font:700 10.5px/1.4 ${SANS};letter-spacing:.28em;text-transform:uppercase;color:${W.gold2}">✦ Il vous manque un cadeau ? ✦</p>
+<p class="wh2" style="margin:0 0 10px;font:400 30px/1.2 ${SERIF};color:#fff">La carte cadeau Onaé,<br><i style="color:#f4b9c6">sans attendre le facteur.</i></p>
+<p style="margin:0 auto 24px;max-width:430px;font:15px/1.6 ${SERIF};color:#ecdcd8">Envoyée par e-mail, de 50 à 100 €, valable 12 mois sur toute la boutique : la personne choisit elle-même son rituel.</p>
+${lightBtn('Offrir une carte cadeau', utm('/carte-cadeau.html', c))}</td></tr>
+
+<tr><td class="wpx" style="background:${W.blush};padding:40px 30px 38px"><p style="margin:0 0 26px;text-align:center;font:400 28px/1.2 ${SERIF};color:${W.ink}">Avec <i style="color:${W.rose}">chaque</i> commande</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+${perk('email-w-ico-ship.png', 'Livraison offerte', 'France et Europe,<br>expédiée en 24 h')}
+${perk('email-w-ico-gift.png', 'Bombe de bain', 'offerte dans<br>votre colis')}
+${perk('email-w-ico-guide.png', 'Guide Beauté', '30 pages<br>offertes')}
+</tr></table></td></tr>
+
+<tr><td align="center" style="padding:34px 40px 30px;font:italic 19px/1.5 ${SERIF};color:${W.berry}">« Profitez de chaque soirée.<br>On s'occupe du lendemain. »<p style="margin:12px 0 0;font:700 10px ${SANS};letter-spacing:.3em;font-style:normal;text-transform:uppercase;color:${W.gold}">Belles fêtes · L'équipe Onaé</p></td></tr>
+<tr><td align="center" style="background:${W.ink};padding:26px 30px 30px;font:12px/1.7 ${SANS};color:#c9b3b9">
+<p style="margin:0 0 10px"><a href="${esc(q('/soins-visage.html'))}" style="color:#fff">Visage</a> &nbsp;·&nbsp; <a href="${esc(q('/soins-yeux.html'))}" style="color:#fff">Regard</a> &nbsp;·&nbsp; <a href="${esc(q('/soins-cheveux.html'))}" style="color:#fff">Cheveux</a> &nbsp;·&nbsp; <a href="${esc(q('/blog.html'))}" style="color:#fff">Le Journal</a></p>
+<p style="margin:0 0 10px;font-size:11px;color:#a8929a">Code ${esc(CODE)} : −10 % valable jusqu'au ${esc(UNTIL)} inclus, une remise par commande, non cumulable avec une récompense Onaé Privilège ou une carte cadeau. Hors cartes cadeau, coffret découverte et routines sur mesure du Bar à routines (déjà à −20 %).</p>
+<p style="margin:0 0 8px">Onaé Cosmetics · Marque élaborée en France · <a href="mailto:contact@onaeparis.fr" style="color:#c9b3b9">contact@onaeparis.fr</a></p>
+<p style="margin:0">${esc(why)} <a href="${unsubUrl(r.email)}" style="color:#c9b3b9;text-decoration:underline">Se désinscrire</a></p></td></tr>
+</table></td></tr></table></body></html>`;
+    const text = ['Les fêtes, sans que ça se voie.', '', `${name ? name + ', d' : 'D'}écembre nous offre les plus belles soirées de l'année, et nous rend au matin un visage qui raconte tout. Quelques gestes, au bon moment, suffisent.`, '',
+      `Notre cadeau : −10 % sur toute la boutique avec le code ${CODE}, jusqu'au ${UNTIL} inclus : ${q('/')}`, '',
+      `Le rituel des fêtes, du réveillon au lendemain : ${q('/blog-peau-fetes-de-fin-d-annee.html')}`,
+      rt.price_raw ? `Le rituel complet aux peptides : ${euro(withCode(rt.price_raw))} avec ${CODE} : ${q('/produits/serum-anti-age-peptides', '&formule=routine')}` : '',
+      `Il vous manque un cadeau ? La carte cadeau Onaé, envoyée par e-mail : ${utm('/carte-cadeau.html', c)}`, '',
+      'Livraison offerte en France et en Europe · bombe de bain et Guide Beauté offerts.',
+      `Code ${CODE} : une remise par commande, hors cartes cadeau, coffret découverte et routines sur mesure du Bar.`, '', "Belles fêtes · L'équipe Onaé · contact@onaeparis.fr", 'Se désinscrire : ' + unsubUrl(r.email)].join('\n').replace(/\n{3,}/g, '\n\n');
+    return { subject: f.subject, html, text };
+  }
   const untilOf = v => v.expires ? new Date(v.expires).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long' }) : '';
   function codeCard(v, camp) {
     const until = untilOf(v);
@@ -421,6 +530,17 @@ ${wBtn('Confirmer mon adresse', v.link)}` } }),
 
   /* ---------- modèles prêts à l'emploi ---------- */
   const PRESETS = {
+    noel: {
+      label: 'Lettre de Noël · Les fêtes sans que ça se voie + NOELONAE (22/12)',
+      subject: 'Les fêtes, sans que ça se voie ✦ −10 % pour vous',
+      preheader: 'Le rituel du réveillon au lendemain, et −10 % sur toute la boutique avec le code NOELONAE.',
+      kicker: 'La lettre Onaé', title: 'Les fêtes, sans que ça se voie.',
+      body: 'Mise en page « lettre de Noël » (article, code NOELONAE, soins, rituel, carte cadeau) générée automatiquement : ce champ n\'est pas utilisé pour ce modèle.',
+      cta: 'Lire le rituel des fêtes', url: '/blog-peau-fetes-de-fin-d-annee.html', hero: '',
+      layout: 'noel', noel: false, topline: '',
+      products: ['patchs-yeux-hydrogel-anti-fatigue', 'patchs-yeux-cafeine-vitamine-c', 'serum-anti-age-peptides'], gifts: true, personal_code: false,
+      segments: ['newsletter', 'concours', 'privilege', 'comptes'],
+    },
     journal: {
       label: 'Lettre du Journal · Burn-out de la peau (14/12)',
       subject: 'Ce n\'est pas l\'âge. C\'est un burn-out. ✦ (+ un cadeau pour vous)',
@@ -676,7 +796,7 @@ $('rReset').onclick=function(){if(!confirm('Revenir au texte d\\u2019origine ?')
     f.products = (Array.isArray(d.products) ? d.products : String(d.products || '').split(',')).map(s => String(s).trim()).filter(id => products().some(p => p.id === id)).slice(0, 3);
     f.gifts = d.gifts === true || d.gifts === 'true' || d.gifts === 'on';
     f.personal_code = d.personal_code === true || d.personal_code === 'true' || d.personal_code === 'on';
-    f.layout = d.layout === 'journal' ? 'journal' : '';
+    f.layout = d.layout === 'journal' || d.layout === 'noel' ? d.layout : '';
     f.noel = d.noel === true || d.noel === 'true' || d.noel === 'on';
     f.topline = String(d.topline || '').slice(0, 120);
     return f;

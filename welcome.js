@@ -8,17 +8,23 @@ const crypto = require('crypto');
 
 const PERCENT = 10;
 const VALID_DAYS = 7;
-/* Codes créateur (réseaux sociaux) : réutilisables, sans e-mail, sans date de fin.
-   Variable CREATOR_CODES = "CODE:15,AUTRE:10" (défaut : aucun code ; GEEYOM retiré le 10/12/2026). */
+/* Codes créateur / codes d'opération : réutilisables, sans e-mail.
+   Variable CREATOR_CODES = "CODE:15,AUTRE:10,NOELONAE:10:2026-12-31" (défaut : aucun code ; GEEYOM retiré le 10/12/2026).
+   3e champ facultatif = dernier jour de validité (inclus, fin de journée heure de Paris) ; après, le code est refusé. */
+const CREATOR_END = {};
 const CREATORS = (() => {
   const m = {};
   String(process.env.CREATOR_CODES || '').split(',').forEach(x => {
-    const [c, p] = x.split(':'); const code = String(c || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    const [c, p, d] = x.split(':'); const code = String(c || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
     const pct = Math.min(40, Math.max(1, parseInt(p, 10) || 10));
-    if (code.length >= 3 && !/^(ONAE|CADEAU)-/.test(code)) m[code] = pct;
+    if (code.length >= 3 && !/^(ONAE|CADEAU|DECOUV)-/.test(code)) {
+      m[code] = pct;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(String(d || '').trim())) CREATOR_END[code] = Date.parse(String(d).trim() + 'T23:59:59+01:00');
+    }
   });
   return m;
 })();
+const creatorLive = c => !!CREATORS[c] && !(CREATOR_END[c] && Date.now() > CREATOR_END[c]);
 
 module.exports = function (dataDir) {
   const FILE = path.join(dataDir, 'welcome.json');
@@ -48,7 +54,7 @@ module.exports = function (dataDir) {
   /* Vérifie un code au panier / au paiement */
   function check(code, ignoreRef) {
     const c = norm(code);
-    if (CREATORS[c]) return { ok: true, code: c, percent: CREATORS[c], expires: null, email: null, creator: true, label: `Code ${c} −${CREATORS[c]} %` };
+    if (CREATORS[c]) return creatorLive(c) ? { ok: true, code: c, percent: CREATORS[c], expires: CREATOR_END[c] ? new Date(CREATOR_END[c]).toISOString() : null, email: null, creator: true, label: `Code ${c} −${CREATORS[c]} %` } : { ok: false, error: 'expired' };
     if (!/^ONAE-[A-Z0-9]{5}$/.test(c)) return { ok: false, error: 'invalid' };
     const e = read().find(x => x.code === c);
     if (!e) return { ok: false, error: 'invalid' };
@@ -62,7 +68,7 @@ module.exports = function (dataDir) {
 
   /* Réserve le code pour un paiement en cours (opération synchrone : deux paiements simultanés ne peuvent pas l'utiliser) */
   function claim(code, ref, until) {
-    if (CREATORS[norm(code)]) return true;   /* code créateur : réutilisable, rien à réserver */
+    if (CREATORS[norm(code)]) return creatorLive(norm(code));   /* code créateur : réutilisable, rien à réserver (refusé après sa date de fin) */
     const list = read(); const e = list.find(x => x.code === norm(code));
     if (!e || e.used || Date.parse(e.expires) <= Date.now() || (e.hold && e.hold.until > Date.now())) return false;
     e.hold = { ref, until }; write(list); return true;
@@ -84,5 +90,5 @@ module.exports = function (dataDir) {
     write(list);
   }
 
-  return { CREATORS, isCreator: c => !!CREATORS[norm(c)], issue, check, claim, rehold, release, markUsed, PERCENT, VALID_DAYS, list: read };
+  return { CREATORS, isCreator: c => creatorLive(norm(c)), creatorEnd: c => CREATOR_END[norm(c)] || null, issue, check, claim, rehold, release, markUsed, PERCENT, VALID_DAYS, list: read };
 };
