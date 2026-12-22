@@ -224,6 +224,7 @@
             if(v!==record.target.nodeValue)record.target.nodeValue=v;
           }
         });
+        addLanguageSwitch();
       });
       observer.observe(document.body,{childList:true,subtree:true,characterData:true});
     }
@@ -235,6 +236,22 @@
     product:function(p){ return mergeProduct(p,window.__ONAE_EN_PRODUCTS__ || {}); },
     localizeCatalog:localizeCatalog,
     formatMoney:money
+  };
+  /* Localise every catalogue consumer (home cards, collections, search, routine builder and cart). */
+  var nativeFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    var pathname = '';
+    try { pathname = new URL(url, location.href).pathname; } catch (_) {}
+    return nativeFetch(input, init).then(function(response) {
+      if (pathname !== '/products.json' || !response.ok) return response;
+      return response.clone().json().then(function(data) {
+        return localizeCatalog(data.products || []).then(function(products) {
+          data.products = products;
+          return new Response(JSON.stringify(data), {status:response.status,statusText:response.statusText,headers:response.headers});
+        });
+      }).catch(function(){ return response; });
+    });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true});
   else start();
