@@ -4,6 +4,12 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = process.env.PORT || 3000;
+function requestLanguage(req) {
+  try {
+    const referer = new URL(String(req.headers.referer || ''), 'https://www.onaeparis.fr');
+    return /^\/en(?:\/|$)/.test(referer.pathname) ? 'en' : 'fr';
+  } catch (_) { return 'fr'; }
+}
 const { csvCell, limiter, clientIp } = require('./security');
 const checkoutHits = limiter(40, 15 * 60e3);        // 40 paiements ouverts / 15 min par adresse IP
 const welcomeHits = limiter(6, 60 * 60e3);          // 6 codes de bienvenue / heure par adresse IP
@@ -105,7 +111,7 @@ function handleConcours(req, res){
     try { fs.mkdirSync(DATA_DIR, { recursive: true }); fs.writeFileSync(CC_FILE, JSON.stringify(list, null, 2)); }
     catch(e) { console.error('concours write failed', e); return send(500, { error: 'storage' }); }
     console.log('[concours] nouvelle participation', list.length);
-    mailing.autoMail('concours', email, firstName);
+    mailing.autoMail('concours', email, firstName, undefined, requestLanguage(req));
     send(200, { ok: true, already: false, firstName });
   });
 }
@@ -135,7 +141,7 @@ function handleNewsletter(req, res){
     }
     let vars;   /* nouvelle inscription à la lettre : code −10 % 1re commande dans l'e-mail de bienvenue (pas si déjà cliente) */
     if (auto === 'newsletter' && !ex && !hasOrdered(email)) { try { const r = welcome.issue(email, 'newsletter'); if (r.status === 'ok') vars = { code: r.code, percent: r.percent, expires: r.expires }; } catch (_) {} }
-    if (auto) mailing.autoMail(auto, email, data.name, vars);
+    if (auto) mailing.autoMail(auto, email, data.name, vars, requestLanguage(req));
     send(200, { ok: true });
   });
 }
@@ -177,7 +183,7 @@ function handleWelcome(req, res){
         loy = created ? { created, points: 50, tier: m.tier } : { created: false, points: null, tier: null };
       } catch(e) { console.error('welcome loyalty failed', e); }
     }
-    if (!r.again) mailing.autoMail('code', email, name, { code: r.code, percent: r.percent, expires: r.expires, loyalty: !!(loy && loy.created) });
+    if (!r.again) mailing.autoMail('code', email, name, { code: r.code, percent: r.percent, expires: r.expires, loyalty: !!(loy && loy.created) }, requestLanguage(req));
     send(200, { ok: true, code: r.code, percent: r.percent, expires: r.expires, again: !!r.again, loyalty: loy });
   });
 }
@@ -188,7 +194,7 @@ try {
   console.log('[loyalty-diag] ' + JSON.stringify({ membres: L.length, commandes: O.length, dernieres: O.slice(-5).map(o => ({ n: o.number, soins: (o.items || []).filter(i => !i.gift).reduce((t, i) => t + (Number(i.price) || 0) * (Number(i.qty) || 1), 0), membre: isM(o.loyalty_email || o.email), eclats: o.eclats == null ? null : o.eclats, credite: !!o.eclats_credited })) }));
 } catch (e) { console.log('[loyalty-diag] indisponible', e.message); }
 const accountsRoute = require('./accounts')(DATA_DIR, readMembers, writeMembers, email => loyalty.creditOrders(email),
-  { welcome: (email, name, link) => mailing.accountWelcome(email, name, link), privilege: (email, name) => mailing.autoMail('privilege', email, name) });
+  { welcome: (email, name, link, lang) => mailing.accountWelcome(email, name, link, lang), privilege: (email, name, lang) => mailing.autoMail('privilege', email, name, undefined, lang) });
 stats.setUserResolver(req => accountsRoute.currentUser(req));   // paniers abandonnés : on reconnaît la cliente connectée
 /* relance : code −10 % déjà obtenu, encore valable au moins 12 h et jamais utilisé (aucun nouveau code créé) */
 mailing.setRelCode(email => { if (hasOrdered(email)) return null; const e = welcome.list().find(x => String(x.email || '').toLowerCase() === email && !x.used && Date.parse(x.expires) > Date.now() + 12 * 3600e3); return e ? { code: e.code, percent: welcome.PERCENT, expires: e.expires } : null; });
@@ -222,7 +228,7 @@ function handleLoyalty(req, res){
       catch(e) { console.error('loyalty write failed', e); return send(500, { error: 'storage' }); }
     }
     try { loyalty.creditOrders(email); m = readMembers().find(x => x.email === email) || m; } catch(e) { console.error('loyalty credit failed', e); }
-    if (created) mailing.autoMail('privilege', email, m.name);
+    if (created) mailing.autoMail('privilege', email, m.name, undefined, requestLanguage(req));
     /* adresse déjà membre : on ne révèle ni son prénom ni ses éclats (n'importe qui peut saisir n'importe quelle adresse) */
     send(200, created ? { ok: true, created, points: 50, tier: m.tier, name: m.name } : { ok: true, created: false, points: null, tier: null, name: '' });
   });
