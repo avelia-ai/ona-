@@ -29,7 +29,7 @@ function checkScript(source, label) {
 
 const jsFiles = [
   'server.js', 'seo.js', 'stripe.js', 'paypal.js', 'english-render.js', 'guide.js',
-  'cart.js', 'onae-i18n-en.js'
+  'cart.js', 'onae-i18n-en.js', 'mailing.js', 'accounts.js'
 ];
 for (const file of jsFiles) checkScript(read(file), file);
 
@@ -44,6 +44,21 @@ for (const file of ['product.html', 'panier.html', 'paiement.html', 'checkout.ht
 }
 
 const englishRender = require('../english-render');
+const createMailing = require('../mailing');
+const testMailer = createMailing(path.join('/tmp', 'onae-english-email-test'), root);
+const sampleEmail = {
+  subject: 'Bienvenue dans le cercle Onaé.',
+  html: '<!doctype html><html lang="fr"><body><p>Merci de nous rejoindre. Vous recevrez nos conseils de soin, nos nouveautés en avant-première et nos offres exclusives, sans jamais encombrer votre boîte.</p><a href="https://www.onaeparis.fr/bar-a-routines.html">Le Bar à routines</a></body></html>',
+  text: 'Bienvenue dans le cercle Onaé.'
+};
+const localizedEmail = testMailer.localizeMail(sampleEmail, 'en');
+assert(localizedEmail.subject === 'Welcome to the Onaé circle.', 'Automated email subject is not translated');
+assert(localizedEmail.html.includes('Thank you for joining us'), 'Automated email HTML body is not translated');
+assert(localizedEmail.html.includes('https://www.onaeparis.fr/en/bar-a-routines.html'), 'Automated email links do not lead to the English storefront');
+assert(localizedEmail.text === 'Welcome to the Onaé circle.', 'Automated email plain-text alternative is not translated');
+const frenchEmail = testMailer.localizeMail(sampleEmail, 'fr');
+assert(frenchEmail.subject === sampleEmail.subject && frenchEmail.html === sampleEmail.html, 'French email fallback should remain unchanged');
+
 const renderedSample = englishRender('<html lang="fr"><body><p>Votre panier est vide</p><script type="application/ld+json">{"inLanguage":"fr-FR","name":"Accueil"}</script></body></html>');
 assert(renderedSample.includes('Your bag is empty'), 'Server-side English rendering does not translate first-paint HTML');
 assert(renderedSample.includes('"inLanguage":"en-GB"'), 'Server-side English rendering does not localize JSON-LD language');
@@ -92,6 +107,8 @@ if (pageMeta) {
 }
 
 const server = read('server.js');
+const accountsSource = read('accounts.js');
+const mailingSource = read('mailing.js');
 const seo = read('seo.js');
 const basket = read('panier.html');
 const stripe = read('stripe.js');
@@ -139,6 +156,15 @@ const enReceipt = orderMail({ number: 'ONTEST01', name: 'Alex Martin', email: 'a
 const frReceipt = orderMail({ number: 'ONTEST02', name: 'Alex Martin', lang: 'fr', items: [], shipping:0, total:0 });
 assert(enReceipt.html.includes('<html lang="en">') && enReceipt.subject.includes('confirmed') && enReceipt.html.includes('Your ritual is being prepared'), 'English confirmation email is incomplete');
 assert(frReceipt.html.includes('Votre rituel se prépare') && frReceipt.subject.includes('confirmée'), 'French confirmation email fallback was changed');
+
+
+assert(server.includes("requestLanguage(req)") && server.includes("mailing.autoMail(auto, email, data.name, vars, requestLanguage(req))"),
+  'Server signup handlers do not pass the originating storefront language to automated emails');
+assert(accountsSource.includes("mails.welcome(u.email, u.firstName, link, language)") &&
+       accountsSource.includes("Confirm my email address"),
+  'Account verification emails do not retain the originating storefront language');
+assert(mailingSource.includes("localizeMail(m, language)") && mailingSource.includes("renderEnglish.translate(mail.subject || '')"),
+  'Automated email templates are not localized through the shared English dictionary');
 
 if (errors.length) {
   console.error('English storefront validation failed (' + errors.length + ' issue(s), ' + checks + ' checks):');
