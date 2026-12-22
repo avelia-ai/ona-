@@ -228,6 +228,8 @@ async function handleCheckout(req, res, rootDir, ctx) {
 
   let data;
   try { data = JSON.parse(body || '{}'); } catch(_) { return send(400, { error: 'invalid_json' }); }
+  const lang = data.lang === 'en' ? 'en' : 'fr';
+  const langPrefix = lang === 'en' ? '/en' : '';
 
   const catalog = getCatalog(rootDir);
 
@@ -238,6 +240,37 @@ async function handleCheckout(req, res, rootDir, ctx) {
   const { lineItems, subtotalCents, barCents, virtualCents, physical, rejected } = buildLineItems(items, catalog);
   /* un article introuvable n'est jamais retiré en silence : la cliente paierait un autre montant que celui affiché */
   if (rejected.length) { console.warn('Checkout refusé, articles invalides :', JSON.stringify(rejected)); return send(409, { error: 'items_unavailable', items: rejected }); }
+
+  /* Prices remain validated against products.json; only line-item display text is localized. */
+  if (lang === 'en') {
+    let translations = {};
+    try { translations = JSON.parse(fs.readFileSync(path.join(rootDir, 'en-products.json'), 'utf8')); } catch (_) {}
+    const byId = Object.fromEntries((catalog.products || []).map(p => [p.id, p]));
+    for (const li of lineItems) {
+      const pd = li.price_data && li.price_data.product_data;
+      const md = pd && pd.metadata || {};
+      if (!pd) continue;
+      if (md.bundle === 'bar') {
+        const ids = String(md.items || '').split(',').filter(Boolean);
+        pd.name = 'My Custom Routine · 20% off';
+        pd.description = ids.map(id => {
+          const t = translations[id] || {}, p = byId[id] || {};
+          return [t.name || p.name, t.name_line2 || p.name_line2].filter(Boolean).join(' ');
+        }).join(' + ');
+        continue;
+      }
+      const t = translations[md.product_id];
+      if (!t) continue;
+      const bundleId = md.bundle || 'solo';
+      if (bundleId !== 'solo' && t.bundles && t.bundles[bundleId]) {
+        const b = t.bundles[bundleId];
+        pd.name = b.name || pd.name;
+        if (b.description) pd.description = b.description;
+      } else {
+        pd.name = [t.name, t.name_line2].filter(Boolean).join(' ');
+      }
+    }
+  }
 
   if (!lineItems.length) return send(400, { error: 'no_valid_items' });
 
@@ -253,7 +286,8 @@ async function handleCheckout(req, res, rootDir, ctx) {
     lineItems.push({
       price_data: {
         currency: 'eur',
-        product_data: { name: zone.label, description: zone.desc },
+        product_data: { name: lang === 'en' ? (zone === SHIP_ZONES.intl ? 'International shipping' : 'Onaé shipping') : zone.label,
+          description: lang === 'en' ? (zone === SHIP_ZONES.intl ? 'Dispatch within 24 business hours · delivery in 7–15 business days' : 'Dispatch within 24 business hours · delivery in 2–3 business days in France, 5–10 in Europe') : zone.desc },
         unit_amount: shippingCents,
       },
       quantity: 1,
@@ -328,7 +362,7 @@ async function handleCheckout(req, res, rootDir, ctx) {
     const meta = { source: 'onae_boutique', gift: gift ? 'bombe-bain-menthe-eucalyptus' : '', eclats_email: loyaltyEmail, uid: user && user.id ? String(user.id) : '', eclats_reward: reward ? String(reward.cost) : '', welcome_code: welcomeOk ? welcomeOk.code : '', giftcard_code: giftcardOk ? giftcardOk.code : '', giftcard_amount: giftcardOk ? String(giftcardOk.offCents) : '', expected_total: String(subtotalCents + shippingCents - discountCents), wa_id: waId, wa_items: waId ? [...new Set((data.items || []).map(i => String(i.id || '').split('--')[0]).filter(x => /^[a-z0-9-]+$/.test(x)))].join(',').slice(0, 490) : '' };
     const discountLabel = reward ? `Onaé Privilège · ${reward.value} € offerts` : welcomeOk ? (welcomeOk.creator ? `Code ${welcomeOk.code}` : 'Bienvenue chez Onaé') : giftcardOk ? 'Carte cadeau Onaé' : '';
     try {
-      const r = await PP.createOrder({ lineItems, shippingCents, discountCents, discountLabel, totalCents: subtotalCents + shippingCents - discountCents, physical, countries: zone.countries, email: custEmail || '', meta });
+      const r = await PP.createOrder({ lineItems, shippingCents, discountCents, discountLabel, totalCents: subtotalCents + shippingCents - discountCents, physical, countries: zone.countries, email: custEmail || '', meta, lang });
       const ref = 'pp_' + r.id;
       try { if (reward) L.rename(loyaltyEmail, tmpRef, ref); if (welcomeOk) ctx.welcome.rehold(welcomeOk.code, tmpRef, ref); if (giftcardOk) ctx.giftcards.rehold(giftcardOk.code, tmpRef, ref); } catch (_) {}
       try { require('./stats').checkout(req, { sid: ref, cents: subtotalCents + shippingCents - discountCents, items: (data.items || []).map(i => String(i.id || '')), country, email: custEmail || '', ui: 'paypal' }); } catch (_) {}
@@ -353,10 +387,10 @@ async function handleCheckout(req, res, rootDir, ctx) {
       shipping_address_collection: { allowed_countries: zone.countries },
       customer_email: custEmail,
       phone_number_collection: { enabled: false },   /* 02/12 : téléphone facultatif (frein au paiement) ; s'il est saisi sur paiement.html il est rattaché via /api/checkout/phone */
-      locale: 'fr',
+      locale: lang === 'en' ? 'en' : 'fr',
       ...(coupon ? { discounts: [{ coupon: coupon.id }] } : {}),   /* 16/12 : plus de champ promo chez Stripe, il refusait les codes ONAE- (ils se saisissent au panier) */
-      success_url: origin + '/checkout.html?success=1&session_id={CHECKOUT_SESSION_ID}',
-      cancel_url:  origin + '/panier.html?canceled=1',
+      success_url: origin + langPrefix + '/checkout.html?success=1&session_id={CHECKOUT_SESSION_ID}',
+      cancel_url:  origin + langPrefix + '/panier.html?canceled=1',
       metadata: { source: 'onae_boutique', gift: gift ? 'bombe-bain-menthe-eucalyptus' : '', eclats_email: loyaltyEmail, uid: user && user.id ? String(user.id) : '', eclats_reward: reward ? String(reward.cost) : '', welcome_code: welcomeOk ? welcomeOk.code : '', giftcard_code: giftcardOk ? giftcardOk.code : '', giftcard_amount: giftcardOk ? String(giftcardOk.offCents) : '', expected_total: String(subtotalCents + shippingCents - (reward ? reward.value * 100 : welcomeOk ? welcomeOk.offCents : giftcardOk ? giftcardOk.offCents : 0)), wa_id: /^[a-f0-9]{16}$/.test(data.wa || '') ? data.wa : '', wa_items: /^[a-f0-9]{16}$/.test(data.wa || '') ? [...new Set((data.items || []).map(i => String(i.id || '').split('--')[0]).filter(x => /^[a-z0-9-]+$/.test(x)))].join(',').slice(0, 490) : '' },
       custom_text: {
         shipping_address: { message: zone.note },
@@ -377,7 +411,7 @@ async function handleCheckout(req, res, rootDir, ctx) {
           ...base,
           ui_mode: 'elements',
           billing_address_collection: 'auto',
-          return_url: origin + '/checkout.html?success=1&session_id={CHECKOUT_SESSION_ID}',
+          return_url: origin + langPrefix + '/checkout.html?success=1&session_id={CHECKOUT_SESSION_ID}',
         }, null, ELEMENTS_VERSION);
         try { if (reward) L.rename(loyaltyEmail, tmpRef, es.id); if (welcomeOk) ctx.welcome.rehold(welcomeOk.code, tmpRef, es.id); if (giftcardOk) ctx.giftcards.rehold(giftcardOk.code, tmpRef, es.id); } catch (_) {}
         statCo(es.id, 'elements');
