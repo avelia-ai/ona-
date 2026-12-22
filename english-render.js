@@ -35,9 +35,7 @@ function localizeStructuredData(value, translate) {
   return out;
 }
 
-module.exports.translate = function translateEnglishText(value) { return getTranslator()(String(value == null ? '' : value)); };
-
-module.exports = function renderEnglish(html) {
+function renderEnglish(html) {
   const translate = getTranslator();
   const preserved = [];
   const keep = value => {
@@ -66,4 +64,7 @@ module.exports = function renderEnglish(html) {
 
   html = html.replace(/%%ONAE_EN_PRESERVE_(\d+)%%/g, (whole, index) => preserved[Number(index)] || whole);
   return html;
-};
+}
+
+module.exports = renderEnglish;
+module.exports.translate = function translateEnglishText(value) { return getTranslator()(String(value == null ? '' : value)); };
