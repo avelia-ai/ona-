@@ -2171,16 +2171,20 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
       <h2 class="cc-h" id="ccTitle">Entrez dans le cercle. <em>Votre premier rituel à&nbsp;−10&nbsp;%.</em></h2>
       <p class="cc-p">Une lettre rare, pensée pour les peaux qui en ont assez de courir&nbsp;: nos rituels en avant-première, les conseils du Journal, et un code personnel dès votre inscription.</p>
       <ul class="cc-list">
-        <li><b>01</b><span><strong>−10&nbsp;% sur votre première commande</strong>Code personnel envoyé tout de suite par e-mail, valable 7 jours.</span></li>
-        <li><b>02</b><span><strong>Nos rituels en avant-première</strong>Nouveautés et éditions limitées, avant tout le monde.</span></li>
+        <li><b>01</b><span><strong>−10&nbsp;% sur votre 1<sup>re</sup> commande</strong>Code envoyé par e-mail, valable 7 jours.</span></li>
+        <li><b>02</b><span><strong>Rituels en avant-première</strong>Nouveautés et éditions limitées en premier.</span></li>
         <li><b>03</b><span><strong>Les conseils du Journal</strong>Deux lettres par mois, jamais plus.</span></li>
       </ul>
-      <form class="cc-form" id="nlhForm" novalidate>
+      <div class="cc-act">
+        <form class="cc-form" id="nlhForm" novalidate>
         <input type="email" id="nl-email" placeholder="Votre e-mail" required autocomplete="email" aria-label="Votre adresse e-mail">
         <button type="submit" id="nlhBtn">Recevoir mon −10&nbsp;%</button>
       </form>
-      <p class="cc-note" id="nl-fb">Désinscription en un clic. Code valable sur une première commande, hors routine sur mesure.</p>
+        <div class="cc-side">
+        <p class="cc-note" id="nl-fb">Désinscription en un clic. Code réservé à une 1<sup>re</sup> commande, hors routine sur mesure.</p>
       <a class="cc-prv" href="/fidelite.html"><i class="cc-dot" aria-hidden="true"></i>Onaé Privilège&nbsp;: vos achats deviennent des éclats, <strong>+50 éclats</strong> en nous rejoignant <em aria-hidden="true">→</em></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -2255,6 +2259,55 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
  .cc-prv{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.cc-seal svg,.cc-arch::after,.cc-glow,.cc-ticket,.cc-form button::after{animation:none}}
+
+/* v2 (22/12, Guillaume : moins haute, plus large, fond blanc) */
+html body .cc{background:#fff;padding:56px 24px 64px}
+html body .cc::before{display:none}
+html body .cc-card{max-width:1560px;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+html body .cc-vis{min-height:0}
+html body .cc-arch{width:min(70%,330px)}
+html body .cc-seal{top:22px;right:22px;width:84px;height:84px}
+html body .cc-seal b{width:42px;height:42px;font-size:15px}
+html body .cc-ticket{left:20px;bottom:24px;width:150px;padding:13px 15px 12px}
+html body .cc-ticket strong{font-size:36px}
+html body .cc-txt{padding:38px 56px 34px 52px}
+html body .cc-h{font-size:clamp(28px,2.5vw,40px);margin-top:12px}
+html body .cc-h em{display:inline}
+html body .cc-p{max-width:760px;margin-top:12px;font-size:14.5px}
+html body .cc-list{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:0;margin-top:22px;border-top:1px solid rgba(201,160,110,.3);border-bottom:1px solid rgba(201,160,110,.3)}
+html body .cc-list li{border-bottom:0;padding:16px 18px 16px 0;gap:12px}
+html body .cc-list li+li{padding-left:18px;border-left:1px solid rgba(201,160,110,.3)}
+html body .cc-list b{width:30px;font-size:24px}
+html body .cc-list sup,html body .cc-note sup{font-size:.6em}
+html body .cc-list strong{font-size:14px}
+html body .cc-list span{font-size:12.5px}
+html body .cc-act{display:flex;align-items:center;gap:26px;margin-top:22px}
+html body .cc-act .cc-form{flex:0 1 520px;max-width:520px;margin-top:0}
+html body .cc-act .cc-side{flex:1 1 0;min-width:0}
+html body .cc-side .cc-note{margin:0}
+html body .cc-side .cc-prv{margin-top:8px}
+@media(max-width:1100px) and (min-width:901px){html body .cc-list{grid-template-columns:1fr}html body .cc-list li+li{border-left:0;padding-left:0;border-top:1px solid rgba(201,160,110,.3)}html body .cc-act{flex-direction:column;align-items:stretch}}
+@media(max-width:900px){
+ html body .cc{padding:34px 12px 44px}
+ html body .cc-card{grid-template-columns:1fr}
+ html body .cc-vis{height:300px}
+ html body .cc-arch{width:min(56%,220px)}
+ html body .cc-seal{top:16px;right:14px;width:70px;height:70px}html body .cc-seal b{width:34px;height:34px;font-size:13px}
+ html body .cc-ticket{left:12px;bottom:16px;width:128px;padding:10px 12px}html body .cc-ticket strong{font-size:30px}
+ html body .cc-txt{padding:24px 20px 26px}
+ html body .cc-h{font-size:26px}html body .cc-h em{display:block}
+ html body .cc-p{font-size:13.5px}
+ html body .cc-list{grid-template-columns:1fr;margin-top:16px}
+ html body .cc-list li{padding:11px 0}
+ html body .cc-list li+li{border-left:0;padding-left:0;border-top:1px solid rgba(201,160,110,.3)}
+ html body .cc-list span{font-size:0;line-height:0}
+ html body .cc-list strong{margin:0;font-size:14px;line-height:1.35}
+ html body .cc-list sup{font-size:9px}
+ html body .cc-list b{font-size:20px;width:28px}
+ html body .cc-list li{align-items:center}
+ html body .cc-act{flex-direction:column;align-items:stretch;gap:10px;margin-top:18px}
+ html body .cc-act .cc-form{flex:none;max-width:none}
+}
 </style>
 
 <style>
