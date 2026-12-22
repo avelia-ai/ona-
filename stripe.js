@@ -366,7 +366,7 @@ async function handleCheckout(req, res, rootDir, ctx) {
       const r = await PP.createOrder({ lineItems, shippingCents, discountCents, discountLabel, totalCents: subtotalCents + shippingCents - discountCents, physical, countries: zone.countries, email: custEmail || '', meta, lang });
       const ref = 'pp_' + r.id;
       try { if (reward) L.rename(loyaltyEmail, tmpRef, ref); if (welcomeOk) ctx.welcome.rehold(welcomeOk.code, tmpRef, ref); if (giftcardOk) ctx.giftcards.rehold(giftcardOk.code, tmpRef, ref); } catch (_) {}
-      try { require('./stats').checkout(req, { sid: ref, cents: subtotalCents + shippingCents - discountCents, items: (data.items || []).map(i => String(i.id || '')), country, email: custEmail || '', ui: 'paypal' }); } catch (_) {}
+      try { require('./stats').checkout(req, { sid: ref, cents: subtotalCents + shippingCents - discountCents, items: (data.items || []).map(i => String(i.id || '')), country, email: custEmail || '', ui: 'paypal', lang }); } catch (_) {}
       return send(200, { paypal_order_id: r.id });
     } catch (e) {
       releaseHolds();
@@ -404,7 +404,7 @@ async function handleCheckout(req, res, rootDir, ctx) {
     };
     /* Page de paiement Onaé (/paiement.html) : session « elements », formulaire Stripe intégré au site.
        En cas d'échec, on retombe sur la page Stripe hébergée ci-dessous. */
-    const statCo = (sid, ui) => { try { require('./stats').checkout(req, { sid, cents: Number(params.metadata.expected_total) || 0, items: (data.items || []).map(i => String(i.id || '')), country, email: custEmail || '', ui }); } catch (_) {} };
+    const statCo = (sid, ui) => { try { require('./stats').checkout(req, { sid, cents: Number(params.metadata.expected_total) || 0, items: (data.items || []).map(i => String(i.id || '')), country, email: custEmail || '', ui, lang }); } catch (_) {} };
     if (data.ui === 'elements' && /^pk_(live|test)_/.test(process.env.STRIPE_PUBLISHABLE_KEY || '')) {
       try {
         const { success_url, cancel_url, custom_text, ...base } = params;
