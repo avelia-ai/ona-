@@ -29,7 +29,7 @@ function checkScript(source, label) {
 
 const jsFiles = [
   'server.js', 'seo.js', 'stripe.js', 'paypal.js', 'english-render.js', 'guide.js',
-  'cart.js', 'onae-i18n-en.js', 'mailing.js', 'accounts.js'
+  'cart.js', 'onae-i18n-en.js', 'mailing.js', 'accounts.js', 'stats.js'
 ];
 for (const file of jsFiles) checkScript(read(file), file);
 
@@ -109,6 +109,7 @@ if (pageMeta) {
 const server = read('server.js');
 const accountsSource = read('accounts.js');
 const mailingSource = read('mailing.js');
+const statsSource = read('stats.js');
 const seo = read('seo.js');
 const basket = read('panier.html');
 const stripe = read('stripe.js');
@@ -156,6 +157,7 @@ const enReceipt = orderMail({ number: 'ONTEST01', name: 'Alex Martin', email: 'a
 const frReceipt = orderMail({ number: 'ONTEST02', name: 'Alex Martin', lang: 'fr', items: [], shipping:0, total:0 });
 assert(enReceipt.html.includes('<html lang="en">') && enReceipt.subject.includes('confirmed') && enReceipt.html.includes('Your ritual is being prepared'), 'English confirmation email is incomplete');
 assert(frReceipt.html.includes('Votre rituel se prépare') && frReceipt.subject.includes('confirmée'), 'French confirmation email fallback was changed');
+assert(enReceipt.html.includes('French edition') && enReceipt.html.includes('currently available in French') && enReceipt.text.includes('currently available in French'), 'English order email must disclose that the attached guide is still in French');
 
 
 assert(server.includes("requestLanguage(req)") && server.includes("mailing.autoMail(auto, email, data.name, vars, requestLanguage(req))"),
@@ -166,6 +168,9 @@ assert(accountsSource.includes("mails.welcome(u.email, u.firstName, link, langua
 assert(mailingSource.includes("localizeMail(m, language)") && mailingSource.includes("renderEnglish.translate(mail.subject || '')"),
   'Automated email templates are not localized through the shared English dictionary');
 
+assert(statsSource.includes("lang: info.lang === 'en' ? 'en' : 'fr'") && statsSource.includes("replace(/^\\/en(?=\\/|$)/, '')"), 'Analytics do not normalize English routes and retain checkout language');
+assert(statsSource.includes('data-lang=') && statsSource.includes('mailer.cartReminder(em, d.nm, lines, lang)'), 'Abandoned-cart follow-ups do not preserve the visitor language');
+assert(mailingSource.includes('function cartReminderMail(email, name, lines, tpl, w, language)') && mailingSource.includes('cartReminderMail(x.em, x.nm || \'\', lines, x.tpl, x.w, x.lang)'), 'Abandoned-cart emails and previews do not use the saved locale');
 if (errors.length) {
   console.error('English storefront validation failed (' + errors.length + ' issue(s), ' + checks + ' checks):');
   for (const error of errors) console.error(' - ' + error);
