@@ -330,7 +330,6 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
       <div class="dk-i" data-m="soins"><button class="dk-a${isCur(/^soins|product/)}" type="button" aria-expanded="false">Soins ${CH}</button></div>
       <div class="dk-i" data-m="gammes"><button class="dk-a${isCur(/gamme/)}" type="button" aria-expanded="false">Gammes ${CH}</button></div>
       <div class="dk-i" data-m="coffrets"><button class="dk-a${isCur(/coffrets/)}" type="button" aria-expanded="false">Coffrets &amp; Duos ${CH}</button></div>
-      <div class="dk-i"><a class="dk-a dk-kd${isCur(/coffret-decouverte/)}" href="coffret-decouverte.html">Découverte<i>19,99 €</i></a></div>
       <div class="dk-i"><a class="dk-a${isCur(/bar-a-routines/)}" href="bar-a-routines.html">Bar à routines</a></div>
       <div class="dk-i"><a class="dk-a${isCur(/^homme/)}" href="homme.html">Homme</a></div>
 `;
@@ -355,6 +354,7 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
       yeux: ['patchs-yeux-hydrogel-2.jpg', 'Soins yeux', 'Un regard reposé, défatigué'],
       cheveux: ['apres-shampoing-agrumes-4.jpg', 'Soins cheveux', 'Force, brillance & cuir chevelu sain'],
       coffrets: ['serum-anti-age-peptides-4.jpg', 'Coffrets & duos', 'Des rituels pensés pour se répondre'],
+      decouverte: ['checkout-coffret-decouverte.jpg', 'Coffret découverte', '4 soins signatures en mini, 20 € de bons offerts'],
       homme: ['homme-contour-yeux-1.jpg', 'Onaé Homme', 'Reposé, même quand vous ne l’êtes pas']
     };
     function build(cat) {
@@ -384,7 +384,8 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
           ${r8(1, li('visage', 'soins-visage.html', 'Visage', 'Sérums, crèmes, brumes & peelings', count('visage') + ' soins'), 'div')}
           ${r8(2, li('yeux', 'soins-yeux.html', 'Regard', 'Contour des yeux & patchs', count('yeux') + ' soins'), 'div')}
           ${r8(3, li('cheveux', 'soins-cheveux.html', 'Cheveux', 'Shampoings, soins & cuir chevelu', count('cheveux') + ' soins'), 'div')}
-          ${r8(4, li('homme', 'homme.html', 'Onaé Homme', 'La collection homme arrive', 'Bientôt'), 'div')}
+          ${r8(4, li('decouverte', 'coffret-decouverte.html', 'Coffret découverte', '4 minis + 2 bons de 10 € offerts', '19,99 €'), 'div')}
+          ${r8(5, li('homme', 'homme.html', 'Onaé Homme', 'La collection homme arrive', 'Bientôt'), 'div')}
           ${r8(6, li('coffrets', 'coffrets-duos.html', 'Coffrets & Duos', 'Rituels de 2 ou 3 soins', offers.length + 1 + ' offres'), 'div')}
         </div></div>
         ${r8(2, `<div class="dk-vis">${Object.keys(VIS).map(fig).join('')}</div>`, 'div', 'dk-visw')}

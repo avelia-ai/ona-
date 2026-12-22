@@ -43,6 +43,8 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
+**22/12/2026 (13 h) — Menu PC : lien « Découverte 19,99 € » retiré de la barre (il chevauchait le logo), coffret découverte placé dans le méga-menu Soins (Guillaume)** : ligne `li('decouverte', …)` entre Cheveux et Onaé Homme, visuel `checkout-coffret-decouverte.jpg` au survol (`VIS.decouverte`). onae-menu.js?v=59 partout. Menu mobile inchangé.
+
 **22/12/2026 (12 h 55) — Fondu des avis (« La preuve ») vers le coffret refait (Guillaume : « on ne doit pas voir de limite de couleur »)** : bloc CSS « fondu vers le coffret découverte » juste avant la section : `::after` de `.testi-section` 300 px mobile / 380 px PC, dégradé bordeaux → rose → blanc en 12 paliers qui démarre transparent (sinon une marche apparaît au-dessus), padding-bas 96 / 120 px ; `#coffret-decouverte` margin-top 28 / 48 px.
 
 **22/12/2026 (12 h 50) — Section coffret de l'accueil (`.kh`) : filet doré du haut retiré (Guillaume)**, celui du bas gardé.
