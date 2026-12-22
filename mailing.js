@@ -584,24 +584,25 @@ Bonne chance !`,
     let w = null; try { w = relCoder ? relCoder(email) : null; } catch (_) {}
     return w && lines.some(l => !/--bar-|^carte-cadeau/.test(l.id)) ? w : null;
   }
-  function cartReminderMail(email, name, lines, tpl, w) {
+  function cartReminderMail(email, name, lines, tpl, w, language) {
     const code = lines.map(l => l.id + '*' + l.qty).join('|');
     const url = `${SITE}/panier.html?panier=${encodeURIComponent(code)}&utm_source=email&utm_medium=email&utm_campaign=relance-panier${w ? '&code=' + encodeURIComponent(w.code) : ''}`;
     const f = { ...(tpl ? relClean(tpl) : relModel()), kicker: 'Votre panier Onaé', url, cart: lines, gifts: true };
     if (w) {
       const c = a => Math.round(a.reduce((t, l) => t + l.price * l.qty, 0) * 100), tot = c(lines), off = Math.floor(c(lines.filter(l => !/--bar-|^carte-cadeau/.test(l.id))) * w.percent / 100);
       f.code = w.code;
-      f.codeNote = `−${w.percent} % sur votre première commande : ${euro((tot - off) / 100)} au lieu de ${euro(tot / 100)} · jusqu'au ${new Date(w.expires).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long' })}`;
+      f.codeNote = `−${w.percent} % sur votre première commande : ${euro((tot - off) / 100)} au lieu de ${euro(tot / 100)} · jusqu'au ${new Date(w.expires).toLocaleDateString(language === 'en' ? 'en-GB' : 'fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long' })}`;
     }
-    return render(f, { email, name: first(name), segs: [] }, { transactional: true, why: 'Vous recevez cet e-mail car vous avez commencé une commande sur onaeparis.fr.' });
+    return localizeMail(render(f, { email, name: first(name), segs: [] }, { transactional: true, why: 'Vous recevez cet e-mail car vous avez commencé une commande sur onaeparis.fr.' }), language);
   }
-  async function cartReminder(email, name, lines) {
+  async function cartReminder(email, name, lines, language) {
     email = norm(email); if (!okMail(email) || !lines || !lines.length) return { error: 'bad_request' };
     if (unsubbed().has(email)) return { error: 'unsubscribed' };
     if (!N.canSend()) return { error: 'mail_off' };
-    const tpl = relModel(), w = relCodeFor(email, lines), m = cartReminderMail(email, name, lines, tpl, w);
+    const lang = language === 'en' ? 'en' : 'fr';
+    const tpl = relModel(), w = relCodeFor(email, lines), m = cartReminderMail(email, name, lines, tpl, w, lang);
     const ok = await N.sendMail({ ...m, to: email, toName: first(name) ? cap(first(name)) : undefined, headers: listHeaders(email), tags: ['relance-panier'] });
-    return ok ? { ok: true, tpl, w } : { error: 'send_failed', detail: (N.sendMail.last || {}).body || '' };
+    return ok ? { ok: true, tpl, w, lang } : { error: 'send_failed', detail: (N.sendMail.last || {}).body || '' };
   }
 
   /* ---------- relances envoyées : liste, e-mail exact, statut Brevo, nouvel envoi ---------- */
@@ -642,9 +643,9 @@ Bonne chance !`,
     if (relBusy.has(x.em)) return { error: 'too_soon' };
     relBusy.add(x.em);
     try {
-      const r = await cartReminder(x.em, x.nm || '', lines); if (!r.ok) return r;
+      const r = await cartReminder(x.em, x.nm || '', lines, x.lang); if (!r.ok) return r;
       const RL = read('relances.json', []);
-      RL.push({ at: Date.now(), v: x.v, em: x.em, nm: x.nm || '', n: x.n, val: Math.round(lines.reduce((t, l) => t + l.price * l.qty, 0) * 100) / 100, ids: lines.map(l => l.id + '*' + l.qty), tpl: r.tpl, w: r.w || undefined, again: true });
+      RL.push({ at: Date.now(), v: x.v, em: x.em, nm: x.nm || '', n: x.n, val: Math.round(lines.reduce((t, l) => t + l.price * l.qty, 0) * 100) / 100, ids: lines.map(l => l.id + '*' + l.qty), lang: r.lang || 'fr', tpl: r.tpl, w: r.w || undefined, again: true });
       write('relances.json', RL); return { ok: true };
     } finally { relBusy.delete(x.em); }
   }
