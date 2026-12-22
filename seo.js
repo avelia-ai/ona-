@@ -123,17 +123,19 @@ module.exports = function (ROOT) {
   const WEBSITE = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: BRAND, alternateName: ['Onaé', 'Onaé Cosmetics'], url: SITE + '/', inLanguage: 'fr-FR', publisher: { '@id': SITE + '/#organization' } };
 
   // ---------- Fiche produit rendue côté serveur ----------
-  function productLd(p) {
+  function productLd(p, lang = 'fr') {
     const o = mainOffer(p), cat = CAT[p.category || 'visage'] || CAT.visage;
+    const catLabel = lang === 'en' ? ({ visage: 'Face Care', yeux: 'Eye Care', cheveux: 'Hair Care' }[p.category || 'visage'] || cat.label) : cat.label;
+    const productUrl = lang === 'en' ? SITE + '/en/produits/' + encodeURIComponent(p.slug || p.id) : purl(p);
     const product = {
-      '@context': 'https://schema.org', '@type': 'Product', '@id': purl(p) + '#product',
-      name: p.seo_h1 || fullName(p), sku: p.id, mpn: p.id, url: purl(p),
+      '@context': 'https://schema.org', '@type': 'Product', '@id': productUrl + '#product',
+      name: lang === 'en' ? fullName(p) : (p.seo_h1 || fullName(p)), sku: p.id, mpn: p.id, url: productUrl,
       image: (p.gallery && p.gallery.length ? p.gallery : [p.image]).slice(0, 6).map(img),
-      description: cut(p.description || p.subtitle, 900),
-      brand: { '@type': 'Brand', name: BRAND }, category: cat.label,
+      description: cut(p.description || p.subtitle, 900), inLanguage: lang === 'en' ? 'en-GB' : 'fr-FR',
+      brand: { '@type': 'Brand', name: BRAND }, category: catLabel,
     };
     if (p.volume) product.size = p.volume;
-    if (Array.isArray(p.ingredients) && p.ingredients.length) product.additionalProperty = [{ '@type': 'PropertyValue', name: 'Ingrédients clés', value: p.ingredients.join(', ') }];
+    if (Array.isArray(p.ingredients) && p.ingredients.length) product.additionalProperty = [{ '@type': 'PropertyValue', name: lang === 'en' ? 'Key Ingredients' : 'Ingrédients clés', value: p.ingredients.join(', ') }];
     if (o) product.offers = {
       '@type': 'Offer', url: purl(p), priceCurrency: 'EUR', price: o.price_raw.toFixed(2),
       availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', priceValidUntil: until(),
@@ -142,35 +144,38 @@ module.exports = function (ROOT) {
     // Pas d'aggregateRating tant qu'il n'y a pas de vrais avis vérifiés.
     const out = [product, {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE + '/' },
-        { '@type': 'ListItem', position: 2, name: cat.label, item: SITE + cat.url },
-        { '@type': 'ListItem', position: 3, name: p.seo_h1 || fullName(p), item: purl(p) },
+        { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Accueil', item: SITE + (lang === 'en' ? '/en/' : '/') },
+        { '@type': 'ListItem', position: 2, name: catLabel, item: SITE + (lang === 'en' ? '/en' + cat.url : cat.url) },
+        { '@type': 'ListItem', position: 3, name: lang === 'en' ? fullName(p) : (p.seo_h1 || fullName(p)), item: productUrl },
       ] }];
-    if (Array.isArray(p.faq) && p.faq.length) out.push({ '@context': 'https://schema.org', '@type': 'FAQPage',
+    if (Array.isArray(p.faq) && p.faq.length) out.push({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang === 'en' ? 'en-GB' : 'fr-FR',
       mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
     return out.map(ld).join('\n');
   }
 
   // Contenu identique à celui que le JavaScript affiche ensuite (pas de contenu caché) :
   // les robots qui n'exécutent pas le JS (GPTBot, ClaudeBot, PerplexityBot…) lisent la fiche complète.
-  function productBody(p) {
+  function productBody(p, lang = 'fr') {
     const o = mainOffer(p), cat = CAT[p.category || 'visage'] || CAT.visage;
+    const en = lang === 'en';
+    const catLabel = en ? ({ visage: 'Face Care', yeux: 'Eye Care', cheveux: 'Hair Care' }[p.category || 'visage'] || cat.label) : cat.label;
+    const catUrl = en ? '/en' + cat.url : cat.url;
     const list = (arr, f) => Array.isArray(arr) && arr.length ? arr.map(f).join('') : '';
     return `<article class="ssr-prod" style="max-width:760px;margin:0 auto;padding:28px 20px;font-family:'DM Sans',system-ui,sans-serif;color:#141414;line-height:1.6">
-<nav style="font-size:12px;color:#888"><a href="/" style="color:inherit">Accueil</a> › <a href="${cat.url}" style="color:inherit">${esc(cat.label)}</a></nav>
+<nav style="font-size:12px;color:#888"><a href="${en ? '/en/' : '/'}" style="color:inherit">${en ? 'Home' : 'Accueil'}</a> › <a href="${catUrl}" style="color:inherit">${esc(catLabel)}</a></nav>
 <img src="${esc(p.image)}" alt="${esc(p.image_alt || fullName(p))}" width="560" height="700" style="width:100%;max-width:420px;height:auto;margin:18px 0;border-radius:16px">
 <p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#888">${esc(p.gamme_label || '')}${p.volume ? ' · ' + esc(p.volume) : ''}</p>
 <h1 style="font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:32px;line-height:1.15">${esc(p.seo_h1 || fullName(p))}</h1>
 <p>${esc(p.subtitle || '')}</p>
 ${o ? `<p style="font-size:22px;margin:10px 0">${esc(o.price)}</p>` : ''}
 ${p.description ? `<h2 style="font-size:18px;margin-top:22px">Description</h2><p>${esc(p.description)}</p>` : ''}
-${list(p.benefits, b => `<h3 style="font-size:15px;margin-top:12px">${esc(b.title)}</h3><p>${esc(b.desc)}</p>`) ? `<h2 style="font-size:18px;margin-top:22px">Bienfaits</h2>` + list(p.benefits, b => `<h3 style="font-size:15px;margin-top:12px">${esc(b.title)}</h3><p>${esc(b.desc)}</p>`) : ''}
+${list(p.benefits, b => `<h3 style="font-size:15px;margin-top:12px">${esc(b.title)}</h3><p>${esc(b.desc)}</p>`) ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'Benefits' : 'Bienfaits'}</h2>` + list(p.benefits, b => `<h3 style="font-size:15px;margin-top:12px">${esc(b.title)}</h3><p>${esc(b.desc)}</p>`) : ''}
 ${p.fatigue_active ? `<h2 style="font-size:18px;margin-top:22px">${p.category === 'cheveux' ? 'Le soin ciblé' : 'Face au burn-out cutané'} : ${esc(p.fatigue_active.name)}</h2><p>${esc(p.fatigue_active.intro)}</p><ul>${list(p.fatigue_active.actions, a => `<li>${esc(a.damage)} : ${esc(a.text)}</li>`)}</ul>` : ''}
-${list(p.how_to_use, s => `<li>${esc(s.title)} : ${esc(s.desc)}</li>`) ? `<h2 style="font-size:18px;margin-top:22px">Conseils d'utilisation</h2><ol>${list(p.how_to_use, s => `<li>${esc(s.title)} : ${esc(s.desc)}</li>`)}</ol>` : ''}
-${Array.isArray(p.ingredients) && p.ingredients.length ? `<h2 style="font-size:18px;margin-top:22px">Ingrédients clés</h2><p>${esc(p.ingredients.join(', '))}</p>` : ''}
-${p.ingredients_full ? `<h2 style="font-size:18px;margin-top:22px">Composition (INCI)</h2><p>${esc(p.ingredients_full)}</p>` : ''}
-${list(p.faq, f => `<h3 style="font-size:15px;margin-top:12px">${esc(f.q)}</h3><p>${esc(f.a)}</p>`) ? `<h2 style="font-size:18px;margin-top:22px">Questions fréquentes</h2>` + list(p.faq, f => `<h3 style="font-size:15px;margin-top:12px">${esc(f.q)}</h3><p>${esc(f.a)}</p>`) : ''}
-${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id)).slice(0, 4); return arts.length ? `<h2 style="font-size:18px;margin-top:22px">Nos conseils du Journal</h2><ul>${arts.map(a => `<li><a href="${esc(a.url)}">${esc(a.title)}</a></li>`).join('')}</ul>` : ''; })()}
+${list(p.how_to_use, s => `<li>${esc(s.title)} : ${esc(s.desc)}</li>`) ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'How to Use' : "Conseils d'utilisation"}</h2><ol>${list(p.how_to_use, s => `<li>${esc(s.title)} : ${esc(s.desc)}</li>`)}</ol>` : ''}
+${Array.isArray(p.ingredients) && p.ingredients.length ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'Key Ingredients' : 'Ingrédients clés'}</h2><p>${esc(p.ingredients.join(', '))}</p>` : ''}
+${p.ingredients_full ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'Full Ingredients (INCI)' : 'Composition (INCI)'}</h2><p>${esc(p.ingredients_full)}</p>` : ''}
+${list(p.faq, f => `<h3 style="font-size:15px;margin-top:12px">${esc(f.q)}</h3><p>${esc(f.a)}</p>`) ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'Frequently Asked Questions' : 'Questions fréquentes'}</h2>` + list(p.faq, f => `<h3 style="font-size:15px;margin-top:12px">${esc(f.q)}</h3><p>${esc(f.a)}</p>`) : ''}
+${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id)).slice(0, 4); return arts.length ? `<h2 style="font-size:18px;margin-top:22px">${en ? 'From the Onaé Journal' : 'Nos conseils du Journal'}</h2><ul>${arts.map(a => `<li><a href="${esc(a.url)}">${esc(a.title)}</a></li>`).join('')}</ul>` : ''; })()}
 </article>`;
   }
 
@@ -237,8 +242,8 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     const canonical = lang === 'en' ? SITE + '/en/produits/' + encodeURIComponent(p.slug || p.id) : purl(p);
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>\n<base href="/">\n<meta name="description" content="${esc(description)}">`);
     html = inject(html, headTags({ title, description, canonical, image: ogImg(p), imageAlt: fullName(p) + ' — Onaé', type: 'product', robots,
-      extra: productLd(p) + (o ? `\n<meta property="product:price:amount" content="${o.price_raw.toFixed(2)}">\n<meta property="product:price:currency" content="EUR">\n<meta property="product:availability" content="in stock">\n<meta property="product:brand" content="${BRAND}">` : '') }));
-    html = html.replace(/<div id="app">[\s\S]*?<\/div>/, `<div id="app">${productBody(p)}</div>`);
+      extra: productLd(p, lang) + (o ? `\n<meta property="product:price:amount" content="${o.price_raw.toFixed(2)}">\n<meta property="product:price:currency" content="EUR">\n<meta property="product:availability" content="in stock">\n<meta property="product:brand" content="${BRAND}">` : '') }));
+    html = html.replace(/<div id="app">[\s\S]*?<\/div>/, `<div id="app">${productBody(p, lang)}</div>`);
     if (lang === 'en') {
       const frUrl = purl(p), enUrl = canonical;
       html = html.replace(/<html([^>]*)lang="fr"/i, '<html$1lang="en"');
