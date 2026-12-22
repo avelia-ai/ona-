@@ -1,4 +1,5 @@
 const http = require('http');
+const renderEnglish = require('./english-render');
 const fs = require('fs');
 const path = require('path');
 
@@ -515,6 +516,8 @@ http.createServer((req, res) => {
     fs.readFile(englishFile, 'utf8', (err, html) => {
       if (err) { res.writeHead(404); res.end('Not found'); return; }
       html = seoRoute.enhance(html, normalizedPath);
+      // Translate static HTML and structured data before sending the first response to browsers and crawlers.
+      html = renderEnglish(html);
       let metas = {};
       try { metas = JSON.parse(fs.readFileSync(path.join(__dirname, 'en-page-meta.json'), 'utf8')); } catch (_) {}
       const meta = metas[normalizedPath] || metas[sourcePath] || (normalizedPath === '/index.html' ? metas['/'] : null);
