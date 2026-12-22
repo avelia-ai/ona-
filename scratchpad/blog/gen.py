@@ -92,13 +92,14 @@ def prod_card(pid):
     p = CAT[pid]; g = GL.get(p.get('gamme'), '')
     n1, n2 = p['name'], p.get('name_line2', '')
     img = f'cart-{pid}.jpg?v={CART_V.get(pid, 10)}' if os.path.exists(f'cart-{pid}.jpg') else p['image']
-    return (f'<aside class="pc rv"><img src="{img}" alt="{E(pname(p))} — Onaé" loading="lazy" width="560" height="700"><div><small>Le soin Onaé associé · {g}</small>'
+    return (f'<aside class="pc rv"><img src="{img}" alt="{E(pname(p))} — Onaé" loading="lazy" width="560" height="700"><div><small>{("Le soin Onaé associé · " + g) if g else "L’idée cadeau Onaé"}</small>'
             f'<p class="pc-t">{E(n1)}{" <em>" + E(n2) + "</em>" if n2 else ""}</p><p class="pc-price" data-pid="{pid}">{E(pprice(p))}</p>'
-            f'<div class="pc-acts"><button type="button" data-add-to-cart="{pid}">Ajouter au panier</button><a href="/produits/{pid}">Voir le soin</a></div></div></aside>')
+            f'<div class="pc-acts"><button type="button" data-add-to-cart="{pid}">Ajouter au panier</button><a href="/produits/{pid}">{"Voir le soin" if g else "Découvrir"}</a></div></div></aside>')
 
 CTAS = {
   'diag': ('Votre routine en 2 minutes', 'Peau sèche, mixte, sensible ? Notre [diagnostic peau et cheveux](/diagnostic.html) vous oriente vers les soins adaptés, gratuitement.', '/diagnostic.html', 'Faire mon diagnostic'),
   'bar': ('Composez votre routine sur mesure', 'Choisissez trois soins au [Bar à routines](/bar-a-routines.html) : nous les rangeons dans le bon ordre d’application et votre routine complète est à −20 %.', '/bar-a-routines.html', 'Composer ma routine'),
+  'cadeau': ('Un cadeau qui arrive toujours à l’heure', 'La [carte cadeau Onaé](/carte-cadeau.html) est envoyée par e-mail, valable 12 mois sur toute la boutique : la personne choisit elle-même son rituel.', '/carte-cadeau.html', 'Offrir une carte cadeau'),
   'coffrets': ('Les duos qui vont ensemble', 'Nos [coffrets et duos](/coffrets-duos.html) associent des soins pensés pour fonctionner ensemble, à prix doux.', '/coffrets-duos.html', 'Voir les coffrets'),
 }
 
@@ -373,6 +374,7 @@ def main():
 
 # Meta description (≤ 155 caractères, pour Google) ; le chapô long reste dans 'desc'
 META_DESC = {
+ 'peau-fetes-de-fin-d-annee': "Nuits courtes, froid, maquillage : préparer sa peau avant le réveillon, la sauver le soir même et la réveiller le lendemain, en quelques gestes simples.",
  'burn-out-de-la-peau': "Teint terne, traits tirés, cernes : reconnaître une peau épuisée par la fatigue, le stress et les nuits courtes, et la routine en 3 gestes qui la réveille.",
  'cuir-chevelu-gras-pellicules': "Cheveux qui regraissent vite, pellicules, démangeaisons : comprendre le cuir chevelu et adopter la bonne routine (gommage, lavage, sérum).",
  'keratine-cheveux-abimes': "Qu’est-ce que la kératine, pourquoi les cheveux s’abîment et comment shampoing, masque et brume à la kératine aident à retrouver force et brillance.",

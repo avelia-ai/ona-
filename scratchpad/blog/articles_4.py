@@ -11,7 +11,7 @@ ARTICLES = [
 "keywords": ["burn-out de la peau", "burn-out cutané", "peau fatiguée", "peau épuisée", "teint terne", "visage fatigué", "peau stressée", "manque de sommeil peau", "routine peau fatiguée", "peptides peau fatiguée"],
 "hero": "serum-anti-age-peptides-4.jpg", "hero_alt": "Application du sérum anti-âge aux peptides Onaé sur un visage fatigué, dans une salle de bain lumineuse",
 "products": ["serum-anti-age-peptides", "creme-anti-age-peptides", "creme-contour-yeux-peptides", "patchs-yeux-hydrogel-anti-fatigue", "serum-booster-cafeine", "serum-gelee-prebiotiques", "creme-onctueuse-nourrissante"],
-"related": ["peptides-anti-age", "cernes-et-poches", "microbiome-cutane"],
+"related": ["peau-fetes-de-fin-d-annee", "peptides-anti-age", "cernes-et-poches"],
 "intro": [
  "Vous dormez mal depuis des semaines, les journées s’enchaînent, et un matin le miroir vous renvoie un visage que vous ne reconnaissez pas tout à fait : teint gris, traits tirés, cernes installés, peau qui tiraille alors qu’elle était confortable. Votre visage n’a pas vieilli du jour au lendemain : votre peau est **épuisée**.",
  "C’est ce que l’on appelle le **burn-out de la peau** (ou burn-out cutané) : une peau qui a encaissé trop longtemps le manque de sommeil, le stress, la pollution et le froid, et qui n’arrive plus à récupérer seule. Bonne nouvelle : ce n’est pas une fatalité. Voici comment reconnaître ses signes, comprendre ce qui se passe et construire une routine simple pour aider votre peau à se réveiller."

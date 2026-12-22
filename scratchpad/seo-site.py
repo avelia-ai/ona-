@@ -106,15 +106,15 @@ H1K = {
 
 # ───────────────── blocs « Nos conseils du Journal » ─────────────────
 JBLOCK = {
- 'soins-visage.html': ['burn-out-de-la-peau', 'peptides-anti-age', 'niacinamide-bienfaits'],
- 'soins-yeux.html': ['cernes-et-poches', 'patchs-yeux-mode-emploi', 'burn-out-de-la-peau'],
+ 'soins-visage.html': ['peau-fetes-de-fin-d-annee', 'burn-out-de-la-peau', 'peptides-anti-age'],
+ 'soins-yeux.html': ['peau-fetes-de-fin-d-annee', 'cernes-et-poches', 'patchs-yeux-mode-emploi'],
  'soins-cheveux.html': ['romarin-cheveux', 'routine-cheveux-boucles', 'keratine-cheveux-abimes'],
  'nos-gammes.html': ['ordre-application-soins-visage', 'routine-matin-soir', 'peptides-anti-age'],
  'gamme-boost.html': ['burn-out-de-la-peau', 'peptides-anti-age', 'cernes-et-poches'],
  'gamme-care.html': ['microbiome-cutane', 'acide-hyaluronique-guide', 'cuir-chevelu-gras-pellicules'],
  'gamme-hydraline.html': ['alternative-retinol', 'routine-cheveux-boucles', 'peau-deshydratee-ou-peau-seche'],
  'gamme-repare.html': ['burn-out-de-la-peau', 'peeling-aha-exfoliation-douce', 'keratine-cheveux-abimes'],
- 'coffrets-duos.html': ['ordre-application-soins-visage', 'routine-cheveux-boucles', 'routine-matin-soir'],
+ 'coffrets-duos.html': ['peau-fetes-de-fin-d-annee', 'ordre-application-soins-visage', 'routine-matin-soir'],
  'bar-a-routines.html': ['ordre-application-soins-visage', 'routine-matin-soir', 'peau-deshydratee-ou-peau-seche'],
  'serum-peptides.html': ['peptides-anti-age', 'burn-out-de-la-peau', 'lire-une-liste-inci'],
  'routine-peptides.html': ['burn-out-de-la-peau', 'peptides-anti-age', 'ordre-application-soins-visage'],
@@ -123,10 +123,10 @@ JBLOCK = {
  'nos-ingredients.html': ['peptides-anti-age', 'burn-out-de-la-peau', 'acide-hyaluronique-guide'],
  'notre-histoire.html': ['burn-out-de-la-peau', 'lire-une-liste-inci', 'routine-matin-soir'],
  'nos-engagements.html': ['lire-une-liste-inci', 'microbiome-cutane', 'peptides-anti-age'],
- 'homme.html': ['burn-out-de-la-peau', 'cernes-et-poches', 'patchs-yeux-mode-emploi'],
+ 'homme.html': ['burn-out-de-la-peau', 'peau-fetes-de-fin-d-annee', 'cernes-et-poches'],
  'makeup.html': ['peptides-anti-age', 'routine-matin-soir', 'peau-deshydratee-ou-peau-seche'],
  'faq.html': ['burn-out-de-la-peau', 'ordre-application-soins-visage', 'routine-matin-soir'],
- 'carte-cadeau.html': ['routine-matin-soir', 'routine-cheveux-boucles', 'peptides-anti-age'],
+ 'carte-cadeau.html': ['peau-fetes-de-fin-d-annee', 'routine-matin-soir', 'peptides-anti-age'],
  'fidelite.html': ['ordre-application-soins-visage', 'routine-matin-soir', 'peptides-anti-age'],
 }
 MO = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
@@ -140,7 +140,7 @@ def jblock(slugs, page):
             f'<a class="ojr-all" href="/blog.html">Tous les articles du Journal →</a></div></section>\n<!-- /JOURNAL-SEO -->\n')
 
 # ───────────────── pied de page riche ─────────────────
-TOP_ART = ['burn-out-de-la-peau', 'peptides-anti-age', 'ordre-application-soins-visage', 'cernes-et-poches', 'routine-cheveux-boucles', 'alternative-retinol']
+TOP_ART = ['peau-fetes-de-fin-d-annee', 'burn-out-de-la-peau', 'peptides-anti-age', 'ordre-application-soins-visage', 'cernes-et-poches', 'routine-cheveux-boucles']
 def col(t, items): return f'<div class="of-c"><p class="of-t">{t}</p><ul>' + ''.join(f'<li><a href="{u}">{E(l)}</a></li>' for l, u in items) + '</ul></div>'
 FOOTER = ('<!-- FOOTER-SEO -->\n<footer class="ofoot" aria-label="Plan du site Onaé"><div class="of-in">'
   '<div class="of-b"><a href="/" class="of-logo" aria-label="Onaé, accueil"><img src="/logo-onae.svg" alt="Onaé Paris" width="200" height="200"></a>'
