@@ -90,6 +90,13 @@ module.exports = function (ROOT) {
   const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; };
   const fullName = p => [p.name, p.name_line2].filter(Boolean).join(' ');
   const mainOffer = p => (p.bundles || []).find(b => b.id === 'solo' && b.price_raw > 0) || (p.bundles || []).find(b => b.price_raw > 0);
+  let enProductsCache = { mtime: 0, data: {} };
+  function enProducts() {
+    const file = path.join(ROOT, 'en-products.json');
+    try { const m = fs.statSync(file).mtimeMs; if (m !== enProductsCache.mtime) enProductsCache = { mtime: m, data: JSON.parse(fs.readFileSync(file, 'utf8')) }; } catch (_) {}
+    return enProductsCache.data;
+  }
+  function withEnglishProduct(p) { const t = enProducts()[p.id]; return t ? Object.assign({}, p, t) : p; }
 
   const ORG = {
     '@context': 'https://schema.org', '@type': 'OnlineStore', '@id': SITE + '/#organization',
@@ -221,16 +228,26 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     return html;
   }
 
-  function renderProduct(html, p) {
+  function renderProduct(html, p, lang = 'fr') {
     const o = mainOffer(p);
     const title = p.seo_title || (() => { const n = fullName(p); let s = `${n} — ${BRAND}`; if (s.length <= 60) return s; s = `${n} | Onaé`; if (s.length <= 60) return s;
       const room = 60 - 8, words = n.split(' '); let o = ''; for (const w of words) { if ((o + ' ' + w).trim().length > room) break; o = (o + ' ' + w).trim(); } return `${o.replace(/[\s&,—-]+$/, '').replace(/\s(à|au|aux|de|du|des|la|le|les|et|&|pour|alternatif|alternative)$/i, '')} | Onaé`; })();
     const description = cut(p.seo_description || `${p.subtitle || ''}${o ? ' ' + o.price + '.' : ''} Découvrez ce soin Onaé.`, 158);
     const robots = DEMO.has(p.id) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+    const canonical = lang === 'en' ? SITE + '/en/produits/' + encodeURIComponent(p.slug || p.id) : purl(p);
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>\n<base href="/">\n<meta name="description" content="${esc(description)}">`);
-    html = inject(html, headTags({ title, description, canonical: purl(p), image: ogImg(p), imageAlt: fullName(p) + ' — Onaé', type: 'product', robots,
+    html = inject(html, headTags({ title, description, canonical, image: ogImg(p), imageAlt: fullName(p) + ' — Onaé', type: 'product', robots,
       extra: productLd(p) + (o ? `\n<meta property="product:price:amount" content="${o.price_raw.toFixed(2)}">\n<meta property="product:price:currency" content="EUR">\n<meta property="product:availability" content="in stock">\n<meta property="product:brand" content="${BRAND}">` : '') }));
     html = html.replace(/<div id="app">[\s\S]*?<\/div>/, `<div id="app">${productBody(p)}</div>`);
+    if (lang === 'en') {
+      const frUrl = purl(p), enUrl = canonical;
+      html = html.replace(/<html([^>]*)lang="fr"/i, '<html$1lang="en"');
+      html = html.split(frUrl).join(enUrl);
+      html = html.replace(/<link rel="alternate" hreflang="fr-FR" href="[^"]+">/, '<link rel="alternate" hreflang="fr-FR" href="' + frUrl + '">');
+      html = html.replace(/<link rel="alternate" hreflang="fr-FR" href="[^"]+">/, '<link rel="alternate" hreflang="fr-FR" href="' + frUrl + '">\n<link rel="alternate" hreflang="en" href="' + enUrl + '">');
+      html = html.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/, '<link rel="alternate" hreflang="x-default" href="' + frUrl + '">');
+      html = html.replace('</title>', '</title>\n<script src="/onae-i18n-en.js?v=1"></script>');
+    }
     return html;
   }
 
@@ -459,7 +476,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     if (urlPath === '/blogs' || urlPath === '/news') return '/blog.html';
     return null;
   }
-  const route = function seo(req, res, urlPath) {
+  const route = function seo(req, res, urlPath, lang = 'fr') {
     /* 19/12 : page Nouveautés supprimée (Guillaume) */
     if (urlPath === '/nouveautes.html' || urlPath === '/nouveautes') { res.writeHead(301, { Location: '/soins-visage.html', 'Cache-Control': 'public, max-age=86400' }); res.end(); return true; }
     if (urlPath === '/box.html' || urlPath === '/box') { res.writeHead(301, { Location: '/coffrets-duos.html', 'Cache-Control': 'public, max-age=86400' }); res.end(); return true; }
@@ -479,18 +496,19 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       if (p) {
         q.delete('id');
         const rest = q.toString();
-        res.writeHead(301, { Location: `/produits/${encodeURIComponent(p.slug || p.id)}${rest ? '?' + rest : ''}` }); res.end(); return true;
+        res.writeHead(301, { Location: `${lang === 'en' ? '/en' : ''}/produits/${encodeURIComponent(p.slug || p.id)}${rest ? '?' + rest : ''}` }); res.end(); return true;
       }
     }
     const m = urlPath.match(/^\/produits\/([a-z0-9-]+)$/);
     if (m) {
-      if (RETIRED_TO[m[1]]) { res.writeHead(301, { Location: RETIRED_TO[m[1]] }); res.end(); return true; }
-      if (RETIRED[m[1]]) { res.writeHead(301, { Location: `/produits/${RETIRED[m[1]]}` }); res.end(); return true; }
-      const p = find(m[1]);
-      if (!p) return false;
+      if (RETIRED_TO[m[1]]) { const target = RETIRED_TO[m[1]]; res.writeHead(301, { Location: lang === 'en' ? '/en' + target : target }); res.end(); return true; }
+      if (RETIRED[m[1]]) { res.writeHead(301, { Location: `${lang === 'en' ? '/en' : ''}/produits/${RETIRED[m[1]]}` }); res.end(); return true; }
+      const rawProduct = find(m[1]);
+      if (!rawProduct) return false;
+      const p = lang === 'en' ? withEnglishProduct(rawProduct) : rawProduct;
       fs.readFile(path.join(ROOT, 'product.html'), 'utf8', (err, html) => {
         if (err) { res.writeHead(500); res.end('Erreur'); return; }
-        send('text/html; charset=utf-8', renderProduct(html, p), 'no-cache');
+        send('text/html; charset=utf-8', renderProduct(html, p, lang), 'no-cache');
       });
       return true;
     }
