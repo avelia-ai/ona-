@@ -75,7 +75,164 @@
         "name": "Peptide Anti-Age Routine",
         "description": "Serum + Face Cream + Peptide Eye Cream"
       }
-    }
+    },
+    "fatigue_active": {
+      "name": "Hexapeptide-11",
+      "tag": "Signature peptide",
+      "intro": "A short chain of amino acids, Onaé's signature active, combined with two forms of hyaluronic acid and vitamins C and E.",
+      "actions": [
+        {
+          "damage": "Visible signs of tiredness",
+          "title": "Skin that looks firmer",
+          "text": "The peptide helps skin regain its bounce, so features marked by short nights appear visibly smoother."
+        },
+        {
+          "damage": "Dull-looking complexion",
+          "title": "The glow of a rested-looking face",
+          "text": "Vitamins C and E help protect skin from everyday environmental stressors and revive a complexion dulled by stress."
+        },
+        {
+          "damage": "Skin feeling tight",
+          "title": "Lasting comfort",
+          "text": "Two forms of hyaluronic acid help retain water at the skin's surface, keeping it supple even on busy days."
+        }
+      ],
+      "feel": "In the morning mirror, the week no longer shows on your face."
+    },
+    "texture": {
+      "img": "texture-serum-anti-age-peptides",
+      "title": "A translucent pink serum.",
+      "text": "A drop that glides over the skin and melts in, for a light touch in the morning and/or evening.",
+      "chips": [
+        "Lightweight & translucent",
+        "2–3 pumps",
+        "Morning and/or evening"
+      ]
+    },
+    "science": [
+      {
+        "name": "Hexapeptide-11",
+        "inci": "Hexapeptide-11",
+        "tag": "The signature peptide",
+        "c": "#c98a3a",
+        "x": 40,
+        "y": 42,
+        "role": "A short chain of six amino acids, originally isolated from yeast.",
+        "study": "In human skin cells, it activates fibroblast clean-up and antioxidant defence systems, helping protect them from premature ageing linked to oxidative stress. In volunteers, it improved skin elasticity.",
+        "kind": "Laboratory study + measurements in volunteers",
+        "feel": "Skin that looks firmer and more supple.",
+        "ref": {
+          "label": "Sklirou et al., Redox Biology, 2015",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4434199/"
+        },
+        "short": "In skin cells, it strengthens defences against oxidative stress; in volunteers, skin elasticity improved.",
+        "bar": "Peptide"
+      },
+      {
+        "name": "Hyaluronic acid",
+        "inci": "Hyaluronate de sodium + Acide hyaluronique hydrolysé",
+        "tag": "Two molecular sizes",
+        "c": "#6f9fd6",
+        "x": 58,
+        "y": 58,
+        "role": "The larger molecule helps retain water at the surface; the smaller form is finer and penetrates the upper layers of the epidermis more easily.",
+        "study": "In a placebo-controlled study, creams containing 0.1% hyaluronic acid improved skin hydration and elasticity; smaller forms also reduced wrinkle depth.",
+        "kind": "Placebo-controlled study in volunteers",
+        "feel": "Supple, plump-feeling skin that stays comfortable throughout the day.",
+        "ref": {
+          "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+        },
+        "short": "Compared with placebo, it improved skin hydration and elasticity; the smaller form reduced wrinkle depth.",
+        "bar": "Hyaluronic acid"
+      },
+      {
+        "name": "Aloe vera",
+        "inci": "Jus de feuille d'Aloe Barbadensis",
+        "tag": "The formula's first ingredient",
+        "c": "#7fae7c",
+        "x": 30,
+        "y": 64,
+        "role": "The serum's base is aloe vera leaf juice, not water: it is the most abundant ingredient in the formula.",
+        "study": "Formulas containing aloe vera improved skin hydration measured in volunteers, thanks to polysaccharides that capture and retain water.",
+        "kind": "Study in volunteers (instrumental measurements)",
+        "feel": "A fresh, soothing sensation from the very first drop.",
+        "ref": {
+          "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+        },
+        "short": "Its natural sugars capture water; skin hydration improved in measurements taken from volunteers.",
+        "bar": "Aloe vera"
+      },
+      {
+        "name": "Vitamins C & E",
+        "inci": "Palmitate d'ascorbyle + Tocophérol",
+        "tag": "The antioxidant duo",
+        "c": "#e0a33a",
+        "x": 68,
+        "y": 34,
+        "role": "Vitamin E is one of the skin's main natural antioxidants; vitamin C helps it regenerate. They work together.",
+        "study": "A scientific review reports the antioxidant properties of vitamin E applied to the skin and its role in supporting the skin barrier against oxidative stress.",
+        "kind": "Review of scientific literature",
+        "feel": "A brighter-looking complexion, with less dullness.",
+        "ref": {
+          "label": "Thiele et al., Dermatologic Surgery, 2005",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
+        },
+        "short": "Well-known skin antioxidants, they help support the skin barrier against oxidative stress.",
+        "bar": "Vitamins C & E"
+      }
+    ],
+    "efficacy": {
+      "claim": "Participants in the user test reported an improvement in their skin: wrinkles and fine lines appeared softened, skin looked plumper and firmer, and the complexion looked brighter and more radiant.",
+      "stats": [
+        {
+          "pct": 89,
+          "when": "After 3 weeks"
+        },
+        {
+          "pct": 92,
+          "when": "After 1 month"
+        },
+        {
+          "pct": 97,
+          "when": "After 2 months"
+        }
+      ],
+      "source": "User test with 50 volunteers, based on self-assessment. First results were collected after 3 weeks of use. Results may vary from person to person."
+    },
+    "projection": {
+      "title": "Your skin, <em>in two months</em>",
+      "stat_label": "of participants reported an improvement in their skin",
+      "note": "Illustrative projections. Dates are indicative and assume delivery in France and regular use.",
+      "steps": [
+        {
+          "img": "proj-peptides-3sem.jpg",
+          "label": "3 weeks",
+          "days": 21,
+          "mirror": "I can feel it",
+          "title": "You can <em>see</em> it.",
+          "text": "One morning, the mirror surprises you: features look smoother and the complexion less dull."
+        },
+        {
+          "img": "proj-peptides-1mois.jpg",
+          "label": "1 month",
+          "days": 30,
+          "mirror": "I can see it",
+          "title": "People <em>notice</em>.",
+          "text": "The compliments begin. Skin looks plumper and firmer, and fine lines appear softened."
+        },
+        {
+          "img": "proj-peptides-2mois.jpg",
+          "label": "2 months",
+          "days": 60,
+          "mirror": "",
+          "title": "It feels like <em>you</em>.",
+          "text": "The complexion looks revived and radiance returns. Skin looks denser and more vibrant."
+        }
+      ]
+    },
+    "image_alt": "Onaé Age-Defying Face Serum with Peptides"
   },
   "huile-fortifiante-romarin": {
     "name": "Strengthening Hair & Scalp Oil",
