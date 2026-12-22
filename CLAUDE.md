@@ -43,6 +43,8 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
+**22/12/2026 (13 h 20) — Jonction « Notre histoire » → routines sans démarcation (Guillaume)** : voile blanc `#histoire::after` (260 px, z-index −1, sous le contenu) ; sur PC padding-bas de #histoire 120 px (l'ombre de la photo `.hs-ph` était coupée net par l'`overflow:hidden` de la section) et padding-haut de #routines 24 px.
+
 **22/12/2026 (13 h 10) — Accueil : routines par gamme (#routines) sur fond blanc pur (Guillaume)** : halo `.rtc::before` masqué, fin de « Notre histoire » (#histoire) fondue vers le blanc pour éviter une marche de couleur.
 
 **22/12/2026 (13 h) — Menu PC : lien « Découverte 19,99 € » retiré de la barre (il chevauchait le logo), coffret découverte placé dans le méga-menu Soins (Guillaume)** : ligne `li('decouverte', …)` entre Cheveux et Onaé Homme, visuel `checkout-coffret-decouverte.jpg` au survol (`VIS.decouverte`). onae-menu.js?v=59 partout. Menu mobile inchangé.
