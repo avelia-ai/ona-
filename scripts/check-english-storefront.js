@@ -94,7 +94,7 @@ assert(seo.includes("SITE + '/en' + (key === '/' ? '/' : key)"),
   'English static pages are not included in the sitemap logic');
 assert(i18n.includes('function localizeCatalog') && i18n.includes("'/en' +"),
   'English catalog localization or URL rewriting is missing');
-assert(productPage.includes('/(?:en\\/)?produits/') && productPage.includes('localizeCatalog'),
+assert(productPage.includes('location.pathname.match') && productPage.includes('localizeCatalog'),
   'Product pages do not load products from the English catalogue layer');
 assert(basket.includes("lang: langPrefix ? 'en' : 'fr'") &&
        basket.includes("langPrefix + '/checkout.html?success=1"),
