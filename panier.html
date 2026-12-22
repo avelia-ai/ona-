@@ -939,6 +939,7 @@ body{background:#fbf7f8}
 (function(){
   const C = window.OnaeCart, fmt = C.fmt, CAT = C.CATALOG;
   const $ = id => document.getElementById(id);
+  const langPrefix = /^\/en(?:\/|$)/.test(location.pathname) ? '/en' : '';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // title words
   document.querySelectorAll('.js-w').forEach(el=>{ let i=0; (function walk(n){ [...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const f=document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)){ f.appendChild(document.createTextNode(' ')); return; } const w=document.createElement('span'); w.className='w'; const s=document.createElement('span'); s.textContent=t; s.style.setProperty('--i',i++); w.appendChild(s); f.appendChild(w); }); c.replaceWith(f); } else if(c.nodeType===1) walk(c); }); })(el); });
@@ -1310,7 +1311,7 @@ body{background:#fbf7f8}
   window.addEventListener('onae:welcome', e => applyWelcome(e.detail.code, true));
   /* corps de la demande de paiement (Stripe ou PayPal) : mêmes remises, même pays */
   function payBodyFor(items){
-    return Object.assign({ country: C.getCountry() }, selRw ? { items, reward: selRw } : (WC && C.lines().some(l => !l.id.includes('--bar-'))) ? { items, welcome: WC.code } : (GC && C.lines().some(l => !l.id.includes('--bar-'))) ? { items, giftcard: GC.code } : { items }, (() => { try { const w = localStorage.getItem('onae_wa_id'); return /^[a-f0-9]{16}$/.test(w || '') ? { wa: w } : {}; } catch(_) { return {}; } })());
+    return Object.assign({ country: C.getCountry(), lang: langPrefix ? 'en' : 'fr' }, selRw ? { items, reward: selRw } : (WC && C.lines().some(l => !l.id.includes('--bar-'))) ? { items, welcome: WC.code } : (GC && C.lines().some(l => !l.id.includes('--bar-'))) ? { items, giftcard: GC.code } : { items }, (() => { try { const w = localStorage.getItem('onae_wa_id'); return /^[a-f0-9]{16}$/.test(w || '') ? { wa: w } : {}; } catch(_) { return {}; } })());
   }
   /* messages d'erreur communs (code, carte cadeau, récompense…) ; true = message affiché */
   function payErr(data, reset){
@@ -1344,7 +1345,7 @@ body{background:#fbf7f8}
         try {
           sessionStorage.setItem('onae_pay', JSON.stringify(Object.assign({}, data, { body: payBody })));
           if (window.OnaeStats && window.OnaeStats.beginCheckout) window.OnaeStats.beginCheckout(items);
-          window.location.href = '/paiement.html'; return;
+          window.location.href = langPrefix + '/paiement.html'; return;
         } catch(_) {}
       }
       if (data.url) {
@@ -1438,13 +1439,14 @@ html .x4[data-wait]{visibility:hidden;height:0!important;min-height:0!important;
 <script>
 /* PayPal direct : bouton affiché seulement si le serveur a ses identifiants (PAYPAL_CLIENT_ID / SECRET) */
 (function(){
+  const langPrefix = /^\/en(?:\/|$)/.test(location.pathname) ? '/en' : '';
   const wrap = document.getElementById('ppWrap'); if (!wrap || !window.OnaeCart) return;
   const C = window.OnaeCart, msg = document.getElementById('ppMsg');
   const say = t => { msg.textContent = t || ''; };
   fetch('/api/paypal/config', { cache: 'no-store' }).then(r => r.json()).then(cfg => {
     if (!cfg || !cfg.enabled || !cfg.clientId) return;
     const sdk = document.createElement('script');
-    sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=EUR&intent=capture&locale=fr_FR&components=buttons,messages&disable-funding=card,sepa,bancontact,blik,eps,giropay,ideal,mybank,p24,sofort';
+    sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=EUR&intent=capture&locale=' + (langPrefix ? 'en_GB' : 'fr_FR') + '&components=buttons,messages&disable-funding=card,sepa,bancontact,blik,eps,giropay,ideal,mybank,p24,sofort';
     sdk.onload = () => {
       if (!window.paypal || !window.paypal.Buttons) return;
       const show = () => { wrap.hidden = !C.count(); };
@@ -1485,7 +1487,7 @@ html .x4[data-wait]{visibility:hidden;height:0!important;min-height:0!important;
           try {
             const res = await fetch('/api/paypal/capture', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderID: data.orderID }) });
             const j = await res.json();
-            if (j.ok && j.session_id) { location.href = '/checkout.html?success=1&session_id=' + encodeURIComponent(j.session_id); return; }
+            if (j.ok && j.session_id) { location.href = langPrefix + '/checkout.html?success=1&session_id=' + encodeURIComponent(j.session_id); return; }
             if (j.restart) { wrap.classList.remove('pp-busy'); say(''); return actions.restart(); }
             wrap.classList.remove('pp-busy');
             say(j.error === 'country_not_served' ? 'Cette adresse de livraison ne correspond pas au pays choisi dans le panier. Changez le pays de livraison, puis réessayez.' : 'Le paiement n\'a pas pu être finalisé. Aucun montant n\'a été débité ; réessayez ou payez par carte.');

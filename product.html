@@ -2380,7 +2380,7 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
     </section>` : ''}
 
     <!-- SECTION PREUVES : test d'usage réel + littérature sur l'actif, avec bouton d'ajout au panier -->
-    ${(() => { p._eff = (p.efficacy && p.efficacy.stats && p.efficacy.source) ? p.efficacy : { pending:true, claim:"Ce soin fait l'objet d'un test d'usage. Ses résultats seront publiés ici très prochainement.", stats:(p.efficacy_when || ['Après 3 semaines','Après 2 mois','Après 3 mois']).map(w => ({when:w})), source:'' }; return p._eff; })() ? `<section class="eff${p._eff.pending ? ' eff-pending' : ''}${p.projection && !p._eff.pending ? ' eff--prj' : ''}" id="efficacy-section">
+    ${(() => { p._eff = (p.efficacy && p.efficacy.stats && p.efficacy.source) ? p.efficacy : { pending:true, claim: window.OnaeI18n ? "This product is currently undergoing a user test. Results will be shared here as soon as they are available." : "Ce soin fait l'objet d'un test d'usage. Ses résultats seront publiés ici très prochainement.", stats:(p.efficacy_when || (window.OnaeI18n ? ['After 3 weeks','After 2 months','After 3 months'] : ['Après 3 semaines','Après 2 mois','Après 3 mois'])).map(w => ({when:w})), source:'' }; return p._eff; })() ? `<section class="eff${p._eff.pending ? ' eff-pending' : ''}${p.projection && !p._eff.pending ? ' eff--prj' : ''}" id="efficacy-section">
       <div class="eff-glow" aria-hidden="true"></div>
       <div class="eff-in">
         <div class="eff-head">
@@ -2391,8 +2391,9 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
         <div class="eff-line" aria-hidden="true"><i></i></div>
         ${(p.projection && p.projection.steps && p.projection.steps.length && !p._eff.pending) ? (() => {
           const PR = p.projection, PS = PR.steps, ST = p._eff.stats;
-          const MO = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-          const dateIn = n => { const d = new Date(); d.setDate(d.getDate() + n); return 'Vers le ' + d.getDate() + ' ' + MO[d.getMonth()]; };
+          const isEn = !!window.OnaeI18n;
+          const MO = isEn ? ['January','February','March','April','May','June','July','August','September','October','November','December'] : ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+          const dateIn = n => { const d = new Date(); d.setDate(d.getDate() + n); return (isEn ? 'Around ' : 'Vers le ') + d.getDate() + ' ' + MO[d.getMonth()]; };
           return `<div class="prj" id="prj" data-days="${PS.map(s => +s.days || 0).join(',')}">
           <div class="prj-mir">
             <div class="prj-wrap">
@@ -2667,8 +2668,9 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
   if (prj && p && p.projection) {
     const PS = p.projection.steps || [];
     const ST = (p.efficacy && p.efficacy.stats) || [];
-    const MO = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-    const dateIn = n => { const d = new Date(); d.setDate(d.getDate() + (+n || 0)); return 'Vers le ' + d.getDate() + ' ' + MO[d.getMonth()]; };
+    const isEn = !!window.OnaeI18n;
+    const MO = isEn ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    const dateIn = n => { const d = new Date(); d.setDate(d.getDate() + (+n || 0)); return (isEn ? 'Around ' : 'Vers le ') + d.getDate() + ' ' + MO[d.getMonth()]; };
     const q = s => prj.querySelector(s);
     const phs = prj.querySelectorAll('.prj-ph'), dots = prj.querySelectorAll('.prj-dot'), labs = prj.querySelectorAll('.prj-lab');
     const say = q('#prjSay'), tag = q('#prjTag'), fill = q('#prjFill'),
@@ -3011,10 +3013,11 @@ function toggleFaq(el) {
 /* PRODUCTS_DATA est chargé depuis le serveur — plus de copie inline */
 function init() {
   const params = new URLSearchParams(window.location.search);
-  const fromPath = (location.pathname.match(/^\/produits\/([^/]+)/) || [])[1];
+  const fromPath = (location.pathname.match(/^\/(?:en\/)?produits\/([^/]+)/) || [])[1];
   const id = params.get('id') || (fromPath && decodeURIComponent(fromPath)) || 'serum-anti-age-peptides';
   fetch('/products.json?v=313')
     .then(r => r.json())
+    .then(data => window.OnaeI18n ? window.OnaeI18n.localizeCatalog(data.products || []).then(products => { data.products = products; return data; }) : data)
     .then(data => {
       window.__PRODS = data.products;
       product = data.products.find(p => p.id === id || p.slug === id)

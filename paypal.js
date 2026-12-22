@@ -57,7 +57,12 @@ module.exports = function createPaypal(dataDir) {
 
   /* Crée la commande chez PayPal à partir des lignes déjà calculées par stripe.js */
   async function createOrder(o) {
-    const lines = o.lineItems.filter(li => !(li.price_data.product_data.name || '').startsWith('Livraison'));
+    const lines = o.lineItems.filter(li => {
+      const pd = li.price_data && li.price_data.product_data || {};
+      const md = pd.metadata || {};
+      // Shipping is sent in PayPal's shipping breakdown, never counted again as a merchandise item.
+      return md.type !== 'shipping' && !/^(?:Livraison|Onaé shipping|International shipping)\b/i.test(pd.name || '');
+    });
     const itemTotal = lines.reduce((s, li) => s + li.price_data.unit_amount * li.quantity, 0);
     const items = lines.map(li => {
       const pd = li.price_data.product_data, md = pd.metadata || {};
@@ -77,9 +82,9 @@ module.exports = function createPaypal(dataDir) {
         amount: { currency_code: 'EUR', value: eur(total), breakdown }, items,
       }],
       payment_source: { paypal: { experience_context: {
-        brand_name: 'Onaé Paris', locale: 'fr-FR', user_action: 'PAY_NOW',
+        brand_name: 'Onaé Paris', locale: o.lang === 'en' ? 'en-GB' : 'fr-FR', user_action: 'PAY_NOW',
         shipping_preference: o.physical ? 'GET_FROM_FILE' : 'NO_SHIPPING',
-        return_url: 'https://www.onaeparis.fr/panier.html', cancel_url: 'https://www.onaeparis.fr/panier.html?canceled=1',
+        return_url: 'https://www.onaeparis.fr' + (o.lang === 'en' ? '/en' : '') + '/panier.html', cancel_url: 'https://www.onaeparis.fr' + (o.lang === 'en' ? '/en' : '') + '/panier.html?canceled=1',
       } } },
     };
     const r = await api('POST', '/v2/checkout/orders', body);

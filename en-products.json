@@ -1,0 +1,3361 @@
+{
+  "serum-anti-age-peptides": {
+    "name": "Age-Defying Face Serum",
+    "name_line2": "with Peptides",
+    "subtitle": "Natural peptides + hyaluronic acid + antioxidants. Plumper-looking skin and softened fine lines.",
+    "description": "A peptide-powered face serum that helps skin look smoother, plumper and more radiant. Its formula combines Hexapeptide-11, hyaluronic acid, blueberry seed oil and antioxidant-rich botanical extracts.",
+    "benefits": [
+      {
+        "title": "Skin that looks visibly younger",
+        "desc": "Peptides help smooth the look of wrinkles and fine lines, so your reflection looks refreshed."
+      },
+      {
+        "title": "A plumper, more vibrant-looking face",
+        "desc": "Hyaluronic acid helps replenish skin with moisture for a plumper-looking feel."
+      },
+      {
+        "title": "The firmness of your best years",
+        "desc": "Organic blueberry and antioxidants help maintain skin's natural suppleness."
+      },
+      {
+        "title": "A glow that gets noticed",
+        "desc": "Vitamin C and ginkgo help revive radiance and brighten the look of the complexion."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to a clean, dry face in the morning and/or evening."
+      },
+      {
+        "title": "Apply",
+        "desc": "Dispense 2–3 pumps onto your fingertips and gently pat over the face and neck."
+      },
+      {
+        "title": "Massage",
+        "desc": "Massage in upward circular motions until fully absorbed."
+      },
+      {
+        "title": "Finish",
+        "desc": "Allow to absorb before applying your usual moisturiser. Avoid the eye area."
+      }
+    ],
+    "faq": [
+      {
+        "q": "From what age can I use this serum?",
+        "a": "This serum is suitable from age 25, when the first visible signs of ageing may begin to appear. It is suitable for all skin types."
+      },
+      {
+        "q": "How long does it take to see results?",
+        "a": "The first improvements in hydration and radiance may be visible after 2 weeks. For a more complete anti-ageing routine, regular use over 4–8 weeks is recommended."
+      },
+      {
+        "q": "Can I use it with other skincare products?",
+        "a": "Yes. Apply the serum after cleansing and before your moisturiser. It pairs well with the Onaé peptide eye cream."
+      },
+      {
+        "q": "Is the serum suitable for sensitive skin?",
+        "a": "The formula is gentle and enriched with soothing organic aloe vera. If your skin is very reactive, test it on a small area first."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Peptide Anti-Age Serum 30 ml"
+      },
+      "duo": {
+        "name": "Peptide Anti-Age Duo",
+        "description": "Peptide Serum + Firming Peptide Cream"
+      },
+      "routine": {
+        "name": "Peptide Anti-Age Routine",
+        "description": "Serum + Face Cream + Peptide Eye Cream"
+      }
+    },
+    "fatigue_active": {
+      "name": "Hexapeptide-11",
+      "tag": "Signature peptide",
+      "intro": "A short chain of amino acids, Onaé's signature active, combined with two forms of hyaluronic acid and vitamins C and E.",
+      "actions": [
+        {
+          "damage": "Visible signs of tiredness",
+          "title": "Skin that looks firmer",
+          "text": "The peptide helps skin regain its bounce, so features marked by short nights appear visibly smoother."
+        },
+        {
+          "damage": "Dull-looking complexion",
+          "title": "The glow of a rested-looking face",
+          "text": "Vitamins C and E help protect skin from everyday environmental stressors and revive a complexion dulled by stress."
+        },
+        {
+          "damage": "Skin feeling tight",
+          "title": "Lasting comfort",
+          "text": "Two forms of hyaluronic acid help retain water at the skin's surface, keeping it supple even on busy days."
+        }
+      ],
+      "feel": "In the morning mirror, the week no longer shows on your face."
+    },
+    "texture": {
+      "img": "texture-serum-anti-age-peptides",
+      "title": "A translucent pink serum.",
+      "text": "A drop that glides over the skin and melts in, for a light touch in the morning and/or evening.",
+      "chips": [
+        "Lightweight & translucent",
+        "2–3 pumps",
+        "Morning and/or evening"
+      ]
+    },
+    "science": [
+      {
+        "name": "Hexapeptide-11",
+        "inci": "Hexapeptide-11",
+        "tag": "The signature peptide",
+        "c": "#c98a3a",
+        "x": 40,
+        "y": 42,
+        "role": "A short chain of six amino acids, originally isolated from yeast.",
+        "study": "In human skin cells, it activates fibroblast clean-up and antioxidant defence systems, helping protect them from premature ageing linked to oxidative stress. In volunteers, it improved skin elasticity.",
+        "kind": "Laboratory study + measurements in volunteers",
+        "feel": "Skin that looks firmer and more supple.",
+        "ref": {
+          "label": "Sklirou et al., Redox Biology, 2015",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4434199/"
+        },
+        "short": "In skin cells, it strengthens defences against oxidative stress; in volunteers, skin elasticity improved.",
+        "bar": "Peptide"
+      },
+      {
+        "name": "Hyaluronic acid",
+        "inci": "Hyaluronate de sodium + Acide hyaluronique hydrolysé",
+        "tag": "Two molecular sizes",
+        "c": "#6f9fd6",
+        "x": 58,
+        "y": 58,
+        "role": "The larger molecule helps retain water at the surface; the smaller form is finer and penetrates the upper layers of the epidermis more easily.",
+        "study": "In a placebo-controlled study, creams containing 0.1% hyaluronic acid improved skin hydration and elasticity; smaller forms also reduced wrinkle depth.",
+        "kind": "Placebo-controlled study in volunteers",
+        "feel": "Supple, plump-feeling skin that stays comfortable throughout the day.",
+        "ref": {
+          "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+        },
+        "short": "Compared with placebo, it improved skin hydration and elasticity; the smaller form reduced wrinkle depth.",
+        "bar": "Hyaluronic acid"
+      },
+      {
+        "name": "Aloe vera",
+        "inci": "Jus de feuille d'Aloe Barbadensis",
+        "tag": "The formula's first ingredient",
+        "c": "#7fae7c",
+        "x": 30,
+        "y": 64,
+        "role": "The serum's base is aloe vera leaf juice, not water: it is the most abundant ingredient in the formula.",
+        "study": "Formulas containing aloe vera improved skin hydration measured in volunteers, thanks to polysaccharides that capture and retain water.",
+        "kind": "Study in volunteers (instrumental measurements)",
+        "feel": "A fresh, soothing sensation from the very first drop.",
+        "ref": {
+          "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+        },
+        "short": "Its natural sugars capture water; skin hydration improved in measurements taken from volunteers.",
+        "bar": "Aloe vera"
+      },
+      {
+        "name": "Vitamins C & E",
+        "inci": "Palmitate d'ascorbyle + Tocophérol",
+        "tag": "The antioxidant duo",
+        "c": "#e0a33a",
+        "x": 68,
+        "y": 34,
+        "role": "Vitamin E is one of the skin's main natural antioxidants; vitamin C helps it regenerate. They work together.",
+        "study": "A scientific review reports the antioxidant properties of vitamin E applied to the skin and its role in supporting the skin barrier against oxidative stress.",
+        "kind": "Review of scientific literature",
+        "feel": "A brighter-looking complexion, with less dullness.",
+        "ref": {
+          "label": "Thiele et al., Dermatologic Surgery, 2005",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
+        },
+        "short": "Well-known skin antioxidants, they help support the skin barrier against oxidative stress.",
+        "bar": "Vitamins C & E"
+      }
+    ],
+    "efficacy": {
+      "claim": "Participants in the user test reported an improvement in their skin: wrinkles and fine lines appeared softened, skin looked plumper and firmer, and the complexion looked brighter and more radiant.",
+      "stats": [
+        {
+          "pct": 89,
+          "when": "After 3 weeks"
+        },
+        {
+          "pct": 92,
+          "when": "After 1 month"
+        },
+        {
+          "pct": 97,
+          "when": "After 2 months"
+        }
+      ],
+      "source": "User test with 50 volunteers, based on self-assessment. First results were collected after 3 weeks of use. Results may vary from person to person."
+    },
+    "projection": {
+      "title": "Your skin, <em>in two months</em>",
+      "stat_label": "of participants reported an improvement in their skin",
+      "note": "Illustrative projections. Dates are indicative and assume delivery in France and regular use.",
+      "steps": [
+        {
+          "img": "proj-peptides-3sem.jpg",
+          "label": "3 weeks",
+          "days": 21,
+          "mirror": "I can feel it",
+          "title": "You can <em>see</em> it.",
+          "text": "One morning, the mirror surprises you: features look smoother and the complexion less dull."
+        },
+        {
+          "img": "proj-peptides-1mois.jpg",
+          "label": "1 month",
+          "days": 30,
+          "mirror": "I can see it",
+          "title": "People <em>notice</em>.",
+          "text": "The compliments begin. Skin looks plumper and firmer, and fine lines appear softened."
+        },
+        {
+          "img": "proj-peptides-2mois.jpg",
+          "label": "2 months",
+          "days": 60,
+          "mirror": "",
+          "title": "It feels like <em>you</em>.",
+          "text": "The complexion looks revived and radiance returns. Skin looks denser and more vibrant."
+        }
+      ]
+    },
+    "image_alt": "Onaé Age-Defying Face Serum with Peptides",
+    "ingredients": [
+      "Organic Aloe Barbadensis (Aloe)",
+      "Glycerin",
+      "Organic Jojoba Oil",
+      "Hexapeptide-11",
+      "Hydrolyzed Hyaluronic Acid",
+      "Sodium Hyaluronate",
+      "Organic Blueberry Seed Oil",
+      "Strawberry Seed Oil",
+      "Ginkgo Biloba Extract",
+      "Ascorbyl Palmitate (Vitamin C)",
+      "Tocopherol (Vitamin E)",
+      "Dipalmitoyl Hydroxyproline",
+      "Phytosterols"
+    ]
+  },
+  "huile-fortifiante-romarin": {
+    "name": "Strengthening Hair & Scalp Oil",
+    "name_line2": "with Rosemary",
+    "subtitle": "Rosemary + peppermint + 8 botanical oils. Nourishes the scalp, strengthens hair and boosts shine.",
+    "description": "A nourishing blend of rosemary, peppermint and eight botanical oils, designed to care for the scalp while leaving hair softer, stronger-looking and shinier.",
+    "benefits": [
+      {
+        "title": "Stronger-looking hair, day after day",
+        "desc": "Rosemary and nettle support hair that looks stronger and more resilient."
+      },
+      {
+        "title": "Mirror-like shine",
+        "desc": "Argan and hemp oils help coat the hair fibre for softness and shine."
+      },
+      {
+        "title": "A nourished, cared-for scalp",
+        "desc": "Avocado, olive and organic sweet almond oils nourish the scalp."
+      },
+      {
+        "title": "An invigorating massage ritual",
+        "desc": "Peppermint provides a refreshing sensation during your scalp massage."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Apply",
+        "desc": "Use the dropper to apply a few drops directly to the scalp, section by section, or through the lengths."
+      },
+      {
+        "title": "Massage",
+        "desc": "Massage with your fingertips in small circles for 2–3 minutes to distribute the oil."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for at least 15 minutes, or overnight for a more intensive treatment."
+      },
+      {
+        "title": "Wash",
+        "desc": "Wash with your usual shampoo. Use 1–3 times a week."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is it suitable for all hair types?",
+        "a": "Yes, the formula is suitable for all hair types. For fine hair, focus on the scalp and wash out after 15–30 minutes."
+      },
+      {
+        "q": "How long should I leave it on?",
+        "a": "Leave it on for at least 15 minutes before shampooing. You can also leave it overnight for a more intensive treatment."
+      },
+      {
+        "q": "How often should I use it?",
+        "a": "Use 1–3 times a week, massaging it into the scalp. Consistency is key."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Rosemary Strengthening Oil 30 ml"
+      },
+      "duo-force-brillance": {
+        "name": "Strength & Shine Duo",
+        "description": "Rosemary Strengthening Oil + Keratin Repair Hair Mask"
+      },
+      "rituel-cuir-chevelu": {
+        "name": "Strength & Shine Ritual",
+        "description": "Rosemary Strengthening Oil + Revitalising Scalp Serum + Keratin Repair Hair Mask"
+      }
+    },
+    "ingredients": [
+      "Organic Sunflower Oil",
+      "Organic Castor Oil",
+      "Organic Sweet Almond Oil",
+      "Organic Argan Oil",
+      "Organic Hemp Seed Oil",
+      "Organic Olive Oil",
+      "Organic Avocado Oil",
+      "Organic Peppermint Essential Oil",
+      "Organic Rosemary Essential Oil",
+      "Organic Nettle Extract"
+    ]
+  },
+  "masque-cheveux-keratine": {
+    "name": "Intensive Keratin Hair Mask",
+    "name_line2": "Repairing Treatment",
+    "subtitle": "Keratin + wheat proteins + vitamin E. Helps repair, strengthen and rehydrate hair while restoring shine.",
+    "description": "An intensive hair mask formulated with keratin, wheat proteins and vitamin E to help smooth, nourish and strengthen dry or damaged-looking hair.",
+    "benefits": [
+      {
+        "title": "Salon-like hair, at home",
+        "desc": "Keratin helps care for weakened areas of the hair, leaving lengths and ends looking smoother."
+      },
+      {
+        "title": "Less breakage, more length",
+        "desc": "Helps hair feel more resilient and reduces the look of breakage and split ends."
+      },
+      {
+        "title": "Softness you'll want to touch",
+        "desc": "Shea, avocado and organic coconut oils nourish dry-feeling hair."
+      },
+      {
+        "title": "Brilliant shine",
+        "desc": "Vitamin E and minerals help restore softness, shine and luminosity."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wash",
+        "desc": "After shampooing, gently squeeze excess water from your hair with a towel."
+      },
+      {
+        "title": "Apply",
+        "desc": "Distribute generously through the lengths and ends, focusing on damaged areas."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for 5–10 minutes while the keratin cares for the hair fibre."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly with lukewarm water. Use 1–2 times a week."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "Suitable for dry, damaged, fragile hair or hair with split ends, whether straight, wavy, curly or coily."
+      },
+      {
+        "q": "How often should I use it?",
+        "a": "Use 1–2 times a week after shampooing, in place of your usual conditioner."
+      },
+      {
+        "q": "Can I combine it with other Onaé products?",
+        "a": "Yes. Use the Scalp Scrub once a week, apply the mask through the lengths, and finish with the Keratin Hair Mist for everyday care."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Intensive Keratin Repair Hair Mask 170 ml"
+      },
+      "duo-force-brillance": {
+        "name": "Strength & Shine Duo",
+        "description": "Keratin Repair Hair Mask + Rosemary Strengthening Oil"
+      },
+      "rituel-cuir-chevelu": {
+        "name": "Strength & Shine Ritual",
+        "description": "Keratin Repair Hair Mask + Revitalising Scalp Serum + Rosemary Strengthening Oil"
+      }
+    },
+    "ingredients": [
+      "Hydrolyzed Keratin",
+      "Wheat Proteins",
+      "Vitamin E",
+      "Organic Shea Butter",
+      "Organic Avocado",
+      "Organic Sweet Almond"
+    ]
+  },
+  "shampoing-keratine": {
+    "name": "Nourishing & Volumising Shampoo",
+    "name_line2": "with Keratin",
+    "subtitle": "Hydrolysed keratin + moisturising complex. Hair feels fuller, stronger, smoother, softer and protected.",
+    "description": "A nourishing shampoo with hydrolysed keratin and a moisturising complex to cleanse hair while helping it feel softer, smoother and fuller.",
+    "benefits": [
+      {
+        "title": "Volume from the first wash",
+        "desc": "Keratin helps coat each strand for hair that looks fuller."
+      },
+      {
+        "title": "Stronger, more resilient hair",
+        "desc": "Helps reinforce the hair fibre and reduce the look of breakage."
+      },
+      {
+        "title": "Smooth, manageable softness",
+        "desc": "Organic rosemary and mint help leave hair feeling soft and manageable."
+      },
+      {
+        "title": "Natural-looking shine",
+        "desc": "Hair looks smoother, softer and more luminous with every wash."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wet",
+        "desc": "Thoroughly wet your hair with lukewarm water."
+      },
+      {
+        "title": "Apply",
+        "desc": "Work a small amount into a lather, gently massaging the scalp before moving through the lengths."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly with lukewarm water. Repeat if needed."
+      },
+      {
+        "title": "Complete",
+        "desc": "For best results, pair with the Onaé Keratin Repairing Hair Mask 1–2 times a week."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "Suitable for all hair types, especially fragile, brittle, damaged or fine hair lacking volume. It can also be used on coloured hair."
+      },
+      {
+        "q": "How often should I use it?",
+        "a": "Use with each wash in place of your usual shampoo. For a complete routine, pair it with the Onaé Keratin Repairing Hair Mask."
+      },
+      {
+        "q": "Can I use it with the Onaé mask?",
+        "a": "Yes. This is an ideal routine: shampoo with each wash, then apply the mask through the lengths 1–2 times a week."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Nourishing & Volumising Keratin Shampoo 390 ml"
+      },
+      "duo-shampoing-masque-keratine": {
+        "name": "Keratin Volume & Repair Duo",
+        "description": "Nourishing & Volumising Keratin Shampoo + Intensive Keratin Repair Hair Mask"
+      },
+      "rituel-keratine-shampoing": {
+        "name": "Ultimate Keratin Ritual",
+        "description": "Nourishing & Volumising Keratin Shampoo + Intensive Keratin Repair Hair Mask + Keratin Hair Mist"
+      }
+    },
+    "ingredients": [
+      "Hydrolyzed Keratin",
+      "Organic Rosemary Oil",
+      "Organic Peppermint Oil",
+      "Organic Glycerin",
+      "Organic Chanterelle Extract",
+      "Moisturising PCA Complex"
+    ]
+  },
+  "shampoing-boucles": {
+    "name": "Hydrating Shampoo",
+    "name_line2": "for Curly Hair",
+    "subtitle": "Aloe vera & argan oil. Helps redefine, rehydrate and protect curls while enhancing their shine.",
+    "description": "A curl-friendly shampoo with aloe vera and argan oil, created to cleanse gently while helping curls feel hydrated, defined and supple.",
+    "benefits": [
+      {
+        "title": "Curls that feel like you",
+        "desc": "Argan oil and aloe vera help redefine curls from the first wash."
+      },
+      {
+        "title": "Soft, hydrated curls",
+        "desc": "Glycerin and flaxseed help hydrate curls so they feel soft and lively."
+      },
+      {
+        "title": "Easier detangling",
+        "desc": "Helps detangle without weighing hair down, making styling easier."
+      },
+      {
+        "title": "Gentle care",
+        "desc": "A gentle cleansing base with coco-glucoside, in a vegan formula."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wet",
+        "desc": "Thoroughly wet your curly hair with lukewarm water."
+      },
+      {
+        "title": "Apply",
+        "desc": "Work a small amount between your palms and gently massage the scalp, then the lengths and ends."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly with lukewarm water. Repeat if needed."
+      },
+      {
+        "title": "Complete",
+        "desc": "For more defined, nourished curls, apply the Onaé Hair Mask through the lengths after shampooing, 1–2 times a week."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "This shampoo is specially formulated for curly, dehydrated, dull or hard-to-style hair. It is also suitable for wavy hair."
+      },
+      {
+        "q": "How often should I use it?",
+        "a": "Use with each wash in place of your usual shampoo. For extra care, pair it with the Onaé Hair Mask 1–2 times a week."
+      },
+      {
+        "q": "Does it contain sulphates?",
+        "a": "No. The formula uses coco-glucoside and cocamidopropyl betaine, mild cleansing agents of natural origin that cleanse without harshly stripping curly hair."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Hydrating Curly Hair Shampoo 390 ml"
+      },
+      "duo-boucles": {
+        "name": "Hydrated Curls Duo",
+        "description": "Hydrating Curly Hair Shampoo + 3-in-1 Hydrating Curl Treatment"
+      },
+      "trio-boucles": {
+        "name": "Perfect Curls Ritual",
+        "description": "Hydrating Curly Hair Shampoo + 3-in-1 Hydrating Curl Treatment + Anti-Frizz Hair Mist"
+      }
+    },
+    "ingredients": [
+      "Aloe Vera",
+      "Argan Oil",
+      "Flaxseed Extract",
+      "Coconut Extract",
+      "Glycerin",
+      "Inulin"
+    ]
+  },
+  "apres-shampoing-hydratant": {
+    "name": "Hydrating Conditioner",
+    "name_line2": "with Argan Oil",
+    "subtitle": "Argan oil & wheat proteins. Helps rehydrate and strengthen hair, care for the ends and restore volume and shine.",
+    "description": "A hydrating conditioner with argan oil and wheat proteins to soften lengths, ease detangling and leave hair feeling nourished.",
+    "benefits": [
+      {
+        "title": "Silky-soft hair",
+        "desc": "Argan and coconut oils help smooth the ends for an irresistibly soft feel."
+      },
+      {
+        "title": "Hydrated, stronger-feeling hair",
+        "desc": "Aloe vera and wheat proteins help restore moisture and strength."
+      },
+      {
+        "title": "Movement and shine",
+        "desc": "Helps detangle without weighing hair down, preserving movement and shine."
+      },
+      {
+        "title": "A natural, vegan formula",
+        "desc": "Made with aloe vera juice and organic ingredients in a vegan formula."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wash",
+        "desc": "After using your Onaé shampoo, gently squeeze excess water from your hair."
+      },
+      {
+        "title": "Apply",
+        "desc": "Work a small amount through the lengths and ends, avoiding the roots."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for a few minutes, gently detangling with your fingers or a wide-tooth comb."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly with lukewarm water for soft, lightweight, luminous hair."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "Suitable for all hair types, especially fragile, dehydrated or dull hair, and hair with dry or brittle ends."
+      },
+      {
+        "q": "How often should I use it?",
+        "a": "Use after every shampoo. For more intensive care, pair it with the Onaé Hair Mask 1–2 times a week."
+      },
+      {
+        "q": "Will it weigh my hair down?",
+        "a": "When applied to the lengths and ends and rinsed thoroughly, it nourishes and detangles without weighing hair down."
+      },
+      {
+        "q": "Does it contain gluten?",
+        "a": "The formula contains hydrolysed wheat protein. If you have a known sensitivity, test on a small area before first use."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Hydrating Conditioner 290 ml"
+      },
+      "duo-hydratation-cheveux": {
+        "name": "Silky Hydration Duo",
+        "description": "Hydrating Conditioner + Gentle Hydrating Shampoo"
+      },
+      "rituel-hydratation-cheveux": {
+        "name": "Intense Hydration Ritual",
+        "description": "Hydrating Conditioner + Gentle Hydrating Shampoo + Revitalising Scalp Serum"
+      }
+    },
+    "ingredients": [
+      "Aloe Vera",
+      "Argan Oil",
+      "Wheat Proteins",
+      "Coconut Oil",
+      "Ginkgo Biloba",
+      "Burdock"
+    ]
+  },
+  "shampoing-sec-quick-refresh": {
+    "name": "Quick Refresh Dry Shampoo",
+    "name_line2": "",
+    "subtitle": "Rice starch & botanical extracts. Refreshes hair and adds lightness and volume in seconds, with no rinsing.",
+    "description": "A no-rinse dry shampoo with rice starch and botanical extracts, designed to refresh roots and add a feeling of lightness between washes.",
+    "benefits": [
+      {
+        "title": "Fresh-looking hair in 30 seconds",
+        "desc": "Rice starch absorbs excess sebum without water or rinsing."
+      },
+      {
+        "title": "Volume when you're in a hurry",
+        "desc": "Flat-looking hair gains body from the roots."
+      },
+      {
+        "title": "A soothed-feeling scalp",
+        "desc": "Echinacea and panthenol help care for a scalp prone to discomfort."
+      },
+      {
+        "title": "Your bag essential",
+        "desc": "A fine, non-aerosol mist to keep in your bag. Vegan."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Shake",
+        "desc": "Shake the bottle well before each use."
+      },
+      {
+        "title": "Spray",
+        "desc": "On dry hair, spray about 20 cm from the roots, section by section."
+      },
+      {
+        "title": "Massage",
+        "desc": "Gently massage with your fingertips to distribute the product, then leave for a few moments."
+      },
+      {
+        "title": "Style",
+        "desc": "Brush or style to remove any excess. Hair feels fresh, light and full of volume."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "Suitable for all hair types, including curly hair. Ideal between washes or to refresh flat-looking hair."
+      },
+      {
+        "q": "Does it leave white marks?",
+        "a": "The fine mist is designed to distribute evenly. Shake well, spray from a distance and brush after application for an invisible-looking finish."
+      },
+      {
+        "q": "Can it replace shampoo?",
+        "a": "It helps extend freshness between washes but does not replace a regular shampoo. Alternate with your Onaé shampoo."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Quick Refresh Dry Shampoo 100 ml"
+      },
+      "duo-fraicheur-cuir-chevelu": {
+        "name": "Ultimate Freshness Duo",
+        "description": "Quick Refresh Dry Shampoo + Rosemary & Mint Scalp Scrub"
+      },
+      "rituel-fraicheur-cuir-chevelu": {
+        "name": "Scalp Care Ritual",
+        "description": "Quick Refresh Dry Shampoo + Rosemary & Mint Scalp Scrub + Revitalising Scalp Serum"
+      }
+    },
+    "ingredients": [
+      "Rice Starch",
+      "Panthenol",
+      "Echinacea",
+      "Rhodiola",
+      "Glycerin"
+    ]
+  },
+  "apres-shampoing-agrumes": {
+    "name": "Refreshing Citrus Conditioner",
+    "name_line2": "",
+    "subtitle": "Natural citrus extracts & wheat protein. Nourishes hair, smooths the ends and helps restore softness, shine and manageability.",
+    "description": "A refreshing conditioner with citrus extracts and wheat protein to nourish lengths, smooth the ends and make detangling easier.",
+    "benefits": [
+      {
+        "title": "A burst of vitality",
+        "desc": "Lemon and sweet orange bring a lively scent and help hair look luminous."
+      },
+      {
+        "title": "Soft, supple hair",
+        "desc": "Betaine and panthenol help restore softness and vitality to dry-feeling hair."
+      },
+      {
+        "title": "Smoother-looking ends",
+        "desc": "Wheat protein helps coat and smooth damaged-looking ends."
+      },
+      {
+        "title": "Easy detangling",
+        "desc": "A creamy texture that helps detangle instantly."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wash",
+        "desc": "After shampooing, gently squeeze out excess water."
+      },
+      {
+        "title": "Apply",
+        "desc": "Work a small amount through the lengths and ends, avoiding the roots."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for 1–3 minutes so the ingredients can care for the hair fibre."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly with lukewarm water. Hair feels soft, smooth and easy to detangle."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "Suitable for all hair types, especially dull, dry or damaged hair and hair prone to split ends."
+      },
+      {
+        "q": "Can I use it every day?",
+        "a": "Yes, use after each shampoo. Apply through the lengths and ends, avoiding the roots."
+      },
+      {
+        "q": "Which shampoo should I pair it with?",
+        "a": "It complements all Onaé shampoos for a complete routine, from cleansing to care."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Free delivery in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Refreshing Citrus Conditioner 370 ml"
+      },
+      "duo-agrumes-shampoing-sec": {
+        "name": "Express Freshness Duo",
+        "description": "Refreshing Citrus Conditioner + Quick Refresh Dry Shampoo"
+      },
+      "rituel-fraicheur-agrumes": {
+        "name": "Citrus Freshness Ritual",
+        "description": "Refreshing Citrus Conditioner + Quick Refresh Dry Shampoo + Rosemary & Mint Scalp Scrub"
+      }
+    },
+    "ingredients": [
+      "Lemon Essential Oil",
+      "Sweet Orange Essential Oil",
+      "Hydrolyzed Wheat Protein",
+      "Panthenol",
+      "Betaine"
+    ]
+  },
+  "shampoing-doux-hydratant": {
+    "name": "Gentle Hydrating Shampoo",
+    "name_line2": "",
+    "subtitle": "Aloe vera juice & botanical extracts. Helps rehydrate and soften hair while restoring natural-looking shine.",
+    "description": "A gentle shampoo based on aloe vera juice and botanical extracts, created to cleanse while leaving hair feeling soft and hydrated.",
+    "benefits": [
+      {
+        "title": "Hydration from root to tip",
+        "desc": "Organic aloe vera juice and sodium PCA help replenish moisture throughout the hair fibre."
+      },
+      {
+        "title": "Softness with every wash",
+        "desc": "Gentle cleansing agents leave hair feeling supple and easy to detangle."
+      },
+      {
+        "title": "Luminous-looking hair",
+        "desc": "Ginkgo, burdock and sea kale extracts help enhance shine."
+      },
+      {
+        "title": "A natural, vegan formula",
+        "desc": "Made with aloe vera juice and organic ingredients in a vegan formula."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wet",
+        "desc": "Thoroughly wet your hair with lukewarm water."
+      },
+      {
+        "title": "Apply",
+        "desc": "Place a small amount in your palm and gently massage the scalp, then distribute through the lengths."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly with lukewarm water. Repeat if needed."
+      },
+      {
+        "title": "Complete",
+        "desc": "For softer lengths, follow with the Onaé Hydrating Conditioner."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "Suitable for all hair types, especially dull, dehydrated, fragile or brittle hair."
+      },
+      {
+        "q": "Can I use it every day?",
+        "a": "Yes, its gentle formula is suitable for frequent use. Pair it with the Onaé Hydrating Conditioner for a complete routine."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Gentle Hydrating Shampoo 290 ml"
+      },
+      "duo-hydratation-cheveux": {
+        "name": "Silky Hydration Duo",
+        "description": "Gentle Hydrating Shampoo + Hydrating Conditioner"
+      },
+      "rituel-hydratation-cheveux": {
+        "name": "Intense Hydration Ritual",
+        "description": "Gentle Hydrating Shampoo + Hydrating Conditioner + Revitalising Scalp Serum"
+      }
+    },
+    "ingredients": [
+      "Aloe Leaf Juice",
+      "Ginkgo Biloba",
+      "Burdock",
+      "Sea Kale",
+      "Glycerin"
+    ]
+  },
+  "gommage-cuir-chevelu-romarin-menthe": {
+    "name": "Rosemary & Mint Scalp Scrub",
+    "name_line2": "",
+    "subtitle": "Exfoliating and cleansing care with natural rosemary and mint for a refreshed-feeling scalp and glossy-looking hair.",
+    "description": "A scalp exfoliating treatment with rosemary and mint to help lift away product build-up and leave the scalp feeling fresh.",
+    "benefits": [
+      {
+        "title": "A fresh-feeling scalp",
+        "desc": "Helps lift away the build-up that can weigh down the scalp."
+      },
+      {
+        "title": "Helps remove flakes and impurities",
+        "desc": "Cherry stone powder and kaolin help remove flakes and impurities."
+      },
+      {
+        "title": "A soothing wave of freshness",
+        "desc": "Mint and shea butter help soothe the feeling of irritation and dryness."
+      },
+      {
+        "title": "Energised-looking roots",
+        "desc": "Rosemary and peppermint bring a revitalising, refreshing feel to the roots."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wet",
+        "desc": "Thoroughly wet your hair and scalp."
+      },
+      {
+        "title": "Massage",
+        "desc": "Take a small amount and massage the scalp with your fingertips in small circular motions, section by section."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for 5–15 minutes to let the rosemary and mint work."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly, then wash with your usual shampoo. Use 1–2 times a week."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is it suitable for all hair types?",
+        "a": "Yes, the formula is suitable for all hair and scalp types, including dry scalps or scalps prone to itching."
+      },
+      {
+        "q": "How often should I use it?",
+        "a": "Use 1–2 times a week, in place of or before your usual shampoo. Consistency matters more than frequent use."
+      },
+      {
+        "q": "Can I pair it with the Strengthening Oil?",
+        "a": "Yes. The scrub helps cleanse and prepare the scalp, while the strengthening oil nourishes it afterwards."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Rosemary & Mint Scalp Scrub 170 ml"
+      },
+      "duo-fraicheur-cuir-chevelu": {
+        "name": "Ultimate Freshness Duo",
+        "description": "Rosemary & Mint Scalp Scrub + Quick Refresh Dry Shampoo"
+      },
+      "rituel-fraicheur-agrumes": {
+        "name": "Citrus Freshness Ritual",
+        "description": "Rosemary & Mint Scalp Scrub + Refreshing Citrus Conditioner + Quick Refresh Dry Shampoo"
+      }
+    },
+    "ingredients": [
+      "Rosemary",
+      "Peppermint",
+      "Cherry Kernel Powder",
+      "Kaolin",
+      "Shea Butter",
+      "Hydrolyzed Keratin"
+    ]
+  },
+  "brume-capillaire-keratine": {
+    "name": "Keratin Hair Mist",
+    "name_line2": "",
+    "subtitle": "Hydrolysed keratin + lactic acid + algae extract. Helps smooth, strengthen and add shine without weighing hair down.",
+    "description": "A lightweight leave-in hair mist with hydrolysed keratin, lactic acid and algae extract to help smooth lengths and enhance shine.",
+    "benefits": [
+      {
+        "title": "Eye-catching shine",
+        "desc": "Keratin helps coat the hair fibre for restored shine and luminosity."
+      },
+      {
+        "title": "Soft, easy-glide hair",
+        "desc": "Smoother-feeling hair is easier to detangle."
+      },
+      {
+        "title": "Stronger-feeling hair",
+        "desc": "Keratin and Furcellaria algae help care for fragile hair."
+      },
+      {
+        "title": "Body without heaviness",
+        "desc": "A leave-in mist that adds a feeling of volume in one easy step."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Prepare",
+        "desc": "Apply to clean hair, wet or dry."
+      },
+      {
+        "title": "Spray",
+        "desc": "Spray from about 20 cm, section by section, focusing on lengths and ends."
+      },
+      {
+        "title": "Distribute",
+        "desc": "Comb through to distribute evenly. Do not rinse."
+      },
+      {
+        "title": "Style",
+        "desc": "Style as usual. Reapply during the day if needed to refresh shine."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should I apply it to dry or damp hair?",
+        "a": "Both. Apply to damp hair after shampooing to help detangle, or to dry hair during the day to refresh shine."
+      },
+      {
+        "q": "Should I rinse it out?",
+        "a": "No. This is a leave-in treatment."
+      },
+      {
+        "q": "Will it weigh my hair down?",
+        "a": "No. Its mist texture is very lightweight and suitable for all hair types, including fine hair."
+      },
+      {
+        "q": "Can I combine it with other Onaé products?",
+        "a": "Yes. Use the Rosemary Strengthening Oil on the scalp and the Keratin Hair Mist through the lengths and ends."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Keratin Hair Mist 100 ml"
+      },
+      "duo-brume-masque-keratine": {
+        "name": "Keratin Shine Duo",
+        "description": "Keratin Hair Mist + Keratin Repair Hair Mask"
+      },
+      "rituel-keratine": {
+        "name": "Complete Keratin Ritual",
+        "description": "Keratin Hair Mist + Keratin Repair Hair Mask + Nourishing & Volumising Keratin Shampoo"
+      }
+    },
+    "ingredients": [
+      "Hydrolyzed Keratin",
+      "Lactic Acid",
+      "Furcellaria Algae Extract",
+      "Orange and Lemon Essential Oils"
+    ]
+  },
+  "serum-cuir-chevelu-revitalisant": {
+    "name": "Revitalising Scalp Serum",
+    "name_line2": "",
+    "subtitle": "Lactic acid + sodium hyaluronate + organic nettle. Exfoliates, hydrates and refreshes the scalp.",
+    "description": "A scalp serum with lactic acid, sodium hyaluronate and organic nettle to help refresh the scalp and support a comfortable scalp-care routine.",
+    "benefits": [
+      {
+        "title": "The foundation for stronger-looking hair",
+        "desc": "A healthy-feeling scalp is a great starting point for strong-looking hair."
+      },
+      {
+        "title": "A soothed-feeling scalp",
+        "desc": "Hyaluronate and organic nettle help soothe feelings of tightness and itching."
+      },
+      {
+        "title": "A clean, refreshed scalp",
+        "desc": "Lactic acid gently helps lift away residue and flakes."
+      },
+      {
+        "title": "Instant freshness",
+        "desc": "A fluid, leave-in texture that does not make roots feel greasy."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Section",
+        "desc": "On a clean, dry or slightly damp scalp, part your hair into sections."
+      },
+      {
+        "title": "Apply",
+        "desc": "Use the dropper to apply a few drops directly to the scalp."
+      },
+      {
+        "title": "Massage",
+        "desc": "Massage with your fingertips in small circles to distribute evenly. Do not rinse."
+      },
+      {
+        "title": "Repeat",
+        "desc": "Use 3–4 times a week, or each evening as needed. Avoid the eye area."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should I apply it to dry or damp hair?",
+        "a": "Apply to a clean, dry or slightly damp scalp. There is no need to rinse."
+      },
+      {
+        "q": "Will it make my hair greasy?",
+        "a": "No. Its fluid, water-like texture absorbs quickly without weighing down the roots."
+      },
+      {
+        "q": "Can it cause tingling?",
+        "a": "Lactic acid may cause a slight, temporary tingling sensation on a sensitive scalp. Do not apply to irritated or damaged skin, and test on a small area first."
+      },
+      {
+        "q": "Can I combine it with other Onaé products?",
+        "a": "Yes. Use the Scalp Scrub once a week, the Scalp Serum or Strengthening Oil on the scalp, and the Keratin Hair Mist through the lengths."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Revitalising Scalp Serum 30 ml"
+      },
+      "duo-cuir-chevelu": {
+        "name": "Revitalised Scalp Duo",
+        "description": "Revitalising Scalp Serum + Rosemary Strengthening Oil"
+      },
+      "rituel-cuir-chevelu": {
+        "name": "Strength & Shine Ritual",
+        "description": "Revitalising Scalp Serum + Rosemary Strengthening Oil + Keratin Repair Hair Mask"
+      }
+    },
+    "ingredients": [
+      "Lactic Acid",
+      "Sodium Hyaluronate",
+      "Organic Nettle",
+      "Glycerin"
+    ]
+  },
+  "creme-anti-age-peptides": {
+    "name": "Firming Anti-Age Face Cream",
+    "name_line2": "with Peptides",
+    "subtitle": "Peptide complex. Helps improve the look of elasticity, soften the appearance of wrinkles and restore radiance.",
+    "description": "A peptide-rich face cream designed to moisturise and leave skin looking smoother, firmer and more radiant.",
+    "benefits": [
+      {
+        "title": "Wrinkles look softened",
+        "desc": "Peptides help smooth the appearance of wrinkles and fine lines."
+      },
+      {
+        "title": "Firm, supported-looking skin",
+        "desc": "The look of the facial contour appears more defined."
+      },
+      {
+        "title": "A plumper look from morning",
+        "desc": "Skin feels soft and looks plumper, ready for the day."
+      },
+      {
+        "title": "24-hour comfort",
+        "desc": "Balanced hydration helps keep skin comfortable throughout the day."
+      },
+      {
+        "title": "Skin that looks renewed",
+        "desc": "Skin texture looks more refined and the complexion brighter over time."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin in the morning and/or evening."
+      },
+      {
+        "title": "Apply",
+        "desc": "Massage in upward circular motions until fully absorbed."
+      },
+      {
+        "title": "Pair",
+        "desc": "For best results, apply after your Onaé serum and before any additional finishing step."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is it suitable for all skin types?",
+        "a": "Yes. Its lightweight formula is suitable for all skin types, including sensitive skin. It has been dermatologically tested."
+      },
+      {
+        "q": "At what age should I start using it?",
+        "a": "It is recommended from age 30 as a preventive skincare step, and is particularly suited to skin that starts to lose firmness from age 40."
+      },
+      {
+        "q": "How long before I see results?",
+        "a": "A first plumping effect may be visible from the first applications. Results in the appearance of wrinkles and firmness build with regular use over 4–6 weeks."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Peptide Anti-Age Cream 50 ml"
+      },
+      "duo": {
+        "name": "Peptide Anti-Age Duo",
+        "description": "Peptide Serum + Firming Peptide Cream"
+      },
+      "routine": {
+        "name": "Peptide Anti-Age Routine",
+        "description": "Serum + Face Cream + Peptide Eye Cream"
+      }
+    },
+    "ingredients": [
+      "Jojoba Oil",
+      "Hexapeptide-11",
+      "Hydrolyzed Hyaluronic Acid",
+      "Mango Butter",
+      "Strawberry & Blueberry Oils",
+      "Tocopherol (Vitamin E)"
+    ]
+  },
+  "serum-gelee-prebiotiques": {
+    "name": "Bioactive Jelly Face Serum",
+    "name_line2": "with Prebiotics",
+    "subtitle": "Natural prebiotics + hyaluronic acid. Helps rebalance and soothe skin while reducing the look of imperfections.",
+    "description": "A lightweight jelly serum with prebiotics and hyaluronic acid, designed to hydrate skin and support a balanced-looking complexion.",
+    "benefits": [
+      {
+        "title": "Skin that finally feels calm",
+        "desc": "Prebiotics help support skin balance so it feels more comfortable."
+      },
+      {
+        "title": "Stronger-looking, protected skin",
+        "desc": "Helps care for skin exposed to everyday stressors such as pollution, cold and stress."
+      },
+      {
+        "title": "Fewer visible imperfections, more confidence",
+        "desc": "Helps soothe the look of blemishes and redness for a more even-looking complexion."
+      },
+      {
+        "title": "A fresh, healthy-looking complexion",
+        "desc": "Hyaluronic acid helps plump the look of skin for a fresh, rested appearance."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to a clean, dry face in the morning and/or evening."
+      },
+      {
+        "title": "Apply",
+        "desc": "Dispense 3–4 drops into your palm or onto your fingertips, then distribute over the face."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Gently pat until the jelly is absorbed, focusing on areas with visible imperfections."
+      },
+      {
+        "title": "Finish",
+        "desc": "Follow with your moisturiser. Avoid the eye area."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the difference between prebiotics and probiotics?",
+        "a": "Probiotics are microorganisms. Prebiotics are nutrients that help nourish beneficial bacteria already present on the skin. This serum helps support the skin's natural balance."
+      },
+      {
+        "q": "Is it suitable for blemish-prone skin?",
+        "a": "Yes. Its lightweight jelly texture is non-greasy and the formula helps care for the look of blemishes and redness. It is suitable for all skin types."
+      },
+      {
+        "q": "Can I use it morning and evening?",
+        "a": "Yes. Apply to clean skin in the morning and/or evening before your moisturiser."
+      },
+      {
+        "q": "My skin is very sensitive. Can I use it?",
+        "a": "The formula contains alcohol of organic origin and fragrance. If your skin is very reactive, test the serum on a small area for 24 hours first."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Prebiotic Jelly Serum 30 ml"
+      },
+      "duo": {
+        "name": "Prebiotic Care Duo",
+        "description": "Prebiotic Jelly Serum + Prebiotic Face Mist"
+      },
+      "routine": {
+        "name": "Skin Protection Routine",
+        "description": "Prebiotic Serum + Hyaluronic Acid Anti-Wrinkle Cream + Prebiotic Mist"
+      }
+    },
+    "ingredients": [
+      "Lactobacillus Ferment Lysate",
+      "Hydrolyzed Hyaluronic Acid",
+      "Sodium Hyaluronate",
+      "Organic Glycerin",
+      "Sodium PCA",
+      "Alginate",
+      "Patchouli Oil"
+    ]
+  },
+  "serum-booster-cafeine": {
+    "name": "Caffeine Booster Face Serum",
+    "name_line2": "",
+    "subtitle": "Concentrated caffeine. Helps revive the look of the complexion and reduce the appearance of dark circles and puffiness.",
+    "description": "A refreshing caffeine serum designed to give the complexion a more awake-looking appearance and care for the eye area.",
+    "benefits": [
+      {
+        "title": "The look of a full night's sleep",
+        "desc": "Caffeine helps revive the look of the complexion, even after a short night."
+      },
+      {
+        "title": "Awake-looking eyes, naturally",
+        "desc": "Helps soften the appearance of dark circles and puffiness for a fresher-looking gaze."
+      },
+      {
+        "title": "Smooth, toned-looking skin",
+        "desc": "Helps soften the look of wrinkles and fine lines for a fresh, energised appearance."
+      },
+      {
+        "title": "A light, fresh feel",
+        "desc": "A fluid texture that hydrates without feeling heavy."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to a clean, dry face, preferably in the morning for a refreshing boost."
+      },
+      {
+        "title": "Apply",
+        "desc": "Dispense 1–2 pumps onto your fingertips and distribute over the face."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Under the eyes, gently pat with your ring finger along the orbital bone, keeping away from the eyes."
+      },
+      {
+        "title": "Finish",
+        "desc": "Allow to absorb for a few moments, then apply your moisturiser."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I apply it under my eyes?",
+        "a": "Yes. Gently pat along the orbital bone beneath the eyes. Do not apply to the eyelids or inside the eyes. If it gets into your eyes, rinse thoroughly with clean water."
+      },
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "It is especially suited to the morning: caffeine gives the complexion a refreshing boost to start the day. You can also use it in the evening."
+      },
+      {
+        "q": "Is it suitable for all skin types?",
+        "a": "Yes. It is suitable for all skin types. The formula contains alcohol and essential oils, so if your skin is very sensitive, test it on a small area for 24 hours first."
+      },
+      {
+        "q": "Can I combine it with other Onaé products?",
+        "a": "Yes. Apply after cleansing and before your moisturiser. It pairs well with the Onaé Peptide Anti-Age Face Serum from the same o·boost collection."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Caffeine Booster Serum 30 ml"
+      },
+      "duo": {
+        "name": "Radiance Duo",
+        "description": "Vitamin C Serum + Caffeine Booster Serum"
+      },
+      "trio": {
+        "name": "Radiance Trio",
+        "description": "Vitamin C Serum + Caffeine Booster Serum + Hydration Booster Eye Serum"
+      }
+    },
+    "ingredients": [
+      "Caffeine",
+      "Organic Glycerin",
+      "Alginate",
+      "Cellulose Gum",
+      "Natural Essential Oils"
+    ]
+  },
+  "serum-vitamine-c-boost": {
+    "name": "Vitamin C Boost Face Serum",
+    "name_line2": "Anti-Age",
+    "subtitle": "Vitamin C + hyaluronic acid + ferulic acid. Helps soften the look of wrinkles, hydrate skin and brighten uneven-looking tone.",
+    "description": "A brightening face serum combining vitamin C, hyaluronic acid and ferulic acid to help hydrate skin and enhance its natural radiance.",
+    "benefits": [
+      {
+        "title": "A holiday-like glow",
+        "desc": "Helps bring radiance back to dull-looking skin for a fresh, even-looking complexion."
+      },
+      {
+        "title": "Softer-looking lines, a rested face",
+        "desc": "Hyaluronic acid helps plump the look of skin and soften the appearance of fine lines."
+      },
+      {
+        "title": "Everyday antioxidant care",
+        "desc": "Vitamin C and ferulic acid help care for skin exposed to everyday environmental stressors."
+      },
+      {
+        "title": "Comforting softness",
+        "desc": "Organic jojoba, sea buckthorn and rosehip oils help leave skin feeling supple and comfortable."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin in the morning and/or evening."
+      },
+      {
+        "title": "Dose",
+        "desc": "Dispense 1–2 pumps onto your fingertips."
+      },
+      {
+        "title": "Apply",
+        "desc": "Smooth over the face and neck in gentle upward motions, avoiding the eye area."
+      },
+      {
+        "title": "Complete",
+        "desc": "Allow to absorb, then apply your moisturiser. In the morning, finish with sunscreen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin type is it for?",
+        "a": "It is suitable for all skin types. The formula contains fragrance made with natural essential oils, so if your skin is very sensitive, test it on a small area for 24 hours first."
+      },
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both. Vitamin C is especially popular in the morning; always finish with sunscreen when using it during the day."
+      },
+      {
+        "q": "Can I combine it with other skincare products?",
+        "a": "Yes. Apply after cleansing and before your moisturiser. It naturally complements other products from the o·boost collection."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Vitamin C Boost Anti-Age Serum 30 ml"
+      },
+      "duo": {
+        "name": "Radiance Duo",
+        "description": "Vitamin C Serum + Caffeine Booster Serum"
+      },
+      "trio": {
+        "name": "Radiance Trio",
+        "description": "Vitamin C Serum + Caffeine Booster Serum + Hydration Booster Eye Serum"
+      }
+    },
+    "ingredients": [
+      "Vitamin C",
+      "Hyaluronic Acid",
+      "Ferulic Acid",
+      "Organic Sea Buckthorn Oil",
+      "Organic Rosehip Oil",
+      "Organic Jojoba Oil"
+    ]
+  },
+  "serum-correcteur-pigmentation": {
+    "name": "Correcting Face Serum",
+    "name_line2": "for Uneven Skin Tone",
+    "subtitle": "Vitamin E + alpha-arbutin. Helps reduce the appearance of dark spots and promote a more even-looking complexion.",
+    "description": "A targeted serum with vitamin E and alpha-arbutin, designed to care for uneven-looking skin tone and enhance radiance.",
+    "benefits": [
+      {
+        "title": "Dark spots look softer, confidence returns",
+        "desc": "Alpha-arbutin and Bidens pilosa help reduce the appearance of dark spots."
+      },
+      {
+        "title": "A more even-looking complexion, without make-up",
+        "desc": "Helps soften the look of uneven tone so you can feel confident going bare-faced."
+      },
+      {
+        "title": "Radiance from within",
+        "desc": "Vitamins C and E help revive radiance and provide antioxidant care."
+      },
+      {
+        "title": "Soft skin, never greasy",
+        "desc": "Hyaluronic acid and murumuru butter help leave skin comfortable without a greasy feel."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to a clean, dry face in the morning and/or evening."
+      },
+      {
+        "title": "Apply",
+        "desc": "Dispense 1–2 pumps onto your fingertips and distribute over the face, focusing on areas with dark spots."
+      },
+      {
+        "title": "Massage",
+        "desc": "Massage gently until fully absorbed. Avoid the eye area."
+      },
+      {
+        "title": "Protect",
+        "desc": "Always finish with sunscreen in the morning. This is essential when caring for the appearance of dark spots."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long does it take for dark spots to look lighter?",
+        "a": "Uneven pigmentation takes time to address. Use regularly over several weeks. The complexion may look brighter sooner, while the appearance of dark spots softens gradually."
+      },
+      {
+        "q": "Do I need to use sunscreen?",
+        "a": "Yes, sunscreen is essential. Sun exposure is a leading cause of dark spots, and this formula contains lactic acid and lemon essential oil. Always apply sunscreen after the serum in the morning and avoid prolonged sun exposure."
+      },
+      {
+        "q": "Is it suitable for sensitive skin?",
+        "a": "It is suitable for all skin types. The formula contains essential oils and fragrance, so if your skin is very sensitive, test on a small area for 24 hours first."
+      },
+      {
+        "q": "Can I combine it with other Onaé products?",
+        "a": "Yes. Apply after cleansing and before your moisturiser. It pairs well with the Caffeine Booster Face Serum for a brighter-looking complexion."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Uneven Tone Correcting Serum 30 ml"
+      },
+      "duo": {
+        "name": "Radiance Duo",
+        "description": "Uneven Tone Correcting Serum + Retinol-Alternative Eye Serum"
+      },
+      "trio": {
+        "name": "Radiance Trio",
+        "description": "Uneven Tone Correcting Serum + Retinol-Alternative Eye Serum + Hydrating Anti-Age Day Cream"
+      }
+    },
+    "ingredients": [
+      "Alpha-Arbutin",
+      "Tocopherol (Vitamin E)",
+      "Ascorbyl Palmitate (Vitamin C)",
+      "Bidens Pilosa Extract",
+      "Hyaluronic Acid",
+      "Murumuru Butter",
+      "Organic Sunflower Oil"
+    ]
+  },
+  "serum-alternatif-retinol": {
+    "name": "Retinol-Alternative Antioxidant Serum",
+    "name_line2": "",
+    "subtitle": "Bidens pilosa + vitamins C & E + hyaluronic acid. Helps soften the look of wrinkles and dark spots and refine skin texture.",
+    "description": "An antioxidant serum with Bidens pilosa, vitamins C and E and hyaluronic acid, designed to smooth the look of skin while keeping it comfortable.",
+    "benefits": [
+      {
+        "title": "A retinol-inspired effect, with extra comfort",
+        "desc": "Bidens pilosa helps smooth the look of wrinkles and fine lines in a gentle-feeling formula."
+      },
+      {
+        "title": "A clearer-looking, more even complexion",
+        "desc": "Vitamin C and sea buckthorn help soften the look of dark spots."
+      },
+      {
+        "title": "Silky-smooth-looking skin",
+        "desc": "Gentle lactic acid helps refine the look of skin texture."
+      },
+      {
+        "title": "A fresh, rested look",
+        "desc": "Hyaluronic acid and organic aloe vera help hydrate and soothe the feel of skin."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin in the morning and/or evening."
+      },
+      {
+        "title": "Dose",
+        "desc": "Dispense 1–2 pumps into your palm."
+      },
+      {
+        "title": "Apply",
+        "desc": "Smooth over the face and neck in gentle motions from the centre outwards, avoiding the eye area."
+      },
+      {
+        "title": "Complete",
+        "desc": "Allow to absorb, then apply your moisturiser. In the morning, finish with sunscreen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a retinol alternative?",
+        "a": "Bidens pilosa is a botanical active used as a retinol alternative. It targets the same visible signs of ageing, such as wrinkles, dark spots and uneven texture, in a gentle-feeling formula suitable for morning and evening use."
+      },
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both. In the morning, always finish with sunscreen, especially if you are caring for the appearance of dark spots."
+      },
+      {
+        "q": "Is it suitable for sensitive skin?",
+        "a": "It is suitable for all skin types. It contains fragrance made with natural essential oils, so if your skin is very sensitive, test it on a small area for 24 hours first."
+      },
+      {
+        "q": "Can I combine it with other Onaé products?",
+        "a": "Yes. Apply after cleansing, followed by your eye cream and face moisturiser."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Retinol-Alternative Antioxidant Face Serum 30 ml"
+      },
+      "duo-serums-retinol": {
+        "name": "Retinol-Alternative Serum Duo",
+        "description": "Retinol-Alternative Face Serum + Retinol-Alternative Eye Serum"
+      },
+      "routine-retinol": {
+        "name": "Retinol-Alternative Routine",
+        "description": "Face Serum + Face Cream + Retinol-Alternative Eye Serum"
+      }
+    },
+    "ingredients": [
+      "Bidens Pilosa",
+      "Vitamin C",
+      "Vitamin E",
+      "Hyaluronic Acid",
+      "Organic Aloe Vera",
+      "Organic Sea Buckthorn"
+    ]
+  },
+  "creme-contour-yeux-lissante": {
+    "name": "Smoothing Eye Cream",
+    "name_line2": "",
+    "subtitle": "Hyaluronic acid, aloe vera and organic shea butter. Helps smooth the eye contour and soften the look of dark circles, puffiness and lines.",
+    "description": "A comforting eye cream with hyaluronic acid, aloe vera and organic shea butter to moisturise and smooth the delicate eye area.",
+    "benefits": [
+      {
+        "title": "A fresh, rested-looking gaze",
+        "desc": "Horse chestnut and organic black tea help soften the look of dark circles and puffiness."
+      },
+      {
+        "title": "Softer-looking crow's feet",
+        "desc": "Helps smooth the appearance of crow's feet around the eyes."
+      },
+      {
+        "title": "A firmer-looking eye contour",
+        "desc": "Hyaluronic acid helps hydrate and firm the look of the delicate eye area."
+      },
+      {
+        "title": "A gentle touch of softness",
+        "desc": "Aloe vera, jojoba and organic shea butter provide gentle comfort."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply morning and evening to clean, dry skin."
+      },
+      {
+        "title": "Dose",
+        "desc": "Place a small amount of cream on the tip of your ring finger."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Gently pat along the orbital bone, from the inner corner outwards, keeping away from the eyes."
+      },
+      {
+        "title": "Let absorb",
+        "desc": "Allow the cream to absorb for a few moments before applying make-up or going to bed."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both. Apply morning and evening to clean skin, before make-up in the morning."
+      },
+      {
+        "q": "Is it suitable for sensitive skin?",
+        "a": "It is suitable for all skin types, including mature skin. It contains fragrance made with natural essential oils, so if your skin is very sensitive, test it on a small area for 24 hours first."
+      },
+      {
+        "q": "Can I wear contact lenses with it?",
+        "a": "Yes, as long as you apply it only along the orbital bone and keep it away from the eyes. If it gets into your eyes, rinse thoroughly with clean water."
+      },
+      {
+        "q": "Can I combine it with other Onaé products?",
+        "a": "Yes. Apply your face serum first, then your eye cream, followed by your face moisturiser."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Smoothing Eye Cream 15 ml"
+      },
+      "duo-peeling": {
+        "name": "Fresh Skin Duo",
+        "description": "AHA Face Peel + Smoothing Eye Cream"
+      },
+      "routine-peeling": {
+        "name": "Fresh Skin Routine",
+        "description": "AHA Face Peel + Smoothing Eye Cream + Correcting Niacinamide Face Serum"
+      }
+    },
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Organic Aloe Vera",
+      "Organic Shea Butter",
+      "Organic Horse Chestnut",
+      "Organic Black Tea"
+    ]
+  },
+  "gel-contour-yeux-hydratation-booster": {
+    "name": "Hydration Booster Eye Serum",
+    "name_line2": "",
+    "subtitle": "Multi-weight hyaluronic acid, aloe vera, white tea and organic sage. Rehydrates and smooths the eye contour.",
+    "description": "A lightweight eye serum with multi-weight hyaluronic acid, aloe vera, white tea and organic sage to refresh and hydrate the eye area.",
+    "benefits": [
+      {
+        "title": "A refreshed look in seconds",
+        "desc": "A cool, fresh gel texture that instantly wakes up the look of the eyes."
+      },
+      {
+        "title": "Hydration you can see",
+        "desc": "Multi-weight hyaluronic acid helps replenish moisture around the eyes."
+      },
+      {
+        "title": "Smoother-looking fine lines",
+        "desc": "The eye contour looks smoother, firmer and fresher."
+      },
+      {
+        "title": "Delicate skin, cared for",
+        "desc": "A lightweight film helps retain moisture and care for delicate skin."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply morning and evening to clean, dry skin."
+      },
+      {
+        "title": "Dose",
+        "desc": "Place a small amount of gel on the tip of your ring finger."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Gently pat along the orbital bone, from the inner corner outwards, keeping away from the eyes."
+      },
+      {
+        "title": "Let absorb",
+        "desc": "The gel texture absorbs in seconds, so you can follow with your cream or make-up."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Eye serum or eye cream: which should I choose?",
+        "a": "The lightweight, refreshing Hydration Booster Eye Serum is ideal for a dehydrated, tight-feeling eye contour. The richer o·répare Smoothing Eye Cream is designed for mature skin. You can also alternate: gel in the morning and cream in the evening."
+      },
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both. Its gel texture absorbs quickly and works well under make-up."
+      },
+      {
+        "q": "Is it suitable for sensitive skin?",
+        "a": "It is suitable for all skin types. It contains fragrance, so if your skin is very sensitive, test it on a small area for 24 hours first."
+      },
+      {
+        "q": "Can I wear contact lenses with it?",
+        "a": "Yes, as long as you apply it only along the orbital bone and keep it away from the eyes. If it gets into your eyes, rinse thoroughly with clean water."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Hydration Booster Eye Serum 30 ml"
+      },
+      "duo-regard-eveil": {
+        "name": "Awake Eyes Duo",
+        "description": "Hydration Booster Eye Serum + Caffeine Booster Serum"
+      },
+      "trio": {
+        "name": "Radiance Trio",
+        "description": "Vitamin C Serum + Caffeine Booster Serum + Hydration Booster Eye Serum"
+      }
+    },
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Organic Aloe Vera",
+      "Organic White Tea",
+      "Organic Sage",
+      "Organic Glycerin"
+    ]
+  },
+  "creme-contour-yeux-peptides": {
+    "name": "Peptide Anti-Age Eye Cream",
+    "name_line2": "",
+    "subtitle": "Peptides + vitamins C & E. Helps soften the look of wrinkles and crow's feet for a fresher-looking eye area.",
+    "description": "A peptide eye cream with vitamins C and E, designed to moisturise and soften the appearance of fine lines around the eyes.",
+    "benefits": [
+      {
+        "title": "Younger, more vibrant-looking eyes",
+        "desc": "Its peptide complex helps smooth the first visible signs of ageing."
+      },
+      {
+        "title": "Softer-looking crow's feet",
+        "desc": "Your smiles stay; the look of fine lines is softened."
+      },
+      {
+        "title": "A firmer, toned eye contour",
+        "desc": "With regular use, the eye contour looks firmer and more toned."
+      },
+      {
+        "title": "Bring the light back to your eyes",
+        "desc": "Vitamins C and E, borage and organic blueberry help revive radiance."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply morning and evening to clean, dry skin."
+      },
+      {
+        "title": "Dose",
+        "desc": "Place a small amount of cream on the tip of your ring finger."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Gently pat along the orbital bone, from the inner corner outwards, keeping away from the eyes."
+      },
+      {
+        "title": "Let absorb",
+        "desc": "Allow the cream to absorb for a few moments before applying make-up or going to bed."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both. Apply morning and evening to clean skin, before make-up in the morning."
+      },
+      {
+        "q": "At what age should I start using it?",
+        "a": "Use it when the first fine lines and crow's feet appear, and as part of a routine for mature skin. It is suitable for all skin types."
+      },
+      {
+        "q": "Is it suitable for sensitive skin?",
+        "a": "It contains fragrance made with natural essential oils. If your skin is very sensitive, test it on a small area for 24 hours first."
+      },
+      {
+        "q": "Can I wear contact lenses with it?",
+        "a": "Yes, as long as you apply it only along the orbital bone and keep it away from the eyes. If it gets into your eyes, rinse thoroughly with clean water."
+      },
+      {
+        "q": "Is it part of a routine?",
+        "a": "Yes. It is step 2 of the Onaé Peptide Anti-Age Gift Set, between the face serum and peptide face cream."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Peptide Anti-Age Eye Cream 15 ml"
+      },
+      "duo-yeux": {
+        "name": "Peptide Eye Duo",
+        "description": "Peptide Serum + Peptide Eye Cream"
+      },
+      "routine": {
+        "name": "Peptide Anti-Age Routine",
+        "description": "Serum + Face Cream + Peptide Eye Cream"
+      }
+    },
+    "ingredients": [
+      "Hexapeptide-11",
+      "Dipalmitoyl Hydroxyproline",
+      "Vitamin C",
+      "Vitamin E",
+      "Organic Borage Oil",
+      "Organic Ginkgo Biloba"
+    ]
+  },
+  "serum-contour-yeux-retinol": {
+    "name": "Retinol-Alternative Eye Serum",
+    "name_line2": "",
+    "subtitle": "Bidens pilosa + vitamins C & E + hyaluronic acid. Helps soften the look of lines, dark circles and puffiness.",
+    "description": "A gentle retinol-alternative eye serum with Bidens pilosa, vitamins C and E and hyaluronic acid to hydrate and smooth the eye contour.",
+    "benefits": [
+      {
+        "title": "A gently smoothed eye contour",
+        "desc": "Bidens pilosa helps smooth the look of wrinkles and crow's feet."
+      },
+      {
+        "title": "Dark circles and puffiness look softer",
+        "desc": "Horse chestnut and escin help refresh the look of the eye area."
+      },
+      {
+        "title": "Bright-looking eyes",
+        "desc": "Hyaluronic acid and vitamins C and E help illuminate the eye contour."
+      },
+      {
+        "title": "Soothing freshness",
+        "desc": "Its lightweight texture brings a refreshing moment of care, morning and evening."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply morning and evening to clean, dry skin."
+      },
+      {
+        "title": "Dose",
+        "desc": "Place a small amount of serum on the tip of your ring finger."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Gently pat along the orbital bone, from the inner corner outwards, keeping away from the eyes."
+      },
+      {
+        "title": "Complete",
+        "desc": "Allow to absorb before applying your moisturiser. In the morning, finish with sunscreen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a retinol alternative?",
+        "a": "Bidens pilosa is a botanical active used as a retinol alternative. It targets visible signs of ageing such as wrinkles, fine lines and crow's feet in a gentle-feeling formula designed for the delicate eye area."
+      },
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both, on clean skin. In the morning, finish with sunscreen."
+      },
+      {
+        "q": "Can I wear contact lenses with it?",
+        "a": "Yes, as long as you apply it only along the orbital bone and keep it away from the eyes. If it gets into your eyes, rinse thoroughly with clean water."
+      },
+      {
+        "q": "Is it suitable for sensitive skin?",
+        "a": "It is suitable for all skin types. It contains fragrance made with natural essential oils, so if your skin is very sensitive, test it on a small area for 24 hours first."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Retinol-Alternative Eye Serum 15 ml"
+      },
+      "duo-retinol": {
+        "name": "Retinol-Alternative Duo",
+        "description": "Retinol-Alternative Face Cream + Retinol-Alternative Eye Serum"
+      },
+      "routine-retinol": {
+        "name": "Retinol-Alternative Routine",
+        "description": "Face Serum + Face Cream + Retinol-Alternative Eye Serum"
+      }
+    },
+    "ingredients": [
+      "Bidens Pilosa",
+      "Vitamin C",
+      "Vitamin E",
+      "Hyaluronic Acid",
+      "Horse Chestnut",
+      "Organic Aloe Vera"
+    ]
+  },
+  "creme-contour-cannabidiol": {
+    "name": "Soothing Cannabidiol Eye Cream",
+    "name_line2": "",
+    "subtitle": "Cannabidiol + hyaluronic acid. Helps soften the look of dark circles and puffiness for a fresh, rested appearance.",
+    "description": "A soothing eye cream with cannabidiol and hyaluronic acid to moisturise the delicate eye area and leave it feeling comfortable.",
+    "benefits": [
+      {
+        "title": "A calmer, rested-looking gaze",
+        "desc": "Cannabidiol helps soothe feelings of discomfort and reduce the look of redness."
+      },
+      {
+        "title": "Dark circles and puffiness look softer",
+        "desc": "Horse chestnut and ginkgo help soften the appearance of dark circles."
+      },
+      {
+        "title": "Softer-looking fine lines",
+        "desc": "Hyaluronic acid helps hydrate and smooth the look of fine lines."
+      },
+      {
+        "title": "Skin cared for against daily aggressors",
+        "desc": "Vitamin E and vine extract help care for the delicate eye area."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin in the morning and/or evening."
+      },
+      {
+        "title": "Apply",
+        "desc": "Take a small amount of cream and gently pat it around the eye contour with your fingertips."
+      },
+      {
+        "title": "Let absorb",
+        "desc": "Allow to absorb without rubbing. Avoid direct contact with the eyes."
+      },
+      {
+        "title": "Complete",
+        "desc": "For best results, pair with an Onaé face serum from the o·répare collection."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types is it for?",
+        "a": "Suitable for all skin types, including sensitive skin. Its gentle cannabidiol formula is particularly suited to reactive or irritation-prone skin."
+      },
+      {
+        "q": "At what age should I start using it?",
+        "a": "Use it when the first visible signs of skin stress, dark circles or dehydration appear around the eyes. It can also be used preventively from age 25."
+      },
+      {
+        "q": "Can I use it morning and evening?",
+        "a": "Yes. It is designed for daily use in the morning and/or evening after cleansing."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Soothing Cannabidiol Eye Cream 15 ml"
+      },
+      "duo-cocon": {
+        "name": "Comfort Duo",
+        "description": "Rich Nourishing Face Cream + Soothing Cannabidiol Eye Cream"
+      },
+      "routine-cocon": {
+        "name": "Comfort Ritual",
+        "description": "Soothing Cannabidiol Eye Cream + Rich Nourishing Face Cream + Hydrating & Restoring Face Serum"
+      }
+    },
+    "ingredients": [
+      "Cannabidiol",
+      "Hyaluronic Acid",
+      "Organic Aloe Vera",
+      "Organic Horse Chestnut",
+      "Ginkgo Biloba",
+      "Organic Hemp Seed Oil"
+    ]
+  },
+  "patchs-yeux-hydrogel-anti-fatigue": {
+    "name": "Anti-Fatigue Hydrogel Eye Patches",
+    "name_line2": "",
+    "subtitle": "Annona cherimola + antioxidants. Helps reduce the appearance of dark circles and puffiness while hydrating the eye contour.",
+    "description": "Cooling hydrogel eye patches with Annona cherimola and antioxidants for a refreshing moment of care around the eyes.",
+    "benefits": [
+      {
+        "title": "15 minutes to refresh tired-looking eyes",
+        "desc": "Apply when your eyes look tired; remove when they look ready to shine."
+      },
+      {
+        "title": "Dark circles and puffiness look softer",
+        "desc": "Helps soften the appearance of dark circles and puffiness in just a few minutes."
+      },
+      {
+        "title": "A refreshing feel",
+        "desc": "Hydrogel cools and soothes for a spa-like moment at home."
+      },
+      {
+        "title": "Quenched-feeling skin",
+        "desc": "Glycerin, panthenol and hyaluronate help restore comfort and suppleness."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin."
+      },
+      {
+        "title": "Place",
+        "desc": "Open the sachet and gently place one patch under each eye, with the rounded edge facing down."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for 15–20 minutes while you relax."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Remove the patches and gently pat in any remaining serum with your fingertips."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types are they for?",
+        "a": "Suitable for all skin types, including sensitive skin around the eyes."
+      },
+      {
+        "q": "How many uses are in each box?",
+        "a": "Each box contains 7 pairs of patches, for 7 applications: enough for a week-long course or to keep for mornings when your eyes need a refresh."
+      },
+      {
+        "q": "How often should I use them?",
+        "a": "Use daily for a 7-day course or whenever your eyes look tired. Tip: store them in the fridge for an extra-refreshing feel."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 box · 7 pairs of Anti-Fatigue Hydrogel Eye Patches"
+      }
+    },
+    "ingredients": [
+      "Annona Cherimola",
+      "Rooibos (Aspalathus linearis)",
+      "Sodium Hyaluronate",
+      "Panthenol",
+      "Glycerin",
+      "Konjac"
+    ]
+  },
+  "patchs-yeux-cafeine-vitamine-c": {
+    "name": "Energising Hydrogel Eye Patches",
+    "name_line2": "with Caffeine & Vitamin C",
+    "subtitle": "Caffeine + vitamin C. Helps refresh the look of tired eyes and soften the appearance of dark circles and puffiness.",
+    "description": "Energising hydrogel eye patches with caffeine and vitamin C to refresh the eye contour and brighten its appearance.",
+    "benefits": [
+      {
+        "title": "A glow boost before heading out",
+        "desc": "Caffeine helps refresh the eye contour, softening the look of dark circles and puffiness from the first use."
+      },
+      {
+        "title": "Bright, sparkling-looking eyes",
+        "desc": "Vitamin C helps revive radiance under the eyes."
+      },
+      {
+        "title": "Tired-looking features refreshed",
+        "desc": "Energising hydrogel helps tone the eye contour."
+      },
+      {
+        "title": "Floral softness",
+        "desc": "Rose and pomegranate flower extracts bring a gentle feel to the eye area."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin."
+      },
+      {
+        "title": "Place",
+        "desc": "Open the sachet and gently place one patch under each eye, with the rounded edge facing down."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for around 15 minutes."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Remove the patches and gently pat in any remaining serum with your fingertips."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types are they for?",
+        "a": "Suitable for all skin types, including sensitive skin around the eyes."
+      },
+      {
+        "q": "How many uses are in each box?",
+        "a": "Each box contains 7 pairs, for 7 applications: a one-week course or a glow boost for mornings when you need one."
+      },
+      {
+        "q": "When should I use them?",
+        "a": "Ideally in the morning to refresh the look of your eyes, or before an event. Tip: store them in the fridge for an extra-refreshing feel."
+      },
+      {
+        "q": "How are they different from the o·répare Anti-Fatigue Patches?",
+        "a": "The Caffeine & Vitamin C patches are energising: they help refresh, tone and brighten the eye area. The o·répare Anti-Fatigue patches with Annona cherimola are more focused on soothing and rehydrating."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 box · 7 pairs of Energising Hydrogel Eye Patches with Caffeine & Vitamin C"
+      }
+    },
+    "ingredients": [
+      "Caffeine",
+      "Vitamin C",
+      "Panthenol",
+      "Glycerin",
+      "Rose Extract",
+      "Pomegranate Flower"
+    ]
+  },
+  "patchs-yeux-niacinamide-acide-hyaluronique": {
+    "name": "Anti-Age Hydrogel Eye Patches",
+    "name_line2": "with Niacinamide & Hyaluronic Acid",
+    "subtitle": "Niacinamide + hyaluronic acid. Helps smooth the look of fine lines and leave the eye contour looking toned and radiant.",
+    "description": "Hydrogel eye patches with niacinamide and hyaluronic acid to hydrate the eye contour and soften the appearance of fine lines.",
+    "benefits": [
+      {
+        "title": "A smoother, refreshed-looking gaze",
+        "desc": "Hyaluronate helps plump the look of skin, softening the appearance of wrinkles and crow's feet."
+      },
+      {
+        "title": "Bright-looking eyes",
+        "desc": "Niacinamide helps revive radiance and soften the look of dark circles."
+      },
+      {
+        "title": "A toned look when you remove them",
+        "desc": "The eye contour looks more toned and firmer after use."
+      },
+      {
+        "title": "Hydrated comfort",
+        "desc": "Glycerin, panthenol and aloe vera help replenish moisture around the eyes."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin."
+      },
+      {
+        "title": "Place",
+        "desc": "Open the sachet and gently place one patch under each eye, with the rounded edge facing down."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for around 15 minutes."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Remove the patches and gently pat in any remaining serum with your fingertips."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types are they for?",
+        "a": "Suitable for all skin types, including sensitive skin around the eyes."
+      },
+      {
+        "q": "How many uses are in each box?",
+        "a": "Each box contains 7 pairs, for 7 applications: ideal for a one-week course."
+      },
+      {
+        "q": "At what age should I start using them?",
+        "a": "Use them when the first fine lines and signs of tired-looking eyes appear. They can also be used preventively from age 25."
+      },
+      {
+        "q": "How are they different from the other Onaé patches?",
+        "a": "The o·care Anti-Age patches target wrinkles, fine lines and loss of tone. The o·boost Caffeine & Vitamin C patches refresh and brighten, while the o·répare Anti-Fatigue patches soothe and rehydrate."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 box · 7 pairs of Anti-Age Hydrogel Eye Patches with Niacinamide & Hyaluronic Acid"
+      }
+    },
+    "ingredients": [
+      "Niacinamide",
+      "Hyaluronic Acid",
+      "Panthenol",
+      "Glycerin",
+      "Aloe Vera",
+      "Konjac"
+    ]
+  },
+  "peeling-visage-aha": {
+    "name": "AHA Resurfacing Face Peel",
+    "name_line2": "",
+    "subtitle": "Lactic acid + hyaluronic acid. Helps soften the look of wrinkles and dark spots for a smoother, brighter complexion.",
+    "description": "A face peel with lactic acid and hyaluronic acid, designed to gently exfoliate and reveal a smoother-looking, more radiant complexion.",
+    "benefits": [
+      {
+        "title": "Fresh-looking skin by morning",
+        "desc": "Lactic acid works overnight; in the morning, skin looks smooth and refreshed."
+      },
+      {
+        "title": "Dark spots look softer",
+        "desc": "Helps remove dead skin cells so dark spots look softer and skin tone more even."
+      },
+      {
+        "title": "The glow of a fresh complexion",
+        "desc": "Refined-looking texture and revived radiance for dull-looking skin."
+      },
+      {
+        "title": "Gentle softness, even after exfoliation",
+        "desc": "White tea and organic sage help soothe for effective yet considerate exfoliation."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Use in the evening on clean skin",
+        "desc": "Apply a few drops to clean, dry skin, avoiding the eye and lip contours."
+      },
+      {
+        "title": "Leave on overnight",
+        "desc": "Leave on overnight. Do not rinse."
+      },
+      {
+        "title": "Use 1–2 times a week",
+        "desc": "Use the peel no more than 1–2 times a week to give skin time to renew."
+      },
+      {
+        "title": "Protect the next day",
+        "desc": "Avoid direct sun exposure after use and always apply sunscreen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types is it for?",
+        "a": "Suitable for all skin types. If your skin is sensitive, start with one application a week."
+      },
+      {
+        "q": "How often should I use it?",
+        "a": "Use 1–2 times a week in the evening. More frequent use will not speed up results and may sensitise the skin."
+      },
+      {
+        "q": "Can I go out in the sun?",
+        "a": "AHAs can make skin more sensitive to the sun. Avoid direct exposure and apply sunscreen every morning during your course."
+      },
+      {
+        "q": "Can I combine it with other skincare products?",
+        "a": "Yes, on other evenings of the week. On peel nights, avoid combining it with another exfoliant or retinol."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × AHA Resurfacing Face Peel 30 ml"
+      },
+      "duo-peeling": {
+        "name": "Fresh Skin Duo",
+        "description": "AHA Resurfacing Face Peel + Smoothing Eye Cream"
+      },
+      "routine-peeling": {
+        "name": "Fresh Skin Routine",
+        "description": "AHA Resurfacing Face Peel + Smoothing Eye Cream + Correcting Niacinamide Face Serum"
+      }
+    },
+    "ingredients": [
+      "Lactic Acid (AHA)",
+      "Hyaluronic Acid",
+      "Organic White Tea",
+      "Organic Sage",
+      "Glycerin"
+    ]
+  },
+  "serum-niacinamide": {
+    "name": "Correcting Niacinamide Face Serum",
+    "name_line2": "",
+    "subtitle": "Niacinamide + organic ginkgo biloba. Helps hydrate and smooth skin while softening the look of dark spots and fine lines.",
+    "description": "A niacinamide serum with organic ginkgo biloba to moisturise skin and promote a more even-looking, radiant complexion.",
+    "benefits": [
+      {
+        "title": "A naturally even-looking complexion",
+        "desc": "Niacinamide helps soften the appearance of dark spots and uneven tone."
+      },
+      {
+        "title": "Plump, comfortable skin",
+        "desc": "Its gel texture helps skin retain moisture and regain a plump feel."
+      },
+      {
+        "title": "Softer-looking fine lines",
+        "desc": "Skin looks smoother and the first visible signs of ageing appear softened."
+      },
+      {
+        "title": "A refreshed look",
+        "desc": "Organic ginkgo helps revive the complexion for a fresh, rested appearance."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin in the morning and/or evening."
+      },
+      {
+        "title": "Apply",
+        "desc": "Dispense 1–2 pumps into your palm and distribute over the face and neck."
+      },
+      {
+        "title": "Massage in",
+        "desc": "Gently massage from the centre of the face outwards until fully absorbed."
+      },
+      {
+        "title": "Complete",
+        "desc": "In the morning, finish with your moisturiser and sunscreen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types is it for?",
+        "a": "Suitable for all skin types, including combination to oily skin, thanks to its lightweight, non-greasy gel texture."
+      },
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both. Niacinamide can be used daily, morning and/or evening, on clean skin."
+      },
+      {
+        "q": "Can I combine it with other skincare products?",
+        "a": "Yes. Niacinamide pairs well with other active ingredients. On peel evenings, apply it after the AHA Face Peel to rehydrate skin."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Correcting Niacinamide Face Serum 50 ml"
+      },
+      "duo-peeling-niacinamide": {
+        "name": "Even Tone Duo",
+        "description": "AHA Resurfacing Face Peel + Correcting Niacinamide Face Serum"
+      },
+      "routine-peeling": {
+        "name": "Fresh Skin Routine",
+        "description": "AHA Resurfacing Face Peel + Smoothing Eye Cream + Correcting Niacinamide Face Serum"
+      }
+    },
+    "ingredients": [
+      "Niacinamide (Vitamin B3)",
+      "Organic Ginkgo Biloba",
+      "Glycerin",
+      "Alginate"
+    ]
+  },
+  "serum-hydratant-reparateur": {
+    "name": "Hydrating & Restoring Face Serum",
+    "name_line2": "",
+    "subtitle": "Bisabolol + arctic blackberry + peony. Helps deeply hydrate, nourish and protect skin while restoring radiance.",
+    "description": "A comforting serum with bisabolol, arctic blackberry and peony, formulated to hydrate and nourish skin while helping it feel protected.",
+    "benefits": [
+      {
+        "title": "Skin that feels hydrated",
+        "desc": "Aloe vera and hyaluronic acid help restore suppleness and a plump feel from the first application."
+      },
+      {
+        "title": "Comfort for delicate-feeling skin",
+        "desc": "Bisabolol helps soothe tight-feeling skin so you can feel more comfortable."
+      },
+      {
+        "title": "Everyday care and protection",
+        "desc": "Organic jojoba and vitamins C and E provide antioxidant care."
+      },
+      {
+        "title": "A fresh, radiant-looking face",
+        "desc": "Arctic blackberry and peony help revive the look of the complexion."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin in the morning and/or evening."
+      },
+      {
+        "title": "Apply",
+        "desc": "Dispense 1–2 pumps into your palm and distribute over the face and neck."
+      },
+      {
+        "title": "Massage in",
+        "desc": "Gently massage from the centre of the face outwards. Its airy texture absorbs without a greasy feel."
+      },
+      {
+        "title": "Complete",
+        "desc": "Finish with your moisturiser, and in the morning with sunscreen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types is it for?",
+        "a": "Suitable for all skin types, especially dry, dehydrated or delicate-feeling skin. Its lightweight texture also works well for combination skin."
+      },
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both. Use daily, morning and/or evening, on clean skin before your moisturiser."
+      },
+      {
+        "q": "Does it contain fragrance?",
+        "a": "Yes, it contains fragrance based on natural essential oils. Naturally occurring fragrance allergens such as limonene, geraniol, coumarin and linalool are listed in the ingredients. If your skin is very reactive, test on the inner elbow first."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Hydrating & Restoring Face Serum 30 ml"
+      },
+      "duo-reparateur": {
+        "name": "Restoring Care Duo",
+        "description": "Hydrating & Restoring Face Serum + Soothing Cannabidiol Eye Cream"
+      },
+      "routine-cocon": {
+        "name": "Comfort Ritual",
+        "description": "Soothing Cannabidiol Eye Cream + Rich Nourishing Face Cream + Hydrating & Restoring Face Serum"
+      }
+    },
+    "ingredients": [
+      "Organic Bisabolol",
+      "Organic Arctic Bramble",
+      "Peony",
+      "Hyaluronic Acid"
+    ]
+  },
+  "creme-onctueuse-nourrissante": {
+    "name": "Rich Nourishing Face Cream",
+    "name_line2": "",
+    "subtitle": "Arctic blackberry + argan oil + organic shea butter. Nourishes, soothes and protects skin while keeping it supple and radiant.",
+    "description": "A rich face cream with arctic blackberry, argan oil and organic shea butter to nourish dry-feeling skin and support lasting comfort.",
+    "benefits": [
+      {
+        "title": "A cocoon of softness for your skin",
+        "desc": "Organic cocoa and shea butters envelop dry-feeling skin in rich comfort."
+      },
+      {
+        "title": "Comfort all day long",
+        "desc": "Helps support the skin barrier and ease feelings of tightness throughout the day."
+      },
+      {
+        "title": "Exceptionally soft skin",
+        "desc": "Organic arctic blackberry helps leave skin feeling soft and supple."
+      },
+      {
+        "title": "A radiant, protected complexion",
+        "desc": "Vitamins E and C provide antioxidant care and help revive radiance."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin in the morning and/or evening."
+      },
+      {
+        "title": "Warm",
+        "desc": "Dispense one pump and warm the cream between your fingers for a few seconds."
+      },
+      {
+        "title": "Massage",
+        "desc": "Gently massage the face and neck in circular motions, from the centre outwards."
+      },
+      {
+        "title": "Target",
+        "desc": "Focus on dry areas that feel tight. Ideal as the final step in your routine."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin types is it for?",
+        "a": "Ideal for dry, dehydrated and delicate-feeling skin, as well as areas that feel tight."
+      },
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both. In the evening, its rich texture creates a comforting cocoon; in the morning, it helps keep skin comfortable throughout the day."
+      },
+      {
+        "q": "Can I combine it with a serum?",
+        "a": "Yes. Apply your serum first, then the cream to help seal in moisture."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Rich Nourishing Face Cream 50 ml"
+      },
+      "duo-cocon": {
+        "name": "Comfort Duo",
+        "description": "Rich Nourishing Face Cream + Soothing Cannabidiol Eye Cream"
+      },
+      "routine-cocon": {
+        "name": "Comfort Ritual",
+        "description": "Soothing Cannabidiol Eye Cream + Rich Nourishing Face Cream + Hydrating & Restoring Face Serum"
+      }
+    },
+    "ingredients": [
+      "Organic Arctic Bramble",
+      "Organic Argan Oil",
+      "Organic Shea Butter",
+      "Organic Cocoa Butter",
+      "Vitamin E"
+    ],
+    "texture": {
+      "img": "texture-creme-onctueuse-nourrissante",
+      "title": "A rich cream that melts like a balm.",
+      "text": "Rich to the touch, it warms between your fingers, wraps skin in a nourishing veil and leaves a satin finish — never greasy.",
+      "chips": [
+        "Rich & velvety",
+        "Melts into skin",
+        "Morning and/or evening"
+      ],
+      "drop": "--dr1:#ffffff;--dr2:#f1ece8;--dr3:#d9cfc8;--drs:rgba(190,175,165,.35);--drr:rgba(190,175,165,.45);--drb:rgba(255,255,255,.75)"
+    },
+    "science": [
+      {
+        "name": "Sunflower Oil",
+        "inci": "Huile de graines de tournesol (issue de l'agriculture biologique)",
+        "tag": "The formula's first active",
+        "c": "#d9a441",
+        "x": 46,
+        "y": 48,
+        "role": "Rich in linoleic acid, a fatty acid skin uses to build its protective barrier.",
+        "study": "In 19 adult volunteers, sunflower oil applied twice daily for 4 weeks preserved skin-barrier integrity and improved hydration without causing redness. The study used pure oil, not our cream.",
+        "kind": "Study in volunteers (pure oil)",
+        "feel": "Skin that feels supple and comfortable on waking.",
+        "ref": {
+          "label": "Danby et al., Pediatric Dermatology, 2013",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22995032/"
+        },
+        "short": "Applied for 4 weeks by volunteers, it preserved the skin barrier and improved hydration.",
+        "bar": "Sunflower"
+      },
+      {
+        "name": "Shea Butter & Argan Oil",
+        "inci": "Beurre de karité + Huile d'argan (issus de l'agriculture biologique)",
+        "tag": "Nourishing comfort",
+        "c": "#b07a4f",
+        "x": 60,
+        "y": 64,
+        "role": "A butter and an oil rich in fatty acids and antioxidant compounds that nourish the upper layers of the skin.",
+        "study": "A scientific review of plant oils applied to the skin reports beneficial effects of argan oil and shea butter on hydration, the skin barrier and elasticity.",
+        "kind": "Scientific literature review",
+        "feel": "The comfort of nourished, soft-feeling skin.",
+        "ref": {
+          "label": "Lin et al., International Journal of Molecular Sciences, 2017",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/"
+        },
+        "short": "A scientific review reports benefits for hydration and the skin barrier.",
+        "bar": "Shea & argan"
+      },
+      {
+        "name": "Vitamins C & E",
+        "inci": "Palmitate d'ascorbyle + Tocophérol",
+        "tag": "The antioxidant duo",
+        "c": "#e0745f",
+        "x": 34,
+        "y": 62,
+        "role": "Vitamin E is one of the skin's main natural antioxidants; vitamin C helps regenerate it. They work together.",
+        "study": "A scientific review reports the antioxidant properties of topical vitamin E and its role in supporting the skin barrier against oxidative stress.",
+        "kind": "Scientific literature review",
+        "feel": "A brighter-looking complexion, with less dullness.",
+        "ref": {
+          "label": "Thiele et al., Dermatologic Surgery, 2005",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
+        },
+        "short": "Well-known skin antioxidants, they help support the skin barrier against oxidative stress.",
+        "bar": "Vitamins C & E"
+      },
+      {
+        "name": "Glycerin",
+        "inci": "Glycérine (issue de l'agriculture biologique)",
+        "tag": "The skin-barrier hydrator",
+        "c": "#b58bc9",
+        "x": 70,
+        "y": 40,
+        "role": "A humectant naturally present in skin: it attracts water and helps keep it in the upper layers.",
+        "study": "A review in the British Journal of Dermatology reports that topical glycerin improves stratum-corneum hydration, skin-barrier function and protection against irritants.",
+        "kind": "Scientific literature review",
+        "feel": "Skin that feels hydrated and comfortable.",
+        "ref": {
+          "label": "Fluhr et al., British Journal of Dermatology, 2008",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+        },
+        "short": "It improves surface hydration, supports the skin barrier and helps skin tolerate irritants.",
+        "bar": "Glycerin"
+      }
+    ],
+    "image_alt": "Rich Nourishing Face Cream — Onaé Paris"
+  },
+  "creme-alternative-retinol": {
+    "name": "Retinol-Alternative Hydrating Face Cream",
+    "name_line2": "",
+    "subtitle": "Bidens pilosa + hyaluronic acid. Helps soften the look of wrinkles and leaves skin smoother, plumper and hydrated.",
+    "description": "A hydrating retinol-alternative cream with Bidens pilosa and hyaluronic acid, designed to moisturise and smooth the look of skin.",
+    "benefits": [
+      {
+        "title": "Wrinkles look softened, gently",
+        "desc": "Bidens pilosa helps smooth the look of wrinkles and fine lines, even on sensitive skin."
+      },
+      {
+        "title": "Plump, supple skin",
+        "desc": "Hyaluronic acid and plant butters help leave skin looking fuller and feeling supple."
+      },
+      {
+        "title": "Comfort for delicate-feeling skin",
+        "desc": "Aloe vera and organic jojoba help restore everyday comfort."
+      },
+      {
+        "title": "A brighter-looking complexion",
+        "desc": "Day after day, tired-looking skin regains a more radiant appearance."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin in the morning and/or evening."
+      },
+      {
+        "title": "Dose",
+        "desc": "Dispense 1–2 pumps of cream into your palm."
+      },
+      {
+        "title": "Apply",
+        "desc": "Gently massage over the face and neck from the centre outwards, avoiding the eye area."
+      },
+      {
+        "title": "Protect",
+        "desc": "In the morning, finish with sunscreen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a retinol alternative?",
+        "a": "Bidens pilosa is a botanical active used as a retinol alternative. It targets visible signs of ageing, such as wrinkles, fine lines and loss of radiance, in a gentle-feeling formula suitable for morning and evening use."
+      },
+      {
+        "q": "Is it suitable for sensitive skin?",
+        "a": "It is suitable for all skin types, including delicate-feeling skin. It contains fragrance made with natural essential oils, so if your skin is very sensitive, test it on a small area for 24 hours first."
+      },
+      {
+        "q": "Can I combine it with the Retinol-Alternative Serum?",
+        "a": "Yes. Apply the serum first, followed by the cream. Complete the routine with the Retinol-Alternative Eye Serum."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Retinol-Alternative Hydrating Face Cream 50 ml"
+      },
+      "duo-retinol": {
+        "name": "Retinol-Alternative Duo",
+        "description": "Retinol-Alternative Face Cream + Retinol-Alternative Eye Serum"
+      },
+      "routine-retinol": {
+        "name": "Retinol-Alternative Routine",
+        "description": "Face Serum + Face Cream + Retinol-Alternative Eye Serum"
+      }
+    },
+    "ingredients": [
+      "Bidens Pilosa",
+      "Hyaluronic Acid",
+      "Organic Aloe Vera",
+      "Organic Jojoba",
+      "Organic Sea Buckthorn",
+      "Organic Mango Butter"
+    ],
+    "texture": {
+      "img": "texture-creme-alternative-retinol",
+      "title": "A melting cream that feels weightless.",
+      "text": "Silky to the touch, it glides over skin, nourishes with mango butter and jojoba, then melts away to leave a soft, comfortable finish — never greasy.",
+      "chips": [
+        "Melting & silky",
+        "1–2 pumps",
+        "Morning and/or evening"
+      ],
+      "drop": "--dr1:#ffffff;--dr2:#f1ece8;--dr3:#d9cfc8;--drs:rgba(190,175,165,.35);--drr:rgba(190,175,165,.45);--drb:rgba(255,255,255,.75)"
+    },
+    "science": [
+      {
+        "name": "Bidens Pilosa",
+        "inci": "Extrait de Bidens Pilosa",
+        "tag": "A plant-based retinol alternative",
+        "c": "#b58bd0",
+        "x": 40,
+        "y": 50,
+        "role": "A tropical plant studied as a gentle alternative to retinol. It targets similar visible signs of ageing, without being a retinoid.",
+        "study": "In human skin cells and laboratory skin fragments, a Bidens pilosa extract increased collagen, elastin and other skin-supporting components, with effects compared to retinol. This was a laboratory study on a specific extract, not on our cream.",
+        "kind": "Laboratory study on human skin cells and skin fragments",
+        "feel": "Skin that looks smoother, gently.",
+        "ref": {
+          "label": "Dieamant et al., Evidence-Based Complementary and Alternative Medicine, 2015",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4391488/"
+        },
+        "short": "In laboratory studies, its extract stimulated collagen and elastin in human skin, with effects compared to retinol.",
+        "bar": "Bidens Pilosa"
+      },
+      {
+        "name": "Aloe Vera",
+        "inci": "Jus de feuille d'Aloe Barbadensis",
+        "tag": "The formula's first ingredient",
+        "c": "#7fae7c",
+        "x": 58,
+        "y": 40,
+        "role": "The cream's base is aloe leaf juice, not water: it is the most abundant ingredient in the formula.",
+        "study": "Formulas containing aloe vera improved skin hydration measured in volunteers, thanks to polysaccharides that capture and retain water.",
+        "kind": "Study in volunteers (instrumental measurements)",
+        "feel": "A fresh, soothing sensation from the first application.",
+        "ref": {
+          "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+        },
+        "short": "Its natural sugars capture water; skin hydration improved in measurements taken from volunteers.",
+        "bar": "Aloe vera"
+      },
+      {
+        "name": "Hyaluronic Acid",
+        "inci": "Hyaluronate de sodium + Acide hyaluronique hydrolysé",
+        "tag": "Two molecular sizes",
+        "c": "#6f9fd6",
+        "x": 66,
+        "y": 58,
+        "role": "The larger molecule helps retain water at the surface; the smaller form is finer and penetrates the upper layers of the epidermis more easily.",
+        "study": "In a placebo-controlled study, creams containing 0.1% hyaluronic acid improved skin hydration and elasticity; smaller forms also reduced wrinkle depth.",
+        "kind": "Placebo-controlled study in volunteers",
+        "feel": "Supple, plump-feeling skin that stays comfortable throughout the day.",
+        "ref": {
+          "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+        },
+        "short": "Compared with placebo, it improved skin hydration and elasticity; the smaller form reduced wrinkle depth.",
+        "bar": "Hyaluronic acid"
+      },
+      {
+        "name": "Vitamins C & E",
+        "inci": "Palmitate d'ascorbyle + Tocophérol",
+        "tag": "The antioxidant duo",
+        "c": "#e0745f",
+        "x": 30,
+        "y": 64,
+        "role": "Vitamin E is one of the skin's main natural antioxidants; vitamin C helps regenerate it. They work together.",
+        "study": "A scientific review reports the antioxidant properties of topical vitamin E and its role in supporting the skin barrier against oxidative stress.",
+        "kind": "Scientific literature review",
+        "feel": "A brighter-looking complexion, with less dullness.",
+        "ref": {
+          "label": "Thiele et al., Dermatologic Surgery, 2005",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
+        },
+        "short": "Well-known skin antioxidants, they help support the skin barrier against oxidative stress.",
+        "bar": "Vitamins C & E"
+      }
+    ],
+    "image_alt": "Retinol-Alternative Hydrating Face Cream — Onaé Paris"
+  },
+  "soin-hydratant-cheveux-boucles": {
+    "name": "3-in-1 Hydrating Curl Treatment",
+    "name_line2": "",
+    "subtitle": "Lactic acid + argan oil + rice protein. Helps define curls, deeply hydrate and strengthen the look of hair.",
+    "description": "A versatile 3-in-1 curl treatment with lactic acid, argan oil and rice protein to moisturise, define and care for curls.",
+    "benefits": [
+      {
+        "title": "Beautifully defined curls",
+        "desc": "Rice protein and lactic acid help bring definition back to curls."
+      },
+      {
+        "title": "Hydrated, bouncy curls",
+        "desc": "Glycerin and argan oil help hydrate the hair fibre."
+      },
+      {
+        "title": "Stronger, more resilient hair",
+        "desc": "Flaxseed and organic grape extracts help care for curls and improve their feel."
+      },
+      {
+        "title": "Revived-looking ends",
+        "desc": "Rice protein and argan oil help care for split ends."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Wash",
+        "desc": "Apply to clean, damp hair after shampooing."
+      },
+      {
+        "title": "Apply",
+        "desc": "Work a small amount through the lengths and ends, section by section."
+      },
+      {
+        "title": "Leave on",
+        "desc": "Leave for 3–5 minutes for express care, or up to 30 minutes for a more intensive treatment."
+      },
+      {
+        "title": "Rinse",
+        "desc": "Rinse thoroughly with lukewarm water, then style your curls as usual."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What types of curly hair is it for?",
+        "a": "Formulated for curly, coily and kinky hair types (types 2, 3 and 4), from dry to very dry."
+      },
+      {
+        "q": "Can I use it as a mask?",
+        "a": "Yes. Leave it on for 20–30 minutes under a warm towel for more intensive care."
+      },
+      {
+        "q": "Should I rinse it out?",
+        "a": "Yes. This is a rinse-out treatment used after shampooing in place of conditioner."
+      },
+      {
+        "q": "Can I combine it with other Onaé hair products?",
+        "a": "Yes. Pair it with the Revitalising Scalp Serum for a complete curly-hair routine."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × 3-in-1 Hydrating Curl Treatment 200 ml"
+      },
+      "duo-boucles": {
+        "name": "Hydrated Curls Duo",
+        "description": "3-in-1 Hydrating Curl Treatment + Hydrating Curly Hair Shampoo"
+      },
+      "trio-boucles": {
+        "name": "Perfect Curls Ritual",
+        "description": "3-in-1 Hydrating Curl Treatment + Hydrating Curly Hair Shampoo + Anti-Frizz Hair Mist"
+      }
+    },
+    "ingredients": [
+      "Lactic Acid",
+      "Organic Argan Oil",
+      "Hydrolyzed Rice Protein",
+      "Organic Flax and Grape Extracts"
+    ]
+  },
+  "brume-capillaire-anti-frisottis": {
+    "name": "Anti-Frizz Hair Mist",
+    "name_line2": "",
+    "subtitle": "Natural glycerin + aloe vera + rice protein. Helps tame frizz, rehydrate hair and redefine curls.",
+    "description": "A lightweight anti-frizz mist with glycerin, aloe vera and rice protein to refresh curls and help smooth flyaways.",
+    "benefits": [
+      {
+        "title": "Frizz under control, even in humidity",
+        "desc": "Glycerin and rice protein help smooth unruly frizz."
+      },
+      {
+        "title": "Redefined curls",
+        "desc": "Flaxseed and organic grape extracts help bring out your natural curl pattern."
+      },
+      {
+        "title": "Suppleness and shine restored",
+        "desc": "Aloe vera and glycerin help restore softness and shine."
+      },
+      {
+        "title": "Lightweight everyday care",
+        "desc": "A leave-in mist designed for daily use without a greasy feel."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Prepare",
+        "desc": "Apply to clean hair, wet or dry, as needed."
+      },
+      {
+        "title": "Spray",
+        "desc": "Hold the bottle about 20 cm away and spray through the lengths and ends, avoiding the roots."
+      },
+      {
+        "title": "Distribute",
+        "desc": "Use your fingers or a wide-tooth comb to distribute evenly and define your curls."
+      },
+      {
+        "title": "Leave in",
+        "desc": "Do not rinse. Air-dry or use a diffuser on a low heat setting."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What hair types is it for?",
+        "a": "Suitable for curly, coily and wavy hair (types 2 and 3) that feels dry or dehydrated."
+      },
+      {
+        "q": "Should I rinse it out?",
+        "a": "No. This is a leave-in treatment. Spray and leave it in."
+      },
+      {
+        "q": "Can I use it every day?",
+        "a": "Yes. Its lightweight formula with natural glycerin is designed for daily use without weighing hair down."
+      },
+      {
+        "q": "Can I combine it with the 3-in-1 Hydrating Curl Treatment?",
+        "a": "Absolutely. Use the 3-in-1 Hydrating Curl Treatment in the shower, then finish with the Anti-Frizz Hair Mist on damp hair."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Anti-Frizz Hair Mist 125 ml"
+      },
+      "duo-brume-soin": {
+        "name": "Defined Curls Duo",
+        "description": "Anti-Frizz Hair Mist + 3-in-1 Hydrating Curl Treatment"
+      },
+      "trio-boucles": {
+        "name": "Perfect Curls Ritual",
+        "description": "Anti-Frizz Hair Mist + Hydrating Curly Hair Shampoo + 3-in-1 Hydrating Curl Treatment"
+      }
+    },
+    "ingredients": [
+      "Natural Glycerin",
+      "Organic Aloe Vera",
+      "Hydrolyzed Rice Protein",
+      "Organic Flax and Grape Extracts"
+    ]
+  },
+  "creme-anti-rides-acide-hyaluronique": {
+    "name": "Hyaluronic Acid Anti-Wrinkle Face Cream",
+    "name_line2": "",
+    "subtitle": "Multi-molecular hyaluronic acid + aloe vera + organic shea butter. Deeply hydrates and softens the look of wrinkles.",
+    "description": "A moisturising face cream with multi-molecular hyaluronic acid, aloe vera and organic shea butter to plump the look of skin and restore comfort.",
+    "benefits": [
+      {
+        "title": "Plump, dewy-looking skin",
+        "desc": "Multi-molecular hyaluronic acid helps provide deep hydration."
+      },
+      {
+        "title": "A rested-looking face",
+        "desc": "Well-hydrated skin looks smoother, helping soften the appearance of wrinkles and fine lines."
+      },
+      {
+        "title": "A bright, healthy-looking complexion",
+        "desc": "Organic bilberry, blackcurrant and elderberry help revive dull-looking skin."
+      },
+      {
+        "title": "Comfort from morning to night",
+        "desc": "Aloe vera, shea and organic avocado oils help keep skin comfortable."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply to clean, dry skin in the morning and/or evening."
+      },
+      {
+        "title": "Dose",
+        "desc": "One or two pumps are enough for the face and neck."
+      },
+      {
+        "title": "Massage",
+        "desc": "Massage in upward circular motions from the centre of the face outwards until fully absorbed."
+      },
+      {
+        "title": "Complete",
+        "desc": "In the morning, finish with sunscreen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin type is it for?",
+        "a": "Suitable for all skin types, especially dehydrated or stressed-looking skin and skin showing the first visible signs of ageing."
+      },
+      {
+        "q": "Should I use it in the morning or evening?",
+        "a": "Both. In the morning, it hydrates and prepares skin for make-up; in the evening, it supports your overnight skincare routine."
+      },
+      {
+        "q": "What does multi-molecular hyaluronic acid mean?",
+        "a": "The formula combines different molecular sizes of hyaluronic acid. Larger molecules hydrate the skin's surface, while smaller forms, including hydrolysed hyaluronic acid, help hydrate the upper layers of the skin."
+      },
+      {
+        "q": "Can I pair it with the Peptide Anti-Age Face Serum?",
+        "a": "Yes. Apply the serum first to clean skin, then the cream to help seal in moisture."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Hyaluronic Acid Anti-Wrinkle Face Cream 50 ml"
+      },
+      "duo-creme": {
+        "name": "Anti-Wrinkle Duo",
+        "description": "Prebiotic Serum + Hyaluronic Acid Anti-Wrinkle Cream"
+      },
+      "routine": {
+        "name": "Skin Protection Routine",
+        "description": "Prebiotic Serum + Hyaluronic Acid Anti-Wrinkle Cream + Prebiotic Mist"
+      }
+    },
+    "ingredients": [
+      "Multi-Molecular Hyaluronic Acid",
+      "Organic Aloe Vera",
+      "Organic Jojoba and Shea Butter",
+      "Organic Lingonberry, Blackcurrant and Elderberry"
+    ]
+  },
+  "brume-visage-prebiotiques-acide-hyaluronique": {
+    "name": "Prebiotic & Hyaluronic Acid Face Mist",
+    "name_line2": "",
+    "subtitle": "Prebiotics + Lactobacillus + hyaluronic acid. Helps support the skin microbiome, hydrate and refresh the complexion.",
+    "description": "A refreshing face mist with prebiotics, Lactobacillus and hyaluronic acid to hydrate and refresh skin throughout the day.",
+    "benefits": [
+      {
+        "title": "A refreshing boost, anytime",
+        "desc": "A fine mist that revives the look of the complexion, even over make-up."
+      },
+      {
+        "title": "Skin that feels instantly hydrated",
+        "desc": "Two forms of hyaluronic acid help replenish moisture and keep skin comfortable."
+      },
+      {
+        "title": "Balanced, resilient-looking skin",
+        "desc": "Prebiotics help nourish the skin microbiome and support the skin barrier."
+      },
+      {
+        "title": "Smoother, toned-looking features",
+        "desc": "Hydrated skin looks plumper, smoother and firmer."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Close your eyes",
+        "desc": "Hold the bottle about 20 cm from your face with your eyes closed."
+      },
+      {
+        "title": "Spray",
+        "desc": "Spray 2–3 times over the face and neck, on bare skin or after your serum."
+      },
+      {
+        "title": "Pat in",
+        "desc": "Gently pat with your fingertips, or allow to air-dry."
+      },
+      {
+        "title": "Reapply",
+        "desc": "Reapply throughout the day whenever your skin feels tight, even over make-up."
+      }
+    ],
+    "faq": [
+      {
+        "q": "When should I use it?",
+        "a": "Use it morning and evening as part of your routine, and throughout the day whenever your skin feels tight: at work, while travelling or after exercise."
+      },
+      {
+        "q": "Can I spray it over make-up?",
+        "a": "Yes. Its fine mist is designed not to disturb make-up and helps restore a fresh finish."
+      },
+      {
+        "q": "Is it suitable for sensitive skin?",
+        "a": "It is suitable for all skin types. Its prebiotics help care for the skin microbiome, making it particularly suited to delicate-feeling skin. As with any skincare product, patch-test if you are unsure."
+      },
+      {
+        "q": "Which products should I pair it with?",
+        "a": "It completes the Protection Routine, after the Bioactive Jelly & Prebiotic Serum and the Hyaluronic Acid Anti-Wrinkle Face Cream."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Prebiotic & Hyaluronic Acid Face Mist 100 ml"
+      },
+      "duo": {
+        "name": "Prebiotic Care Duo",
+        "description": "Prebiotic Jelly Serum + Prebiotic Face Mist"
+      },
+      "routine": {
+        "name": "Skin Protection Routine",
+        "description": "Prebiotic Serum + Hyaluronic Acid Anti-Wrinkle Cream + Prebiotic Mist"
+      }
+    },
+    "ingredients": [
+      "Prebiotics (rhamnose, glucose, glucuronic acid)",
+      "Lactobacillus Ferment Lysate",
+      "Hyaluronic Acid",
+      "Sodium PCA and Betaine"
+    ]
+  },
+  "creme-jour-hydratante-anti-age": {
+    "name": "Hydrating Anti-Age Day Cream",
+    "name_line2": "",
+    "subtitle": "Hyaluronic acid + aloe vera + organic jojoba. Helps hydrate, soften the look of wrinkles and restore radiance.",
+    "description": "A daily face cream with hyaluronic acid, aloe vera and organic jojoba to moisturise skin and leave the complexion looking fresh.",
+    "benefits": [
+      {
+        "title": "Supple skin all day",
+        "desc": "Hyaluronic acid and organic aloe vera help keep skin comfortable from morning to night."
+      },
+      {
+        "title": "Wrinkles look softened",
+        "desc": "Hydrated skin looks plumper and smoother."
+      },
+      {
+        "title": "Toned, energised-looking skin",
+        "desc": "Jojoba, shea and organic avocado oils help keep skin feeling supple and comfortable."
+      },
+      {
+        "title": "A bright, healthy glow",
+        "desc": "Organic bilberry, blackcurrant and elderberry help revive tired-looking skin."
+      }
+    ],
+    "how_to_use": [
+      {
+        "title": "Cleanse",
+        "desc": "Apply every morning to clean, dry skin, after your serum."
+      },
+      {
+        "title": "Dose",
+        "desc": "One or two pumps are enough for the face and neck."
+      },
+      {
+        "title": "Massage",
+        "desc": "Massage in upward circular motions until fully absorbed."
+      },
+      {
+        "title": "Protect",
+        "desc": "Finish with sunscreen."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What skin type is it for?",
+        "a": "Suitable for all skin types, especially normal to dry or dehydrated skin that is lacking suppleness."
+      },
+      {
+        "q": "Can I use it in the evening?",
+        "a": "It is designed for daytime use, but the formula can also be used in the evening if your skin needs it."
+      },
+      {
+        "q": "Can I wear it under make-up?",
+        "a": "Yes. Its silky texture absorbs quickly and helps prepare skin for make-up."
+      },
+      {
+        "q": "What are the delivery times?",
+        "a": "Dispatch within 24 hours on business days. Delivery in mainland France takes 2–3 business days. Delivery is free in France and Europe."
+      }
+    ],
+    "bundles": {
+      "solo": {
+        "name": "Single",
+        "description": "1 × Hydrating Anti-Age Day Cream 50 ml"
+      },
+      "duo-regard": {
+        "name": "Day & Eyes Duo",
+        "description": "Hydrating Anti-Age Day Cream + Retinol-Alternative Eye Serum"
+      },
+      "trio": {
+        "name": "Radiance Trio",
+        "description": "Uneven Tone Correcting Serum + Retinol-Alternative Eye Serum + Hydrating Anti-Age Day Cream"
+      }
+    },
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Organic Aloe Vera",
+      "Organic Jojoba Oil",
+      "Organic Shea Butter and Avocado"
+    ]
+  },
+  "carte-cadeau-50": {
+    "name": "Onaé Gift Card",
+    "name_line2": "€50 · Powder Pink",
+    "subtitle": "Delivered by email. Valid for 12 months across the entire store.",
+    "description": "Give the gift of choice with an Onaé digital gift card, delivered by email and valid for 12 months.",
+    "bundles": {
+      "solo": {
+        "name": "Gift Card",
+        "description": "Onaé Gift Card €50"
+      }
+    },
+    "ingredients": []
+  },
+  "carte-cadeau-75": {
+    "name": "Onaé Gift Card",
+    "name_line2": "€75 · Pearl",
+    "subtitle": "Delivered by email. Valid for 12 months across the entire store.",
+    "description": "Give the gift of choice with an Onaé digital gift card, delivered by email and valid for 12 months.",
+    "bundles": {
+      "solo": {
+        "name": "Gift Card",
+        "description": "Onaé Gift Card €75"
+      }
+    },
+    "ingredients": []
+  },
+  "carte-cadeau-100": {
+    "name": "Onaé Gift Card",
+    "name_line2": "€100 · Black & Gold",
+    "subtitle": "Delivered by email. Valid for 12 months across the entire store.",
+    "description": "Give the gift of choice with an Onaé digital gift card, delivered by email and valid for 12 months.",
+    "bundles": {
+      "solo": {
+        "name": "Gift Card",
+        "description": "Onaé Gift Card €100"
+      }
+    },
+    "ingredients": []
+  }
+}

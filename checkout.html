@@ -295,6 +295,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 <script src="perf.js?v=1" defer></script>
 <script>
 (function(){
+  const langPrefix = /^\/en(?:\/|$)/.test(location.pathname) ? '/en' : '';
   const params = new URLSearchParams(location.search);
   const isSuccess = params.get('success') === '1';
   const sessionId  = params.get('session_id') || '';
@@ -314,14 +315,14 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
     show('error');
     $('errMsg').textContent = 'Votre paiement a été annulé. Votre panier a été conservé — vous pouvez reprendre votre commande quand vous le souhaitez.';
     document.querySelector('.err-title').textContent = 'Paiement annulé';
-    document.querySelector('.err-wrap a').href = 'panier.html';
+    document.querySelector('.err-wrap a').href = langPrefix + '/panier.html';
     document.querySelector('.err-wrap a').textContent = 'Retour au panier';
     return;
   }
 
   /* ── Pas de session_id → redirection ────────────────────── */
   if(!isSuccess || !sessionId){
-    location.replace('index.html');
+    location.replace(langPrefix + '/');
     return;
   }
 

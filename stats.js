@@ -191,7 +191,7 @@ function ingest(req, res, isAdmin){
       if (!v || !s || !['pv', 'add', 'end', 'id'].includes(e)) return;
       const p = clean(d.p, 200).split('?')[0] || '/';
       if (/^\/(admin|api)\b/.test(p)) return;
-      const ev = { t: Date.now(), e, v, s, p };
+      const ev = { t: Date.now(), e, v, s, p, lang: /^\/en(?:\/|$)/.test(p) ? 'en' : 'fr' };
       if (e === 'pv') {
         const host = refHost(clean(d.r, 300)), us = clean(d.us, 60), um = clean(d.um, 60), uc = clean(d.uc, 80);
         Object.assign(ev, { n: d.n ? 1 : 0, ns: d.ns ? 1 : 0, ch: channel(host, us, um), src: us || host || '', d: device(ua, Number(d.w) || 0), os: os(ua), br: browser(ua), cty: country(clean(d.z, 40), clean(d.l, 10)) });
@@ -203,7 +203,7 @@ function ingest(req, res, isAdmin){
         Object.assign(ev, { id, q: Math.max(1, Math.min(9, Number(d.q) || 1)), val: Math.max(0, Math.min(500000, Math.round(Number(d.val) || 0))) });
       } else if (e === 'id') {
         /* e-mail saisi sur la page de paiement : rattaché au visiteur, jamais écrit dans le journal d'audience */
-        if (!/^\/(paiement|panier)(\.html)?$/.test(p)) return;
+        if (!/^\/(?:en\/)?(?:paiement|panier)(\.html)?$/.test(p)) return;
         identify(v, clean(d.em, 120), '', 'paiement');
       } else {
         Object.assign(ev, { dur: Math.max(0, Math.min(3600e3, Math.round(Number(d.dur) || 0))), sc: Math.max(0, Math.min(100, Math.round(Number(d.sc) || 0))) });
@@ -223,7 +223,7 @@ function checkout(req, info){
   try {
     const v = cookieOf(req, 'onae_v'), s = cookieOf(req, 'onae_s'), si = sessInfo.get(s) || {};
     if (info.email) identify(v, info.email, '', 'paiement');
-    push({ t: Date.now(), e: 'co', v, s, sid: clean(info.sid, 120), val: Math.round(Number(info.cents) || 0), items: (info.items || []).map(i => clean(i, 160)).slice(0, 30), cty: clean(info.country, 2), em: clean(info.email, 120), ui: clean(info.ui, 12), ch: si.ch || '', src: si.src || '', d: si.d || '' });
+    push({ t: Date.now(), e: 'co', v, s, sid: clean(info.sid, 120), val: Math.round(Number(info.cents) || 0), items: (info.items || []).map(i => clean(i, 160)).slice(0, 30), cty: clean(info.country, 2), em: clean(info.email, 120), ui: clean(info.ui, 12), lang: info.lang === 'en' ? 'en' : 'fr', ch: si.ch || '', src: si.src || '', d: si.d || '' });
   } catch (_) {}
 }
 
@@ -257,8 +257,9 @@ function lineInfo(id, qty){
   }
   return { id, qty: qty || 1, name: lineName(id), img, price };
 }
-const PAGE = { '/': 'Accueil', '/index.html': 'Accueil', '/panier.html': 'Panier', '/paiement.html': 'Paiement', '/checkout.html': 'Confirmation de commande', '/soins-visage.html': 'Soins visage', '/soins-yeux.html': 'Soins yeux', '/soins-cheveux.html': 'Soins cheveux', '/nouveautes.html': 'Nouveautés', '/coffrets-duos.html': 'Coffrets & Duos', '/bar-a-routines.html': 'Bar à routines', '/box.html': 'Les Box', '/diagnostic.html': 'Diagnostic', '/blog.html': 'Le Journal', '/mon-compte.html': 'Mon compte', '/compte.html': 'Connexion', '/fidelite.html': 'Onaé Privilège', '/homme.html': 'Onaé Homme', '/makeup.html': 'Onaé Makeup', '/nos-gammes.html': 'Nos gammes', '/routine.html': 'Routine', '/faq.html': 'FAQ', '/contact.html': 'Contact', '/livraison-retours.html': 'Livraison & retours', '/carte-cadeau.html': 'Carte cadeau', '/notre-histoire.html': 'Notre histoire', '/nos-ingredients.html': 'Nos ingrédients', '/suivi-commande.html': 'Suivi de commande' };
+const PAGE = { '/': 'Accueil', '/index.html': 'Accueil', '/panier.html': 'Panier', '/paiement.html': 'Paiement', '/checkout.html': 'Confirmation de commande', '/soins-visage.html': 'Soins visage', '/soins-yeux.html': 'Soins yeux', '/soins-cheveux.html': 'Soins cheveux', '/nouveautes.html': 'Nouveautés', '/coffrets-duos.html': 'Coffrets & Duos', '/bar-a-routines.html': 'Bar à routines', '/box.html': 'Les Box', '/diagnostic.html': 'Diagnostic', '/blog.html': 'Le Journal', '/mon-compte.html': 'Mon compte', '/compte.html': 'Connexion', '/fidelite.html': 'Onaé Privilège', '/homme.html': 'Onaé Homme', '/makeup.html': 'Onaé Makeup', '/nos-gammes.html': 'Nos gammes', '/routine.html': 'Routine', '/faq.html': 'FAQ', '/contact.html': 'Contact', '/livraison-retours.html': 'Livraison & retours', '/cgv.html': 'Conditions générales de vente', '/mentions-legales.html': 'Mentions légales', '/carte-cadeau.html': 'Carte cadeau', '/notre-histoire.html': 'Notre histoire', '/nos-ingredients.html': 'Nos ingrédients', '/suivi-commande.html': 'Suivi de commande' };
 function pageName(p){
+  p = String(p || '/').replace(/^\/en(?=\/|$)/, '') || '/';
   const m = p.match(/^\/produits\/([a-z0-9-]+)/); if (m) { const c = catalog()[m[1]]; return c ? c.name : 'Fiche ' + m[1]; }
   if (PAGE[p]) return PAGE[p];
   if (/^\/blog-/.test(p)) return 'Journal · ' + p.slice(6).replace(/\.html$/, '').replace(/-/g, ' ');
@@ -397,8 +398,8 @@ function compute(keys, hourly, full){
   const orderAfter = (v, em, t) => realOrders.filter(o => Date.parse(o.at) > t && ((em && lc(o.email) === em) || (v && vOfSid[o.stripe_session_id] === v))).sort((a, b) => String(a.at).localeCompare(String(b.at)))[0] || null;
   const linesOf = arr => { const m = new Map(); (arr || []).forEach(([id, q]) => m.set(id, (m.get(id) || 0) + (q || 1))); return [...m].map(([id, q]) => lineInfo(id, Math.min(9, q))).filter(Boolean); };
   const abSet = new Set(abCarts), ent = [];
-  for (const [sk, x] of S) if (abSet.has(x)) ent.push({ key: x.v || 's' + sk, v: x.v, t: x.last, step: x.pay ? 'paiement' : 'panier', ci: x.ci || x.addIds, cv: x.cv, cc: x.cc, ch: x.ch, d: x.d, cty: x.cty, last: pageName(x.pages[x.pages.length - 1] || '/'), pv: x.pv });
-  abCo.forEach(c => { const x = (c.s && S.get(c.s)) || null; ent.push({ key: c.v || 'c' + c.sid, v: c.v, t: c.t, step: 'paiement', ci: (x && x.ci) || (c.items || []).map(id => [id, 1]), cv: c.val, cc: x ? x.cc : (c.items || []).length, ch: c.ch, d: c.d, cty: c.cty, last: 'Paiement', pv: x ? x.pv : 0 }); });
+  for (const [sk, x] of S) if (abSet.has(x)) ent.push({ key: x.v || 's' + sk, v: x.v, t: x.last, step: x.pay ? 'paiement' : 'panier', ci: x.ci || x.addIds, cv: x.cv, cc: x.cc, ch: x.ch, d: x.d, cty: x.cty, last: pageName(x.pages[x.pages.length - 1] || '/'), pv: x.pv, lang: /^\/en(?:\/|$)/.test(x.pages[x.pages.length - 1] || '') ? 'en' : 'fr' });
+  abCo.forEach(c => { const x = (c.s && S.get(c.s)) || null; ent.push({ key: c.v || 'c' + c.sid, v: c.v, t: c.t, step: 'paiement', ci: (x && x.ci) || (c.items || []).map(id => [id, 1]), cv: c.val, cc: x ? x.cc : (c.items || []).length, ch: c.ch, d: c.d, cty: c.cty, last: 'Paiement', pv: x ? x.pv : 0, lang: x && x.pages && /^\/en(?:\/|$)/.test(x.pages[x.pages.length - 1] || '') ? 'en' : (c.lang === 'en' ? 'en' : 'fr') }); });
   ent.sort((a, b) => b.t - a.t);
   const seen = new Map();
   ent.forEach(e => { const g = seen.get(e.key); if (!g) seen.set(e.key, Object.assign({}, e)); else if (e.step === 'paiement' && e.t >= g.t - 6 * 3600e3) g.step = 'paiement'; });
@@ -418,7 +419,7 @@ function compute(keys, hourly, full){
     const unsub = em && mailer && mailer.isUnsub ? mailer.isUnsub(em) : false;
     list.push({ v: e.v, t: e.t, step: e.step, em, nm: id ? id.nm : '', src: id ? (SRC[String(id.src).split(':')[0]] || 'Contact laissé') : '', client: before, unsub,
       lines, ci: lines.map(l => l.id + '*' + l.qty).join('|'), val, n: e.cc || lines.reduce((t, l) => t + l.qty, 0), ch: e.ch || 'Accès direct', d: e.d || '', cty: ctyName(e.cty), last: e.last, pv: e.pv,
-      status, relAt: rel ? rel.at : 0, ordAt: ord ? Date.parse(ord.at) : 0, ordTotal: ord ? Number(ord.total) || 0 : 0, ago: now2 - e.t });
+      status, relAt: rel ? rel.at : 0, ordAt: ord ? Date.parse(ord.at) : 0, ordTotal: ord ? Number(ord.total) || 0 : 0, ago: now2 - e.t, lang: e.lang === 'en' ? 'en' : 'fr' });
   }
   r.relance = list.slice(0, 40);
   r.relKnown = list.filter(x => x.em).length;
@@ -587,7 +588,7 @@ function page(admin, p, toPrep){
     else if (!a.em) act = `<span class="st mu">Aucun contact laissé</span>`;
     else if (a.unsub) act = `<span class="st mu">Ne souhaite plus recevoir d'e-mails</span>`;
     else if (!a.lines.length) act = `<a class="st mu" href="mailto:${esc(a.em)}">Écrire à la main</a>`;
-    else act = `<button class="btn rl-go" type="button" data-v="${esc(a.v)}" data-em="${esc(a.em)}" data-nm="${esc(a.nm)}" data-ci="${esc(a.ci)}">Relancer par e-mail</button><a class="rl-pv" target="_blank" rel="noopener" href="/admin/stats/relance-apercu?em=${encodeURIComponent(a.em)}&nm=${encodeURIComponent(a.nm)}&ci=${encodeURIComponent(a.ci)}">Voir l'e-mail</a>`;
+    else act = `<button class="btn rl-go" type="button" data-v="${esc(a.v)}" data-em="${esc(a.em)}" data-nm="${esc(a.nm)}" data-ci="${esc(a.ci)}" data-lang="${a.lang === 'en' ? 'en' : 'fr'}">Relancer par e-mail</button><a class="rl-pv" target="_blank" rel="noopener" href="/admin/stats/relance-apercu?em=${encodeURIComponent(a.em)}&nm=${encodeURIComponent(a.nm)}&ci=${encodeURIComponent(a.ci)}&lang=${a.lang === 'en' ? 'en' : 'fr'}">Voir l'e-mail</a>`;
     return `<article class="rl-i ${a.status}${a.em ? '' : ' anon'}">
       <div class="rl-who"><span class="rl-av">${esc((title || '?').charAt(0).toUpperCase())}</span><div><b>${esc(title)}</b><small>${a.em ? (a.nm ? `<a href="mailto:${esc(a.em)}">${esc(a.em)}</a>` : 'Prénom inconnu') : 'Pas d\'adresse e-mail connue'}</small><p class="tgs">${tags}</p></div></div>
       <div class="rl-cart">${thumbs ? `<div class="th">${thumbs}</div>` : ''}${items}</div>
@@ -714,7 +715,7 @@ ${admin.adminNav('stats', toPrep)}
   document.querySelectorAll('.rl-go').forEach(function(b){b.onclick=function(){
     if(!confirm('Envoyer un rappel de panier à '+b.dataset.em+' ?\\n\\nUn seul e-mail, avec son panier et un lien pour le retrouver.'))return;
     b.disabled=true;b.textContent='Envoi…';
-    fetch('/api/admin/stats/relance',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({v:b.dataset.v,em:b.dataset.em,nm:b.dataset.nm,ci:b.dataset.ci})}).then(function(r){return r.json();}).then(function(r){
+    fetch('/api/admin/stats/relance',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({v:b.dataset.v,em:b.dataset.em,nm:b.dataset.nm,ci:b.dataset.ci,lang:b.dataset.lang})}).then(function(r){return r.json();}).then(function(r){
       var box=b.parentNode;
       if(r.ok){box.innerHTML='<span class="st sent">✓ Relancé à l\u2019instant</span>';}
       else{b.disabled=false;b.textContent='Relancer par e-mail';var e=box.querySelector('.st.err')||document.createElement('span');e.className='st err';e.textContent=ERR[r.error]||('Erreur : '+(r.error||'inconnue'));box.appendChild(e);}
@@ -746,10 +747,11 @@ function relance(req, res){
     if (!lines.length) return out(400, { error: 'empty_cart' });
     const RL = readJSON('relances.json', []);
     if (RL.some(x => x.em === em && Date.now() - x.at < 7 * 864e5)) return out(409, { error: 'already_sent' });
-    let r; try { r = await mailer.cartReminder(em, d.nm, lines); } catch (e) { r = { error: 'send_failed', detail: e.message }; }
+    const lang = d.lang === 'en' ? 'en' : 'fr';
+    let r; try { r = await mailer.cartReminder(em, d.nm, lines, lang); } catch (e) { r = { error: 'send_failed', detail: e.message }; }
     if (!r || !r.ok) return out(200, r || { error: 'send_failed' });
     const at = Date.now();
-    RL.push({ at, v: hex(d.v), em, nm: String(d.nm || '').slice(0, 60), tpl: r.tpl, w: r.w || undefined, n: lines.reduce((t, l) => t + l.qty, 0), val: Math.round(lines.reduce((t, l) => t + l.price * l.qty, 0) * 100) / 100, ids: lines.map(l => l.id + '*' + l.qty) });
+    RL.push({ at, v: hex(d.v), em, nm: String(d.nm || '').slice(0, 60), lang, tpl: r.tpl, w: r.w || undefined, n: lines.reduce((t, l) => t + l.qty, 0), val: Math.round(lines.reduce((t, l) => t + l.price * l.qty, 0) * 100) / 100, ids: lines.map(l => l.id + '*' + l.qty) });
     try { fs.mkdirSync(DATA_DIR, { recursive: true }); fs.writeFileSync(path.join(DATA_DIR, 'relances.json'), JSON.stringify(RL, null, 1)); } catch (e) { console.error('[stats] relances', e.message); }
     memo.key = '';
     out(200, { ok: true, at, label: when(at) });
@@ -760,7 +762,7 @@ function relancePreview(req, res){
   const lines = parseCi(q.get('ci')).map(([id, n]) => lineInfo(id, n)).filter(Boolean);
   const em = String(q.get('em') || '').trim().toLowerCase();
   if (!mailer || !mailer.cartReminderMail || !lines.length) { res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Aperçu indisponible : panier vide.'); return; }
-  const m = mailer.cartReminderMail(okEm(em) ? em : 'vous@exemple.fr', q.get('nm') || '', lines, null, mailer.relCodeFor(em, lines));
+  const m = mailer.cartReminderMail(okEm(em) ? em : 'vous@exemple.fr', q.get('nm') || '', lines, null, mailer.relCodeFor(em, lines), q.get('lang') === 'en' ? 'en' : 'fr');
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }); res.end(m.html);
 }
 
