@@ -483,6 +483,57 @@ http.createServer((req, res) => {
       res.end(JSON.stringify(cat)); return;
     } catch (e) { console.error('products.json', e); }
   }
+  // English storefront: same product catalogue and templates, under stable /en/ URLs.
+  if (urlPath === '/en' || urlPath === '/en/' || urlPath.startsWith('/en/')) {
+    let sourcePath = urlPath === '/en' || urlPath === '/en/' ? '/' : urlPath.slice(3);
+    if (!sourcePath.startsWith('/')) sourcePath = '/' + sourcePath;
+    if (seoRoute(req, res, sourcePath, 'en')) return;
+
+    let relative = sourcePath === '/' ? 'index.html' : sourcePath.slice(1);
+    let normalizedPath = sourcePath;
+    if (!path.extname(relative)) {
+      if (fs.existsSync(path.join(__dirname, relative + '.html'))) {
+        relative += '.html';
+        normalizedPath += '.html';
+      }
+    }
+    const englishFile = path.resolve(__dirname, relative);
+    if (!englishFile.startsWith(path.resolve(__dirname) + path.sep) || !fs.existsSync(englishFile) || path.extname(englishFile).toLowerCase() !== '.html') {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Not found'); return;
+    }
+    fs.readFile(englishFile, 'utf8', (err, html) => {
+      if (err) { res.writeHead(404); res.end('Not found'); return; }
+      html = seoRoute.enhance(html, normalizedPath);
+      let metas = {};
+      try { metas = JSON.parse(fs.readFileSync(path.join(__dirname, 'en-page-meta.json'), 'utf8')); } catch (_) {}
+      const meta = metas[normalizedPath] || metas[sourcePath] || null;
+      const frPath = normalizedPath === '/index.html' ? '/' : normalizedPath;
+      const enPath = '/en' + (frPath === '/' ? '/' : frPath);
+      const frCanonical = 'https://www.onaeparis.fr' + frPath;
+      const enCanonical = 'https://www.onaeparis.fr' + enPath;
+      const escHtml = value => String(value || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+      if (meta && meta.title) html = html.replace(/<title>[^<]*<\/title>/i, '<title>' + escHtml(meta.title) + '</title>');
+      if (meta && meta.description) {
+        const tag = '<meta name="description" content="' + escHtml(meta.description) + '">';
+        if (/<meta name="description" content="[^"]*">/i.test(html)) html = html.replace(/<meta name="description" content="[^"]*">/i, tag);
+        else html = html.replace('</title>', '</title>\n' + tag);
+      }
+      html = html.replace(/<html([^>]*)lang=["']fr["']/i, '<html$1lang="en"');
+      html = html.replace(/<link rel="canonical" href="[^"]+">/i, '<link rel="canonical" href="' + enCanonical + '">');
+      html = html.replace(/<link rel="alternate" hreflang="fr-FR" href="[^"]+">/i, '<link rel="alternate" hreflang="fr-FR" href="' + frCanonical + '">');
+      html = html.replace(/<link rel="alternate" hreflang="x-default" href="[^"]+">/i, '<link rel="alternate" hreflang="x-default" href="' + frCanonical + '">');
+      html = html.replace('<link rel="alternate" hreflang="x-default" href="' + frCanonical + '">', '<link rel="alternate" hreflang="en" href="' + enCanonical + '">\n<link rel="alternate" hreflang="x-default" href="' + frCanonical + '">');
+      html = html.replace(/<meta property="og:url" content="[^"]*">/i, '<meta property="og:url" content="' + enCanonical + '">');
+      html = html.replace(/<meta property="og:locale" content="[^"]*">/i, '<meta property="og:locale" content="en_GB">');
+      if (!/<base\s/i.test(html)) html = html.replace('</title>', '</title>\n<base href="/">');
+      if (!html.includes('/onae-i18n-en.js')) html = html.replace('</title>', '</title>\n<script src="/onae-i18n-en.js?v=1"></script>');
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+      res.end(html);
+    });
+    return;
+  }
+
   if (seoRoute(req, res, urlPath)) return;          // robots.txt, sitemap.xml, llms.txt, /produits/<slug>
 
   if ((urlPath === '/api/guide' || urlPath === '/api/me/guide') && require('./guide').route(req, res, urlPath, accountsRoute)) return;
