@@ -57,7 +57,12 @@ module.exports = function createPaypal(dataDir) {
 
   /* Crée la commande chez PayPal à partir des lignes déjà calculées par stripe.js */
   async function createOrder(o) {
-    const lines = o.lineItems.filter(li => !(li.price_data.product_data.name || '').startsWith('Livraison'));
+    const lines = o.lineItems.filter(li => {
+      const pd = li.price_data && li.price_data.product_data || {};
+      const md = pd.metadata || {};
+      // Shipping is sent in PayPal's shipping breakdown, never counted again as a merchandise item.
+      return md.type !== 'shipping' && !/^(?:Livraison|Onaé shipping|International shipping)\b/i.test(pd.name || '');
+    });
     const itemTotal = lines.reduce((s, li) => s + li.price_data.unit_amount * li.quantity, 0);
     const items = lines.map(li => {
       const pd = li.price_data.product_data, md = pd.metadata || {};
