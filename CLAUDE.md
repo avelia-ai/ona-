@@ -43,6 +43,8 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
+**22/12/2026 (10 h 35) — Encart « Les 3 gestes, réunis » (`.rx`, #rituel) en section pleine (Guillaume : « je n'aime pas l'encadré », comme le cercle)** : bloc CSS « RITUEL COMPLET v4 » après le bloc V3 : `.rx` en 100vw sans arrondi, ombre ni filet intérieur, filets dorés haut/bas ; PC = photo collée au bord gauche (moitié de l'écran, pleine hauteur), titre/résultats/achat à droite alignés sur 1 560 px ; barre d'achat sans fond ni cadre ; mobile = photo pleine largeur en tête puis contenu. 632 px PC, 726 px mobile.
+
 **22/12/2026 (10 h 25) — « Le cercle Onaé » v3 en section pleine (Guillaume : « je n'aime pas l'encadré »)** : bloc CSS « v3 » après la v2 : plus de carte (bordure, arrondi, ombre, filet intérieur retirés), visuel velours collé au bord gauche de l'écran (0,62 / 1,38), texte sur fond blanc aligné sur la largeur 1 560 px, simples filets dorés en haut et en bas de la section. 522 px PC, 859 px mobile.
 
 **22/12/2026 (10 h 15) — « Le cercle Onaé » v2 (Guillaume : « trop de place en hauteur, plus en largeur, fond blanc »)** : bloc CSS « v2 » en fin du style `.cc` : fond de section blanc pur, carte jusqu'à 1 560 px (visuel 0,72 / texte 1,28), titre sur une ligne sur PC, 3 avantages côte à côte (sous-textes courts), formulaire + mention/Privilège sur une même ligne (`.cc-act`, `.cc-side`) ; mobile : visuel 300 px, avantages en 3 lignes sans sous-texte. Hauteur 920 → 595 px PC, 1 175 → 905 px mobile.
