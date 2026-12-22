@@ -468,7 +468,15 @@
     '/notre-histoire.html', '/nos-engagements.html', '/nos-ingredients.html', '/faq.html',
     '/livraison-retours.html', '/contact.html', '/blog.html', '/bar-a-routines.html',
     '/fidelite.html', '/homme.html', '/panier.html', '/checkout.html', '/paiement.html',
-    '/mon-compte.html', '/compte.html', '/suivi-commande.html'
+    '/mon-compte.html', '/compte.html', '/suivi-commande.html',
+    '/alternatives-retinol.html', '/blog-acide-hyaluronique-guide.html', '/blog-alternative-retinol.html',
+    '/blog-burn-out-de-la-peau.html', '/blog-cernes-et-poches.html', '/blog-cuir-chevelu-gras-pellicules.html',
+    '/blog-keratine-cheveux-abimes.html', '/blog-lire-une-liste-inci.html', '/blog-microbiome-cutane.html',
+    '/blog-niacinamide-bienfaits.html', '/blog-ordre-application-soins-visage.html', '/blog-patchs-yeux-mode-emploi.html',
+    '/blog-peau-deshydratee-ou-peau-seche.html', '/blog-peeling-aha-exfoliation-douce.html', '/blog-peptides-anti-age.html',
+    '/blog-romarin-cheveux.html', '/blog-routine-cheveux-boucles.html', '/blog-routine-matin-soir.html',
+    '/blog-taches-pigmentaires-teint-unifie.html', '/blog-vitamine-c-visage.html',
+    '/carte-cadeau.html', '/diagnostic.html', '/makeup.html', '/presse-partenariats.html'
   ]);
   function rewriteLink(a) {
     if (!a || a.dataset.onaeLangDone) return;
