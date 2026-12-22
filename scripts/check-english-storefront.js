@@ -68,6 +68,7 @@ assert(renderedSample.includes('"name":"Home"'), 'Server-side English rendering 
 
 for (const [file, expected, untranslated] of [
   ['livraison-retours.html', 'Your products are carefully prepared', 'Vos soins sont préparés avec attention'],
+  ['serum-peptides.html', 'Our bestselling serum', 'Notre sérum bestseller'],
   ['cgv.html', 'Terms and Conditions of Sale', 'Conditions Générales de Vente'],
   ['mentions-legales.html', 'This website and its data are hosted by Railway', 'Le site et ses données sont hébergés par Railway']
 ]) {
@@ -131,6 +132,7 @@ assert(seo.includes("SITE + '/en/produits/'") && seo.includes("hreflang=\"en\"")
 assert(seo.includes("SITE + '/en' + (key === '/' ? '/' : key)"),
   'English static pages are not included in the sitemap logic');
 assert(i18n.includes("'/cgv.html'") && i18n.includes("'/mentions-legales.html'"), 'English navigation does not include the legal pages');
+assert(i18n.includes("'/serum-peptides.html'"), 'English navigation does not include the peptide serum landing page');
 assert(i18n.includes('function localizeCatalog') && i18n.includes("'/en' +"),
   'English catalog localization or URL rewriting is missing');
 assert(productPage.includes('location.pathname.match') && productPage.includes('localizeCatalog'),
