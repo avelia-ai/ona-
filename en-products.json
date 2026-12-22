@@ -1,0 +1,236 @@
+{
+  "serum-anti-age-peptides": {
+    "name": "Age-Defying Face Serum",
+    "name_line2": "with Peptides",
+    "subtitle": "Natural peptides + hyaluronic acid + antioxidants. Plumper-looking skin and softened fine lines.",
+    "description": "A peptide-powered face serum that helps skin look smoother, plumper and more radiant. Its formula combines Hexapeptide-11, hyaluronic acid, blueberry seed oil and antioxidant-rich botanical extracts."
+  },
+  "huile-fortifiante-romarin": {
+    "name": "Strengthening Hair & Scalp Oil",
+    "name_line2": "with Rosemary",
+    "subtitle": "Rosemary + peppermint + 8 botanical oils. Nourishes the scalp, strengthens hair and boosts shine.",
+    "description": "A nourishing blend of rosemary, peppermint and eight botanical oils, designed to care for the scalp while leaving hair softer, stronger-looking and shinier."
+  },
+  "masque-cheveux-keratine": {
+    "name": "Intensive Keratin Hair Mask",
+    "name_line2": "Repairing Treatment",
+    "subtitle": "Keratin + wheat proteins + vitamin E. Helps repair, strengthen and rehydrate hair while restoring shine.",
+    "description": "An intensive hair mask formulated with keratin, wheat proteins and vitamin E to help smooth, nourish and strengthen dry or damaged-looking hair."
+  },
+  "shampoing-keratine": {
+    "name": "Nourishing & Volumising Shampoo",
+    "name_line2": "with Keratin",
+    "subtitle": "Hydrolysed keratin + moisturising complex. Hair feels fuller, stronger, smoother, softer and protected.",
+    "description": "A nourishing shampoo with hydrolysed keratin and a moisturising complex to cleanse hair while helping it feel softer, smoother and fuller."
+  },
+  "shampoing-boucles": {
+    "name": "Hydrating Shampoo",
+    "name_line2": "for Curly Hair",
+    "subtitle": "Aloe vera & argan oil. Helps redefine, rehydrate and protect curls while enhancing their shine.",
+    "description": "A curl-friendly shampoo with aloe vera and argan oil, created to cleanse gently while helping curls feel hydrated, defined and supple."
+  },
+  "apres-shampoing-hydratant": {
+    "name": "Hydrating Conditioner",
+    "name_line2": "with Argan Oil",
+    "subtitle": "Argan oil & wheat proteins. Helps rehydrate and strengthen hair, care for the ends and restore volume and shine.",
+    "description": "A hydrating conditioner with argan oil and wheat proteins to soften lengths, ease detangling and leave hair feeling nourished."
+  },
+  "shampoing-sec-quick-refresh": {
+    "name": "Quick Refresh Dry Shampoo",
+    "name_line2": "",
+    "subtitle": "Rice starch & botanical extracts. Refreshes hair and adds lightness and volume in seconds, with no rinsing.",
+    "description": "A no-rinse dry shampoo with rice starch and botanical extracts, designed to refresh roots and add a feeling of lightness between washes."
+  },
+  "apres-shampoing-agrumes": {
+    "name": "Refreshing Citrus Conditioner",
+    "name_line2": "",
+    "subtitle": "Natural citrus extracts & wheat protein. Nourishes hair, smooths the ends and helps restore softness, shine and manageability.",
+    "description": "A refreshing conditioner with citrus extracts and wheat protein to nourish lengths, smooth the ends and make detangling easier."
+  },
+  "shampoing-doux-hydratant": {
+    "name": "Gentle Hydrating Shampoo",
+    "name_line2": "",
+    "subtitle": "Aloe vera juice & botanical extracts. Helps rehydrate and soften hair while restoring natural-looking shine.",
+    "description": "A gentle shampoo based on aloe vera juice and botanical extracts, created to cleanse while leaving hair feeling soft and hydrated."
+  },
+  "gommage-cuir-chevelu-romarin-menthe": {
+    "name": "Rosemary & Mint Scalp Scrub",
+    "name_line2": "",
+    "subtitle": "Exfoliating and cleansing care with natural rosemary and mint for a refreshed-feeling scalp and glossy-looking hair.",
+    "description": "A scalp exfoliating treatment with rosemary and mint to help lift away product build-up and leave the scalp feeling fresh."
+  },
+  "brume-capillaire-keratine": {
+    "name": "Keratin Hair Mist",
+    "name_line2": "",
+    "subtitle": "Hydrolysed keratin + lactic acid + algae extract. Helps smooth, strengthen and add shine without weighing hair down.",
+    "description": "A lightweight leave-in hair mist with hydrolysed keratin, lactic acid and algae extract to help smooth lengths and enhance shine."
+  },
+  "serum-cuir-chevelu-revitalisant": {
+    "name": "Revitalising Scalp Serum",
+    "name_line2": "",
+    "subtitle": "Lactic acid + sodium hyaluronate + organic nettle. Exfoliates, hydrates and refreshes the scalp.",
+    "description": "A scalp serum with lactic acid, sodium hyaluronate and organic nettle to help refresh the scalp and support a comfortable scalp-care routine."
+  },
+  "creme-anti-age-peptides": {
+    "name": "Firming Anti-Age Face Cream",
+    "name_line2": "with Peptides",
+    "subtitle": "Peptide complex. Helps improve the look of elasticity, soften the appearance of wrinkles and restore radiance.",
+    "description": "A peptide-rich face cream designed to moisturise and leave skin looking smoother, firmer and more radiant."
+  },
+  "serum-gelee-prebiotiques": {
+    "name": "Bioactive Jelly Face Serum",
+    "name_line2": "with Prebiotics",
+    "subtitle": "Natural prebiotics + hyaluronic acid. Helps rebalance and soothe skin while reducing the look of imperfections.",
+    "description": "A lightweight jelly serum with prebiotics and hyaluronic acid, designed to hydrate skin and support a balanced-looking complexion."
+  },
+  "serum-booster-cafeine": {
+    "name": "Caffeine Booster Face Serum",
+    "name_line2": "",
+    "subtitle": "Concentrated caffeine. Helps revive the look of the complexion and reduce the appearance of dark circles and puffiness.",
+    "description": "A refreshing caffeine serum designed to give the complexion a more awake-looking appearance and care for the eye area."
+  },
+  "serum-vitamine-c-boost": {
+    "name": "Vitamin C Boost Face Serum",
+    "name_line2": "Anti-Age",
+    "subtitle": "Vitamin C + hyaluronic acid + ferulic acid. Helps soften the look of wrinkles, hydrate skin and brighten uneven-looking tone.",
+    "description": "A brightening face serum combining vitamin C, hyaluronic acid and ferulic acid to help hydrate skin and enhance its natural radiance."
+  },
+  "serum-correcteur-pigmentation": {
+    "name": "Correcting Face Serum",
+    "name_line2": "for Uneven Skin Tone",
+    "subtitle": "Vitamin E + alpha-arbutin. Helps reduce the appearance of dark spots and promote a more even-looking complexion.",
+    "description": "A targeted serum with vitamin E and alpha-arbutin, designed to care for uneven-looking skin tone and enhance radiance."
+  },
+  "serum-alternatif-retinol": {
+    "name": "Retinol-Alternative Antioxidant Serum",
+    "name_line2": "",
+    "subtitle": "Bidens pilosa + vitamins C & E + hyaluronic acid. Helps soften the look of wrinkles and dark spots and refine skin texture.",
+    "description": "An antioxidant serum with Bidens pilosa, vitamins C and E and hyaluronic acid, designed to smooth the look of skin while keeping it comfortable."
+  },
+  "creme-contour-yeux-lissante": {
+    "name": "Smoothing Eye Cream",
+    "name_line2": "",
+    "subtitle": "Hyaluronic acid, aloe vera and organic shea butter. Helps smooth the eye contour and soften the look of dark circles, puffiness and lines.",
+    "description": "A comforting eye cream with hyaluronic acid, aloe vera and organic shea butter to moisturise and smooth the delicate eye area."
+  },
+  "gel-contour-yeux-hydratation-booster": {
+    "name": "Hydration Booster Eye Serum",
+    "name_line2": "",
+    "subtitle": "Multi-weight hyaluronic acid, aloe vera, white tea and organic sage. Rehydrates and smooths the eye contour.",
+    "description": "A lightweight eye serum with multi-weight hyaluronic acid, aloe vera, white tea and organic sage to refresh and hydrate the eye area."
+  },
+  "creme-contour-yeux-peptides": {
+    "name": "Peptide Anti-Age Eye Cream",
+    "name_line2": "",
+    "subtitle": "Peptides + vitamins C & E. Helps soften the look of wrinkles and crow's feet for a fresher-looking eye area.",
+    "description": "A peptide eye cream with vitamins C and E, designed to moisturise and soften the appearance of fine lines around the eyes."
+  },
+  "serum-contour-yeux-retinol": {
+    "name": "Retinol-Alternative Eye Serum",
+    "name_line2": "",
+    "subtitle": "Bidens pilosa + vitamins C & E + hyaluronic acid. Helps soften the look of lines, dark circles and puffiness.",
+    "description": "A gentle retinol-alternative eye serum with Bidens pilosa, vitamins C and E and hyaluronic acid to hydrate and smooth the eye contour."
+  },
+  "creme-contour-cannabidiol": {
+    "name": "Soothing Cannabidiol Eye Cream",
+    "name_line2": "",
+    "subtitle": "Cannabidiol + hyaluronic acid. Helps soften the look of dark circles and puffiness for a fresh, rested appearance.",
+    "description": "A soothing eye cream with cannabidiol and hyaluronic acid to moisturise the delicate eye area and leave it feeling comfortable."
+  },
+  "patchs-yeux-hydrogel-anti-fatigue": {
+    "name": "Anti-Fatigue Hydrogel Eye Patches",
+    "name_line2": "",
+    "subtitle": "Annona cherimola + antioxidants. Helps reduce the appearance of dark circles and puffiness while hydrating the eye contour.",
+    "description": "Cooling hydrogel eye patches with Annona cherimola and antioxidants for a refreshing moment of care around the eyes."
+  },
+  "patchs-yeux-cafeine-vitamine-c": {
+    "name": "Energising Hydrogel Eye Patches",
+    "name_line2": "with Caffeine & Vitamin C",
+    "subtitle": "Caffeine + vitamin C. Helps refresh the look of tired eyes and soften the appearance of dark circles and puffiness.",
+    "description": "Energising hydrogel eye patches with caffeine and vitamin C to refresh the eye contour and brighten its appearance."
+  },
+  "patchs-yeux-niacinamide-acide-hyaluronique": {
+    "name": "Anti-Age Hydrogel Eye Patches",
+    "name_line2": "with Niacinamide & Hyaluronic Acid",
+    "subtitle": "Niacinamide + hyaluronic acid. Helps smooth the look of fine lines and leave the eye contour looking toned and radiant.",
+    "description": "Hydrogel eye patches with niacinamide and hyaluronic acid to hydrate the eye contour and soften the appearance of fine lines."
+  },
+  "peeling-visage-aha": {
+    "name": "AHA Resurfacing Face Peel",
+    "name_line2": "",
+    "subtitle": "Lactic acid + hyaluronic acid. Helps soften the look of wrinkles and dark spots for a smoother, brighter complexion.",
+    "description": "A face peel with lactic acid and hyaluronic acid, designed to gently exfoliate and reveal a smoother-looking, more radiant complexion."
+  },
+  "serum-niacinamide": {
+    "name": "Correcting Niacinamide Face Serum",
+    "name_line2": "",
+    "subtitle": "Niacinamide + organic ginkgo biloba. Helps hydrate and smooth skin while softening the look of dark spots and fine lines.",
+    "description": "A niacinamide serum with organic ginkgo biloba to moisturise skin and promote a more even-looking, radiant complexion."
+  },
+  "serum-hydratant-reparateur": {
+    "name": "Hydrating & Restoring Face Serum",
+    "name_line2": "",
+    "subtitle": "Bisabolol + arctic blackberry + peony. Helps deeply hydrate, nourish and protect skin while restoring radiance.",
+    "description": "A comforting serum with bisabolol, arctic blackberry and peony, formulated to hydrate and nourish skin while helping it feel protected."
+  },
+  "creme-onctueuse-nourrissante": {
+    "name": "Rich Nourishing Face Cream",
+    "name_line2": "",
+    "subtitle": "Arctic blackberry + argan oil + organic shea butter. Nourishes, soothes and protects skin while keeping it supple and radiant.",
+    "description": "A rich face cream with arctic blackberry, argan oil and organic shea butter to nourish dry-feeling skin and support lasting comfort."
+  },
+  "creme-alternative-retinol": {
+    "name": "Retinol-Alternative Hydrating Face Cream",
+    "name_line2": "",
+    "subtitle": "Bidens pilosa + hyaluronic acid. Helps soften the look of wrinkles and leaves skin smoother, plumper and hydrated.",
+    "description": "A hydrating retinol-alternative cream with Bidens pilosa and hyaluronic acid, designed to moisturise and smooth the look of skin."
+  },
+  "soin-hydratant-cheveux-boucles": {
+    "name": "3-in-1 Hydrating Curl Treatment",
+    "name_line2": "",
+    "subtitle": "Lactic acid + argan oil + rice protein. Helps define curls, deeply hydrate and strengthen the look of hair.",
+    "description": "A versatile 3-in-1 curl treatment with lactic acid, argan oil and rice protein to moisturise, define and care for curls."
+  },
+  "brume-capillaire-anti-frisottis": {
+    "name": "Anti-Frizz Hair Mist",
+    "name_line2": "",
+    "subtitle": "Natural glycerin + aloe vera + rice protein. Helps tame frizz, rehydrate hair and redefine curls.",
+    "description": "A lightweight anti-frizz mist with glycerin, aloe vera and rice protein to refresh curls and help smooth flyaways."
+  },
+  "creme-anti-rides-acide-hyaluronique": {
+    "name": "Hyaluronic Acid Anti-Wrinkle Face Cream",
+    "name_line2": "",
+    "subtitle": "Multi-molecular hyaluronic acid + aloe vera + organic shea butter. Deeply hydrates and softens the look of wrinkles.",
+    "description": "A moisturising face cream with multi-molecular hyaluronic acid, aloe vera and organic shea butter to plump the look of skin and restore comfort."
+  },
+  "brume-visage-prebiotiques-acide-hyaluronique": {
+    "name": "Prebiotic & Hyaluronic Acid Face Mist",
+    "name_line2": "",
+    "subtitle": "Prebiotics + Lactobacillus + hyaluronic acid. Helps support the skin microbiome, hydrate and refresh the complexion.",
+    "description": "A refreshing face mist with prebiotics, Lactobacillus and hyaluronic acid to hydrate and refresh skin throughout the day."
+  },
+  "creme-jour-hydratante-anti-age": {
+    "name": "Hydrating Anti-Age Day Cream",
+    "name_line2": "",
+    "subtitle": "Hyaluronic acid + aloe vera + organic jojoba. Helps hydrate, soften the look of wrinkles and restore radiance.",
+    "description": "A daily face cream with hyaluronic acid, aloe vera and organic jojoba to moisturise skin and leave the complexion looking fresh."
+  },
+  "carte-cadeau-50": {
+    "name": "Onaé Gift Card",
+    "name_line2": "€50 · Powder Pink",
+    "subtitle": "Delivered by email. Valid for 12 months across the entire store.",
+    "description": "Give the gift of choice with an Onaé digital gift card, delivered by email and valid for 12 months."
+  },
+  "carte-cadeau-75": {
+    "name": "Onaé Gift Card",
+    "name_line2": "€75 · Pearl",
+    "subtitle": "Delivered by email. Valid for 12 months across the entire store.",
+    "description": "Give the gift of choice with an Onaé digital gift card, delivered by email and valid for 12 months."
+  },
+  "carte-cadeau-100": {
+    "name": "Onaé Gift Card",
+    "name_line2": "€100 · Black & Gold",
+    "subtitle": "Delivered by email. Valid for 12 months across the entire store.",
+    "description": "Give the gift of choice with an Onaé digital gift card, delivered by email and valid for 12 months."
+  }
+}
