@@ -2760,12 +2760,16 @@ ${p.virtual ? '' : `<div class="gifts" role="note"><p class="gifts-h"><svg viewB
   }
 
   // Scroll spy for sticky
-  /* barre d'achat collante : visible dès l'arrivée tant que le bouton principal n'est pas à l'écran */
+  /* barre d'achat collante (22/12, Guillaume) : n'apparaît qu'une fois le bloc produit dépassé,
+     en arrivant sur l'avant/après (ou sur la section qui suit le bloc d'achat), et jamais quand le bouton principal est à l'écran */
   const addBtn = document.getElementById('add-btn');
+  const buyBox = document.getElementById('buy-box');
   function checkScroll() {
-    if (!addBtn) return;
+    if (!addBtn || !buyBox) return;
     const r = addBtn.getBoundingClientRect();
-    document.getElementById('sticky').classList.toggle('visible', r.bottom < 0 || r.top > innerHeight - 70);
+    const btnOn = r.bottom > 0 && r.top < innerHeight - 70;
+    const past = buyBox.getBoundingClientRect().bottom < innerHeight - 70;
+    document.getElementById('sticky').classList.toggle('visible', past && !btnOn);
   }
   window.addEventListener('scroll', checkScroll, { passive: true });
   window.addEventListener('resize', checkScroll, { passive: true });
