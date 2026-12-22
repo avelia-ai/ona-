@@ -781,6 +781,22 @@
   "Pour toute question": "For any questions",
   "contactez-nous": "contact us"
 });
+  Object.assign(DICT, {
+  "Votre rituel vous attend ✦": "Your routine is waiting for you ✦",
+  "Vos soins sont toujours dans votre panier · livraison offerte en France et en Europe · bombe de bain offerte": "Your products are still in your bag · free delivery in France and Europe · complimentary bath bomb",
+  "Votre rituel vous attend.": "Your routine is waiting for you.",
+  "Bonjour Camille,": "Hello Camille,",
+  "Vous avez laissé quelques soins dans votre panier. Nous les avons gardés de côté : il ne reste plus qu'à finaliser votre commande, en un clic.": "You left a few products in your bag. We have kept them for you — simply complete your order in one click.",
+  "Retrouver mon panier": "Return to my bag",
+  "Votre panier Onaé": "Your Onaé bag",
+  "Votre code personnel": "Your personal code",
+  "Valable 7 jours, jusqu'au": "Valid for 7 days, until",
+  "au lieu de": "instead of",
+  "Suivez votre commande": "Track your order",
+  "Votre commande est confirmée": "Your order is confirmed",
+  "Paiement commencé": "Checkout started",
+  "Relancé par e-mail": "Email reminder sent"
+});
   var DICT_KEYS = Object.keys(DICT).sort(function(a,b){return b.length-a.length;});
   function translateText(value) {
     if (!value) return value;
