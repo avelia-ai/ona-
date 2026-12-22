@@ -29,7 +29,7 @@ function checkScript(source, label) {
 
 const jsFiles = [
   'server.js', 'seo.js', 'stripe.js', 'paypal.js', 'english-render.js', 'guide.js',
-  'cart.js', 'onae-i18n-en.js', 'mailing.js', 'accounts.js', 'stats.js'
+  'cart.js', 'onae-i18n-en.js', 'mailing.js', 'accounts.js', 'stats.js', 'reviewmail.js'
 ];
 for (const file of jsFiles) checkScript(read(file), file);
 
@@ -94,6 +94,33 @@ if (catalogue && englishProducts) {
   assert(invalid.length === 0, 'Incomplete English product translations: ' + invalid.map(([id]) => id).join(', '));
   const orphaned = Object.keys(englishProducts).filter(id => !products.some(p => p.id === id));
   assert(orphaned.length === 0, 'Orphan English product translations: ' + orphaned.join(', '));
+
+  const reviewProduct = products.find(p => p.id === 'serum-anti-age-peptides');
+  if (reviewProduct && englishProducts[reviewProduct.id]) {
+    const reviewMailer = require('../reviewmail')(path.join('/tmp', 'onae-english-review-test'), root);
+    const englishReview = reviewMailer.mail({
+      number: 'ONTEST03', name: 'Alex Martin', email: 'alex@example.com', lang: 'en'
+    }, [reviewProduct]);
+    const frenchReview = reviewMailer.mail({
+      number: 'ONTEST04', name: 'Alex Martin', email: 'alex@example.com', lang: 'fr'
+    }, [reviewProduct]);
+    assert(englishReview.html.includes('<html lang="en">') &&
+      englishReview.html.includes('Your feedback matters') &&
+      englishReview.html.includes('Onaé Rewards points'),
+      'English review request email is not fully localized');
+    assert(englishReview.subject.includes(englishProducts[reviewProduct.id].name) &&
+      englishReview.html.includes('https://www.onaeparis.fr/en/produits/' + reviewProduct.id + '?note=') &&
+      englishReview.text.includes('https://www.onaeparis.fr/en/produits/' + reviewProduct.id + '#avis'),
+      'English review request email does not use translated product names and English review links');
+    assert(englishReview.html.includes('&amp;lang=en') &&
+      englishReview.headers['List-Unsubscribe'].includes('&lang=en'),
+      'English review request email unsubscribe links do not preserve the language');
+    assert(frenchReview.html.includes('<html lang="fr">') &&
+      frenchReview.subject.includes('vous plaît') &&
+      frenchReview.html.includes('https://www.onaeparis.fr/produits/' + reviewProduct.id + '?note=') &&
+      !frenchReview.html.includes('/en/produits/'),
+      'French review request email fallback was changed');
+  }
 }
 
 if (pageMeta) {
