@@ -299,10 +299,11 @@ em{font-style:italic}
 <script>
 (function(){
   const $ = id => document.getElementById(id);
+  const langPrefix = /^\/en(?:\/|$)/.test(location.pathname) ? '/en' : '';
   const fmt = c => (c / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   let P = null; try { P = JSON.parse(sessionStorage.getItem('onae_pay') || 'null'); } catch(_) {}
-  if (!P || !P.client_secret || !P.pk || (P.expires_at && Date.now() / 1000 > P.expires_at - 30)) { location.replace('/panier.html'); return; }
+  if (!P || !P.client_secret || !P.pk || (P.expires_at && Date.now() / 1000 > P.expires_at - 30)) { location.replace(langPrefix + '/panier.html'); return; }
   const C = window.OnaeCart;
 
   /* repli : page Stripe hébergée si le formulaire intégré ne peut pas s'afficher */
@@ -311,7 +312,7 @@ em{font-style:italic}
     if (fell) return; fell = true;
     try { const r = await fetch('/api/checkout', { method:'POST', headers:{'Content-Type':'application/json'}, credentials:'same-origin', body: JSON.stringify(P.body || {}) });
       const j = await r.json(); if (j.url) { sessionStorage.removeItem('onae_pay'); location.href = j.url; return; } } catch(_) {}
-    sessionStorage.removeItem('onae_pay'); location.replace('/panier.html?canceled=1');
+    sessionStorage.removeItem('onae_pay'); location.replace(langPrefix + '/panier.html?canceled=1');
   }
   if (typeof Stripe !== 'function') { fallback(); return; }
 
@@ -405,7 +406,7 @@ em{font-style:italic}
   checkout.loadActions().then(r => {
     if (r.type === 'error') { console.error(r.error); return fallback(); }
     actions = r.actions;
-    try { const s = actions.getSession ? actions.getSession() : (checkout.session ? checkout.session() : null); if (s) { render(s); if (s.status && s.status.type === 'complete') location.replace('/checkout.html?success=1&session_id=' + encodeURIComponent(P.session_id)); } } catch(_) {}
+    try { const s = actions.getSession ? actions.getSession() : (checkout.session ? checkout.session() : null); if (s) { render(s); if (s.status && s.status.type === 'complete') location.replace(langPrefix + '/checkout.html?success=1&session_id=' + encodeURIComponent(P.session_id)); } } catch(_) {}
   }).catch(() => fallback());
 
   /* ─── validation et paiement ─── */
