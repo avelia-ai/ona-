@@ -206,5 +206,13 @@
   "/presse-partenariats.html": {
     "title": "Press & Partnerships | Onaé Paris",
     "description": "Contact Onaé Paris for press enquiries, brand collaborations and partnership opportunities."
+  },
+  "/cgv.html": {
+    "title": "Terms and Conditions of Sale | Onaé Paris",
+    "description": "Read Onaé Paris terms and conditions covering orders, payment, delivery, returns, cancellation rights and legal guarantees."
+  },
+  "/mentions-legales.html": {
+    "title": "Legal Notice & Privacy | Onaé Paris",
+    "description": "Find Onaé Paris company details, hosting information, product responsibility, intellectual property, personal data and cookies information."
   }
 }
