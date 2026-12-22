@@ -28,7 +28,7 @@ function checkScript(source, label) {
 }
 
 const jsFiles = [
-  'server.js', 'seo.js', 'stripe.js', 'paypal.js', 'english-render.js',
+  'server.js', 'seo.js', 'stripe.js', 'paypal.js', 'english-render.js', 'guide.js',
   'cart.js', 'onae-i18n-en.js'
 ];
 for (const file of jsFiles) checkScript(read(file), file);
@@ -96,6 +96,7 @@ const seo = read('seo.js');
 const basket = read('panier.html');
 const stripe = read('stripe.js');
 const paypal = read('paypal.js');
+const guide = read('guide.js');
 const productPage = read('product.html');
 const i18n = read('onae-i18n-en.js');
 
@@ -126,6 +127,18 @@ assert(paypal.includes("md.type !== 'shipping'") && paypal.includes("Onaé shipp
   'PayPal must exclude localized shipping lines from merchandise items');
 assert(stripe.includes("metadata: { type: 'shipping' }"),
   'Stripe checkout must mark shipping lines explicitly for PayPal reconciliation');
+
+
+assert(stripe.includes("lineMetadata(li).type === 'shipping'") && stripe.includes("description.startsWith('livraison')") && stripe.includes("description === 'onaé shipping'"),
+  'Order storage does not reliably exclude localized shipping lines');
+assert(stripe.includes("lang: session.metadata && session.metadata.lang === 'en' ? 'en' : 'fr'"),
+  'Saved orders do not retain the checkout language');
+assert(guide.includes("const en = o.lang === 'en'"), 'Order confirmation email does not support English');
+const orderMail = require('../guide').orderMail;
+const enReceipt = orderMail({ number: 'ONTEST01', name: 'Alex Martin', email: 'alex@example.com', lang: 'en', items: [{name:'Peptide Serum', qty:1, price:39}], shipping:0, total:39 });
+const frReceipt = orderMail({ number: 'ONTEST02', name: 'Alex Martin', lang: 'fr', items: [], shipping:0, total:0 });
+assert(enReceipt.html.includes('<html lang="en">') && enReceipt.subject.includes('confirmed') && enReceipt.html.includes('Your ritual is being prepared'), 'English confirmation email is incomplete');
+assert(frReceipt.html.includes('Votre rituel se prépare') && frReceipt.subject.includes('confirmée'), 'French confirmation email fallback was changed');
 
 if (errors.length) {
   console.error('English storefront validation failed (' + errors.length + ' issue(s), ' + checks + ' checks):');
