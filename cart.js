@@ -53,6 +53,7 @@
   function loadCatalog(){
     return fetch('/products.json?v=311')
       .then(r => r.json())
+      .then(data => window.OnaeI18n ? window.OnaeI18n.localizeCatalog(data.products || []).then(products => { data.products = products; return data; }) : data)
       .then(data => {
         (data.products || []).forEach(p => { PRODS[p.id] = p; });
         (data.products || []).forEach(p => {
@@ -127,7 +128,7 @@
     paintBadges();
   }
   const listeners = [];
-  const fmt = n => n.toFixed(2).replace('.', ',') + ' €';
+  const fmt = n => window.OnaeI18n ? '€' + Number(n).toFixed(2) : n.toFixed(2).replace('.', ',') + ' €';
   const info = id => { if(CATALOG[id]) return CATALOG[id]; const l = read().find(x => x.id === id); return l && l.p ? l.p : null; };
   const Cart = {
     CATALOG, FREE_SHIPPING, COUNTRIES, zoneOf, getCountry, setCountry, fmt, info,
