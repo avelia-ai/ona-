@@ -360,7 +360,7 @@ async function handleCheckout(req, res, rootDir, ctx) {
     const PP = ctx && ctx.paypal;
     if (!PP || !PP.enabled()) { releaseHolds(); return send(503, { error: 'paypal_not_configured' }); }
     const waId = /^[a-f0-9]{16}$/.test(data.wa || '') ? data.wa : '';
-    const meta = { source: 'onae_boutique', gift: gift ? 'bombe-bain-menthe-eucalyptus' : '', eclats_email: loyaltyEmail, uid: user && user.id ? String(user.id) : '', eclats_reward: reward ? String(reward.cost) : '', welcome_code: welcomeOk ? welcomeOk.code : '', giftcard_code: giftcardOk ? giftcardOk.code : '', giftcard_amount: giftcardOk ? String(giftcardOk.offCents) : '', expected_total: String(subtotalCents + shippingCents - discountCents), wa_id: waId, wa_items: waId ? [...new Set((data.items || []).map(i => String(i.id || '').split('--')[0]).filter(x => /^[a-z0-9-]+$/.test(x)))].join(',').slice(0, 490) : '' };
+    const meta = { source: 'onae_boutique', lang, gift: gift ? 'bombe-bain-menthe-eucalyptus' : '', eclats_email: loyaltyEmail, uid: user && user.id ? String(user.id) : '', eclats_reward: reward ? String(reward.cost) : '', welcome_code: welcomeOk ? welcomeOk.code : '', giftcard_code: giftcardOk ? giftcardOk.code : '', giftcard_amount: giftcardOk ? String(giftcardOk.offCents) : '', expected_total: String(subtotalCents + shippingCents - discountCents), wa_id: waId, wa_items: waId ? [...new Set((data.items || []).map(i => String(i.id || '').split('--')[0]).filter(x => /^[a-z0-9-]+$/.test(x)))].join(',').slice(0, 490) : '' };
     const discountLabel = reward ? `Onaé Privilège · ${reward.value} € offerts` : welcomeOk ? (welcomeOk.creator ? `Code ${welcomeOk.code}` : 'Bienvenue chez Onaé') : giftcardOk ? 'Carte cadeau Onaé' : '';
     try {
       const r = await PP.createOrder({ lineItems, shippingCents, discountCents, discountLabel, totalCents: subtotalCents + shippingCents - discountCents, physical, countries: zone.countries, email: custEmail || '', meta, lang });
@@ -392,7 +392,7 @@ async function handleCheckout(req, res, rootDir, ctx) {
       ...(coupon ? { discounts: [{ coupon: coupon.id }] } : {}),   /* 16/12 : plus de champ promo chez Stripe, il refusait les codes ONAE- (ils se saisissent au panier) */
       success_url: origin + langPrefix + '/checkout.html?success=1&session_id={CHECKOUT_SESSION_ID}',
       cancel_url:  origin + langPrefix + '/panier.html?canceled=1',
-      metadata: { source: 'onae_boutique', gift: gift ? 'bombe-bain-menthe-eucalyptus' : '', eclats_email: loyaltyEmail, uid: user && user.id ? String(user.id) : '', eclats_reward: reward ? String(reward.cost) : '', welcome_code: welcomeOk ? welcomeOk.code : '', giftcard_code: giftcardOk ? giftcardOk.code : '', giftcard_amount: giftcardOk ? String(giftcardOk.offCents) : '', expected_total: String(subtotalCents + shippingCents - (reward ? reward.value * 100 : welcomeOk ? welcomeOk.offCents : giftcardOk ? giftcardOk.offCents : 0)), wa_id: /^[a-f0-9]{16}$/.test(data.wa || '') ? data.wa : '', wa_items: /^[a-f0-9]{16}$/.test(data.wa || '') ? [...new Set((data.items || []).map(i => String(i.id || '').split('--')[0]).filter(x => /^[a-z0-9-]+$/.test(x)))].join(',').slice(0, 490) : '' },
+      metadata: { source: 'onae_boutique', lang, gift: gift ? 'bombe-bain-menthe-eucalyptus' : '', eclats_email: loyaltyEmail, uid: user && user.id ? String(user.id) : '', eclats_reward: reward ? String(reward.cost) : '', welcome_code: welcomeOk ? welcomeOk.code : '', giftcard_code: giftcardOk ? giftcardOk.code : '', giftcard_amount: giftcardOk ? String(giftcardOk.offCents) : '', expected_total: String(subtotalCents + shippingCents - (reward ? reward.value * 100 : welcomeOk ? welcomeOk.offCents : giftcardOk ? giftcardOk.offCents : 0)), wa_id: /^[a-f0-9]{16}$/.test(data.wa || '') ? data.wa : '', wa_items: /^[a-f0-9]{16}$/.test(data.wa || '') ? [...new Set((data.items || []).map(i => String(i.id || '').split('--')[0]).filter(x => /^[a-z0-9-]+$/.test(x)))].join(',').slice(0, 490) : '' },
       custom_text: {
         shipping_address: { message: zone.note },
         submit: { message: [gift ? '✦ Bombe de bain Menthe & Eucalyptus esprit SPA offerte (valeur 12,99 €).' : '', loyaltyEmail ? '✦ Éclats Onaé Privilège crédités dès le paiement.' : '', '✦ Paiement sécurisé · 30 jours pour changer d’avis.'].filter(Boolean).join('  ') },
@@ -571,7 +571,7 @@ async function issuePurchasedGiftcards(session, giftcards) {
       if (card && email) {
         const N = require('./notify');
         if (N.canSend()) {
-          const m = giftcardMail(card);
+          const m = giftcardMail(card, session.metadata && session.metadata.lang);
           N.sendMail({ ...m, to: email }).catch(() => {});
         }
       }
@@ -579,9 +579,14 @@ async function issuePurchasedGiftcards(session, giftcards) {
   }
 }
 
-function giftcardMail(card) {
-  const amount = (card.initial / 100).toFixed(2).replace('.', ',');
-  const expires = new Date(card.expires).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+function giftcardMail(card, language) {
+  const en = language === 'en';
+  const amount = new Intl.NumberFormat(en ? 'en-GB' : 'fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(card.initial / 100);
+  const expires = new Date(card.expires).toLocaleDateString(en ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  if (en) return {
+    subject: `Your Onaé gift card · €${amount} ✦`,
+    html: `<!doctype html><html lang="en"><body style="margin:0;background:#f8ece9"><div style="max-width:560px;margin:32px auto;background:#fff;padding:34px;font:15px/1.7 Georgia,serif;color:#1a1216"><p style="font:600 11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b88a5a">Onaé Paris</p><h1 style="font-weight:400;font-size:28px;margin:6px 0 16px">Your gift card is ready.</h1><p>Thank you for your order. Your Onaé gift card is worth <b>€${amount}</b> and can be used by you or given as a gift.</p><p style="margin:26px 0;text-align:center"><span style="display:inline-block;padding:18px 32px;background:#2a0f18;color:#fff;letter-spacing:.14em;font:600 20px Arial,sans-serif;border-radius:2px">${card.code}</span></p><p>Enter this code in the “Gift card” field at checkout on <a href="https://www.onaeparis.fr/en/panier.html" style="color:#b88a5a">onaeparis.fr</a>. It can be used across multiple orders until the balance is exhausted and is valid until <b>${expires}</b>.</p><p style="color:#6f5e66">See you soon,<br>The Onaé team</p></div></body></html>`
+  };
   return { subject: `Votre carte cadeau Onaé de ${amount} € ✦`, html: `<div style="max-width:560px;margin:auto;font:15px/1.7 Georgia,serif;color:#1a1216;padding:30px"><p style="font:600 11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b88a5a">Onaé Paris</p><h1 style="font-weight:400;font-size:28px;margin:6px 0 16px">Votre carte cadeau est prête.</h1><p>Merci pour votre commande. Voici votre carte cadeau Onaé d'une valeur de <b>${amount} €</b>, à utiliser vous-même ou à offrir.</p><p style="margin:26px 0;text-align:center"><span style="display:inline-block;padding:18px 32px;background:#2a0f18;color:#fff;letter-spacing:.14em;font:600 20px Arial,sans-serif;border-radius:2px">${card.code}</span></p><p>À saisir dans le champ « Carte cadeau » au moment du paiement, sur <a href="https://www.onaeparis.fr/panier.html" style="color:#b88a5a">onaeparis.fr</a>. Utilisable en plusieurs fois jusqu'à épuisement du solde, valable jusqu'au <b>${expires}</b>.</p><p style="color:#6f5e66">À très vite,<br>L'équipe Onaé</p></div>` };
 }
 
@@ -619,8 +624,12 @@ function saveOrder(session, dataDir) {
     if (dup) return dup.number;
 
     const number = 'ON' + Date.now().toString(36).toUpperCase().slice(-6);
-    const items = (session.line_items?.data || [])
-      .filter(li => !li.description?.startsWith('Livraison'))
+    const sourceLines = session.line_items?.data || [];
+    const lineMetadata = li => (li.price && typeof li.price.product === 'object' && li.price.product.metadata) || {};
+    const isShippingLine = li => lineMetadata(li).type === 'shipping' ||
+      /^(?:Livraison|Onaé shipping|International shipping)\\b/i.test(li.description || '');
+    const items = sourceLines
+      .filter(li => !isShippingLine(li))
       .map(li => {
         const md = (li.price && typeof li.price.product === 'object' && li.price.product.metadata) || {};
         return {
@@ -630,7 +639,7 @@ function saveOrder(session, dataDir) {
           price: (li.amount_total || 0) / 100 / (li.quantity || 1),
         };
       });
-    const shipLine = (session.line_items?.data || []).find(li => li.description?.startsWith('Livraison'));
+    const shipLine = sourceLines.find(isShippingLine);
     if (session.metadata && session.metadata.gift) items.push({ name: 'Bombe de bain Menthe & Eucalyptus esprit SPA (offerte)', qty: 1, price: 0, gift: true });
 
     const order = {
@@ -639,6 +648,7 @@ function saveOrder(session, dataDir) {
       provider: session.provider || 'stripe',
       stripe_payment_intent: session.payment_intent || '',
       uid: (session.metadata && session.metadata.uid) || '',
+      lang: session.metadata && session.metadata.lang === 'en' ? 'en' : 'fr',
       livemode: !!session.livemode,
       at: new Date().toISOString(),
       status: 'Confirmée',
