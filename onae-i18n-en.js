@@ -650,6 +650,7 @@
   "Votre commande a bien été enregistrée. Un e-mail de confirmation vous sera envoyé prochainement.": "Your order has been recorded. A confirmation email will be sent shortly.",
   "Les présentes CGV": "These Terms"
 });
+  Object.assign(DICT, {"Conditions":"Terms and","Générales":"Conditions","de Vente":"of Sale","&amp; retours":"&amp; Returns","Mentions légales et confidentialité | Onaé":"Legal Notice & Privacy | Onaé"});
   var DICT_KEYS = Object.keys(DICT).sort(function(a,b){return b.length-a.length;});
   function translateText(value) {
     if (!value) return value;
@@ -746,7 +747,7 @@
     '/nos-gammes.html', '/gamme-boost.html', '/gamme-care.html', '/gamme-hydraline.html',
     '/gamme-repare.html', '/coffrets-duos.html', '/routine.html', '/routine-peptides.html',
     '/notre-histoire.html', '/nos-engagements.html', '/nos-ingredients.html', '/faq.html',
-    '/livraison-retours.html', '/contact.html', '/blog.html', '/bar-a-routines.html',
+    '/livraison-retours.html', '/cgv.html', '/mentions-legales.html', '/contact.html', '/blog.html', '/bar-a-routines.html',
     '/fidelite.html', '/homme.html', '/panier.html', '/checkout.html', '/paiement.html',
     '/mon-compte.html', '/compte.html', '/suivi-commande.html',
     '/alternatives-retinol.html', '/blog-acide-hyaluronique-guide.html', '/blog-alternative-retinol.html',
