@@ -53,6 +53,7 @@
   function loadCatalog(){
     return fetch('/products.json?v=313')
       .then(r => r.json())
+      .then(data => window.OnaeI18n ? window.OnaeI18n.localizeCatalog(data.products || []).then(products => { data.products = products; return data; }) : data)
       .then(data => {
         (data.products || []).forEach(p => { PRODS[p.id] = p; });
         (data.products || []).forEach(p => {
