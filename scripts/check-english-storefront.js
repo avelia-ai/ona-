@@ -164,6 +164,7 @@ assert(frReceipt.html.includes('Votre rituel se prépare') && frReceipt.subject.
 assert(enReceipt.html.includes('French edition') && enReceipt.html.includes('currently available in French') && enReceipt.text.includes('currently available in French'), 'English order email must disclose that the attached guide is still in French');
 
 
+assert(server.includes("const CC_CLOSED_AT = Date.parse('2026-11-16T18:00:00+01:00')") && server.includes('Date.now() >= CC_CLOSED_AT') && server.includes("error: 'closed'"), 'Expired contest API still accepts entries after the published deadline');
 assert(server.includes("requestLanguage(req)") && server.includes("mailing.autoMail(auto, email, data.name, vars, requestLanguage(req))"),
   'Server signup handlers do not pass the originating storefront language to automated emails');
 assert(accountsSource.includes("mails.welcome(u.email, u.firstName, link, language)") &&
