@@ -232,7 +232,22 @@
         }
       ]
     },
-    "image_alt": "Onaé Age-Defying Face Serum with Peptides"
+    "image_alt": "Onaé Age-Defying Face Serum with Peptides",
+    "ingredients": [
+      "Organic Aloe Barbadensis (Aloe)",
+      "Glycerin",
+      "Organic Jojoba Oil",
+      "Hexapeptide-11",
+      "Hydrolyzed Hyaluronic Acid",
+      "Sodium Hyaluronate",
+      "Organic Blueberry Seed Oil",
+      "Strawberry Seed Oil",
+      "Ginkgo Biloba Extract",
+      "Ascorbyl Palmitate (Vitamin C)",
+      "Tocopherol (Vitamin E)",
+      "Dipalmitoyl Hydroxyproline",
+      "Phytosterols"
+    ]
   },
   "huile-fortifiante-romarin": {
     "name": "Strengthening Hair & Scalp Oil",
@@ -306,7 +321,19 @@
         "name": "Strength & Shine Ritual",
         "description": "Rosemary Strengthening Oil + Revitalising Scalp Serum + Keratin Repair Hair Mask"
       }
-    }
+    },
+    "ingredients": [
+      "Organic Sunflower Oil",
+      "Organic Castor Oil",
+      "Organic Sweet Almond Oil",
+      "Organic Argan Oil",
+      "Organic Hemp Seed Oil",
+      "Organic Olive Oil",
+      "Organic Avocado Oil",
+      "Organic Peppermint Essential Oil",
+      "Organic Rosemary Essential Oil",
+      "Organic Nettle Extract"
+    ]
   },
   "masque-cheveux-keratine": {
     "name": "Intensive Keratin Hair Mask",
@@ -380,7 +407,15 @@
         "name": "Strength & Shine Ritual",
         "description": "Keratin Repair Hair Mask + Revitalising Scalp Serum + Rosemary Strengthening Oil"
       }
-    }
+    },
+    "ingredients": [
+      "Hydrolyzed Keratin",
+      "Wheat Proteins",
+      "Vitamin E",
+      "Organic Shea Butter",
+      "Organic Avocado",
+      "Organic Sweet Almond"
+    ]
   },
   "shampoing-keratine": {
     "name": "Nourishing & Volumising Shampoo",
@@ -454,7 +489,15 @@
         "name": "Ultimate Keratin Ritual",
         "description": "Nourishing & Volumising Keratin Shampoo + Intensive Keratin Repair Hair Mask + Keratin Hair Mist"
       }
-    }
+    },
+    "ingredients": [
+      "Hydrolyzed Keratin",
+      "Organic Rosemary Oil",
+      "Organic Peppermint Oil",
+      "Organic Glycerin",
+      "Organic Chanterelle Extract",
+      "Moisturising PCA Complex"
+    ]
   },
   "shampoing-boucles": {
     "name": "Hydrating Shampoo",
@@ -528,7 +571,15 @@
         "name": "Perfect Curls Ritual",
         "description": "Hydrating Curly Hair Shampoo + 3-in-1 Hydrating Curl Treatment + Anti-Frizz Hair Mist"
       }
-    }
+    },
+    "ingredients": [
+      "Aloe Vera",
+      "Argan Oil",
+      "Flaxseed Extract",
+      "Coconut Extract",
+      "Glycerin",
+      "Inulin"
+    ]
   },
   "apres-shampoing-hydratant": {
     "name": "Hydrating Conditioner",
@@ -606,7 +657,15 @@
         "name": "Intense Hydration Ritual",
         "description": "Hydrating Conditioner + Gentle Hydrating Shampoo + Revitalising Scalp Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Aloe Vera",
+      "Argan Oil",
+      "Wheat Proteins",
+      "Coconut Oil",
+      "Ginkgo Biloba",
+      "Burdock"
+    ]
   },
   "shampoing-sec-quick-refresh": {
     "name": "Quick Refresh Dry Shampoo",
@@ -680,7 +739,14 @@
         "name": "Scalp Care Ritual",
         "description": "Quick Refresh Dry Shampoo + Rosemary & Mint Scalp Scrub + Revitalising Scalp Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Rice Starch",
+      "Panthenol",
+      "Echinacea",
+      "Rhodiola",
+      "Glycerin"
+    ]
   },
   "apres-shampoing-agrumes": {
     "name": "Refreshing Citrus Conditioner",
@@ -754,7 +820,14 @@
         "name": "Citrus Freshness Ritual",
         "description": "Refreshing Citrus Conditioner + Quick Refresh Dry Shampoo + Rosemary & Mint Scalp Scrub"
       }
-    }
+    },
+    "ingredients": [
+      "Lemon Essential Oil",
+      "Sweet Orange Essential Oil",
+      "Hydrolyzed Wheat Protein",
+      "Panthenol",
+      "Betaine"
+    ]
   },
   "shampoing-doux-hydratant": {
     "name": "Gentle Hydrating Shampoo",
@@ -824,7 +897,14 @@
         "name": "Intense Hydration Ritual",
         "description": "Gentle Hydrating Shampoo + Hydrating Conditioner + Revitalising Scalp Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Aloe Leaf Juice",
+      "Ginkgo Biloba",
+      "Burdock",
+      "Sea Kale",
+      "Glycerin"
+    ]
   },
   "gommage-cuir-chevelu-romarin-menthe": {
     "name": "Rosemary & Mint Scalp Scrub",
@@ -898,7 +978,15 @@
         "name": "Citrus Freshness Ritual",
         "description": "Rosemary & Mint Scalp Scrub + Refreshing Citrus Conditioner + Quick Refresh Dry Shampoo"
       }
-    }
+    },
+    "ingredients": [
+      "Rosemary",
+      "Peppermint",
+      "Cherry Kernel Powder",
+      "Kaolin",
+      "Shea Butter",
+      "Hydrolyzed Keratin"
+    ]
   },
   "brume-capillaire-keratine": {
     "name": "Keratin Hair Mist",
@@ -976,7 +1064,13 @@
         "name": "Complete Keratin Ritual",
         "description": "Keratin Hair Mist + Keratin Repair Hair Mask + Nourishing & Volumising Keratin Shampoo"
       }
-    }
+    },
+    "ingredients": [
+      "Hydrolyzed Keratin",
+      "Lactic Acid",
+      "Furcellaria Algae Extract",
+      "Orange and Lemon Essential Oils"
+    ]
   },
   "serum-cuir-chevelu-revitalisant": {
     "name": "Revitalising Scalp Serum",
@@ -1054,7 +1148,13 @@
         "name": "Strength & Shine Ritual",
         "description": "Revitalising Scalp Serum + Rosemary Strengthening Oil + Keratin Repair Hair Mask"
       }
-    }
+    },
+    "ingredients": [
+      "Lactic Acid",
+      "Sodium Hyaluronate",
+      "Organic Nettle",
+      "Glycerin"
+    ]
   },
   "creme-anti-age-peptides": {
     "name": "Firming Anti-Age Face Cream",
@@ -1128,7 +1228,15 @@
         "name": "Peptide Anti-Age Routine",
         "description": "Serum + Face Cream + Peptide Eye Cream"
       }
-    }
+    },
+    "ingredients": [
+      "Jojoba Oil",
+      "Hexapeptide-11",
+      "Hydrolyzed Hyaluronic Acid",
+      "Mango Butter",
+      "Strawberry & Blueberry Oils",
+      "Tocopherol (Vitamin E)"
+    ]
   },
   "serum-gelee-prebiotiques": {
     "name": "Bioactive Jelly Face Serum",
@@ -1206,7 +1314,16 @@
         "name": "Skin Protection Routine",
         "description": "Prebiotic Serum + Hyaluronic Acid Anti-Wrinkle Cream + Prebiotic Mist"
       }
-    }
+    },
+    "ingredients": [
+      "Lactobacillus Ferment Lysate",
+      "Hydrolyzed Hyaluronic Acid",
+      "Sodium Hyaluronate",
+      "Organic Glycerin",
+      "Sodium PCA",
+      "Alginate",
+      "Patchouli Oil"
+    ]
   },
   "serum-booster-cafeine": {
     "name": "Caffeine Booster Face Serum",
@@ -1284,7 +1401,14 @@
         "name": "Radiance Trio",
         "description": "Vitamin C Serum + Caffeine Booster Serum + Hydration Booster Eye Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Caffeine",
+      "Organic Glycerin",
+      "Alginate",
+      "Cellulose Gum",
+      "Natural Essential Oils"
+    ]
   },
   "serum-vitamine-c-boost": {
     "name": "Vitamin C Boost Face Serum",
@@ -1358,7 +1482,15 @@
         "name": "Radiance Trio",
         "description": "Vitamin C Serum + Caffeine Booster Serum + Hydration Booster Eye Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Vitamin C",
+      "Hyaluronic Acid",
+      "Ferulic Acid",
+      "Organic Sea Buckthorn Oil",
+      "Organic Rosehip Oil",
+      "Organic Jojoba Oil"
+    ]
   },
   "serum-correcteur-pigmentation": {
     "name": "Correcting Face Serum",
@@ -1436,7 +1568,16 @@
         "name": "Radiance Trio",
         "description": "Uneven Tone Correcting Serum + Retinol-Alternative Eye Serum + Hydrating Anti-Age Day Cream"
       }
-    }
+    },
+    "ingredients": [
+      "Alpha-Arbutin",
+      "Tocopherol (Vitamin E)",
+      "Ascorbyl Palmitate (Vitamin C)",
+      "Bidens Pilosa Extract",
+      "Hyaluronic Acid",
+      "Murumuru Butter",
+      "Organic Sunflower Oil"
+    ]
   },
   "serum-alternatif-retinol": {
     "name": "Retinol-Alternative Antioxidant Serum",
@@ -1514,7 +1655,15 @@
         "name": "Retinol-Alternative Routine",
         "description": "Face Serum + Face Cream + Retinol-Alternative Eye Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Bidens Pilosa",
+      "Vitamin C",
+      "Vitamin E",
+      "Hyaluronic Acid",
+      "Organic Aloe Vera",
+      "Organic Sea Buckthorn"
+    ]
   },
   "creme-contour-yeux-lissante": {
     "name": "Smoothing Eye Cream",
@@ -1592,7 +1741,14 @@
         "name": "Fresh Skin Routine",
         "description": "AHA Face Peel + Smoothing Eye Cream + Correcting Niacinamide Face Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Organic Aloe Vera",
+      "Organic Shea Butter",
+      "Organic Horse Chestnut",
+      "Organic Black Tea"
+    ]
   },
   "gel-contour-yeux-hydratation-booster": {
     "name": "Hydration Booster Eye Serum",
@@ -1670,7 +1826,14 @@
         "name": "Radiance Trio",
         "description": "Vitamin C Serum + Caffeine Booster Serum + Hydration Booster Eye Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Organic Aloe Vera",
+      "Organic White Tea",
+      "Organic Sage",
+      "Organic Glycerin"
+    ]
   },
   "creme-contour-yeux-peptides": {
     "name": "Peptide Anti-Age Eye Cream",
@@ -1752,7 +1915,15 @@
         "name": "Peptide Anti-Age Routine",
         "description": "Serum + Face Cream + Peptide Eye Cream"
       }
-    }
+    },
+    "ingredients": [
+      "Hexapeptide-11",
+      "Dipalmitoyl Hydroxyproline",
+      "Vitamin C",
+      "Vitamin E",
+      "Organic Borage Oil",
+      "Organic Ginkgo Biloba"
+    ]
   },
   "serum-contour-yeux-retinol": {
     "name": "Retinol-Alternative Eye Serum",
@@ -1830,7 +2001,15 @@
         "name": "Retinol-Alternative Routine",
         "description": "Face Serum + Face Cream + Retinol-Alternative Eye Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Bidens Pilosa",
+      "Vitamin C",
+      "Vitamin E",
+      "Hyaluronic Acid",
+      "Horse Chestnut",
+      "Organic Aloe Vera"
+    ]
   },
   "creme-contour-cannabidiol": {
     "name": "Soothing Cannabidiol Eye Cream",
@@ -1904,7 +2083,15 @@
         "name": "Comfort Ritual",
         "description": "Soothing Cannabidiol Eye Cream + Rich Nourishing Face Cream + Hydrating & Restoring Face Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Cannabidiol",
+      "Hyaluronic Acid",
+      "Organic Aloe Vera",
+      "Organic Horse Chestnut",
+      "Ginkgo Biloba",
+      "Organic Hemp Seed Oil"
+    ]
   },
   "patchs-yeux-hydrogel-anti-fatigue": {
     "name": "Anti-Fatigue Hydrogel Eye Patches",
@@ -1970,7 +2157,15 @@
         "name": "Single",
         "description": "1 box · 7 pairs of Anti-Fatigue Hydrogel Eye Patches"
       }
-    }
+    },
+    "ingredients": [
+      "Annona Cherimola",
+      "Rooibos (Aspalathus linearis)",
+      "Sodium Hyaluronate",
+      "Panthenol",
+      "Glycerin",
+      "Konjac"
+    ]
   },
   "patchs-yeux-cafeine-vitamine-c": {
     "name": "Energising Hydrogel Eye Patches",
@@ -2040,7 +2235,15 @@
         "name": "Single",
         "description": "1 box · 7 pairs of Energising Hydrogel Eye Patches with Caffeine & Vitamin C"
       }
-    }
+    },
+    "ingredients": [
+      "Caffeine",
+      "Vitamin C",
+      "Panthenol",
+      "Glycerin",
+      "Rose Extract",
+      "Pomegranate Flower"
+    ]
   },
   "patchs-yeux-niacinamide-acide-hyaluronique": {
     "name": "Anti-Age Hydrogel Eye Patches",
@@ -2110,7 +2313,15 @@
         "name": "Single",
         "description": "1 box · 7 pairs of Anti-Age Hydrogel Eye Patches with Niacinamide & Hyaluronic Acid"
       }
-    }
+    },
+    "ingredients": [
+      "Niacinamide",
+      "Hyaluronic Acid",
+      "Panthenol",
+      "Glycerin",
+      "Aloe Vera",
+      "Konjac"
+    ]
   },
   "peeling-visage-aha": {
     "name": "AHA Resurfacing Face Peel",
@@ -2188,7 +2399,14 @@
         "name": "Fresh Skin Routine",
         "description": "AHA Resurfacing Face Peel + Smoothing Eye Cream + Correcting Niacinamide Face Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Lactic Acid (AHA)",
+      "Hyaluronic Acid",
+      "Organic White Tea",
+      "Organic Sage",
+      "Glycerin"
+    ]
   },
   "serum-niacinamide": {
     "name": "Correcting Niacinamide Face Serum",
@@ -2262,7 +2480,13 @@
         "name": "Fresh Skin Routine",
         "description": "AHA Resurfacing Face Peel + Smoothing Eye Cream + Correcting Niacinamide Face Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Niacinamide (Vitamin B3)",
+      "Organic Ginkgo Biloba",
+      "Glycerin",
+      "Alginate"
+    ]
   },
   "serum-hydratant-reparateur": {
     "name": "Hydrating & Restoring Face Serum",
@@ -2336,7 +2560,13 @@
         "name": "Comfort Ritual",
         "description": "Soothing Cannabidiol Eye Cream + Rich Nourishing Face Cream + Hydrating & Restoring Face Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Organic Bisabolol",
+      "Organic Arctic Bramble",
+      "Peony",
+      "Hyaluronic Acid"
+    ]
   },
   "creme-onctueuse-nourrissante": {
     "name": "Rich Nourishing Face Cream",
@@ -2410,7 +2640,14 @@
         "name": "Comfort Ritual",
         "description": "Soothing Cannabidiol Eye Cream + Rich Nourishing Face Cream + Hydrating & Restoring Face Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Organic Arctic Bramble",
+      "Organic Argan Oil",
+      "Organic Shea Butter",
+      "Organic Cocoa Butter",
+      "Vitamin E"
+    ]
   },
   "creme-alternative-retinol": {
     "name": "Retinol-Alternative Hydrating Face Cream",
@@ -2484,7 +2721,15 @@
         "name": "Retinol-Alternative Routine",
         "description": "Face Serum + Face Cream + Retinol-Alternative Eye Serum"
       }
-    }
+    },
+    "ingredients": [
+      "Bidens Pilosa",
+      "Hyaluronic Acid",
+      "Organic Aloe Vera",
+      "Organic Jojoba",
+      "Organic Sea Buckthorn",
+      "Organic Mango Butter"
+    ]
   },
   "soin-hydratant-cheveux-boucles": {
     "name": "3-in-1 Hydrating Curl Treatment",
@@ -2562,7 +2807,13 @@
         "name": "Perfect Curls Ritual",
         "description": "3-in-1 Hydrating Curl Treatment + Hydrating Curly Hair Shampoo + Anti-Frizz Hair Mist"
       }
-    }
+    },
+    "ingredients": [
+      "Lactic Acid",
+      "Organic Argan Oil",
+      "Hydrolyzed Rice Protein",
+      "Organic Flax and Grape Extracts"
+    ]
   },
   "brume-capillaire-anti-frisottis": {
     "name": "Anti-Frizz Hair Mist",
@@ -2640,7 +2891,13 @@
         "name": "Perfect Curls Ritual",
         "description": "Anti-Frizz Hair Mist + Hydrating Curly Hair Shampoo + 3-in-1 Hydrating Curl Treatment"
       }
-    }
+    },
+    "ingredients": [
+      "Natural Glycerin",
+      "Organic Aloe Vera",
+      "Hydrolyzed Rice Protein",
+      "Organic Flax and Grape Extracts"
+    ]
   },
   "creme-anti-rides-acide-hyaluronique": {
     "name": "Hyaluronic Acid Anti-Wrinkle Face Cream",
@@ -2718,7 +2975,13 @@
         "name": "Skin Protection Routine",
         "description": "Prebiotic Serum + Hyaluronic Acid Anti-Wrinkle Cream + Prebiotic Mist"
       }
-    }
+    },
+    "ingredients": [
+      "Multi-Molecular Hyaluronic Acid",
+      "Organic Aloe Vera",
+      "Organic Jojoba and Shea Butter",
+      "Organic Lingonberry, Blackcurrant and Elderberry"
+    ]
   },
   "brume-visage-prebiotiques-acide-hyaluronique": {
     "name": "Prebiotic & Hyaluronic Acid Face Mist",
@@ -2796,7 +3059,13 @@
         "name": "Skin Protection Routine",
         "description": "Prebiotic Serum + Hyaluronic Acid Anti-Wrinkle Cream + Prebiotic Mist"
       }
-    }
+    },
+    "ingredients": [
+      "Prebiotics (rhamnose, glucose, glucuronic acid)",
+      "Lactobacillus Ferment Lysate",
+      "Hyaluronic Acid",
+      "Sodium PCA and Betaine"
+    ]
   },
   "creme-jour-hydratante-anti-age": {
     "name": "Hydrating Anti-Age Day Cream",
@@ -2870,7 +3139,13 @@
         "name": "Radiance Trio",
         "description": "Uneven Tone Correcting Serum + Retinol-Alternative Eye Serum + Hydrating Anti-Age Day Cream"
       }
-    }
+    },
+    "ingredients": [
+      "Hyaluronic Acid",
+      "Organic Aloe Vera",
+      "Organic Jojoba Oil",
+      "Organic Shea Butter and Avocado"
+    ]
   },
   "carte-cadeau-50": {
     "name": "Onaé Gift Card",
@@ -2882,7 +3157,8 @@
         "name": "Gift Card",
         "description": "Onaé Gift Card €50"
       }
-    }
+    },
+    "ingredients": []
   },
   "carte-cadeau-75": {
     "name": "Onaé Gift Card",
@@ -2894,7 +3170,8 @@
         "name": "Gift Card",
         "description": "Onaé Gift Card €75"
       }
-    }
+    },
+    "ingredients": []
   },
   "carte-cadeau-100": {
     "name": "Onaé Gift Card",
@@ -2906,6 +3183,7 @@
         "name": "Gift Card",
         "description": "Onaé Gift Card €100"
       }
-    }
+    },
+    "ingredients": []
   }
 }
