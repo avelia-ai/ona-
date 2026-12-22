@@ -35,9 +35,11 @@ module.exports = function (DATA_DIR, ROOT) {
       return origin + '/en' + (pathname === '/' ? '/' : pathname) + suffix;
     };
     let html = typeof mail.html === 'string' ? renderEnglish(mail.html) : mail.html;
+    if (typeof html === 'string') html = html.replace(/Bonjour(?:\\s+([^,<]{1,60}))?,/gi, (whole, name) => 'Hello' + (name ? ' ' + name : '') + ',');
     if (typeof html === 'string') html = html.replace(/\bhref=(["'])(https:\/\/www\.onaeparis\.fr[^"']*)\1/gi,
       (whole, quote, url) => 'href=' + quote + localizeUrl(url) + quote);
     let text = typeof mail.text === 'string' ? renderEnglish.translate(mail.text) : mail.text;
+    if (typeof text === 'string') text = text.replace(/Bonjour(?:\\s+([^,\\n]{1,60}))?,/gi, (whole, name) => 'Hello' + (name ? ' ' + name : '') + ',');
     if (typeof text === 'string') text = text.replace(/https:\/\/www\.onaeparis\.fr[^\s)<>]*/gi, localizeUrl);
     return { ...mail, subject: renderEnglish.translate(mail.subject || ''), html, text };
   }
@@ -907,7 +909,7 @@ ${REL_JS}
     if (urlPath === '/admin/emails/apercu') { const k = new URL(req.url, 'http://x').searchParams.get('k'); const V = { code: 'ONAE-7K2QX', percent: 10, expires: new Date(Date.now() + 7 * 864e5).toISOString(), loyalty: true, link: SITE + '/mon-compte.html' };
       if (WELCOME[k]) { html(200, renderWelcome(WELCOME[k](V, 'Camille'), { email: 'camille@exemple.fr', name: 'Camille' }, { seg: k, why: TRANSAC[k], noUnsub: k === 'compte' }).html); return true; }
       if (!AUTO[k]) { html(404, 'Inconnu'); return true; } html(200, render(AUTO[k]({ code: 'ONAE-7K2QX', percent: 10, expires: new Date(Date.now() + 7 * 864e5).toISOString(), loyalty: true }), { email: 'camille@exemple.fr', name: 'Camille', segs: [k] }, TRANSAC[k] ? { transactional: true, why: TRANSAC[k], noUnsub: k === 'concours' } : {}).html); return true; }
-    if (urlPath === '/admin/emails/relance') { const x = relFind(new URL(req.url, 'http://x').searchParams.get('i')), l = x ? relLines(x) : []; if (!l.length) { html(404, 'Relance introuvable'); return true; } html(200, cartReminderMail(x.em, x.nm || '', l, x.tpl || REL_DEF, x.w).html); return true; }
+    if (urlPath === '/admin/emails/relance') { const x = relFind(new URL(req.url, 'http://x').searchParams.get('i')), l = x ? relLines(x) : []; if (!l.length) { html(404, 'Relance introuvable'); return true; } html(200, cartReminderMail(x.em, x.nm || '', l, x.tpl || REL_DEF, x.w, x.lang).html); return true; }
     if (req.method !== 'POST') { json(405, { error: 'method' }); return true; }
     let d; try { d = JSON.parse(await body(req, 60000) || '{}'); } catch (_) { json(400, { error: 'invalid_json' }); return true; }
     if (urlPath === '/api/admin/mail/relances') { json(200, await relStatuses()); return true; }
