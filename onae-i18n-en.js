@@ -377,6 +377,15 @@
     });
   }
 
+  var EN_PAGES = new Set([
+    '/', '/index.html', '/soins-visage.html', '/soins-yeux.html', '/soins-cheveux.html',
+    '/nos-gammes.html', '/gamme-boost.html', '/gamme-care.html', '/gamme-hydraline.html',
+    '/gamme-repare.html', '/coffrets-duos.html', '/routine.html', '/routine-peptides.html',
+    '/notre-histoire.html', '/nos-engagements.html', '/nos-ingredients.html', '/faq.html',
+    '/livraison-retours.html', '/contact.html', '/blog.html', '/bar-a-routines.html',
+    '/fidelite.html', '/homme.html', '/panier.html', '/checkout.html', '/paiement.html',
+    '/mon-compte.html', '/compte.html', '/suivi-commande.html'
+  ]);
   function rewriteLink(a) {
     if (!a || a.dataset.onaeLangDone) return;
     var raw = a.getAttribute('href');
@@ -386,6 +395,8 @@
     if (u.origin !== location.origin || /^\/en(?:\/|$)/.test(u.pathname)) return;
     if (/\.(?:jpg|jpeg|png|gif|webp|svg|pdf|mp4|webm|js|css|json|xml|txt)$/i.test(u.pathname)) return;
     if (/^\/api\//.test(u.pathname)) return;
+    /* Do not send shoppers to untranslated Journal articles or unsupported pages. */
+    if (!EN_PAGES.has(u.pathname) && !/^\/produits\/[a-z0-9-]+$/i.test(u.pathname)) return;
     u.pathname = '/en' + (u.pathname === '/' ? '/' : u.pathname);
     a.setAttribute('href', u.pathname + u.search + u.hash);
     a.dataset.onaeLangDone = '1';
