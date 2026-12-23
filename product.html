@@ -3140,7 +3140,7 @@ init();
 (function(){
   const LAB = ['', 'Décevant', 'Moyen', 'Bien', 'Très bien', 'Exceptionnel'];
   const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
-  const fmtDate = s => { try { return new Date(s).toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }); } catch(_) { return ''; } };
+  const fmtDate = s => { try { return new Date(s).toLocaleDateString(document.documentElement.lang==='en'?'en-US':'fr-FR', { day:'numeric', month:'long', year:'numeric' }); } catch(_) { return ''; } };
   let rating = 0, skin = '', modal = null, busy = false, photos = [];
 
   function build(){
@@ -3461,4 +3461,4 @@ init();
 </html>
 <script src="cart.js?v=15"></script>
 <script src="perf.js?v=1" defer></script>
-<script src="onae-menu.js?v=61" defer></script>
+<script src="onae-menu.js?v=62" defer></script>

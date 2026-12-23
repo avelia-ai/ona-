@@ -20,8 +20,8 @@
   }
   function fill(tpl, nums, raw) {
     var i = 0;
-    return tpl.replace(/\{(n|\d)\}/g, function (m, g) {
-      var v = g === 'n' ? nums[i++] : nums[Number(g) - 1];
+    return tpl.replace(/\{(n|#?\d)\}/g, function (m, g) {
+      var v = g === 'n' ? nums[i++] : nums[Number(g.replace('#', '')) - 1];
       return v == null ? '' : fmtNum(v, raw);
     });
   }
@@ -51,6 +51,8 @@
         if (!m) continue;
         var nums = [], txt = [];
         for (var g = 1; g < m.length; g++) (PAT[i].types[g - 1] === 'n' ? nums : txt).push(m[g]);
+        // un trou texte qui ne se traduit pas : ce modèle ne convient pas (évite « After un peeling »)
+        if (txt.some(function (t) { return /[àâçéèêëîïôûùüÿœ]|\b(le|la|les|un|une|des|du|de|et|avec|pour)\b/i.test(t) && tr(t, depth + 1) === t; })) continue;
         var ni = 0, ti = 0;
         return PAT[i].val.replace(/\{(n|\*|#\d|\*\d)\}/g, function (all, t) {
           if (t === 'n') return nums[ni] == null ? '' : fmtNum(nums[ni++]);

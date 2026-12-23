@@ -191,7 +191,7 @@
       card.querySelectorAll('.rtc-steps li').forEach((li, i) => { const p = ps[i], b = li.querySelector('b'); if(!p || !b || !(p.orig > p.price) || b.dataset.ref) return;
         b.dataset.ref = 1; b.innerHTML = `<s>${fmt(p.orig)}</s>${fmt(p.price)}<em>−${pct(p.orig, p.price)}&nbsp;%</em>`; });
       const buy = card.querySelector('.rtc-buy > span'), tb = buy && buy.querySelector('b'); if(!tb || buy.dataset.ref) return;
-      const price = parseFloat(tb.textContent.replace(/[^\d,]/g, '').replace(',', '.')), ref = ps.reduce((s,p) => s + p.price, 0), pc = pct(ref, price);
+      const price = (function(s){s=String(s).replace(/[^\d.,]/g,'');if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');return Number(s)||0;})(tb.textContent), ref = ps.reduce((s,p) => s + p.price, 0), pc = pct(ref, price);
       if(!(ref > price)) return; buy.dataset.ref = 1;
       tb.insertAdjacentHTML('beforebegin', `<s class="rtc-was">${fmt(ref)}</s>`); tb.insertAdjacentHTML('afterend', `<em class="rtc-pct">−${pc}&nbsp;%</em>`);
       const sv = buy.querySelector('.rtc-save'); const gain = `Vous gagnez ${fmt(ref - price)}`;

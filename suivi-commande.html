@@ -374,9 +374,9 @@ body{background:var(--cream)}
     ['Livrée', 'Livrée', 'Votre rituel vous attend. Belle découverte !', '<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>'],
   ];
   const addBiz = (d, n) => { const x = new Date(d); while(n > 0){ x.setDate(x.getDate() + 1); const w = x.getDay(); if(w !== 0 && w !== 6) n--; } return x; };
-  const day = d => d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'});
+  const day = d => d.toLocaleDateString(document.documentElement.lang==='en'?'en-US':'fr-FR', {weekday:'long', day:'numeric', month:'long'});
   const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
-  const short = d => d.toLocaleDateString('fr-FR', {day:'numeric', month:'short'});
+  const short = d => d.toLocaleDateString(document.documentElement.lang==='en'?'en-US':'fr-FR', {day:'numeric', month:'short'});
 
   function render(o, demo){
     $('rDemo').hidden = !demo;
@@ -385,7 +385,7 @@ body{background:var(--cream)}
     const H = o.history || {};
     $('rNum').textContent = o.number;
     $('rTitle').innerHTML = ['Votre commande est <em>confirmée</em>', 'Votre colis est <em>prêt à partir</em>', 'Votre colis est <em>en route</em>', 'Votre colis est <em>arrivé</em>'][k];
-    $('rMeta').textContent = `Passée le ${at.toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'})}` + (o.city ? ` · Livraison à ${o.city}` : '');
+    $('rMeta').textContent = `Passée le ${at.toLocaleDateString(document.documentElement.lang==='en'?'en-US':'fr-FR', {day:'numeric', month:'long', year:'numeric'})}` + (o.city ? ` · Livraison à ${o.city}` : '');
     if(k === 3){ $('rEtaL').textContent = 'Livrée le'; $('rEta').textContent = cap(day(new Date(H['Livrée'] || to))); $('rEtaS').textContent = 'Merci pour votre confiance ✦'; }
     else { $('rEtaL').textContent = 'Livraison estimée'; $('rEta').textContent = cap(day(from)); $('rEtaS').textContent = `au plus tard le ${day(to)}`; }
     $('rStatus').textContent = STEPS[k][1]; $('rPill').classList.toggle('done', k === 3);
@@ -460,4 +460,4 @@ body{background:var(--cream)}
 </script>
 <script src="cart.js?v=15"></script>
 <script src="perf.js?v=1" defer></script>
-<script src="onae-menu.js?v=61" defer></script>
+<script src="onae-menu.js?v=62" defer></script>

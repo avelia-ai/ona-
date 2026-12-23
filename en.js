@@ -16,6 +16,8 @@ const PAGES = [
   '/livraison-retours.html', '/cgv.html', '/faq.html', '/contact.html', '/mentions-legales.html', '/notre-histoire.html',
   '/suivi-commande.html', '/routine-peptides.html', '/serum-peptides.html',
   '/banniere-noel-peptides.html', '/banniere-bar.html', '/banniere-stress.html',
+  '/bar-a-routines.html', '/diagnostic.html', '/fidelite.html', '/homme.html', '/compte.html', '/mon-compte.html',
+  '/blog-acide-hyaluronique-guide.html', '/blog-alternative-retinol.html', '/blog-burn-out-de-la-peau.html', '/blog-cernes-et-poches.html', '/blog-cuir-chevelu-gras-pellicules.html', '/blog-keratine-cheveux-abimes.html', '/blog-lire-une-liste-inci.html', '/blog-microbiome-cutane.html', '/blog-niacinamide-bienfaits.html', '/blog-ordre-application-soins-visage.html', '/blog-patchs-yeux-mode-emploi.html', '/blog-peau-deshydratee-ou-peau-seche.html', '/blog-peau-fetes-de-fin-d-annee.html', '/blog-peeling-aha-exfoliation-douce.html', '/blog-peptides-anti-age.html', '/blog-romarin-cheveux.html', '/blog-routine-cheveux-boucles.html', '/blog-routine-matin-soir.html', '/blog-taches-pigmentaires-teint-unifie.html', '/blog-vitamine-c-visage.html', '/blog.html',
 ];
 const PAGESET = new Set(PAGES);
 

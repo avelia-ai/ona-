@@ -601,7 +601,7 @@ body{background:#fff}
     const c = e.target.closest('.dg-c'); if(c){ const g = c.parentElement; if(g.dataset.single){ g.querySelectorAll('.dg-c').forEach(x => x !== c && x.setAttribute('aria-pressed', 'false')); } c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); return; }
   });
 
-  const picked = q => [...document.querySelectorAll(`[data-q="${q}"] .dg-c[aria-pressed=true]`)].map(b => b.textContent);
+  const picked = q => [...document.querySelectorAll(`[data-q="${q}"] .dg-c[aria-pressed=true]`)].map(b => b.dataset.v || b.textContent);
 
   /* ---------- 3. analyse ---------- */
   const STEPS_V = ['Lecture du grain de peau', 'Mesure de l’hydratation', 'Détection des imperfections', 'Analyse des rougeurs', 'Fermeté & regard', 'Composition de votre routine'];
@@ -630,7 +630,7 @@ body{background:#fff}
   function toGuide(){
     const qs = GQ.filter(q => q.z === 'all' || focus === 'complet' || q.z === (focus || 'visage'));
     $('gNote').textContent = 'Quelques questions suffisent pour composer votre rituel.';
-    $('dgGQ').innerHTML = qs.map(q => `<div class="dg-q"><p>${q.t} ${q.single ? '' : '<small>(plusieurs choix)</small>'}</p><div class="dg-chips" data-q="g-${q.k}" ${q.single ? 'data-single="1"' : ''}>${q.o.map(o => `<button class="dg-c" type="button" aria-pressed="false">${o}</button>`).join('')}</div></div>`).join('');
+    $('dgGQ').innerHTML = qs.map(q => `<div class="dg-q"><p>${q.t} ${q.single ? '' : '<small>(plusieurs choix)</small>'}</p><div class="dg-chips" data-q="g-${q.k}" ${q.single ? 'data-single="1"' : ''}>${q.o.map(o => `<button class="dg-c" type="button" aria-pressed="false" data-v="${o}">${o}</button>`).join('')}</div></div>`).join('');
     show('pGuide');
   }
   $('gOk').addEventListener('change', () => $('gOkF').classList.remove('bad'));
@@ -809,6 +809,6 @@ body{background:#fff}
 </script>
 <script src="cart.js?v=15"></script>
 <script src="perf.js?v=1" defer></script>
-<script src="onae-menu.js?v=61" defer></script>
+<script src="onae-menu.js?v=62" defer></script>
 </body>
 </html>
