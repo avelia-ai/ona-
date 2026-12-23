@@ -588,9 +588,14 @@ function issueCoffretVouchers(session, giftcards, dataDir) {
   }
   const v1 = giftcards.issueVoucher(session.id + ':decouv:1', 1000, email, 30);
   const v2 = giftcards.issueVoucher(session.id + ':decouv:2', 1000, email, 60);
-  if (email && N.canSend()) N.sendMail({ ...coffretMail(v1, v2), to: email }).catch(() => {});
+  if (email && N.canSend()) N.sendMail({ ...coffretMail(v1, v2), to: email, ...sessLang(session) }).catch(() => {});
 }
 
+/* langue et devise de l'e-mail : celles de la commande (version anglaise, paiement en dollars) */
+function sessLang(session) {
+  const md = session.metadata || {};
+  return { lang: md.lang === 'en' ? 'en' : 'fr', cur: String(session.currency || md.currency || 'eur').toLowerCase() === 'usd' ? 'usd' : 'eur' };
+}
 function coffretMail(v1, v2) {
   const d = x => new Date(x.expires).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   const bon = (v, n) => `<td style="padding:6px"><div style="border:1px solid #c9a46a;border-radius:14px;padding:18px 14px;text-align:center;background:#fff8ec"><div style="font:600 10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8a6234">Bon n°${n}</div><div style="font-size:30px;color:#3a1220;margin:6px 0">10 €</div><div style="font:600 16px Arial,sans-serif;letter-spacing:.12em;color:#2a0f18">${v.code}</div><div style="font:12px Arial,sans-serif;color:#6b4a3a;margin-top:6px">valable jusqu'au ${d(v)}</div></div></td>`;
@@ -607,14 +612,16 @@ async function issuePurchasedGiftcards(session, giftcards) {
     const md = (li.price && typeof li.price.product === 'object' && li.price.product.metadata) || {};
     if (!md.product_id || !/^carte-cadeau-/.test(md.product_id)) continue;
     const qty = li.quantity || 1;
-    const unitCents = Math.round((li.amount_total || 0) / qty);
+    let unitCents = Math.round((li.amount_total || 0) / qty);
+    /* payée en dollars : la carte garde sa valeur en euros (carte-cadeau-50 = 50 €), le solde est toujours tenu en euros */
+    if (String(session.currency || '').toLowerCase() === 'usd') { const nom = Number((md.product_id.match(/(\d+)$/) || [])[1]); unitCents = nom ? nom * 100 : Math.round(fx.toEur(unitCents / 100) * 100); }
     for (let u = 0; u < qty; u++) {
       const card = giftcards.issue(`${session.id}:${i}:${u}`, unitCents, email);
       if (card && email) {
         const N = require('./notify');
         if (N.canSend()) {
           const m = giftcardMail(card);
-          N.sendMail({ ...m, to: email }).catch(() => {});
+          N.sendMail({ ...m, to: email, ...sessLang(session) }).catch(() => {});
         }
       }
     }
@@ -622,7 +629,7 @@ async function issuePurchasedGiftcards(session, giftcards) {
 }
 
 function giftcardMail(card) {
-  const amount = (card.initial / 100).toFixed(2).replace('.', ',');
+  const amount = card.initial % 100 ? (card.initial / 100).toFixed(2).replace('.', ',') : String(card.initial / 100);   /* 50 € (et non 50,00 €) : valeur entière, convertie en dollars entiers en anglais */
   const expires = new Date(card.expires).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   return { subject: `Votre carte cadeau Onaé de ${amount} € ✦`, html: `<div style="max-width:560px;margin:auto;font:15px/1.7 Georgia,serif;color:#1a1216;padding:30px"><p style="font:600 11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#b88a5a">Onaé Paris</p><h1 style="font-weight:400;font-size:28px;margin:6px 0 16px">Votre carte cadeau est prête.</h1><p>Merci pour votre commande. Voici votre carte cadeau Onaé d'une valeur de <b>${amount} €</b>, à utiliser vous-même ou à offrir.</p><p style="margin:26px 0;text-align:center"><span style="display:inline-block;padding:18px 32px;background:#2a0f18;color:#fff;letter-spacing:.14em;font:600 20px Arial,sans-serif;border-radius:2px">${card.code}</span></p><p>À saisir dans le champ « Carte cadeau » au moment du paiement, sur <a href="https://www.onaeparis.fr/panier.html" style="color:#b88a5a">onaeparis.fr</a>. Utilisable en plusieurs fois jusqu'à épuisement du solde, valable jusqu'au <b>${expires}</b>.</p><p style="color:#6f5e66">À très vite,<br>L'équipe Onaé</p></div>` };
 }
@@ -714,6 +721,7 @@ function saveOrder(session, dataDir) {
     fs.mkdirSync(dataDir, { recursive: true });
     fs.writeFileSync(ordersFile, JSON.stringify(orders, null, 2));
     console.log(`Onaé: commande ${number} enregistrée (${order.email})`);
+    try { require('./mail-lang').set(order.email, lang, order.currency === 'usd' ? 'usd' : 'eur'); } catch (_) {}
     try { require('./guide').sendOrderMail(order).catch(() => {}); } catch (_) {}
     try { require('./notify').sendMail({ subject: `Nouvelle commande ${number}${order.provider === 'paypal' ? ' (PayPal)' : ''} · ${order.total.toFixed(2).replace('.', ',')} €${order.paid ? ' (payé $' + order.paid.total.toFixed(2) + ')' : ''}`, html: `<p><b>Nouvelle commande ${number}</b> de ${order.name || order.email} (${order.email}), ${order.total.toFixed(2).replace('.', ',')} €${order.paid ? ' (payée en dollars : $' + order.paid.total.toFixed(2) + ')' : ''}.</p><ul>${items.map(i => `<li>${i.qty} × ${String(i.name).replace(/</g, '&lt;')}</li>`).join('')}</ul><p>À préparer depuis l'espace admin : https://www.onaeparis.fr/admin/commandes</p>` }); } catch (_) {}
     return number;
@@ -771,3 +779,4 @@ async function stripeDiagnostic() {
 setTimeout(() => { stripeDiagnostic().catch(e => console.error('[stripe-diag] echec', e && e.message)); }, 4000);
 
 module.exports = { handleCheckout, handleWebhook, handleSessionGet, handlePhone, buildLineItems, verifyWebhookSignature, afterPaid, SHIP_ZONES };
+module.exports._mails = { coffretMail, giftcardMail };   /* tests et aperçus */

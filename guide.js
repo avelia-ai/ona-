@@ -65,7 +65,7 @@ async function sendOrderMail(o){
   const notify = require('./notify'); if (!notify.canSend()) { console.log('[guide] pas de clé d\'envoi, e-mail de confirmation non envoyé', o.number); return false; }
   let attachments = null; try { attachments = [{ name: FILENAME, content: fs.readFileSync(PDF).toString('base64') }]; } catch (_) {}
   const m = orderMail(o);
-  const ok = await notify.sendMail({ ...m, to: o.email, toName: o.name || '', attachments, tags: ['commande'] });
+  const ok = await notify.sendMail({ ...m, to: o.email, toName: o.name || '', attachments, tags: ['commande'], translate: false });
   console.log(`[guide] confirmation ${o.number} → ${ok ? 'envoyée' : 'échec'}`);
   return ok;
 }

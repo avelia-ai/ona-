@@ -93,7 +93,7 @@ module.exports = function (DATA_DIR, ROOT) {
         const prods = ids.map(id => C.find(p => p.id === id)).filter(Boolean);
         if (!prods.length) { sent[o.number] = { at: new Date().toISOString(), skipped: 'aucun_soin' }; continue; }
         const m = mail(o, prods);
-        const ok = await sendMail(Object.assign({ to: norm(o.email), toName: o.name || undefined, tags: ['avis'] }, m));
+        const ok = await sendMail(Object.assign({ to: norm(o.email), toName: o.name || undefined, tags: ['avis'], lang: o.lang === 'en' ? 'en' : 'fr', cur: o.currency === 'usd' ? 'usd' : 'eur' }, m));
         if (!ok) { console.error('[avis-mail] échec', o.number); break; }
         sent[o.number] = { at: new Date().toISOString(), products: ids }; n++;
         write('review-requests.json', sent);

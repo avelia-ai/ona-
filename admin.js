@@ -336,7 +336,7 @@ function orderApi(req, res){
     if (r.shipped && r.order.email && !r.order.test) {
       const N = require('./notify');
       if (!N.canSend()) mail = 'off';
-      else { const m = shippedMail(r.order); mail = (await N.sendMail({ ...m, to: r.order.email })) ? 'sent' : 'error'; }
+      else { const m = shippedMail(r.order); mail = (await N.sendMail({ ...m, to: r.order.email, lang: r.order.lang === 'en' ? 'en' : 'fr', cur: r.order.currency === 'usd' ? 'usd' : 'eur', keep: [(r.order.name || '').split(' ')[0], r.order.carrier] })) ? 'sent' : 'error'; }
     }
     send(200, { ok: true, mail, order: { status: r.order.status, tracking: r.order.tracking } });
   });
@@ -369,4 +369,4 @@ function route(req, res, urlPath, data){
 }
 
 function toPrep(){ try { return ORD.read().filter(o => (o.status || 'Confirmée') === 'Confirmée' && !isTest(o)).length; } catch (_) { return 0; } }
-module.exports = { route, allowed, isAdmin, keyMatches, secret, BASE, NAV_CSS, adminNav, toPrep };
+module.exports = { route, allowed, isAdmin, keyMatches, secret, BASE, NAV_CSS, adminNav, toPrep, _shippedMail: shippedMail };

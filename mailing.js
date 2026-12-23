@@ -9,6 +9,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const N = require('./notify');
+const ML = require('./mail-lang');   /* langue de chaque adresse : les clientes anglophones reçoivent l'e-mail en anglais */
+const https = require('https');
 
 const SITE = 'https://www.onaeparis.fr';
 const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -17,6 +19,14 @@ const okMail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 254;
 const first = n => String(n || '').trim().split(/\s+/)[0].replace(/[<>]/g, '').slice(0, 30);
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 const euro = n => (Math.round(n * 100) / 100).toFixed(2).replace('.', ',') + ' €';
+/* montants calculés (total d'un panier, prix après code) pour une cliente qui paie en dollars : calculés en dollars
+   à partir des prix du catalogue convertis (comme au paiement), puis écrits en $. Les prix du catalogue affichés seuls
+   restent en euros ici : la traduction anglaise les convertit elle-même. */
+const fxm = require('./onae-fx');
+let CURX = 'eur';
+const cx = n => CURX === 'usd' ? fxm.usd(n) : n;
+const money = n => CURX === 'usd' ? '$' + (Math.round(n * 100) / 100).toFixed(2) : euro(n);
+const withCur = (cur, fn) => { const o = CURX; CURX = cur === 'usd' ? 'usd' : 'eur'; try { return fn(); } finally { CURX = o; } };
 
 module.exports = function (DATA_DIR, ROOT) {
   const F = n => path.join(DATA_DIR, n);
@@ -128,8 +138,8 @@ module.exports = function (DATA_DIR, ROOT) {
   }
   /* lignes d'un panier (relance) : visuel, nom, quantité, prix actuel */
   function cartHTML(lines) {
-    const tot = lines.reduce((t, l) => t + l.price * l.qty, 0);
-    return `<tr><td class="px" style="padding:6px 44px 22px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #ecdcd8">${lines.map(l => `<tr><td width="76" style="padding:16px 0;border-bottom:1px solid #ecdcd8;vertical-align:middle"><img src="${SITE}/${esc(l.img)}" width="64" alt="" style="display:block;width:64px;height:auto;border:0"></td><td style="padding:16px 14px;border-bottom:1px solid #ecdcd8;vertical-align:middle;font:15px/1.35 Georgia,'Times New Roman',serif;color:${C.ink}">${esc(l.name)}${l.qty > 1 ? `<br><span style="font:12px Arial,Helvetica,sans-serif;color:${C.mid}">Quantité : ${l.qty}</span>` : ''}</td><td align="right" style="padding:16px 0;border-bottom:1px solid #ecdcd8;vertical-align:middle;white-space:nowrap;font:15px Georgia,'Times New Roman',serif;color:${C.ink}">${euro(l.price * l.qty)}</td></tr>`).join('')}<tr><td colspan="2" style="padding:14px 0 0;font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:${C.mid}">Votre panier</td><td align="right" style="padding:14px 0 0;font:18px Georgia,'Times New Roman',serif;color:${C.ink}">${euro(tot)}</td></tr></table></td></tr>`;
+    const tot = lines.reduce((t, l) => t + cx(l.price) * l.qty, 0);
+    return `<tr><td class="px" style="padding:6px 44px 22px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #ecdcd8">${lines.map(l => `<tr><td width="76" style="padding:16px 0;border-bottom:1px solid #ecdcd8;vertical-align:middle"><img src="${SITE}/${esc(l.img)}" width="64" alt="" style="display:block;width:64px;height:auto;border:0"></td><td style="padding:16px 14px;border-bottom:1px solid #ecdcd8;vertical-align:middle;font:15px/1.35 Georgia,'Times New Roman',serif;color:${C.ink}">${esc(l.name)}${l.qty > 1 ? `<br><span style="font:12px Arial,Helvetica,sans-serif;color:${C.mid}">Quantité : ${l.qty}</span>` : ''}</td><td align="right" style="padding:16px 0;border-bottom:1px solid #ecdcd8;vertical-align:middle;white-space:nowrap;font:15px Georgia,'Times New Roman',serif;color:${C.ink}">${money(cx(l.price) * l.qty)}</td></tr>`).join('')}<tr><td colspan="2" style="padding:14px 0 0;font:700 10.5px Arial,Helvetica,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:${C.mid}">Votre panier</td><td align="right" style="padding:14px 0 0;font:18px Georgia,'Times New Roman',serif;color:${C.ink}">${money(tot)}</td></tr></table></td></tr>`;
   }
   const GIFTS = `<tr><td style="padding:18px 30px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #ecdcd8;border-bottom:1px solid #ecdcd8"><tr>${[['Bombe de bain', 'offerte avec votre commande'], ['Livraison offerte', 'en France et en Europe'], ['Éclats Privilège', 'à chaque commande']].map(g => `<td width="33%" align="center" valign="top" style="padding:18px 6px"><p style="margin:0 0 4px;font:18px Georgia,serif;color:${C.gold}">✦</p><p style="margin:0;font:15px/1.3 Georgia,'Times New Roman',serif;color:${C.ink}">${g[0]}</p><p style="margin:3px 0 0;font:12px/1.4 Arial,Helvetica,sans-serif;color:${C.mid}">${g[1]}</p></td>`).join('')}</tr></table></td></tr>`;
 
@@ -403,7 +413,7 @@ ${f.noel ? `<tr><td class="wpx" align="center" style="background:${W.berry};padd
 <div style="padding:14px 14px 18px"><p style="margin:0 0 6px;font:700 9.5px/1.4 ${SANS};letter-spacing:.22em;text-transform:uppercase;color:${W.gold}">${when}</p>
 <p class="wgt" style="margin:0 0 6px;font:400 17px/1.25 ${SERIF};color:${W.ink}">${esc(line[0])}</p>
 <p style="margin:0 0 12px;font:12.5px/1.5 ${SANS};color:${W.mid}">${e ? `<b style="color:${W.ink}">${e.pct}&nbsp;%</b> ${esc(line[1])}` : esc(line[1])}</p>
-<p style="margin:0;font:400 19px/1 ${SERIF};color:${W.ink}">${euro(withCode(b.price_raw))} <s style="font:13px ${SANS};color:${W.mid}">${euro(b.price_raw)}</s></p>
+<p style="margin:0;font:400 19px/1 ${SERIF};color:${W.ink}">${money(withCode(cx(b.price_raw)))} <s style="font:13px ${SANS};color:${W.mid}">${euro(b.price_raw)}</s></p>
 <p style="margin:6px 0 0;font:700 9.5px/1.4 ${SANS};letter-spacing:.16em;text-transform:uppercase;color:${W.rose}">avec ${esc(CODE)}</p></div></a></td>`;
     };
     const perk = (ic, t, s) => `<td class="wperk" width="33%" align="center" valign="top" style="padding:0 6px"><img src="${SITE}/${ic}" width="54" height="54" alt="" style="display:block;width:54px;height:54px;border:0;margin:0 auto 10px"><p style="margin:0 0 3px;font:700 10.5px/1.4 ${SANS};letter-spacing:.14em;text-transform:uppercase;color:${W.ink}">${t}</p><p style="margin:0;font:12.5px/1.45 ${SANS};color:${W.mid}">${s}</p></td>`;
@@ -457,7 +467,7 @@ ${rt.price_raw ? `<tr><td style="padding:34px 0 0"><table role="presentation" wi
 <td class="wst wtx" width="50%" valign="middle" style="padding:30px 28px">${kick('Le plus beau des cadeaux')}
 <p style="margin:0 0 10px;font:400 26px/1.2 ${SERIF};color:${W.ink}">Le rituel complet<br><i style="color:${W.rose}">aux peptides.</i></p>
 <p style="margin:0 0 16px;font:14.5px/1.55 ${SERIF};color:${W.text}">Sérum, crème et contour des yeux : à offrir, ou à s'offrir pour commencer l'année reposée.</p>
-<p class="wbig" style="margin:0;font:400 44px/1 ${SERIF};color:${W.ink}">${euro(withCode(rt.price_raw))}</p>
+<p class="wbig" style="margin:0;font:400 44px/1 ${SERIF};color:${W.ink}">${money(withCode(cx(rt.price_raw)))}</p>
 <p style="margin:8px 0 18px;font:13px/1.5 ${SANS};color:${W.mid}">au lieu de <s>${euro(rt.price_raw)}</s> avec ${esc(CODE)}</p>
 ${wBtn('J\'adopte le rituel', q('/produits/serum-anti-age-peptides', '&formule=routine'))}</td></tr></table></td></tr>` : ''}
 
@@ -482,7 +492,7 @@ ${perk('email-w-ico-guide.png', 'Guide Beauté', '30 pages<br>offertes')}
     const text = ['Les fêtes, sans que ça se voie.', '', `${name ? name + ', d' : 'D'}écembre nous offre les plus belles soirées de l'année, et nous rend au matin un visage qui raconte tout. Quelques gestes, au bon moment, suffisent.`, '',
       `Notre cadeau : −10 % sur toute la boutique avec le code ${CODE}, jusqu'au ${UNTIL} inclus : ${q('/')}`, '',
       `Le rituel des fêtes, du réveillon au lendemain : ${q('/blog-peau-fetes-de-fin-d-annee.html')}`,
-      rt.price_raw ? `Le rituel complet aux peptides : ${euro(withCode(rt.price_raw))} avec ${CODE} : ${q('/produits/serum-anti-age-peptides', '&formule=routine')}` : '',
+      rt.price_raw ? `Le rituel complet aux peptides : ${money(withCode(cx(rt.price_raw)))} avec ${CODE} : ${q('/produits/serum-anti-age-peptides', '&formule=routine')}` : '',
       `Il vous manque un cadeau ? La carte cadeau Onaé, envoyée par e-mail : ${utm('/carte-cadeau.html', c)}`, '',
       'Livraison offerte en France et en Europe · bombe de bain et Guide Beauté offerts.',
       `Code ${CODE} : une remise par commande, hors cartes cadeau, coffret découverte et routines sur mesure du Bar.`, '', "Belles fêtes · L'équipe Onaé · contact@onaeparis.fr", 'Se désinscrire : ' + unsubUrl(r.email)].join('\n').replace(/\n{3,}/g, '\n\n');
@@ -656,14 +666,14 @@ Bonne chance !`,
     const seg = { newsletter: 'newsletter', makeup: 'makeup', homme: 'homme', privilege: 'privilege' }[kind] || 'newsletter';
     const r0 = { email, name: first(name), segs: [seg] };
     const m = WELCOME[kind] ? renderWelcome(WELCOME[kind](vars || {}, cap(first(name))), r0, { seg, why: TRANSAC[kind] }) : render(AUTO[kind](vars || {}), r0, TRANSAC[kind] ? { transactional: true, why: TRANSAC[kind], noUnsub: kind === 'concours' } : {});
-    N.sendMail({ ...m, to: email, headers: listHeaders(email), tags: ['auto-' + kind] }).then(ok => { if (!ok) { const l = read('mail-auto.json', {}); delete l[key]; try { write('mail-auto.json', l); } catch (_) {} } }).catch(() => {});
+    N.sendMail({ ...m, to: email, headers: listHeaders(email), tags: ['auto-' + kind], keep: [cap(first(name))] }).then(ok => { if (!ok) { const l = read('mail-auto.json', {}); delete l[key]; try { write('mail-auto.json', l); } catch (_) {} } }).catch(() => {});
   }
   /* ---------- bienvenue à la création d'un compte client (avec le lien de confirmation de l'adresse) ----------
      E-mail de service : part même si l'adresse s'est désinscrite de la lettre (la confirmation protège le compte). */
   function accountWelcome(email, name, link) {
     email = norm(email); if (!okMail(email) || !N.canSend()) return Promise.resolve(false);
     const m = renderWelcome(WELCOME.compte({ link }, cap(first(name))), { email, name: first(name) }, { why: 'Vous recevez cet e-mail car vous venez de créer votre compte sur onaeparis.fr.', noUnsub: true });
-    return N.sendMail({ ...m, to: email, tags: ['auto-compte'] }).catch(() => false);
+    return N.sendMail({ ...m, to: email, tags: ['auto-compte'], keep: [cap(first(name))] }).catch(() => false);
   }
 
   /* ---------- rappel d'un panier laissé (envoyé à la main depuis /admin/stats, une seule fois par personne et par semaine) ---------- */
@@ -685,14 +695,17 @@ Bonne chance !`,
     let w = null; try { w = relCoder ? relCoder(email) : null; } catch (_) {}
     return w && lines.some(l => !/--bar-|^carte-cadeau/.test(l.id)) ? w : null;
   }
-  function cartReminderMail(email, name, lines, tpl, w) {
+  function cartReminderMail(email, name, lines, tpl, w, cur) {
+    return withCur(cur || ML.get(email).cur, () => cartReminderMail0(email, name, lines, tpl, w));
+  }
+  function cartReminderMail0(email, name, lines, tpl, w) {
     const code = lines.map(l => l.id + '*' + l.qty).join('|');
     const url = `${SITE}/panier.html?panier=${encodeURIComponent(code)}&utm_source=email&utm_medium=email&utm_campaign=relance-panier${w ? '&code=' + encodeURIComponent(w.code) : ''}`;
     const f = { ...(tpl ? relClean(tpl) : relModel()), kicker: 'Votre panier Onaé', url, cart: lines, gifts: true };
     if (w) {
-      const c = a => Math.round(a.reduce((t, l) => t + l.price * l.qty, 0) * 100), tot = c(lines), off = Math.floor(c(lines.filter(l => !/--bar-|^carte-cadeau/.test(l.id))) * w.percent / 100);
+      const c = a => Math.round(a.reduce((t, l) => t + cx(l.price) * l.qty, 0) * 100), tot = c(lines), off = Math.floor(c(lines.filter(l => !/--bar-|^carte-cadeau/.test(l.id))) * w.percent / 100);
       f.code = w.code;
-      f.codeNote = `−${w.percent} % sur votre première commande : ${euro((tot - off) / 100)} au lieu de ${euro(tot / 100)} · jusqu'au ${new Date(w.expires).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long' })}`;
+      f.codeNote = `−${w.percent} % sur votre première commande : ${money((tot - off) / 100)} au lieu de ${money(tot / 100)} · jusqu'au ${new Date(w.expires).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long' })}`;
     }
     return render(f, { email, name: first(name), segs: [] }, { transactional: true, why: 'Vous recevez cet e-mail car vous avez commencé une commande sur onaeparis.fr.' });
   }
@@ -700,7 +713,15 @@ Bonne chance !`,
     email = norm(email); if (!okMail(email) || !lines || !lines.length) return { error: 'bad_request' };
     if (unsubbed().has(email)) return { error: 'unsubscribed' };
     if (!N.canSend()) return { error: 'mail_off' };
-    const tpl = relModel(), w = relCodeFor(email, lines), m = cartReminderMail(email, name, lines, tpl, w);
+    const tpl = relModel(), w = relCodeFor(email, lines);
+    /* cliente anglophone : texte de relance traduit (dictionnaire pour le texte d'origine, IA si Guillaume l'a modifié ; gardé en cache) */
+    let tplSend = tpl;
+    if (ML.get(email).lang === 'en' && REL_KEYS.some(k => tpl[k] !== REL_DEF[k])) {
+      const h = crypto.createHash('sha1').update(JSON.stringify(tpl)).digest('hex').slice(0, 12), cache = read('relance-modele-en.json', {});
+      if (!cache[h]) { const t = await aiEnglish(tpl); if (t) { cache[h] = { ...tpl, ...t }; try { write('relance-modele-en.json', cache); } catch (_) {} } }
+      if (cache[h]) tplSend = cache[h];
+    }
+    const m = cartReminderMail(email, name, lines, tplSend, w);
     const ok = await N.sendMail({ ...m, to: email, toName: first(name) ? cap(first(name)) : undefined, headers: listHeaders(email), tags: ['relance-panier'] });
     return ok ? { ok: true, tpl, w } : { error: 'send_failed', detail: (N.sendMail.last || {}).body || '' };
   }
@@ -844,6 +865,44 @@ $('rReset').onclick=function(){if(!confirm('Revenir au texte d\\u2019origine ?')
   }
   const launchState = () => { const l = launch(); return { prelaunchEnv: process.env.PRELAUNCH_ENV === '1', open: process.env.PRELAUNCH !== '1', openAt: l.openAt || null, openedAt: l.openedAt || null }; };
 
+  /* ---------- version anglaise d'une campagne (23/12/2026) ----------
+     Les textes libres d'une lettre (objet, titre, texte, bouton…) sont traduits une fois en anglais américain par l'IA
+     (ANTHROPIC_API_KEY, modèle MAIL_MODEL), gardés dans la campagne (fields_en) ; le reste de l'e-mail (gabarit,
+     prix, soins, pied de page) passe par le dictionnaire du site. Sans clé, l'e-mail part avec le dictionnaire seul. */
+  const FREE = ['subject', 'preheader', 'kicker', 'title', 'body', 'cta', 'topline'];
+  function aiEnglish(fields) {
+    const key = process.env.ANTHROPIC_API_KEY; if (!key) return Promise.resolve(null);
+    const src = {}; FREE.forEach(k => { if (String(fields[k] || '').trim()) src[k] = String(fields[k]); });
+    if (!Object.keys(src).length) return Promise.resolve(null);
+    const sys = `You translate French marketing e-mails of Onaé Paris, a French skincare and haircare brand, into natural, warm, premium US English. Keep the exact meaning and tone; never add claims or promises. Keep untouched: placeholders like {prenom}, [[concours]], the "?code " prefix at the start of a paragraph, markdown (**bold**, [text](url), "## " headings, "- " lists), blank lines between paragraphs, URLs, promo codes (NOELONAE, ONAE-XXXXX…), product and range names Onaé, o·boost, o·care, o·hydraline, o·répare, Onaé Privilège (Rose, Nacre, Écrin), Onaé Privilège loyalty points "éclats" are called "Glow Points" in English. Prices: write €34.99 instead of 34,99 €, 20% instead of 20 %. Never write "Made in France": use "Developed in France". Use "Bar à routines" as "Routine Bar". Return every field you receive, translated.`;
+    const props = {}; Object.keys(src).forEach(k => { props[k] = { type: 'string' }; });
+    const b = JSON.stringify({ model: process.env.MAIL_MODEL || 'claude-sonnet-5-5', max_tokens: 4000, system: sys,
+      tools: [{ name: 'english_version', description: 'The English version of each field', input_schema: { type: 'object', properties: props, required: Object.keys(src) } }],
+      tool_choice: { type: 'tool', name: 'english_version' }, messages: [{ role: 'user', content: JSON.stringify(src) }] });
+    return new Promise(resolve => {
+      const r = https.request({ hostname: 'api.anthropic.com', path: '/v1/messages', method: 'POST', timeout: 60000,
+        headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-length': Buffer.byteLength(b) } }, res => {
+        let o = ''; res.on('data', c => o += c); res.on('end', () => {
+          try { const j = JSON.parse(o), t = (j.content || []).find(x => x.type === 'tool_use'); const v = t && t.input; if (!v) { console.error('[mailing] traduction IA', res.statusCode, o.slice(0, 200)); return resolve(null); }
+            const outF = {}; Object.keys(src).forEach(k => { if (typeof v[k] === 'string' && v[k].trim()) outF[k] = v[k]; }); resolve(Object.keys(outF).length ? outF : null); }
+          catch (e) { console.error('[mailing] traduction IA', e.message); resolve(null); }
+        });
+      });
+      r.on('error', e => { console.error('[mailing] traduction IA', e.message); resolve(null); });
+      r.on('timeout', () => { r.destroy(); resolve(null); });
+      r.end(b);
+    });
+  }
+  async function englishFields(id) {
+    const c = camps().find(x => x.id === id); if (!c) return null;
+    if (c.fields_en) return c.fields_en;
+    if (c.fields_en_failed && Date.now() - c.fields_en_failed < 3600e3) return null;
+    const t = await aiEnglish(c.fields);
+    const live = camps().find(x => x.id === id) || c;
+    if (t) live.fields_en = { ...live.fields, ...t }; else live.fields_en_failed = Date.now();
+    saveCamp(live); return live.fields_en || null;
+  }
+
   /* ---------- moteur d'envoi (par lots, reprise après redémarrage) ---------- */
   let busy = false;
   async function tick() {
@@ -858,8 +917,11 @@ $('rReset').onclick=function(){if(!confirm('Revenir au texte d\\u2019origine ?')
       for (const r of todo) {
         const live = camps().find(x => x.id === c.id); if (!live || live.status !== 'sending') return;
         if (un.has(r.email)) { live.sent.push(r.email); saveCamp(live); continue; }
-        const m = render(personalize(c.fields, r), r);
-        const ok = await N.sendMail({ ...m, to: r.email, toName: r.name ? cap(r.name) : undefined, headers: listHeaders(r.email), tags: ['campagne-' + c.id] });
+        const L = ML.get(r.email);
+        let fl = c.fields;
+        if (L.lang === 'en') { const fe = await englishFields(c.id); if (fe) fl = fe; }
+        const m = withCur(L.cur, () => render(personalize(fl, r), r));
+        const ok = await N.sendMail({ ...m, to: r.email, toName: r.name ? cap(r.name) : undefined, headers: listHeaders(r.email), tags: ['campagne-' + c.id], lang: L.lang, cur: L.cur });
         const cur = camps().find(x => x.id === c.id) || c;
         if (ok) cur.sent.push(r.email);
         else {
@@ -952,14 +1014,14 @@ ${relSection()}
 <div class="card"><h2>Audience</h2><p>Seules les personnes qui ont accepté de recevoir nos e-mails. Doublons et désinscrites retirés automatiquement.</p>
 ${SEGMENTS.map(s => `<label class="seg"><input type="checkbox" name="seg" value="${s.id}"><span>${esc(s.label)}<small>${esc(s.hint)}</small></span><b>${st.counts[s.id]}</b></label>`).join('')}
 <div class="tot"><span>Destinataires uniques</span><b id="aud">${def.list.length}</b></div><p style="font-size:12px;color:var(--mid);margin:6px 0 0">${st.unsubscribed} désinscription${st.unsubscribed > 1 ? 's' : ''} au total.</p>
-<label class="f">E-mail test</label><div class="row" style="margin:0"><input type="email" id="testTo" placeholder="votre adresse" style="flex:1"><button class="btn ghost" id="test">Envoyer un test</button></div>
+<label class="f">E-mail test</label><div class="row" style="margin:0"><input type="email" id="testTo" placeholder="votre adresse" style="flex:1"><button class="btn ghost" id="test">Envoyer un test</button></div><label style="display:flex;gap:8px;align-items:center;margin:8px 0 0;font-size:13px"><input type="checkbox" id="testEn"> Version anglaise (clientes du site anglais : textes traduits automatiquement)</label><button class="btn ghost sm" type="button" id="pvEn" style="margin-top:8px">Voir l'aperçu en anglais</button>
 <label class="f">Envoi</label><div class="row" style="margin:0"><input type="datetime-local" id="at" style="max-width:240px"><button class="btn" id="sched">Programmer</button><button class="btn ghost" id="now">Envoyer maintenant</button></div>
 <div class="msg" id="msg"></div></div>
 </div><div><div class="card" style="position:sticky;top:90px"><h2>Aperçu</h2><p>Tel que le recevra Camille, inscrite au jeu-concours (exemple).</p><iframe id="pv" title="Aperçu"></iframe></div></div></div>
 
 <div class="card"><h2>Campagnes</h2>${list.length ? `<table class="h"><tr><th>Objet</th><th>Envoi</th><th>Statut</th><th>Progression</th><th></th></tr>${list.map(c => `<tr><td>${esc(c.subject)}<br><small style="color:var(--mid)">${c.segments.map(s => (SEGMENTS.find(x => x.id === s) || {}).label || s).join(' · ')}</small></td><td>${fmt(c.sendAt)}</td><td><span class="pill" style="background:${(ST[c.status] || ['', '#888'])[1]}">${(ST[c.status] || [c.status])[0]}</span>${c.note ? `<br><small style="color:var(--mid)">${esc(c.note)}</small>` : ''}</td><td>${c.sent} / ${c.total}${c.failed ? ` · ${c.failed} échec${c.failed > 1 ? 's' : ''}` : ''}</td><td>${['scheduled', 'sending'].includes(c.status) ? `<button class="btn ghost sm" data-a="pause" data-id="${c.id}">Pause</button> ` : ''}${c.status === 'paused' ? `<button class="btn ghost sm" data-a="resume" data-id="${c.id}">Reprendre</button> ` : ''}${['scheduled', 'sending', 'paused'].includes(c.status) ? `<button class="btn ghost sm" data-a="cancel" data-id="${c.id}">Annuler</button>` : ''}${c.status === 'done' && c.failed ? `<button class="btn ghost sm" data-a="retry" data-id="${c.id}">Réessayer les échecs</button>` : ''}</td></tr>`).join('')}</table>` : '<p style="margin:0;color:var(--mid)">Aucune campagne pour l\'instant.</p>'}</div>
 
-<div class="card"><h2>E-mails automatiques</h2><p>Envoyés une seule fois, juste après l'inscription${canSend ? '' : ' (dès que BREVO_API_KEY est définie)'}. Cliquez pour voir l'aperçu.</p><div class="auto">${Object.keys(AUTO).map(k => `<a href="/admin/emails/apercu?k=${k}" target="_blank">${esc((WELCOME[k] ? WELCOME[k]({ code: 'ONAE-7K2QX', percent: 10, loyalty: true }, '') : AUTO[k]({ code: 'ONAE-7K2QX', percent: 10, loyalty: true })).subject)}<span>${esc(AUTO_LABEL[k])}</span></a>`).join('')}<a href="/admin/emails/apercu?k=compte" target="_blank">${esc(WELCOME.compte({ link: '' }, '').subject)}<span>Création d'un compte client</span></a></div></div>
+<div class="card"><h2>E-mails automatiques</h2><p>Envoyés une seule fois, juste après l'inscription${canSend ? '' : ' (dès que BREVO_API_KEY est définie)'}. Cliquez pour voir l'aperçu.</p><div class="auto">${Object.keys(AUTO).map(k => `<a href="/admin/emails/apercu?k=${k}" target="_blank">${esc((WELCOME[k] ? WELCOME[k]({ code: 'ONAE-7K2QX', percent: 10, loyalty: true }, '') : AUTO[k]({ code: 'ONAE-7K2QX', percent: 10, loyalty: true })).subject)}<span>${esc(AUTO_LABEL[k])}</span></a>`).join('')}<a href="/admin/emails/apercu?k=compte" target="_blank">${esc(WELCOME.compte({ link: '' }, '').subject)}<span>Création d'un compte client</span></a></div><p style="margin:14px 0 0;font-size:13px">En anglais (clientes du site anglais) : ${[...Object.keys(AUTO), 'compte'].map(k => `<a href="/admin/emails/apercu?k=${k}&lang=en" target="_blank">${esc(AUTO_LABEL[k] || 'Compte client')}</a>`).join(' · ')}</p></div>
 </main>
 <script>
 var P=${JSON.stringify(PRESETS).replace(/</g, '\\u003c')},$=function(i){return document.getElementById(i)};
@@ -972,7 +1034,8 @@ function aud(){api('/api/admin/mail/audience',{segments:segs()}).then(function(r
 document.querySelectorAll('input,textarea,select').forEach(function(e){if(!e.dataset.rk&&e.id!=='preset'&&e.id!=='at'&&e.id!=='lAt'&&e.id!=='testTo')e.addEventListener('input',pv)});
 document.querySelectorAll('[name=seg]').forEach(function(c){c.addEventListener('change',aud)});$('preset').addEventListener('change',function(){load(this.value)});
 var M={subject_title_required:'Objet et titre obligatoires.',no_audience:'Choisissez au moins une audience.',bad_date:'Date invalide ou passée.',mail_off:'BREVO_API_KEY absente : impossible d\\u2019envoyer pour l\\u2019instant.',send_failed:'Envoi refusé : ',bad_email:'Adresse test invalide.'};
-$('test').onclick=function(){$('msg').textContent='Envoi du test…';api('/api/admin/mail/test',{fields:fields(),to:$('testTo').value}).then(function(r){$('msg').textContent=r.ok?'Test envoyé à '+$('testTo').value+' ✓':(M[r.error]||r.error)+(r.detail||'')})};
+$('pvEn').onclick=function(){$('msg').textContent='Traduction en cours…';api('/api/admin/mail/preview',{fields:fields(),lang:'en'}).then(function(r){$('pv').srcdoc=r.html||'';$('msg').textContent=r.ai?'Aperçu anglais (textes traduits par l\u2019IA, gardés pour l\u2019envoi)':'Aperçu anglais (dictionnaire du site ; ANTHROPIC_API_KEY absente : textes libres non traduits)'})};
+$('test').onclick=function(){$('msg').textContent='Envoi du test…';api('/api/admin/mail/test',{fields:fields(),to:$('testTo').value,lang:$('testEn').checked?'en':'fr'}).then(function(r){$('msg').textContent=r.ok?'Test envoyé à '+$('testTo').value+' ✓':(M[r.error]||r.error)+(r.detail||'')})};
 function create(at){var n=$('aud').textContent;if(!confirm((at?'Programmer':'Envoyer maintenant')+' « '+$('subject').value+' » à '+n+' destinataire(s) ?'))return;api('/api/admin/mail/campaign',{fields:fields(),segments:segs(),sendAt:at}).then(function(r){if(r.ok)location.reload();else $('msg').textContent=M[r.error]||r.error})}
 $('sched').onclick=function(){if(!$('at').value){$('msg').textContent='Choisissez la date et l\\u2019heure.';return}create(new Date($('at').value).toISOString())};$('now').onclick=function(){create(null)};
 document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){api('/api/admin/mail/action',{id:b.dataset.id,action:b.dataset.a}).then(function(){location.reload()})}});
@@ -994,8 +1057,9 @@ ${REL_JS}
     const json = (c, o) => { res.writeHead(c, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(o)); };
     const html = (c, h) => { res.writeHead(c, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }); res.end(h); };
     if (urlPath === '/desinscription') {
-      if (req.method === 'POST') { const q = new URLSearchParams(await body(req, 2000)); const e = q.get('e'), t = q.get('t'), a = q.get('a'); if (okMail(norm(e)) && sigOk(e, t)) { a === 'in' ? resubscribe(e) : unsubscribe(e, 'page'); } html(200, unsubPage(e, t, a === 'in' ? 'in' : 'out')); return true; }
-      const q = new URL(req.url, 'http://x').searchParams; html(200, unsubPage(q.get('e'), q.get('t'))); return true;
+      const page = (h, en) => en ? N.toEnglish({ html: h.replace(/<\/form>/g, '<input type="hidden" name="l" value="en"></form>').replace(/href="\/"/g, 'href="/en/"') }).html.replace(/href="https:\/\/www\.onaeparis\.fr\/en\/"/g, 'href="/en/"') : h;
+      if (req.method === 'POST') { const q = new URLSearchParams(await body(req, 2000)); const e = q.get('e'), t = q.get('t'), a = q.get('a'); if (okMail(norm(e)) && sigOk(e, t)) { a === 'in' ? resubscribe(e) : unsubscribe(e, 'page'); } html(200, page(unsubPage(e, t, a === 'in' ? 'in' : 'out'), q.get('l') === 'en')); return true; }
+      const q = new URL(req.url, 'http://x').searchParams; html(200, page(unsubPage(q.get('e'), q.get('t')), q.get('l') === 'en')); return true;
     }
     if (urlPath === '/api/unsubscribe' && req.method === 'POST') {   /* désinscription en un clic (Gmail, Apple Mail…) */
       const q = new URL(req.url, 'http://x').searchParams; await body(req, 2000);
@@ -1004,23 +1068,30 @@ ${REL_JS}
     if (urlPath === '/api/unsubscribe') { json(405, { error: 'method' }); return true; }
     if (!A.isAdmin(req)) { if (urlPath.startsWith('/api/')) json(401, { error: 'not_admin' }); else { res.writeHead(302, { Location: '/admin' }); res.end(); } return true; }
     if (urlPath === '/admin/emails') { html(200, adminPage(A)); return true; }
-    if (urlPath === '/admin/emails/apercu') { const k = new URL(req.url, 'http://x').searchParams.get('k'); const V = { code: 'ONAE-7K2QX', percent: 10, expires: new Date(Date.now() + 7 * 864e5).toISOString(), loyalty: true, link: SITE + '/mon-compte.html' };
-      if (WELCOME[k]) { html(200, renderWelcome(WELCOME[k](V, 'Camille'), { email: 'camille@exemple.fr', name: 'Camille' }, { seg: k, why: TRANSAC[k], noUnsub: k === 'compte' }).html); return true; }
-      if (!AUTO[k]) { html(404, 'Inconnu'); return true; } html(200, render(AUTO[k]({ code: 'ONAE-7K2QX', percent: 10, expires: new Date(Date.now() + 7 * 864e5).toISOString(), loyalty: true }), { email: 'camille@exemple.fr', name: 'Camille', segs: [k] }, TRANSAC[k] ? { transactional: true, why: TRANSAC[k], noUnsub: k === 'concours' } : {}).html); return true; }
-    if (urlPath === '/admin/emails/relance') { const x = relFind(new URL(req.url, 'http://x').searchParams.get('i')), l = x ? relLines(x) : []; if (!l.length) { html(404, 'Relance introuvable'); return true; } html(200, cartReminderMail(x.em, x.nm || '', l, x.tpl || REL_DEF, x.w).html); return true; }
+    const PQ = new URL(req.url, 'http://x').searchParams, EN = (PQ.get('lang') || '') === 'en';
+    const out = (c, m) => html(c, EN ? N.toEnglish(m, { cur: PQ.get('cur') === 'usd' ? 'usd' : 'eur', keep: ['Camille'] }).html : m.html);
+    if (urlPath === '/admin/emails/apercu') { const k = PQ.get('k'); const V = { code: 'ONAE-7K2QX', percent: 10, expires: new Date(Date.now() + 7 * 864e5).toISOString(), loyalty: true, link: SITE + '/mon-compte.html' };
+      if (WELCOME[k]) { out(200, renderWelcome(WELCOME[k](V, 'Camille'), { email: 'camille@exemple.fr', name: 'Camille' }, { seg: k, why: TRANSAC[k], noUnsub: k === 'compte' })); return true; }
+      if (!AUTO[k]) { html(404, 'Inconnu'); return true; } out(200, render(AUTO[k]({ code: 'ONAE-7K2QX', percent: 10, expires: new Date(Date.now() + 7 * 864e5).toISOString(), loyalty: true }), { email: 'camille@exemple.fr', name: 'Camille', segs: [k] }, TRANSAC[k] ? { transactional: true, why: TRANSAC[k], noUnsub: k === 'concours' } : {})); return true; }
+    if (urlPath === '/admin/emails/relance') { const x = relFind(PQ.get('i')), l = x ? relLines(x) : []; if (!l.length) { html(404, 'Relance introuvable'); return true; } const L = ML.get(x.em); html(200, L.lang === 'en' ? N.toEnglish(cartReminderMail(x.em, x.nm || '', l, x.tpl || REL_DEF, x.w), { cur: L.cur, keep: [x.nm] }).html : cartReminderMail(x.em, x.nm || '', l, x.tpl || REL_DEF, x.w).html); return true; }
     if (req.method !== 'POST') { json(405, { error: 'method' }); return true; }
     let d; try { d = JSON.parse(await body(req, 60000) || '{}'); } catch (_) { json(400, { error: 'invalid_json' }); return true; }
     if (urlPath === '/api/admin/mail/relances') { json(200, await relStatuses()); return true; }
     if (urlPath === '/api/admin/mail/relance-again') { json(200, await relResend(d.id)); return true; }
     if (urlPath === '/api/admin/mail/relance-preview') { json(200, { html: cartReminderMail('camille@exemple.fr', 'Camille', [require('./stats')._lineInfo('serum-anti-age-peptides', 1)].filter(Boolean), d.tpl || {}, { code: 'ONAE-7K2QX', percent: 10, expires: new Date(Date.now() + 5 * 864e5).toISOString() }).html }); return true; }
     if (urlPath === '/api/admin/mail/relance-model') { const t = relClean(d.tpl); write('relance-modele.json', t); json(200, { ok: true, tpl: t }); return true; }
-    if (urlPath === '/api/admin/mail/preview') { json(200, { html: render(cleanFields(d.fields || {})).html }); return true; }
+    if (urlPath === '/api/admin/mail/preview') {
+      const f = cleanFields(d.fields || {});
+      if (d.lang === 'en') { const fe = await aiEnglish(f); json(200, { html: N.toEnglish(withCur(d.cur, () => render(fe ? { ...f, ...fe } : f)), { keep: ['Camille'], cur: d.cur === 'usd' ? 'usd' : 'eur' }).html, ai: !!fe }); return true; }
+      json(200, { html: render(f).html }); return true; }
     if (urlPath === '/api/admin/mail/audience') { json(200, { count: audience((d.segments || []).filter(s => SEGMENTS.some(x => x.id === s))).list.length }); return true; }
     if (urlPath === '/api/admin/mail/test') {
       const to = norm(d.to); if (!okMail(to)) { json(400, { error: 'bad_email' }); return true; }
       if (!N.canSend()) { json(200, { error: 'mail_off' }); return true; }
-      const f = cleanFields(d.fields || {}); const m = render(f, { email: to, name: 'Camille', segs: ['newsletter', 'concours'] });
-      const ok = await N.sendMail({ ...m, subject: '[TEST] ' + m.subject, to, headers: listHeaders(to), tags: ['test'] });
+      let f = cleanFields(d.fields || {}); const en = d.lang === 'en';
+      if (en) { const fe = await aiEnglish(f); if (fe) f = { ...f, ...fe }; }
+      const m = render(f, { email: to, name: 'Camille', segs: ['newsletter', 'concours'] });
+      const ok = await N.sendMail({ ...m, subject: '[TEST] ' + m.subject, to, headers: listHeaders(to), tags: ['test'], lang: en ? 'en' : 'fr', keep: ['Camille'] });
       json(200, ok ? { ok: true } : { error: 'send_failed', detail: (N.sendMail.last || {}).body || '' }); return true;
     }
     if (urlPath === '/api/admin/mail/campaign') { json(200, createCampaign(d)); return true; }
@@ -1029,5 +1100,5 @@ ${REL_JS}
     json(404, { error: 'not_found' }); return true;
   }
 
-  return { route, setCoder, setRelCode, autoMail, accountWelcome, audience, render, unsubscribe, launchState, _tick: tick, PRESETS, AUTO, cartReminder, cartReminderMail, relCodeFor, isUnsub: e => unsubbed().has(norm(e)), canSend: () => N.canSend() };
+  return { _withCur: withCur, _welcome: { WELCOME, TRANSAC, renderWelcome, unsubPage, sig }, route, setCoder, setRelCode, autoMail, accountWelcome, audience, render, unsubscribe, launchState, _tick: tick, PRESETS, AUTO, cartReminder, cartReminderMail, relCodeFor, isUnsub: e => unsubbed().has(norm(e)), canSend: () => N.canSend() };
 };

@@ -48,7 +48,25 @@ module.exports = function (ROOT, seo) {
     return cache;
   }
   let rec = null;   // relevé des textes (scripts d'extraction)
-  const tr = s => { if (rec) rec(s); return load().T.translate(s); };
+  let MAILT = null;   /* dictionnaire des e-mails (dictionnaire du site + noms des produits), actif seulement pendant mail() */
+  const tr = s => { if (rec) rec(s); return (MAILT || load().T).translate(s); };
+  let mailDict = { key: '', T: null };
+  function mailTranslator() {
+    const c = load(), nt = nameTable();
+    let st = 0; try { st = fs.statSync(path.join(ROOT, 'products.json')).mtimeMs; } catch (_) {}
+    const key = c.hash + '|' + st + '|' + Object.keys(nt).length;
+    if (mailDict.key === key) return mailDict.T;
+    const extra = {};
+    try {
+      for (const p of JSON.parse(fs.readFileSync(path.join(ROOT, 'products.json'), 'utf8')).products || []) {
+        const n = nt[p.id]; if (!n) continue;
+        const put = (fr, en) => { fr = String(fr || '').trim(); if (fr && en) { const k = core.keyOf(fr).key; if (!(k in c.dict)) extra[k] = en; } };
+        put(p.name, n[0]); put(p.name_line2, n[1]); put((p.name + ' ' + (p.name_line2 || '')).trim(), (n[0] + ' ' + (n[1] || '')).trim());
+      }
+    } catch (_) {}
+    mailDict = { key, T: core.make(Object.assign({}, extra, c.dict)) };
+    return mailDict.T;
+  }
 
   const pageOf = p => {
     if (p === '/' || p === '/index.html' || p === '/index') return '/';
@@ -152,6 +170,48 @@ module.exports = function (ROOT, seo) {
     return parts.join('');
   }
 
+  /* ---------- E-mails en anglais (23/12/2026) ----------
+     Même dictionnaire que les pages : chaque e-mail français est traduit texte par texte, ses liens pointent vers /en/,
+     ses montants passent en dollars si la cliente paie en dollars. Les codes (ONAE-…, CADEAU-…, n° de commande, suivi)
+     et le prénom ne sont jamais traduits. */
+  function htmlText(h) {
+    h = h.replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<title[\s\S]*?<\/title>/gi, '').replace(/<div style="display:none[\s\S]*?<\/div>/i, '')
+      .replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (m0, u, t) => { const tt = t.replace(/<\/(p|div|td)>|<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); u = decode(u); if (tt === '★') return /note=5\b/.test(u) ? `★★★★★ (${u})` : ''; return tt && /^https?:/.test(u) && !/<img/i.test(t) ? `${tt} (${u})` : (tt || ''); })
+      .replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|h1|h2|h3|tr|div|li|table)>/gi, '\n\n').replace(/<\/td>/gi, ' ').replace(/<[^>]+>/g, '');
+    return decode(h).split('\n').map(l => l.replace(/[ \t\u00a0]+/g, ' ').trim()).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  function mail(m, opt) {
+    MAILT = mailTranslator();
+    try { return mailIn(m, opt); } finally { MAILT = null; }
+  }
+  function mailIn(m, opt) {
+    opt = opt || {}; const cur = opt.cur === 'usd' ? 'usd' : 'eur';
+    const keep = [], seen = new Set();
+    const tok = i => 'Zq' + String.fromCharCode(65 + Math.floor(i / 26)) + String.fromCharCode(65 + (i % 26)) + 'qZ';
+    const add = v => { v = String(v || '').trim(); if (v.length > 1 && !seen.has(v)) { seen.add(v); keep.push(v); } };
+    (opt.keep || []).forEach(add);
+    const all = [m.subject, m.html, m.text].join('\n');
+    (all.match(/\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9][A-Z0-9-]{4,}[A-Z0-9]\b/g) || []).forEach(add);
+    keep.sort((a, b) => b.length - a.length);
+    const hide = s => { s = String(s == null ? '' : s); keep.forEach((k, i) => { s = s.split(k).join(tok(i)); }); return s; };
+    const show = s => { keep.forEach((k, i) => { s = s.split(tok(i)).join(k); }); return s; };
+    const abs = u => { const n = enHref(u); return n ? SITE + n : u; };
+    const line = t => { CUR = cur; let o = tr(t); if (cur === 'usd') o = toUsdText(o); return o; };
+    const urls = s => s.replace(/https:\/\/www\.onaeparis\.fr(?:\/[^\s"'<>)]*)?/g, u => /\/desinscription\?/.test(u) ? u.replace('/desinscription?', '/desinscription?l=en&') : abs(u));
+    /* pré-en-tête : son texte est suivi d'espaces invisibles, séparés ici pour que la phrase soit traduite seule */
+    let html = m.html ? translateHtml(hide(m.html).replace(/(&#8199;&#847; )/, '<!--p-->$1'), cur).replace('<!--p-->', '') : m.html;
+    if (html) html = html.split(/(<[^>]+>)/).map((x, i) => i % 2 ? x : x.replace(/[ \u00a0\u202f]([:;!?])(?=[\s<]|$)/g, '$1').replace(/&nbsp;([:;!?])/g, '$1')).join('');
+    if (html) html = html.replace(/&nbsp;%/g, '%');
+    /* visuels avec du texte : version anglaise « -en » si elle existe (email-w-seal-en.png…) */
+    if (html) html = html.replace(/(src="https:\/\/www\.onaeparis\.fr\/)(email-[a-z0-9-]+)\.(png|jpg)"/g, (m0, a1, f, e) => fs.existsSync(path.join(ROOT, `${f}-en.${e}`)) ? `${a1}${f}-en.${e}"` : m0);
+    if (html) html = html.replace(/<html\b([^>]*)\blang="fr"/i, '<html$1lang="en"')
+      .replace(/\bhref="\/en\//g, `href="${SITE}/en/`).replace(/\bhref="\/en"/g, `href="${SITE}/en/"`)
+      .replace(/(href=")(https:\/\/www\.onaeparis\.fr\/desinscription\?)/g, '$1$2l=en&amp;');
+    /* version texte : refaite à partir du HTML traduit (même contenu, aucun texte à traduire deux fois) */
+    const text = html ? htmlText(html) : (m.text ? urls(hide(m.text).split('\n').map(line).join('\n')) : m.text);
+    return Object.assign({}, m, { subject: m.subject ? show(line(hide(m.subject))) : m.subject, html: html ? show(html) : html, text: text ? show(text) : text });
+  }
+
   /* ---------- En-tête : langue, adresses canoniques, versions FR/EN ---------- */
   const frUrl = pg => SITE + (pg === '/' ? '/' : pg);
   const enUrl = pg => SITE + '/en' + (pg === '/' ? '/' : pg);
@@ -241,5 +301,5 @@ module.exports = function (ROOT, seo) {
     return true;
   }
 
-  return { setRecorder: f => { rec = f; }, route, langRedirect, frAlternate, hasPage, translate: tr, translateHtml, englishProduct, catalog, PAGES, dict: () => load().dict };
+  return { setRecorder: f => { rec = f; }, mail, route, langRedirect, frAlternate, hasPage, translate: tr, translateHtml, englishProduct, catalog, PAGES, dict: () => load().dict };
 };

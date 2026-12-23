@@ -72,7 +72,7 @@ module.exports = function createAccounts(DATA_DIR, readMembers, writeMembers, on
     plainVerify(u, link); return true;
   }
   function plainVerify(u, link){
-    sendMail({ to: u.email, subject: 'Confirmez votre adresse e-mail · Onaé',
+    sendMail({ to: u.email, keep: [u.firstName], subject: 'Confirmez votre adresse e-mail · Onaé',
       text: `Bonjour ${u.firstName}, confirmez votre adresse e-mail pour sécuriser votre espace Onaé : ${link} (lien valable 48 h).`,
       html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#1c1418"><p style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#c9556e">Onaé Paris</p><h2 style="font-family:Georgia,serif;font-weight:400">Bonjour ${String(u.firstName).replace(/[<>&"]/g, '')},</h2><p style="line-height:1.6">Confirmez votre adresse e-mail pour sécuriser votre espace client : vos commandes et vos éclats Onaé Privilège y sont rattachés.</p><p style="margin:28px 0"><a href="${link}" style="background:#1c1418;color:#fff;text-decoration:none;padding:14px 26px;font-size:13px;letter-spacing:.14em;text-transform:uppercase">Confirmer mon adresse</a></p><p style="color:#888;font-size:12px">Lien valable 48 heures. Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail.</p></div>` }).catch(() => {});
   }

@@ -208,6 +208,8 @@ const paypal = require('./paypal')(DATA_DIR);
 const seoRoute = require('./seo')(__dirname);
 const en = require('./en')(__dirname, seoRoute);   /* version anglaise /en/ */
 seoRoute.setEnglish(en.hasPage);
+const mailLang = require('./mail-lang');
+require('./notify').setTranslator(en.mail);   /* e-mails aux clientes anglophones : traduits par le même dictionnaire */
 function handleLoyalty(req, res){
   let body = '';
   req.on('data', c => { body += c; if (body.length > 4096) req.destroy(); });
@@ -475,6 +477,12 @@ http.createServer((req, res) => {
     }
   }
   if (en.langRedirect(req, res, urlPath)) return;   // cliente qui a choisi l'anglais
+  /* langue des e-mails : tout formulaire envoyé depuis le site avec une adresse e-mail (lettre, code −10 %, Privilège,
+     compte, contact…) enregistre la langue de la page d'où il part (mail-lang.js) ; les e-mails suivants sont écrits dans cette langue */
+  if (req.method === 'POST' && /^\/api\/(newsletter|welcome|loyalty|concours|contact|partner|checkout|reviews|auth\/|me\/)/.test(urlPath) && !/^\/api\/checkout\/session/.test(urlPath)) {
+    const L = mailLang.ofReq(req);
+    if (L.fromSite) { let raw = ''; req.on('data', c => { if (raw.length < 20000) raw += c; }); req.on('end', () => { try { const d = JSON.parse(raw || '{}'); if (d && typeof d.email === 'string') mailLang.set(d.email, L.lang, L.cur); } catch (_) {} }); }
+  }
   // Onaé Makeup retiré du site pour le moment (03/12/2026) : page gardée sur le disque, redirection temporaire
   if (urlPath === '/makeup.html' || urlPath === '/makeup') { res.writeHead(302, { Location: '/soins-visage.html', 'Cache-Control': 'no-store' }); res.end(); return; }
   if (process.env.PRELAUNCH !== '1' && (urlPath === '/concours' || urlPath === '/concours.html')) { res.writeHead(301, { Location: '/', 'Cache-Control': 'public, max-age=3600' }); res.end(); return; }

@@ -23,7 +23,23 @@ function post(hostname, path, headers, payload) {
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-async function sendMail({ subject, html, text, to: dest, toName, headers, tags, senderName, attachments }) {
+/* Langue : un e-mail à une cliente part dans la langue qu'elle utilise sur le site (mail-lang.js),
+   traduit par le dictionnaire de la version anglaise (en.js → mail()). Options : lang ('fr'|'en'), cur ('eur'|'usd'),
+   keep (textes à ne jamais traduire, ex. le prénom), translate:false (e-mail déjà rédigé dans sa langue).
+   Les e-mails à l'équipe (sans destinataire) restent en français. */
+let translator = null;
+function setTranslator(fn) { translator = fn; }
+function toEnglish(m, opt) { return translator ? translator(m, opt || {}) : m; }
+async function sendMail(opts) {
+  let { subject, html, text, to: dest, toName, headers, tags, senderName, attachments } = opts;
+  if (dest && opts.translate !== false && translator) {
+    let L = { lang: opts.lang, cur: opts.cur };
+    if (!L.lang) { try { L = require('./mail-lang').get(dest); } catch (_) { L = { lang: 'fr', cur: 'eur' }; } if (opts.cur) L.cur = opts.cur; }
+    if (L.lang === 'en') {
+      try { const t = translator({ subject, html, text }, { cur: L.cur, keep: [toName, ...(opts.keep || [])] }); subject = t.subject; html = t.html; text = t.text; }
+      catch (e) { console.error('[notify] traduction', e.message); }
+    }
+  }
   const p = provider();
   const to = dest || process.env.NOTIFY_EMAIL || 'contact@onaeparis.fr';
   const from = process.env.NOTIFY_FROM || process.env.NOTIFY_EMAIL || 'contact@onaeparis.fr';
@@ -56,4 +72,4 @@ async function sendMail({ subject, html, text, to: dest, toName, headers, tags, 
   return ok;
 }
 const canSend = () => !!provider();
-module.exports = { sendMail, canSend, providerLabel };
+module.exports = { sendMail, canSend, providerLabel, setTranslator, toEnglish };
