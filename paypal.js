@@ -57,24 +57,25 @@ module.exports = function createPaypal(dataDir) {
 
   /* Crée la commande chez PayPal à partir des lignes déjà calculées par stripe.js */
   async function createOrder(o) {
+    const CC = o.currency === 'usd' ? 'USD' : 'EUR';
     const lines = o.lineItems.filter(li => !/^(Livraison|Shipping|International shipping)/.test(li.price_data.product_data.name || ''));
     const itemTotal = lines.reduce((s, li) => s + li.price_data.unit_amount * li.quantity, 0);
     const items = lines.map(li => {
       const pd = li.price_data.product_data, md = pd.metadata || {};
       return { name: cut(pd.name, 127), description: cut(pd.description, 127) || undefined, sku: cut((md.product_id || '') + (md.bundle && md.bundle !== 'solo' ? '--' + md.bundle : ''), 127) || undefined,
-        quantity: String(li.quantity), unit_amount: { currency_code: 'EUR', value: eur(li.price_data.unit_amount) },
+        quantity: String(li.quantity), unit_amount: { currency_code: CC, value: eur(li.price_data.unit_amount) },
         category: o.physical ? 'PHYSICAL_GOODS' : 'DIGITAL_GOODS' };
     });
     const total = itemTotal + o.shippingCents - o.discountCents;
     if (total !== o.totalCents || total < 50) throw new Error('montant incohérent');
-    const breakdown = { item_total: { currency_code: 'EUR', value: eur(itemTotal) } };
-    if (o.physical) breakdown.shipping = { currency_code: 'EUR', value: eur(o.shippingCents) };
-    if (o.discountCents) breakdown.discount = { currency_code: 'EUR', value: eur(o.discountCents) };
+    const breakdown = { item_total: { currency_code: CC, value: eur(itemTotal) } };
+    if (o.physical) breakdown.shipping = { currency_code: CC, value: eur(o.shippingCents) };
+    if (o.discountCents) breakdown.discount = { currency_code: CC, value: eur(o.discountCents) };
     const body = {
       intent: 'CAPTURE',
       purchase_units: [{
         reference_id: 'onae', description: 'Commande Onaé Paris', soft_descriptor: 'ONAE PARIS',
-        amount: { currency_code: 'EUR', value: eur(total), breakdown }, items,
+        amount: { currency_code: CC, value: eur(total), breakdown }, items,
       }],
       payment_source: { paypal: { experience_context: {
         brand_name: 'Onaé Paris', locale: o.meta && o.meta.lang === 'en' ? 'en-US' : 'fr-FR', user_action: 'PAY_NOW',
@@ -85,7 +86,7 @@ module.exports = function createPaypal(dataDir) {
     const r = await api('POST', '/v2/checkout/orders', body);
     const m = readP(), now = Date.now();
     for (const k of Object.keys(m)) if (now - (m[k].at || 0) > 3 * 864e5) delete m[k];
-    m[r.id] = { at: now, total, shipping: o.shippingCents, discount: o.discountCents, physical: !!o.physical, countries: o.countries, email: o.email || '', meta: o.meta,
+    m[r.id] = { at: now, currency: CC, total, shipping: o.shippingCents, discount: o.discountCents, physical: !!o.physical, countries: o.countries, email: o.email || '', meta: o.meta,
       lines: o.lineItems.map(li => ({ name: li.price_data.product_data.name, qty: li.quantity, unit: li.price_data.unit_amount, md: li.price_data.product_data.metadata || {} })) };
     writeP(m);
     return r;
@@ -123,7 +124,7 @@ module.exports = function createPaypal(dataDir) {
     const cap = ((pu.payments && pu.payments.captures) || [])[0] || {};
     if (order.status !== 'COMPLETED' || cap.status !== 'COMPLETED') return { error: 'not_completed', status: cap.status || order.status };
     const paid = Math.round(Number(cap.amount && cap.amount.value) * 100);
-    if (paid !== p.total || (cap.amount && cap.amount.currency_code) !== 'EUR') console.error(`[paypal] montant inattendu ${id} : ${paid} au lieu de ${p.total}`);
+    if (paid !== p.total || (cap.amount && cap.amount.currency_code) !== (p.currency || 'EUR')) console.error(`[paypal] montant inattendu ${id} : ${paid} au lieu de ${p.total}`);
 
     /* « session » au format Stripe pour réutiliser saveOrder, éclats, codes, cartes cadeau, e-mails */
     const payer = order.payer || {}, sh = pu.shipping || {}, a = sh.address || {};
@@ -136,7 +137,7 @@ module.exports = function createPaypal(dataDir) {
       customer_email: email, customer_details: { email, name, phone: (payer.phone && payer.phone.phone_number && payer.phone.phone_number.national_number) || '' },
       shipping_details: a.country_code ? { name, address: { line1: a.address_line_1 || '', line2: a.address_line_2 || '', city: a.admin_area_2 || '', state: a.admin_area_1 || '', postal_code: a.postal_code || '', country: a.country_code } } : null,
       line_items: { data: lines },
-      amount_total: paid, total_details: { amount_discount: p.discount || 0 },
+      amount_total: paid, currency: String(p.currency || 'EUR').toLowerCase(), total_details: { amount_discount: p.discount || 0 },
     };
     const number = await deps.afterPaid(full, dataDir, deps);
     const mm = readP(); delete mm[id]; writeP(mm);

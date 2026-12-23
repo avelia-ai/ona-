@@ -291,7 +291,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   <p>© 2026 Onaé Paris · Tous droits réservés · <a href="mentions-legales.html" style="color:var(--accent)">Mentions légales</a></p>
 </div>
 
-<script src="cart.js?v=15"></script>
+<script src="cart.js?v=16"></script>
 <script src="perf.js?v=1" defer></script>
 <script>
 (function(){
@@ -301,7 +301,8 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   const isCanceled = params.get('canceled') === '1';
 
   const $ = id => document.getElementById(id);
-  const fmt = n => (n/100).toFixed(2).replace('.', ',') + ' €';
+  let CUR = 'eur';   /* commande payée en dollars : montants en $ */
+  const fmt = n => CUR === 'usd' ? '$' + (n/100).toFixed(2) : (n/100).toFixed(2).replace('.', ',') + ' €';
 
   function show(state){
     $('stateLoading').style.display = state === 'loading' ? '' : 'none';
@@ -335,6 +336,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   fetch('/api/checkout/session?id=' + encodeURIComponent(sessionId))
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(data => {
+      CUR = String(data.currency || 'eur').toLowerCase() === 'usd' ? 'usd' : 'eur';
       show('success');
 
       /* GA4 purchase : uniquement après confirmation Stripe "paid", avec des données produit non personnelles. */
@@ -342,7 +344,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
         if (data.payment_status !== 'paid' || data.livemode !== true || !data.id || !window.OnaeStats || !window.OnaeStats.purchase) return;
         const purchaseKey = 'onae_ga4_purchase_' + data.id;
         try { if (sessionStorage.getItem(purchaseKey) === '1') return; } catch (_) {}
-        const purchasedLines = (data.line_items || []).filter(li => !li.description?.startsWith('Livraison'));
+        const purchasedLines = (data.line_items || []).filter(li => !/^(Livraison|Shipping|International shipping)/.test(li.description || ''));
         const items = purchasedLines.map(li => {
           const quantity = Math.max(1, Number(li.quantity) || 1);
           const amount = Math.max(0, Number(li.amount) || 0) / 100;
@@ -357,7 +359,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
           return item;
         }).filter(item => item.item_id);
         if (!items.length) return;
-        const shippingLine = (data.line_items || []).find(li => li.description?.startsWith('Livraison'));
+        const shippingLine = (data.line_items || []).find(li => /^(Livraison|Shipping|International shipping)/.test(li.description || ''));
         const value = Math.round(items.reduce((sum, item) => sum + item.price * item.quantity, 0) * 100) / 100;
         const sent = window.OnaeStats.purchase({
           transaction_id: String(data.id),
@@ -382,8 +384,8 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
       $('orderStatus').textContent = data.payment_status === 'paid' ? 'Payée ✓' : 'En attente';
 
       /* line items */
-      const lines = (data.line_items || []).filter(li => !li.description?.startsWith('Livraison'));
-      const shipping = (data.line_items || []).find(li => li.description?.startsWith('Livraison'));
+      const lines = (data.line_items || []).filter(li => !/^(Livraison|Shipping|International shipping)/.test(li.description || ''));
+      const shipping = (data.line_items || []).find(li => /^(Livraison|Shipping|International shipping)/.test(li.description || ''));
 
       if(lines.length){
         $('orderCard').style.display = '';

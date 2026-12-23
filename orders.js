@@ -62,12 +62,14 @@ function itemImage(item){
 
 /* vue d'une commande pour la cliente (pas d'identifiants Stripe ni de note interne) */
 function forClient(o){
+  const P = o.paid && o.paid.currency === 'usd' ? o.paid : null;   /* payée en dollars : montants réellement payés */
   return {
     number: o.number, at: o.at, status: o.status || 'Confirmée', history: o.history || {},
     carrier: o.carrier || '', trackingNumber: o.trackingNumber || '', tracking: o.tracking || '', shippedAt: o.shippedAt || '',
     city: o.city || '', name: o.name || '', address: o.address || null,
-    items: (o.items || []).map(i => ({ id: i.id || ((productOf(i) || {}).id) || '', name: i.name, qty: i.qty || 1, price: i.price || 0, gift: !!i.gift, img: itemImage(i) })),
-    subtotal: o.subtotal || 0, shipping: o.shipping || 0, discount: o.discount || 0, total: o.total || 0,
+    items: (o.items || []).map((i, k) => ({ id: i.id || ((productOf(i) || {}).id) || '', name: i.name, qty: i.qty || 1, price: (P && P.items && P.items[k] != null ? P.items[k] : i.price) || 0, gift: !!i.gift, img: itemImage(i) })),
+    subtotal: (P ? P.subtotal : o.subtotal) || 0, shipping: (P ? P.shipping : o.shipping) || 0, discount: (P ? P.discount : o.discount) || 0, total: (P ? P.total : o.total) || 0,
+    currency: P ? 'usd' : 'eur',
   };
 }
 

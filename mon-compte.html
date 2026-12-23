@@ -642,6 +642,8 @@ body{background:var(--cream)}
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt = n => (Number(n) || 0).toFixed(2).replace('.', ',') + ' €';
+  /* commande payée en dollars (version anglaise, États-Unis / Hong Kong) : montants affichés en $ */
+  const fmtO = (o, n) => o && o.currency === 'usd' ? '$' + (Number(n) || 0).toFixed(2) : fmt(n);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let U = null, P = [];
 
@@ -703,7 +705,7 @@ body{background:var(--cream)}
       $('tierTxt').textContent = L.next ? `Encore ${fmt(L.next.left)} d'achats sur 12 mois pour atteindre le palier ${L.next.name}, et gagner ${L.next.name === 'Nacre' ? '1,25' : '1,5'} éclat par euro.` : 'Vous avez atteint le palier le plus précieux. Merci pour votre fidélité.';
     } else { $('tierTitle').textContent = 'Carte inactive'; $('tierTxt').textContent = 'Rejoignez Onaé Privilège pour cumuler des éclats à chaque commande.'; }
     const o = U.orders[0];
-    if(o){ $('lastTitle').textContent = `Commande n° ${esc(o.number || o.id)}`; $('lastTxt').textContent = `${new Date(o.at).toLocaleDateString(document.documentElement.lang==='en'?'en-US':'fr-FR', {day:'numeric', month:'long'})} · ${o.status || 'Confirmée'} · ${fmt(o.total)}`; $('lastBtn').textContent = 'Suivre ma commande'; }
+    if(o){ $('lastTitle').textContent = `Commande n° ${esc(o.number || o.id)}`; $('lastTxt').textContent = `${new Date(o.at).toLocaleDateString(document.documentElement.lang==='en'?'en-US':'fr-FR', {day:'numeric', month:'long'})} · ${o.status || 'Confirmée'} · ${fmtO(o, o.total)}`; $('lastBtn').textContent = 'Suivre ma commande'; }
     else { $('lastBtn').textContent = 'Découvrir nos soins'; $('lastBtn').href = 'soins-visage.html'; }
     const hasSkin = (U.skin?.concerns || []).length;
     $('recoTitle').innerHTML = hasSkin ? 'Votre <em>rituel conseillé</em>' : 'Nos soins <em>les plus aimés</em>';
@@ -735,10 +737,10 @@ body{background:var(--cream)}
       const info = cancel ? `<div class="mc-ship off"><b>Commande annulée</b><span>Une question ? <a href="contact.html?sujet=commande">Écrivez-nous</a>.</span></div>`
         : o.trackingNumber ? `<div class="mc-ship"><div><small>${k >= 3 ? 'Livrée' : 'Votre colis est en route'}${o.carrier ? ' · ' + esc(o.carrier) : ''}</small><b>N° de suivi <span class="mc-tn">${esc(o.trackingNumber)}</span> <button type="button" class="mc-copy" data-copy="${esc(o.trackingNumber)}">Copier</button></b><span>${H['Expédiée'] ? 'Expédiée le ' + dshort(H['Expédiée']) : ''}${H['Livrée'] ? ' · livrée le ' + dshort(H['Livrée']) : ''}</span></div>${o.tracking ? `<a class="mc-btn gold" href="${esc(o.tracking)}" target="_blank" rel="noopener">Suivre mon colis</a>` : ''}</div>`
         : `<div class="mc-ship wait"><div><small>${k === 1 ? 'Préparée avec soin' : 'Commande confirmée'}</small><b>Votre numéro de suivi apparaîtra ici dès l'expédition.</b><span>Expédition sous 24 h ouvrées · un e-mail vous prévient.</span></div></div>`;
-      return `<article class="mc-panel mc-order rv${n ? '' : ' first'}"><div class="mc-ohead"><div><b>Commande n° ${esc(o.number)}</b><br><span>Passée le ${new Date(o.at).toLocaleDateString(document.documentElement.lang==='en'?'en-US':'fr-FR', {day:'numeric', month:'long', year:'numeric'})}</span></div><span>${nb} soin${nb > 1 ? 's' : ''} · <b style="font-size:18px">${fmt(o.total)}</b></span></div>
+      return `<article class="mc-panel mc-order rv${n ? '' : ' first'}"><div class="mc-ohead"><div><b>Commande n° ${esc(o.number)}</b><br><span>Passée le ${new Date(o.at).toLocaleDateString(document.documentElement.lang==='en'?'en-US':'fr-FR', {day:'numeric', month:'long', year:'numeric'})}</span></div><span>${nb} soin${nb > 1 ? 's' : ''} · <b style="font-size:18px">${fmtO(o, o.total)}</b></span></div>
       ${cancel ? '' : `<ol class="mc-track">${ST.map((s,i) => `<li class="${i<=k?'ok':''}${i===k?' cur':''}">${s}${H[s] ? `<em>${new Date(H[s]).toLocaleDateString(document.documentElement.lang==='en'?'en-US':'fr-FR',{day:'numeric',month:'short'})}</em>` : ''}</li>`).join('')}</ol>`}
       ${info}
-      <ul class="mc-olist">${(o.items||[]).map(i => `<li>${i.img ? `<img src="${esc(i.img)}" alt="" loading="lazy">` : '<span></span>'}<div><b>${esc(i.name||'')}</b><small>Quantité : ${i.qty||1}${i.gift ? ' · offerte' : ''}</small></div><em>${i.gift ? 'Offert' : fmt((i.price||0)*(i.qty||1))}</em></li>`).join('')}</ul>
+      <ul class="mc-olist">${(o.items||[]).map(i => `<li>${i.img ? `<img src="${esc(i.img)}" alt="" loading="lazy">` : '<span></span>'}<div><b>${esc(i.name||'')}</b><small>Quantité : ${i.qty||1}${i.gift ? ' · offerte' : ''}</small></div><em>${i.gift ? 'Offert' : fmtO(o, (i.price||0)*(i.qty||1))}</em></li>`).join('')}</ul>
       <div class="mc-ofoot"><a class="mc-link" href="suivi-commande.html?n=${encodeURIComponent(o.number)}&c=${encodeURIComponent(U.email||'')}">Voir le détail de la livraison</a><div style="display:flex;gap:12px;flex-wrap:wrap">${(o.items||[]).some(i => i.id && !i.gift) ? `<button class="mc-btn ghost" type="button" data-reorder="${esc(o.number)}">Commander à nouveau</button>` : ''}</div></div></article>`;
     }).join('') + claim;
   }
@@ -872,6 +874,6 @@ body{background:var(--cream)}
     .catch(() => location.replace('compte.html?next=mon-compte.html'));
 })();
 </script>
-<script src="cart.js?v=15"></script>
+<script src="cart.js?v=16"></script>
 <script src="perf.js?v=1" defer></script>
 <script src="onae-menu.js?v=62" defer></script>

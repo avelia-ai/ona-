@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const core = require('./onae-en.js');
+const fx = require('./onae-fx.js');   /* dollars : États-Unis / Hong Kong */
 
 const SITE = 'https://www.onaeparis.fr';
 const PAGES = [
@@ -22,6 +23,16 @@ const PAGES = [
 const PAGESET = new Set(PAGES);
 
 module.exports = function (ROOT, seo) {
+  /* devise de la page anglaise : cookie onae_cur posé par onae-en.js (pays de livraison ou fuseau horaire) */
+  const curOf = req => /(?:^|;\s*)onae_cur=usd(?:;|$)/.test(String((req && req.headers && req.headers.cookie) || '')) ? 'usd' : 'eur';
+  let CUR = 'eur';   /* devise de la page en cours de traduction (traitement synchrone) */
+  /* montant en euros déjà mis au format anglais (€41.99, €89) → dollars : centimes = prix (,99 supérieur), entier = seuil/bon (dollars entiers) */
+  const toUsdText = t => t.replace(/€\s?(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})?/g, (m, a, d) => {
+    const v = Number(a.replace(/,/g, '') + (d || ''));
+    return '$' + (d ? fx.usd(v).toFixed(2) : String(fx.usdWhole(v)));
+  });
+  let codeHash = '';
+  try { codeHash = crypto.createHash('sha1').update(['onae-en.js', 'onae-fx.js', 'onae-en.css'].map(f => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (_) { return ''; } }).join('|')).digest('hex').slice(0, 6); } catch (_) {}
   const DICT_FILE = path.join(ROOT, 'i18n', 'en.json');
   let cache = { mtime: 0, dict: {}, T: core.make({}), hash: '0' };
   function load() {
@@ -85,7 +96,9 @@ module.exports = function (ROOT, seo) {
   const escAttr = s => escText(s).replace(/"/g, '&quot;');
   function trChunk(raw) {
     if (!/[A-Za-zÀ-ÖØ-öø-ÿ0-9]/.test(raw)) return raw;
-    const dec = decode(raw), out = tr(dec);
+    const dec = decode(raw);
+    let out = tr(dec);
+    if (CUR === 'usd') out = toUsdText(out);
     return out === dec ? raw : escText(out);
   }
   function enHref(h) {
@@ -119,7 +132,10 @@ module.exports = function (ROOT, seo) {
     if (v && typeof v === 'object') { const o = {}; for (const kk of Object.keys(v)) o[kk] = trLd(v[kk], kk); return o; }
     return v;
   }
-  function translateHtml(html) {
+  function translateHtml(html, cur) {
+    CUR = cur === 'usd' ? 'usd' : 'eur';
+    /* prix écrit en deux morceaux (« 19,99<small>€</small> ») : symbole devant, à l'anglaise, et converti si besoin */
+    html = html.replace(/(\d+),(\d{2})<small>€<\/small>/g, (m, a, b) => CUR === 'usd' ? `<small>$</small>${fx.usd(Number(a + '.' + b)).toFixed(2)}` : `<small>€</small>${a}.${b}`);
     const parts = html.split(/(<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<[^>]+>)/i);
     for (let i = 0; i < parts.length; i++) {
       const s = parts[i];
@@ -140,8 +156,8 @@ module.exports = function (ROOT, seo) {
   const frUrl = pg => SITE + (pg === '/' ? '/' : pg);
   const enUrl = pg => SITE + '/en' + (pg === '/' ? '/' : pg);
   function headFix(html, pg) {
-    const v = load().hash;
-    const boot = `<script src="/en/dict.js?v=${v}"></script>\n<script src="/onae-en.js?v=${v}"></script>\n<link rel="stylesheet" href="/onae-en.css?v=${v}">`;
+    const v = load().hash + codeHash;
+    const boot = `<script>window.ONAE_CUR_SRV=${JSON.stringify(CUR)}</script>\n<script src="/en/dict.js?v=${v}"></script>\n<script src="/onae-fx.js?v=${v}"></script>\n<script src="/onae-en.js?v=${v}"></script>\n<link rel="stylesheet" href="/onae-en.css?v=${v}">`;
     html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + '\n' + boot) : boot + '\n' + html;
     html = html.replace(/<html\b([^>]*)>/i, (m, a) => '<html' + a.replace(/\s+lang="[^"]*"/i, '') + ' lang="en">');
     html = html.replace(/<link rel="canonical" href="[^"]*">/i, `<link rel="canonical" href="${enUrl(pg)}">`);
@@ -180,8 +196,9 @@ module.exports = function (ROOT, seo) {
     if (urlPath === '/en/products.json') {
       try {
         const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'products.json'), 'utf8'));
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
-        res.end(JSON.stringify(catalog(cat)));
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', Vary: 'Cookie' });
+        const en = catalog(cat);
+        res.end(JSON.stringify(curOf(req) === 'usd' ? fx.convertCatalog(en) : en));
       } catch (e) { res.writeHead(500); res.end('{}'); }
       return true;
     }
@@ -194,7 +211,7 @@ module.exports = function (ROOT, seo) {
     if (/^\/produits\//.test(pg)) {
       const ok = seo.renderProductPage(pg.slice(10), englishProduct, html => {
         if (html == null) { res.writeHead(404); res.end('Not found'); return; }
-        sendHtml(res, 200, headFix(translateHtml(html), pg));
+        sendHtml(res, 200, headFix(translateHtml(html, curOf(req)), pg));
       });
       if (!ok) { res.writeHead(302, { Location: src + q }); res.end(); }
       return true;
@@ -203,7 +220,7 @@ module.exports = function (ROOT, seo) {
     fs.readFile(file, 'utf8', (err, html) => {
       if (err) { res.writeHead(404); res.end('Not found'); return; }
       html = seo.enhance(html, pg === '/' ? '/' : pg);
-      sendHtml(res, 200, headFix(translateHtml(html), pg));
+      sendHtml(res, 200, headFix(translateHtml(html, curOf(req)), pg));
     });
     return true;
   }

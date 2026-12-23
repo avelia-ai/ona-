@@ -23,14 +23,17 @@ function deny(res, code, msg){ res.writeHead(code, { 'Content-Type': 'text/html;
 /* e-mail de confirmation de commande, avec le guide en pièce jointe */
 function orderMail(o){
   const EN = o.lang === 'en';
-  const money = v => EN ? '€' + Number(v || 0).toFixed(2) : eur(v);
+  /* commande payée en dollars : on montre ce qui a réellement été payé */
+  const P = o.paid && o.paid.currency === 'usd' ? o.paid : null;
+  if (P) o = Object.assign({}, o, { total: P.total, shipping: P.shipping, items: (o.items || []).map((i, k) => Object.assign({}, i, { price: P.items && P.items[k] != null ? P.items[k] : i.price })) });
+  const money = v => P ? '$' + Number(v || 0).toFixed(2) : EN ? '€' + Number(v || 0).toFixed(2) : eur(v);
   const T = EN ? {
     free: 'Free', guideRow: '1 × The Onaé Beauty Guide (PDF, 30 pages, in French)', kicker: 'Thank you for your order', h1: 'Your ritual is being prepared.',
     hello: 'Hello', intro: `Your order <b>${esc(o.number)}</b> is confirmed. We're preparing it with care and will write to you as soon as it's handed to the carrier.`,
     gift: 'Your gift ✦', guideTitle: 'The Onaé Beauty Guide', guideText: '30 pages to understand your skin and hair, decade by decade: order of application, rituals, pro tips. It\'s attached to this email (currently available in French).', dl: 'Download my guide',
     summary: 'Summary', ship: 'Shipping', total: 'Total paid', follow: 'Track your order and find your guide at any time in your customer area.', account: 'My account', bye: 'Talk soon,<br>The Onaé team',
     foot: 'Onaé Paris · Brand developed in France · contact@onaeparis.fr', subject: `Order ${o.number} confirmed · your free Beauty Guide ✦`,
-    text: `Hello ${(o.name || '').split(' ')[0] || ''},\n\nYour order ${o.number} is confirmed (${'€' + Number(o.total || 0).toFixed(2)}).\nYour gift, the Onaé Beauty Guide (in French), is attached to this email. You can also download it here: ${link(o.number)}\n\nTracking and guide in your customer area: ${SITE}/en/\n\nThe Onaé team`,
+    text: `Hello ${(o.name || '').split(' ')[0] || ''},\n\nYour order ${o.number} is confirmed (${money(o.total)}).\nYour gift, the Onaé Beauty Guide (in French), is attached to this email. You can also download it here: ${link(o.number)}\n\nTracking and guide in your customer area: ${SITE}/en/\n\nThe Onaé team`,
   } : {
     free: 'Offert', guideRow: '1 × Le Guide Beauté Onaé (PDF, 30 pages)', kicker: 'Merci pour votre commande', h1: 'Votre rituel se prépare.',
     hello: 'Bonjour', intro: `Votre commande <b>${esc(o.number)}</b> est confirmée. Nous la préparons avec soin et vous écrirons dès qu'elle sera confiée au transporteur.`,

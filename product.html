@@ -1587,7 +1587,7 @@ function render(p) {
       <p class="prod-label">${esc(p.gamme)} — ${esc(p.gamme_label)}</p>
       <h1 class="prod-title">${esc(p.seo_h1 || (p.name + " " + (p.name_line2 || "")).trim())}</h1>
 
-      <div class="pd-top-price" id="pdTopPrice">${(() => { const b0 = defaultBundle || p.bundles.find(b => b.price_raw > 0) || {}; const o = Number(b0.original_price_raw), v = Number(b0.price_raw); const pc = o > v ? Math.floor((1 - v / o) * 100) : 0; return `<b id="ptpNow">${esc(b0.price || '')}</b>${pc ? `<s id="ptpWas">${esc(b0.original_price)}</s><i id="ptpPct">−${pc} %</i>` : '<s id="ptpWas" hidden></s><i id="ptpPct" hidden></i>'}<span class="ptp-ship">${p.virtual ? 'Envoyée par e-mail' : 'Livraison offerte en France &amp; Europe · 30 jours pour changer d’avis'}</span>`; })()}</div>
+      <div class="pd-top-price" id="pdTopPrice">${(() => { const b0 = defaultBundle || p.bundles.find(b => b.price_raw > 0) || {}; const o = Number(b0.original_price_raw), v = Number(b0.price_raw); const pc = o > v ? Math.floor((1 - v / o) * 100) : 0; return `<b id="ptpNow">${esc(b0.price || '')}</b>${pc ? `<s id="ptpWas">${esc(b0.original_price)}</s><i id="ptpPct">−${pc} %</i>` : '<s id="ptpWas" hidden></s><i id="ptpPct" hidden></i>'}<span class="ptp-ship">${p.virtual ? 'Envoyée par e-mail' : (window.ONAE_CUR === 'usd' && window.OnaeFx ? 'Livraison offerte dès ' + window.OnaeFx.usdWhole(89) + ' € d’achat · 30 jours pour changer d’avis' : 'Livraison offerte en France &amp; Europe · 30 jours pour changer d’avis')}</span>`; })()}</div>
       ${p.days ? (() => { const sb = p.bundles.find(b => b.price_raw > 0); const d = Math.ceil(sb.price_raw / p.days * 100) / 100; return `<p class="pd-day">Le soin seul revient à <b>${d.toFixed(2).replace('.', ',')}&nbsp;€ par jour</b> : un flacon dure environ ${Math.round(p.days / 30)} mois.</p>`; })() : ''}
       <div class="stars-row">
         ${Array.isArray(p.reviews) && p.reviews.length > 0 && Number(p.review_count) > 0 && Number(p.rating) > 0
@@ -3435,7 +3435,7 @@ init();
     var el = document.getElementById('pd4x'), W = document.getElementById('pd4xW'); if (!el || !W || !P || !P.Messages) return;
     var v = amount(); if (!v || Math.abs(v - last) < 0.005) return; last = v;
     P.Messages({
-      amount: v, placement: 'product', currency: 'EUR',
+      amount: v, placement: 'product', currency: window.ONAE_CUR === 'usd' ? 'USD' : 'EUR',
       style: { layout: 'text', logo: { type: 'primary', position: 'left' }, text: { color: 'white', size: 12 } },
       onRender: function(){ if (W.hasAttribute('data-wait')) { W.removeAttribute('data-wait'); if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.disconnect();}});},{threshold:.3}).observe(W);}else W.classList.add('in'); } }
     }).render('#pd4x').then(function(){ var n=0, t=setInterval(function(){ var fr=document.querySelector('#pd4x iframe'); if(fr&&fr.offsetHeight>10){ clearInterval(t); if(W.hasAttribute('data-wait')){ W.removeAttribute('data-wait'); W.classList.add('in'); } } else if(++n>40) clearInterval(t); },250); }).catch(function(){});
@@ -3447,7 +3447,7 @@ init();
     fetch('/api/paypal/config', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(cfg){
       if (!cfg || !cfg.enabled || !cfg.clientId) return;
       var s = document.createElement('script');
-      s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=EUR&locale=fr_FR&components=messages';
+      s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=' + (window.ONAE_CUR === 'usd' ? 'USD' : 'EUR') + '&locale=' + (document.documentElement.lang === 'en' ? 'en_US' : 'fr_FR') + '&components=messages';
       s.setAttribute('data-namespace', 'paypalMsg');
       s.onload = function(){ P = window.paypalMsg; draw(); };
       document.head.appendChild(s);
@@ -3459,6 +3459,6 @@ init();
 </script>
 </body>
 </html>
-<script src="cart.js?v=15"></script>
+<script src="cart.js?v=16"></script>
 <script src="perf.js?v=1" defer></script>
 <script src="onae-menu.js?v=62" defer></script>

@@ -87,9 +87,41 @@
   var w = root, doc = w.document;
   if (!/^\/en(\/|$)/.test(w.location.pathname)) return;
   var cfg = w.ONAE_EN || { d: {}, pages: [] };
-  var T = make(cfg.d), PAGES = {};
+  var T0 = make(cfg.d), PAGES = {};
   (cfg.pages || []).forEach(function (p) { PAGES[p] = 1; });
-  w.OnaeEN = { t: T.translate, lang: 'en' };
+
+  /* Devise (23/12/2026) : dollars si le pays de livraison est les États-Unis ou Hong Kong (onae-fx.js).
+     Sans pays choisi, on le déduit du fuseau horaire : hors Europe = États-Unis (Hong Kong pour Asia/Hong_Kong).
+     Le cookie onae_cur dit au serveur quelle devise afficher ; s'il a rendu la page dans l'autre devise, on recharge une fois. */
+  var FX = w.OnaeFx, CUR = 'eur';
+  (function () {
+    var c = null, tz = '';
+    try { c = w.localStorage.getItem('onae_country'); } catch (_) {}
+    if (!c) {
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
+      if (tz && !/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(tz)) {
+        c = tz === 'Asia/Hong_Kong' ? 'HK' : 'US';
+        try { w.localStorage.setItem('onae_country', c); } catch (_) {}
+      }
+    }
+    CUR = FX && FX.isUsdCountry(c) ? 'usd' : 'eur';
+    try { doc.cookie = 'onae_cur=' + CUR + '; Path=/; Max-Age=31536000; SameSite=Lax' + (w.location.protocol === 'https:' ? '; Secure' : ''); } catch (_) {}
+    var srv = w.ONAE_CUR_SRV || 'eur';
+    try {
+      if (srv !== CUR && /onae_cur=/.test(doc.cookie) && !w.sessionStorage.getItem('onae_cur_rl')) { w.sessionStorage.setItem('onae_cur_rl', '1'); w.location.reload(); }
+      else if (srv === CUR) w.sessionStorage.removeItem('onae_cur_rl');
+    } catch (_) {}
+  })();
+  w.ONAE_CUR = CUR;
+  /* en dollars, les montants calculés par les pages viennent déjà du catalogue converti : seul le symbole change */
+  /* prix restés au format français dans une phrase non traduite (« · 68,99 € ») : remis à l'anglaise */
+  function money(t) {
+    if (typeof t !== 'string' || t.indexOf('€') < 0) return t;
+    t = t.replace(/(\d{1,3}(?:[ \u00a0\u202f]\d{3})*)(?:,(\d{1,2}))?[ \u00a0\u202f]?€/g, function (m, a, d) { return '€' + a.replace(/[ \u00a0\u202f]/g, ',') + (d ? '.' + (d.length === 1 ? d + '0' : d) : ''); });
+    return CUR === 'usd' ? t.replace(/€(?=\s?\d)/g, '$') : t;
+  }
+  var T = { translate: function (v) { return money(T0.translate(v)); }, has: T0.has, key: T0.key };
+  w.OnaeEN = { t: T.translate, lang: 'en', currency: CUR };
 
   // catalogue : la version anglaise remplace products.json pour tous les scripts
   var _fetch = w.fetch;

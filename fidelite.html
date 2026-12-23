@@ -563,7 +563,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   /* compteurs */
   const fmt = n => Math.round(n).toLocaleString('fr-FR');
   function count(el, to, dur=1600){ const from = +String(el.textContent).replace(/\D/g,'') || 0, t0 = performance.now();
-    (function f(now){ const k = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-k,4); el.textContent = fmt(from+(to-from)*e) + (el.dataset.suf||''); if(k<1) requestAnimationFrame(f); })(t0); }
+    (function f(now){ const k = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-k,4); el.textContent = (el.dataset.pre||'') + fmt(from+(to-from)*e) + (el.dataset.suf||''); if(k<1) requestAnimationFrame(f); })(t0); }
   const cio = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ setTimeout(()=>count(e.target, +e.target.dataset.to), 700); cio.unobserve(e.target); } }));
   document.querySelectorAll('.js-count').forEach(el => cio.observe(el));
   /* carte du hero : Rose → Nacre → Écrin */
@@ -574,13 +574,18 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   /* simulateur */
   const R = document.getElementById('simR');
   if(R){ const V = document.getElementById('simV'), P = document.getElementById('simP'), E = document.getElementById('simE'), T = document.getElementById('simT');
-    E.dataset.suf = ' €';
-    const reward = pts => { let r = 0; while(pts >= 400){ r += 30; pts -= 400; } if(pts >= 200){ r += 12; pts -= 200; } if(pts >= 100){ r += 5; } return r; };
-    function upd(anim){ const m = +R.value, year = m*12; V.textContent = m;
+    /* version anglaise en dollars : budget et récompenses en $, éclats calculés sur l'équivalent en euros (comme les commandes) */
+    const FX = window.ONAE_CUR === 'usd' && window.OnaeFx ? window.OnaeFx : null;
+    if(FX && V.parentElement) V.parentElement.innerHTML = '$<span id="simV">' + V.textContent + '</span>';
+    const V2 = document.getElementById('simV');
+    E.dataset.suf = FX ? '' : ' €'; E.dataset.pre = FX ? '$' : '';
+    const reward0 = pts => { let r = 0; while(pts >= 400){ r += 30; pts -= 400; } if(pts >= 200){ r += 12; pts -= 200; } if(pts >= 100){ r += 5; } return r; };
+    const reward = pts => FX ? FX.usdWhole(reward0(pts)) : reward0(pts);
+    function upd(anim){ const m = +R.value, year = FX ? m*12/FX.RATE : m*12; V2.textContent = m;
       R.style.setProperty('--p', ((m - R.min)/(R.max - R.min)*100) + '%');
       const tier = year >= 500 ? 'Écrin' : year >= 200 ? 'Nacre' : 'Rose', rate = year >= 500 ? 1.5 : year >= 200 ? 1.25 : 1;
       const pts = Math.round(year*rate) + 50;
-      if(anim){ count(P, pts, 700); count(E, reward(pts), 700); } else { P.textContent = fmt(pts); E.textContent = reward(pts) + ' €'; }
+      if(anim){ count(P, pts, 700); count(E, reward(pts), 700); } else { P.textContent = fmt(pts); E.textContent = FX ? '$' + reward(pts) : reward(pts) + ' €'; }
       if(T.textContent !== tier){ T.animate([{opacity:0, transform:'translateY(8px)'},{opacity:1, transform:'none'}], {duration:500, easing:'cubic-bezier(.16,1,.3,1)'}); T.textContent = tier; } }
     R.addEventListener('input', () => upd(true)); upd(false); }
   /* FAQ */
@@ -618,6 +623,6 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 })();
 </script>
 
-<script src="cart.js?v=15"></script>
+<script src="cart.js?v=16"></script>
 <script src="perf.js?v=1" defer></script>
 <script src="onae-menu.js?v=62" defer></script>

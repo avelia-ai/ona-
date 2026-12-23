@@ -246,7 +246,7 @@ function ordersPage(){
     const items = v.items.map(i => `<li>${i.img ? `<img src="${esc(i.img)}" alt="">` : '<span class="ph"></span>'}<div><b>${esc(i.name)}</b><span>Quantité : ${i.qty}${i.gift ? ' · à glisser dans le colis' : ''}</span></div><em>${i.gift ? 'Offert' : eur(i.price * i.qty)}</em></li>`).join('');
     const hist = Object.entries(o.history || {}).map(([k, d]) => `<span>${esc(k)} · ${esc(dt(d))}</span>`).join('');
     return `<article class="oc st-${esc(st.normalize('NFD').replace(/[^a-zA-Z]/g, ''))}${t ? ' test' : ''}" data-n="${esc(o.number)}" data-st="${esc(st)}" data-test="${t ? 1 : 0}" data-q="${esc([o.number, o.name, o.email, o.phone, o.city, o.trackingNumber].join(' ').toLowerCase())}">
-  <div class="oc-h"><div><b class="oc-n">${esc(o.number)}</b>${t ? '<span class="tag">Test</span>' : ''}<span class="pill">${esc(st)}</span></div><div class="oc-d">${esc(dt(o.at))}</div><div class="oc-t">${eur(o.total)}</div></div>
+  <div class="oc-h"><div><b class="oc-n">${esc(o.number)}</b>${t ? '<span class="tag">Test</span>' : ''}<span class="pill">${esc(st)}</span></div><div class="oc-d">${esc(dt(o.at))}</div><div class="oc-t">${eur(o.total)}${o.paid && o.paid.currency === 'usd' ? `<br><small style="font-size:11px;color:#8a7a80">payé $${Number(o.paid.total).toFixed(2)}</small>` : ''}</div></div>
   <div class="oc-b">
     <div class="oc-l">
       <div class="oc-cli"><div><small>Client</small><b>${esc(o.name || '—')}</b><a href="mailto:${esc(o.email)}">${esc(o.email)}</a>${o.phone ? `<a href="tel:${esc(o.phone)}">${esc(o.phone)}</a>` : ''}</div><div><small>Livraison</small><p>${esc(o.name || '')}<br>${addr(o.address) || esc(o.city || '')}</p></div></div>

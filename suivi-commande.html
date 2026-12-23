@@ -362,7 +362,8 @@ body{background:var(--cream)}
 (function(){
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const fmt = n => (Number(n) || 0).toFixed(2).replace('.', ',') + ' €';
+  let CUR = 'eur';   /* commande payée en dollars : montants en $ */
+  const fmt = n => CUR === 'usd' ? '$' + (Number(n) || 0).toFixed(2) : (Number(n) || 0).toFixed(2).replace('.', ',') + ' €';
   const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
   let CAT = {}; fetch('products.json').then(r => r.json()).then(j => (j.products || []).forEach(p => CAT[p.id] = p)).catch(() => {});
@@ -405,6 +406,7 @@ body{background:var(--cream)}
       if(desk){ const w = cur.left - first.left; fill.style.width = w + 'px'; parcel.style.left = (cur.left - box.left + cur.width / 2) + 'px'; }
       else { fill.style.height = (cur.top - first.top) + 'px'; }
     }));
+    CUR = o.currency === 'usd' ? 'usd' : 'eur';
     $('rItems').innerHTML = (o.items || []).map(i => { const p = CAT[i.id] || {}; const nm = i.name || [p.name, p.name_line2].filter(Boolean).join(' '); return `<li><img src="${esc(i.img || ("cart-" + i.id + ".jpg"))}" alt=""><div><b>${esc(nm)}</b><span>Quantité : ${i.qty}</span></div><em>${i.price ? fmt(i.price * i.qty) : ''}</em></li>`; }).join('');
     $('rSum').innerHTML = `<div><span>Sous-total</span><span>${fmt(o.subtotal)}</span></div><div><span>Livraison</span><span>${o.shipping ? fmt(o.shipping) : 'Offerte'}</span></div><div class="t"><span>Total</span><span>${fmt(o.total)}</span></div>`;
     $('rCarrier').innerHTML = (o.carrier ? `<div>Transporteur : <b>${esc(o.carrier)}</b></div>` : '') + (o.trackingNumber ? `<div>N° de suivi : <b>${esc(o.trackingNumber)}</b></div>` : '') +
@@ -458,6 +460,6 @@ body{background:var(--cream)}
   if(qs.get('n') && qs.get('c')) lookup(qs.get('n'), qs.get('c'));
 })();
 </script>
-<script src="cart.js?v=15"></script>
+<script src="cart.js?v=16"></script>
 <script src="perf.js?v=1" defer></script>
 <script src="onae-menu.js?v=62" defer></script>

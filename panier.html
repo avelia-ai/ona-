@@ -933,7 +933,7 @@ body{background:#fbf7f8}
   </div>
 </div>
 
-<script src="cart.js?v=15"></script>
+<script src="cart.js?v=16"></script>
 <script src="perf.js?v=1" defer></script>
 <script>
 (function(){
@@ -999,7 +999,7 @@ body{background:#fbf7f8}
     shown[el.id] = to; el.textContent = fmt(to);
   }
   /* ─── Onaé Privilège : éclats gagnés + récompenses utilisables ─── */
-  const RWD = [[100,5],[200,12],[400,30]];
+  const RWD = [[100,5],[200,12],[400,30]].map(([c, v]) => [c, window.ONAE_CUR === 'usd' && window.OnaeFx ? window.OnaeFx.usdWhole(v) : v]);   /* dollars : 5 € → 5 $, 12 € → 14 $, 30 € → 35 $ (comme stripe.js) */
   let LOY = null, selRw = 0, WC = null, GC = null;
   fetch('/api/me', {credentials:'same-origin'}).then(r => r.ok ? r.json() : null).then(j => { const u = j && (j.user || j); LOY = u ? { logged: true, l: u.loyalty || null } : null; renderSummary(); }).catch(() => {});
   function renderEclats(sub){
@@ -1045,7 +1045,7 @@ body{background:#fbf7f8}
     const isBon = GC && GC.rule === 'routine';
     const gBase = Math.round((isBon ? rtSub : sub - barSub) * 100);
     const gOff = (GC && !off && !wOff && n) ? Math.min(GC.balance, Math.max(0, gBase)) / 100 : 0;
-    if (isBon && !off && !wOff && n) $('promoMsg').textContent = gOff ? `Bon ${GC.code} appliqué : −10 € sur votre routine ✦` : `Ce bon s'utilise sur une routine (formule de 3 soins), hors Bar à routines. Ajoutez une routine à votre panier pour en profiter.`;
+    if (isBon && !off && !wOff && n) $('promoMsg').textContent = gOff ? `Bon ${GC.code} appliqué : −${fmt(GC.balance/100)} sur votre routine ✦` : `Ce bon s'utilise sur une routine (formule de 3 soins), hors Bar à routines. Ajoutez une routine à votre panier pour en profiter.`;
     if (GC && !isBon && !off && !wOff && n && barOnly) $('promoMsg').textContent = gOff ? `Votre carte cadeau s'applique à vos autres soins : votre routine sur mesure bénéficie déjà de −20 %.` : `Votre routine sur mesure bénéficie déjà de −20 % : votre carte cadeau s'appliquera à vos autres soins.`;
     const giftOnly = n > 0 && C.lines().every(l => (C.info(l.id) || {}).virtual);
     const Z = C.zoneOf(C.getCountry());
@@ -1298,10 +1298,10 @@ body{background:#fbf7f8}
       const j = await r.json();
       if (!j.ok && j.error === 'pending') { if (!quiet) $('promoMsg').textContent = 'Cette carte cadeau est déjà en cours d\'utilisation dans un autre paiement.'; return; }
       if (!j.ok) { GC = null; try { localStorage.removeItem('onae_giftcard'); } catch(_) {} if (!quiet) $('promoMsg').textContent = j.error === 'expired' ? 'Cette carte cadeau a expiré.' : j.error === 'empty' ? 'Le solde de cette carte cadeau est épuisé.' : 'Ce code n\'est pas valide.'; renderSummary(); return; }
-      GC = { code: j.code, balance: j.balance, expires: j.expires, rule: j.rule || '' };
+      GC = { code: j.code, balance: window.ONAE_CUR === 'usd' && window.OnaeFx ? Math.floor(j.balance * window.OnaeFx.RATE / 100) * 100 : j.balance, expires: j.expires, rule: j.rule || '' };   /* dollars entiers, comme stripe.js */
       try { localStorage.setItem('onae_giftcard', JSON.stringify(GC)); } catch(_) {}
       $('promoIn').value = j.code;
-      $('promoMsg').textContent = j.rule === 'routine' ? `Bon coffret découverte ${j.code} : −10 € sur votre routine ✦` : `Carte cadeau ${j.code} appliquée : solde ${fmt(j.balance/100)} ✦`;
+      $('promoMsg').textContent = j.rule === 'routine' ? `Bon coffret découverte ${j.code} : −${fmt(GC.balance/100)} sur votre routine ✦` : `Carte cadeau ${j.code} appliquée : solde ${fmt(GC.balance/100)} ✦`;
       renderSummary();
     } catch(_) { if (!quiet) $('promoMsg').textContent = 'Vérification impossible, merci de réessayer.'; }
   }
@@ -1450,7 +1450,7 @@ html .x4[data-wait]{visibility:hidden;height:0!important;min-height:0!important;
   fetch('/api/paypal/config', { cache: 'no-store' }).then(r => r.json()).then(cfg => {
     if (!cfg || !cfg.enabled || !cfg.clientId) return;
     const sdk = document.createElement('script');
-    sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=EUR&intent=capture&locale=fr_FR&components=buttons,messages&disable-funding=card,sepa,bancontact,blik,eps,giropay,ideal,mybank,p24,sofort';
+    sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=' + (window.ONAE_CUR === 'usd' ? 'USD' : 'EUR') + '&intent=capture&locale=' + (document.documentElement.lang === 'en' ? 'en_US' : 'fr_FR') + '&components=buttons,messages&disable-funding=card,sepa,bancontact,blik,eps,giropay,ideal,mybank,p24,sofort';
     sdk.onload = () => {
       if (!window.paypal || !window.paypal.Buttons) return;
       const show = () => { wrap.hidden = !C.count(); };
@@ -1462,7 +1462,7 @@ html .x4[data-wait]{visibility:hidden;height:0!important;min-height:0!important;
           var v = (function(s){s=String(s).replace(/[^\d.,]/g,'');if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');return Number(s)||0;})(tot.textContent);
           if (!C.count() || v < 20) { W.hidden = true; last = 0; return; }
           W.hidden = false; if (Math.abs(v - last) < 0.005) return; last = v;
-          window.paypal.Messages({ amount: v, placement: 'cart', currency: 'EUR',
+          window.paypal.Messages({ amount: v, placement: 'cart', currency: window.ONAE_CUR === 'usd' ? 'USD' : 'EUR',
             style: { layout: 'text', logo: { type: 'primary', position: 'left' }, text: { color: 'white', size: 12 } },
             onRender: function(){ if (W.hasAttribute('data-wait')) { W.removeAttribute('data-wait'); if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.disconnect();}});},{threshold:.3}).observe(W);}else W.classList.add('in'); } } }).render('#pp4x').then(function(){ var n=0, t=setInterval(function(){ var fr=document.querySelector('#pp4x iframe'); if(fr&&fr.offsetHeight>10){ clearInterval(t); if(W.hasAttribute('data-wait')){ W.removeAttribute('data-wait'); W.classList.add('in'); } } else if(++n>40) clearInterval(t); },250); }).catch(function(){});
         };

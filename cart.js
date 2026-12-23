@@ -82,7 +82,7 @@
         });
         /* Coffret découverte (22/12/2026) : hors products.json, prix fixe, 1 par commande */
         CATALOG['coffret-decouverte'] = { name: 'Coffret découverte', sub: '4 soins signatures en mini + 2 bons de 10 €', gamme: 'Édition découverte',
-          color: '#7a2443', deep: '#4b1328', price: 19.99, ref: 0, vol: '4 mini formats', img: 'cart-coffret-decouverte.jpg', virtual: false, max: 1 };
+          color: '#7a2443', deep: '#4b1328', price: USD() ? window.OnaeFx.usd(19.99) : 19.99, ref: 0, vol: '4 mini formats', img: 'cart-coffret-decouverte.jpg', virtual: false, max: 1 };
         catalogReady = true;
         /* Retire du panier les articles qui n'existent plus (formule supprimée…) : sinon ils seraient affichés mais non facturés */
         read().forEach(l => { const e = barEntry(l.id); if(e) CATALOG[l.id] = e; });
@@ -111,10 +111,23 @@
     ['SE','Suède'],['CH','Suisse'],
   ];
   const INTL = ['GB','US','HK','NO'];
-  const zoneOf = c => INTL.includes(c) ? { id:'intl', cost:9.90, free:89, days:'7 à 15 jours ouvrés', customs:true }
+  /* dollars (version anglaise + États-Unis / Hong Kong, onae-fx.js) : mêmes conversions que stripe.js */
+  function USD(){ return window.ONAE_CUR === 'usd' && !!window.OnaeFx; }
+  const zoneOf = c => INTL.includes(c) ? (USD() && window.OnaeFx.isUsdCountry(c) ? { id:'intl', cost: window.OnaeFx.usd(9.90), free: window.OnaeFx.usdWhole(89), days:'7 à 15 jours ouvrés', customs:true, currency:'usd' } : { id:'intl', cost:9.90, free:89, days:'7 à 15 jours ouvrés', customs:true })
     : { id:'eu', cost:4.90, free:FREE_SHIPPING, days: c === 'FR' ? '2 à 3 jours ouvrés' : '5 à 10 jours ouvrés', customs: c === 'CH' };
   const getCountry = () => { try { const c = localStorage.getItem('onae_country'); if (COUNTRIES.some(x => x[0] === c)) return c; } catch(_) {} return 'FR'; };
-  const setCountry = c => { if (!COUNTRIES.some(x => x[0] === c)) return; try { localStorage.setItem('onae_country', c); } catch(_) {} };
+  const setCountry = c => {
+    if (!COUNTRIES.some(x => x[0] === c)) return;
+    try { localStorage.setItem('onae_country', c); } catch(_) {}
+    /* version anglaise : passer de l'Europe aux États-Unis / Hong Kong (ou l'inverse) change la devise → on recharge la page */
+    if (/^\/en(\/|$)/.test(location.pathname) && window.OnaeFx) {
+      const cur = window.OnaeFx.isUsdCountry(c) ? 'usd' : 'eur';
+      if (cur !== (window.ONAE_CUR || 'eur')) {
+        try { document.cookie = 'onae_cur=' + cur + '; Path=/; Max-Age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch(_) {}
+        setTimeout(() => location.reload(), 30);
+      }
+    }
+  };
   const KEY = 'onae-cart-v1';
   let mem = null;
   function read(){
