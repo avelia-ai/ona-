@@ -22,6 +22,14 @@ const SHIP_ZONES = {
   intl: { countries: ZONE_INTL, cost: 990,           free: 8900,                    label: 'Livraison internationale Onaé', desc: 'Royaume-Uni, États-Unis, Hong Kong, Norvège · 7 à 15 jours ouvrés', note: 'Expédiée sous 24 h ouvrées · livraison en 7 à 15 jours ouvrés. Droits de douane et taxes locales éventuels à la charge du destinataire.' },
 };
 const zoneFor = c => ZONE_INTL.includes(c) ? 'intl' : 'eu';
+/* version anglaise (/en/) : textes de la page Stripe */
+const ZONE_EN = {
+  eu:   { label: 'Shipping (Onaé)', desc: 'Ships within 24 h (business days)', note: 'Carefully prepared and shipped within 24 business hours · delivery in 2–3 business days in France, 5–10 business days in Europe.' },
+  intl: { label: 'International shipping (Onaé)', desc: 'United Kingdom, United States, Hong Kong, Norway · 7–15 business days', note: 'Ships within 24 business hours · delivery in 7–15 business days. Any customs duties and local taxes are payable by the recipient.' },
+};
+let enMod = null;
+const enCatalog = (rootDir, cat) => { try { if (!enMod) enMod = require('./en')(rootDir, null); return Object.assign(enMod.catalog(cat), { _en: true }); } catch (e) { console.error('[en] catalogue', e.message); return cat; } };
+const isShipLine = d => /^(Livraison|Shipping|International shipping)/.test(String(d || ''));
 
 /* visuels de la page de paiement (scratchpad/gen-checkout.py) : soin détouré sur fond de gamme, sans badge fournisseur */
 const CHECKOUT_IMG_DIR = __dirname;
@@ -162,7 +170,7 @@ function buildLineItems(items, catalog) {
     if (String(id) === COFFRET.id) {
       if (coffretCents) { rejected.push({ id, raison: 'un seul coffret découverte par commande' }); continue; }
       physical = true; subtotalCents += COFFRET.cents; coffretCents = COFFRET.cents;
-      lineItems.push({ price_data: { currency: 'eur', product_data: { name: COFFRET.name, description: COFFRET.desc,
+      lineItems.push({ price_data: { currency: 'eur', product_data: { name: catalog._en ? 'Discovery Set · 4 signature products in mini sizes' : COFFRET.name, description: catalog._en ? 'Peptide Serum, Peptide Cream, Vitamin C Serum, Dark-spot corrector + 2 vouchers worth €10' : COFFRET.desc,
         images: ['https://www.onaeparis.fr/checkout-coffret-decouverte.jpg'], metadata: { product_id: COFFRET.id, bundle: 'solo' } },
         unit_amount: COFFRET.cents }, quantity: 1 });
       continue;
@@ -183,7 +191,7 @@ function buildLineItems(items, catalog) {
         price_data: {
           currency: 'eur',
           product_data: {
-            name: 'Ma routine sur mesure · −20 %',
+            name: catalog._en ? 'My custom routine · 20% off' : 'Ma routine sur mesure · −20 %',
             description: ps.map(p => p.name + (p.name_line2 ? ' ' + p.name_line2 : '')).join(' + '),
             images: [`https://www.onaeparis.fr/checkout-routine.jpg`],
             metadata: { product_id: ps[0].id, bundle: 'bar', items: ids.join(',') },
@@ -243,7 +251,8 @@ async function handleCheckout(req, res, rootDir, ctx) {
   let data;
   try { data = JSON.parse(body || '{}'); } catch(_) { return send(400, { error: 'invalid_json' }); }
 
-  const catalog = getCatalog(rootDir);
+  const EN = data.lang === 'en';
+  const catalog = EN ? enCatalog(rootDir, getCatalog(rootDir)) : getCatalog(rootDir);
 
   const items = Array.isArray(data.items) ? data.items : [];
   if (!items.length) return send(400, { error: 'empty_cart' });
@@ -274,7 +283,7 @@ async function handleCheckout(req, res, rootDir, ctx) {
     lineItems.push({
       price_data: {
         currency: 'eur',
-        product_data: { name: zone.label, description: zone.desc },
+        product_data: EN ? { name: ZONE_EN[zoneFor(country)].label, description: ZONE_EN[zoneFor(country)].desc } : { name: zone.label, description: zone.desc },
         unit_amount: shippingCents,
       },
       quantity: 1,
@@ -348,7 +357,7 @@ async function handleCheckout(req, res, rootDir, ctx) {
     const PP = ctx && ctx.paypal;
     if (!PP || !PP.enabled()) { releaseHolds(); return send(503, { error: 'paypal_not_configured' }); }
     const waId = /^[a-f0-9]{16}$/.test(data.wa || '') ? data.wa : '';
-    const meta = { source: 'onae_boutique', gift: gift ? 'bombe-bain-menthe-eucalyptus' : '', eclats_email: loyaltyEmail, uid: user && user.id ? String(user.id) : '', eclats_reward: reward ? String(reward.cost) : '', welcome_code: welcomeOk ? welcomeOk.code : '', giftcard_code: giftcardOk ? giftcardOk.code : '', giftcard_amount: giftcardOk ? String(giftcardOk.offCents) : '', expected_total: String(subtotalCents + shippingCents - discountCents), wa_id: waId, wa_items: waId ? [...new Set((data.items || []).map(i => String(i.id || '').split('--')[0]).filter(x => /^[a-z0-9-]+$/.test(x)))].join(',').slice(0, 490) : '' };
+    const meta = { source: 'onae_boutique', lang: EN ? 'en' : 'fr', gift: gift ? 'bombe-bain-menthe-eucalyptus' : '', eclats_email: loyaltyEmail, uid: user && user.id ? String(user.id) : '', eclats_reward: reward ? String(reward.cost) : '', welcome_code: welcomeOk ? welcomeOk.code : '', giftcard_code: giftcardOk ? giftcardOk.code : '', giftcard_amount: giftcardOk ? String(giftcardOk.offCents) : '', expected_total: String(subtotalCents + shippingCents - discountCents), wa_id: waId, wa_items: waId ? [...new Set((data.items || []).map(i => String(i.id || '').split('--')[0]).filter(x => /^[a-z0-9-]+$/.test(x)))].join(',').slice(0, 490) : '' };
     const discountLabel = reward ? `Onaé Privilège · ${reward.value} € offerts` : welcomeOk ? (welcomeOk.creator ? `Code ${welcomeOk.code}` : 'Bienvenue chez Onaé') : giftcardOk ? (/^DECOUV-/.test(giftcardOk.code) ? 'Bon coffret découverte' : 'Carte cadeau Onaé') : '';
     try {
       const r = await PP.createOrder({ lineItems, shippingCents, discountCents, discountLabel, totalCents: subtotalCents + shippingCents - discountCents, physical, countries: zone.countries, email: custEmail || '', meta });
@@ -376,14 +385,14 @@ async function handleCheckout(req, res, rootDir, ctx) {
       shipping_address_collection: { allowed_countries: zone.countries },
       customer_email: custEmail,
       phone_number_collection: { enabled: false },   /* 02/12 : téléphone facultatif (frein au paiement) ; s'il est saisi sur paiement.html il est rattaché via /api/checkout/phone */
-      locale: 'fr',
+      locale: EN ? 'en' : 'fr',
       ...(coupon ? { discounts: [{ coupon: coupon.id }] } : {}),   /* 16/12 : plus de champ promo chez Stripe, il refusait les codes ONAE- (ils se saisissent au panier) */
-      success_url: origin + '/checkout.html?success=1&session_id={CHECKOUT_SESSION_ID}',
-      cancel_url:  origin + '/panier.html?canceled=1',
-      metadata: { source: 'onae_boutique', gift: gift ? 'bombe-bain-menthe-eucalyptus' : '', eclats_email: loyaltyEmail, uid: user && user.id ? String(user.id) : '', eclats_reward: reward ? String(reward.cost) : '', welcome_code: welcomeOk ? welcomeOk.code : '', giftcard_code: giftcardOk ? giftcardOk.code : '', giftcard_amount: giftcardOk ? String(giftcardOk.offCents) : '', expected_total: String(subtotalCents + shippingCents - (reward ? reward.value * 100 : welcomeOk ? welcomeOk.offCents : giftcardOk ? giftcardOk.offCents : 0)), wa_id: /^[a-f0-9]{16}$/.test(data.wa || '') ? data.wa : '', wa_items: /^[a-f0-9]{16}$/.test(data.wa || '') ? [...new Set((data.items || []).map(i => String(i.id || '').split('--')[0]).filter(x => /^[a-z0-9-]+$/.test(x)))].join(',').slice(0, 490) : '' },
+      success_url: origin + (EN ? '/en' : '') + '/checkout.html?success=1&session_id={CHECKOUT_SESSION_ID}',
+      cancel_url:  origin + (EN ? '/en' : '') + '/panier.html?canceled=1',
+      metadata: { source: 'onae_boutique', lang: EN ? 'en' : 'fr', gift: gift ? 'bombe-bain-menthe-eucalyptus' : '', eclats_email: loyaltyEmail, uid: user && user.id ? String(user.id) : '', eclats_reward: reward ? String(reward.cost) : '', welcome_code: welcomeOk ? welcomeOk.code : '', giftcard_code: giftcardOk ? giftcardOk.code : '', giftcard_amount: giftcardOk ? String(giftcardOk.offCents) : '', expected_total: String(subtotalCents + shippingCents - (reward ? reward.value * 100 : welcomeOk ? welcomeOk.offCents : giftcardOk ? giftcardOk.offCents : 0)), wa_id: /^[a-f0-9]{16}$/.test(data.wa || '') ? data.wa : '', wa_items: /^[a-f0-9]{16}$/.test(data.wa || '') ? [...new Set((data.items || []).map(i => String(i.id || '').split('--')[0]).filter(x => /^[a-z0-9-]+$/.test(x)))].join(',').slice(0, 490) : '' },
       custom_text: {
-        shipping_address: { message: zone.note },
-        submit: { message: [gift ? '✦ Bombe de bain Menthe & Eucalyptus esprit SPA offerte (valeur 12,99 €).' : '', loyaltyEmail ? '✦ Éclats Onaé Privilège crédités dès le paiement.' : '', '✦ Paiement sécurisé · 30 jours pour changer d’avis.'].filter(Boolean).join('  ') },
+        shipping_address: { message: EN ? ZONE_EN[zoneFor(country)].note : zone.note },
+        submit: { message: (EN ? [gift ? '✦ Free spa-inspired Mint & Eucalyptus Bath Bomb (worth €12.99).' : '', loyaltyEmail ? '✦ Onaé Privilège Glow Points credited at payment.' : '', '✦ Secure payment · 30 days to change your mind.'] : [gift ? '✦ Bombe de bain Menthe & Eucalyptus esprit SPA offerte (valeur 12,99 €).' : '', loyaltyEmail ? '✦ Éclats Onaé Privilège crédités dès le paiement.' : '', '✦ Paiement sécurisé · 30 jours pour changer d’avis.']).filter(Boolean).join('  ') },
       },
       payment_intent_data: {
         description: 'Commande Onaé Paris',
@@ -400,7 +409,7 @@ async function handleCheckout(req, res, rootDir, ctx) {
           ...base,
           ui_mode: 'elements',
           billing_address_collection: 'auto',
-          return_url: origin + '/checkout.html?success=1&session_id={CHECKOUT_SESSION_ID}',
+          return_url: origin + (EN ? '/en' : '') + '/checkout.html?success=1&session_id={CHECKOUT_SESSION_ID}',
         }, null, ELEMENTS_VERSION);
         try { if (reward) L.rename(loyaltyEmail, tmpRef, es.id); if (welcomeOk) ctx.welcome.rehold(welcomeOk.code, tmpRef, es.id); if (giftcardOk) ctx.giftcards.rehold(giftcardOk.code, tmpRef, es.id); } catch (_) {}
         statCo(es.id, 'elements');
@@ -640,7 +649,7 @@ function saveOrder(session, dataDir) {
 
     const number = 'ON' + Date.now().toString(36).toUpperCase().slice(-6);
     const items = (session.line_items?.data || [])
-      .filter(li => !li.description?.startsWith('Livraison'))
+      .filter(li => !isShipLine(li.description))
       .map(li => {
         const md = (li.price && typeof li.price.product === 'object' && li.price.product.metadata) || {};
         return {
@@ -650,8 +659,9 @@ function saveOrder(session, dataDir) {
           price: (li.amount_total || 0) / 100 / (li.quantity || 1),
         };
       });
-    const shipLine = (session.line_items?.data || []).find(li => li.description?.startsWith('Livraison'));
-    if (session.metadata && session.metadata.gift) items.push({ name: 'Bombe de bain Menthe & Eucalyptus esprit SPA (offerte)', qty: 1, price: 0, gift: true });
+    const shipLine = (session.line_items?.data || []).find(li => isShipLine(li.description));
+    const lang = session.metadata && session.metadata.lang === 'en' ? 'en' : 'fr';
+    if (session.metadata && session.metadata.gift) items.push({ name: lang === 'en' ? 'Spa-inspired Mint & Eucalyptus Bath Bomb (free)' : 'Bombe de bain Menthe & Eucalyptus esprit SPA (offerte)', qty: 1, price: 0, gift: true });
 
     const order = {
       number,
@@ -660,6 +670,7 @@ function saveOrder(session, dataDir) {
       stripe_payment_intent: session.payment_intent || '',
       uid: (session.metadata && session.metadata.uid) || '',
       livemode: !!session.livemode,
+      lang,
       at: new Date().toISOString(),
       status: 'Confirmée',
       email: String(session.customer_details?.email || session.customer_email || '').toLowerCase(),

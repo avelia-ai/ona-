@@ -316,6 +316,24 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
     };
     if (!make()) { const mo = new MutationObserver(() => { if (make()) mo.disconnect(); }); mo.observe(document.body, { childList: true, subtree: true }); }
   })();
+  /* sélecteur de langue FR / EN (23/12/2026) : visible quand la page existe dans l'autre langue */
+  (function langSwitch() {
+    const put = () => {
+      const acts = document.querySelector('.header .hactions'); if (!acts) return false;
+      if (acts.querySelector('.oe-lang')) return true;
+      const isEn = /^\/en(\/|$)/.test(location.pathname);
+      let href = '';
+      if (isEn) href = (location.pathname.replace(/^\/en/, '') || '/') + '?lang=fr';
+      else { const alt = document.querySelector('link[rel="alternate"][hreflang="en"]'); if (alt) { try { href = new URL(alt.href).pathname; } catch (_) {} } }
+      if (!href) return true;
+      const a = document.createElement('a'); a.className = 'oe-lang'; a.href = href; a.hreflang = isEn ? 'fr' : 'en'; a.lang = isEn ? 'fr' : 'en';
+      a.setAttribute('aria-label', isEn ? 'Version française' : 'English version'); a.textContent = isEn ? 'FR' : 'EN';
+      acts.insertBefore(a, acts.firstChild);
+      if (!document.getElementById('oe-lang-st')) { const st = document.createElement('style'); st.id = 'oe-lang-st'; st.textContent = '.header .hactions .oe-lang{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 7px;margin-right:2px;border:1px solid rgba(20,20,20,.22);border-radius:999px;font:600 10.5px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.12em;color:inherit;text-decoration:none;transition:background .25s,color .25s}.header .hactions .oe-lang:hover{background:#141414;color:#fff}@media (max-width:420px){.header .hactions .oe-lang{min-width:26px;height:22px;padding:0 5px;font-size:10px}}'; document.head.appendChild(st); }
+      return true;
+    };
+    if (!put()) { const mo = new MutationObserver(() => { if (put()) mo.disconnect(); }); mo.observe(document.documentElement, { childList: true, subtree: true }); setTimeout(() => mo.disconnect(), 8000); }
+  })();
   function desk() {
     const H = document.querySelector('.header'); if (!H || H.querySelector('.dk-l')) return;
     const fmt = n => n.toFixed(2).replace('.', ',') + ' €';

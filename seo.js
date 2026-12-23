@@ -157,14 +157,14 @@ module.exports = function (ROOT) {
     return `<article class="ssr-prod" style="max-width:760px;margin:0 auto;padding:28px 20px;font-family:'DM Sans',system-ui,sans-serif;color:#141414;line-height:1.6">
 <nav style="font-size:12px;color:#888"><a href="/" style="color:inherit">Accueil</a> › <a href="${cat.url}" style="color:inherit">${esc(cat.label)}</a></nav>
 <img src="${esc(p.image)}" alt="${esc(p.image_alt || fullName(p))}" width="560" height="700" style="width:100%;max-width:420px;height:auto;margin:18px 0;border-radius:16px">
-<p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#888">${esc(p.gamme_label || '')}${p.volume ? ' · ' + esc(p.volume) : ''}</p>
+<p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#888"><span>${esc(p.gamme_label || '')}</span>${p.volume ? ' · <span>' + esc(p.volume) + '</span>' : ''}</p>
 <h1 style="font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:32px;line-height:1.15">${esc(p.seo_h1 || fullName(p))}</h1>
 <p>${esc(p.subtitle || '')}</p>
 ${o ? `<p style="font-size:22px;margin:10px 0">${esc(o.price)}</p>` : ''}
 ${p.description ? `<h2 style="font-size:18px;margin-top:22px">Description</h2><p>${esc(p.description)}</p>` : ''}
 ${list(p.benefits, b => `<h3 style="font-size:15px;margin-top:12px">${esc(b.title)}</h3><p>${esc(b.desc)}</p>`) ? `<h2 style="font-size:18px;margin-top:22px">Bienfaits</h2>` + list(p.benefits, b => `<h3 style="font-size:15px;margin-top:12px">${esc(b.title)}</h3><p>${esc(b.desc)}</p>`) : ''}
-${p.fatigue_active ? `<h2 style="font-size:18px;margin-top:22px">${p.category === 'cheveux' ? 'Le soin ciblé' : 'Face au burn-out cutané'} : ${esc(p.fatigue_active.name)}</h2><p>${esc(p.fatigue_active.intro)}</p><ul>${list(p.fatigue_active.actions, a => `<li>${esc(a.damage)} : ${esc(a.text)}</li>`)}</ul>` : ''}
-${list(p.how_to_use, s => `<li>${esc(s.title)} : ${esc(s.desc)}</li>`) ? `<h2 style="font-size:18px;margin-top:22px">Conseils d'utilisation</h2><ol>${list(p.how_to_use, s => `<li>${esc(s.title)} : ${esc(s.desc)}</li>`)}</ol>` : ''}
+${p.fatigue_active ? `<h2 style="font-size:18px;margin-top:22px"><span>${p.category === 'cheveux' ? 'Le soin ciblé' : 'Face au burn-out cutané'}</span> : <span>${esc(p.fatigue_active.name)}</span></h2><p>${esc(p.fatigue_active.intro)}</p><ul>${list(p.fatigue_active.actions, a => `<li><span>${esc(a.damage)}</span> : <span>${esc(a.text)}</span></li>`)}</ul>` : ''}
+${list(p.how_to_use, s => `<li><span>${esc(s.title)}</span> : <span>${esc(s.desc)}</span></li>`) ? `<h2 style="font-size:18px;margin-top:22px">Conseils d'utilisation</h2><ol>${list(p.how_to_use, s => `<li><span>${esc(s.title)}</span> : <span>${esc(s.desc)}</span></li>`)}</ol>` : ''}
 ${Array.isArray(p.ingredients) && p.ingredients.length ? `<h2 style="font-size:18px;margin-top:22px">Ingrédients clés</h2><p>${esc(p.ingredients.join(', '))}</p>` : ''}
 ${p.ingredients_full ? `<h2 style="font-size:18px;margin-top:22px">Composition (INCI)</h2><p>${esc(p.ingredients_full)}</p>` : ''}
 ${list(p.faq, f => `<h3 style="font-size:15px;margin-top:12px">${esc(f.q)}</h3><p>${esc(f.a)}</p>`) ? `<h2 style="font-size:18px;margin-top:22px">Questions fréquentes</h2>` + list(p.faq, f => `<h3 style="font-size:15px;margin-top:12px">${esc(f.q)}</h3><p>${esc(f.a)}</p>`) : ''}
@@ -181,13 +181,16 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     if (e.TRUSTPILOT_VERIFICATION) t.push(`<meta name="trustpilot-one-time-domain-verification-id" content="${esc(e.TRUSTPILOT_VERIFICATION)}">`);
     return t.join('\n');
   }
+  /* version anglaise : adresse /en/ de la page si elle existe (branché par server.js via route.setEnglish) */
+  let enHook = null;
+  const enAlt = canonical => { try { if (!enHook) return null; const u = new URL(canonical); return enHook(u.pathname) ? SITE + '/en' + (u.pathname === '/' ? '/' : u.pathname) : null; } catch (_) { return null; } };
   function headTags({ title, description, canonical, image, imageAlt, type = 'website', robots, extra = '' }) {
     const im = image || SITE + '/og/onae.jpg', is1200 = /\/og\//.test(im);
     return [
       verifyTags(),
       robots ? `<meta name="robots" content="${robots}">` : '',
       canonical ? `<link rel="canonical" href="${esc(canonical)}">` : '',
-      canonical ? `<link rel="alternate" hreflang="fr-FR" href="${esc(canonical)}">\n<link rel="alternate" hreflang="x-default" href="${esc(canonical)}">` : '',
+      canonical ? `<link rel="alternate" hreflang="fr-FR" href="${esc(canonical)}">` + (enAlt(canonical) ? `\n<link rel="alternate" hreflang="en" href="${esc(enAlt(canonical))}">` : '') + `\n<link rel="alternate" hreflang="x-default" href="${esc(canonical)}">` : '',
       `<link rel="alternate" type="application/rss+xml" title="Onaé Paris — catalogue" href="${SITE}/feeds/produits.xml">`,
       `<meta property="og:site_name" content="${BRAND}">`,
       `<meta property="og:locale" content="fr_FR">`,
@@ -230,7 +233,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     const o = mainOffer(p);
     const title = p.seo_title || (() => { const n = fullName(p); let s = `${n} — ${BRAND}`; if (s.length <= 60) return s; s = `${n} | Onaé`; if (s.length <= 60) return s;
       const room = 60 - 8, words = n.split(' '); let o = ''; for (const w of words) { if ((o + ' ' + w).trim().length > room) break; o = (o + ' ' + w).trim(); } return `${o.replace(/[\s&,—-]+$/, '').replace(/\s(à|au|aux|de|du|des|la|le|les|et|&|pour|alternatif|alternative)$/i, '')} | Onaé`; })();
-    const description = cut(p.seo_description || `${p.subtitle || ''}${o ? ' ' + o.price + '.' : ''} Découvrez ce soin Onaé.`, 158);
+    const description = cut(p.seo_description || `${p.subtitle || ''}${o ? ' ' + (p._en ? '€' + o.price_raw.toFixed(2) : o.price) + '.' : ''} ${p._en ? 'Discover this Onaé product.' : 'Découvrez ce soin Onaé.'}`, 158);
     const robots = DEMO.has(p.id) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>\n<base href="/">\n<meta name="description" content="${esc(description)}">`);
     html = inject(html, headTags({ title, description, canonical: purl(p), image: ogImg(p), imageAlt: fullName(p) + ' — Onaé', type: 'product', robots,
@@ -358,6 +361,8 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       }
       const pm = day(stat('products.json'));
       for (const p of real()) urls.push({ loc: purl(p), lastmod: pm, pri: '0.9', images: [p.image, ...(p.gallery || [])].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 8).map(img), title: fullName(p) });
+      /* version anglaise (/en/) des pages traduites */
+      if (enHook) { const dm = day(Math.max(stat('i18n/en.json'), 0)); for (const u of urls.slice()) { const pth = u.loc.slice(SITE.length) || '/'; if (enHook(pth)) urls.push({ loc: SITE + '/en' + (pth === '/' ? '/' : pth), lastmod: u.lastmod > dm ? u.lastmod : dm, pri: (Number(u.pri) * 0.8).toFixed(1) }); } }
     }
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
       urls.map(u => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.pri}</priority>${(u.images || []).map(i => `<image:image><image:loc>${esc(i)}</image:loc><image:title>${esc(u.title)}</image:title></image:image>`).join('')}</url>`).join('\n') +
@@ -450,7 +455,9 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     const read = f => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (_) { return ''; } };
     const tpl = h(read('product.html')), out = {};
     const prods = new Map(real().map(p => [purl(p), p]));
+    const dict = read('i18n/en.json');
     for (const u of allUrls()) {
+      if (u.startsWith(SITE + '/en/')) { const fr = SITE + u.slice(SITE.length + 3); const pf = prods.get(fr); const f = fr === SITE + '/' ? 'index.html' : decodeURIComponent(new URL(fr).pathname.slice(1)); out[u] = h((pf ? tpl + JSON.stringify(pf) : read(f)) + dict); continue; }
       const p = prods.get(u);
       if (p) { out[u] = h(tpl + JSON.stringify(p)); continue; }
       const f = u === SITE + '/' ? 'index.html' : decodeURIComponent(new URL(u).pathname.slice(1));
@@ -543,5 +550,14 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     return false;
   };
   route.enhance = enhancePage;
+  route.setEnglish = fn => { enHook = fn; };
+  /* fiche produit rendue pour la version anglaise : même gabarit, données passées par transform() */
+  route.renderProductPage = (slug, transform, done) => {
+    if (RETIRED_TO[slug] || RETIRED[slug]) return false;
+    const p = find(slug);
+    if (!p) return false;
+    fs.readFile(path.join(ROOT, 'product.html'), 'utf8', (err, html) => done(err ? null : renderProduct(html, transform ? transform(p) : p)));
+    return true;
+  };
   return route;
 };

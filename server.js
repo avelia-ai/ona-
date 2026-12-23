@@ -206,6 +206,8 @@ function reviewStats(){ try { return { reviewsPending: JSON.parse(fs.readFileSyn
 const { handleCheckout, handleWebhook, handleSessionGet, handlePhone, afterPaid } = require('./stripe');
 const paypal = require('./paypal')(DATA_DIR);
 const seoRoute = require('./seo')(__dirname);
+const en = require('./en')(__dirname, seoRoute);   /* version anglaise /en/ */
+seoRoute.setEnglish(en.hasPage);
 function handleLoyalty(req, res){
   let body = '';
   req.on('data', c => { body += c; if (body.length > 4096) req.destroy(); });
@@ -395,7 +397,7 @@ const SECURITY_HEADERS = {
   'Content-Security-Policy': "frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
   'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
 };
-const PUBLIC_JS = new Set(['onae-noel.js', 'cart.js', 'onae-menu.js', 'onae-exit.js', 'onae-lea.js', 'bar.js', 'pump3d.js', 'coffret3d.js', 'drop3d.js', 'banner-ctl.js', 'perf.js', 'onae-stats.js', 'onae-cookies.js']);
+const PUBLIC_JS = new Set(['onae-en.js', 'onae-noel.js', 'cart.js', 'onae-menu.js', 'onae-exit.js', 'onae-lea.js', 'bar.js', 'pump3d.js', 'coffret3d.js', 'drop3d.js', 'banner-ctl.js', 'perf.js', 'onae-stats.js', 'onae-cookies.js']);
 const PUBLIC_JSON = new Set(['products.json', 'journal.json']);
 const PRIVATE_DIRS = new Set(['data', 'scratchpad', 'node_modules', 'uploads', 'reviews-photos', 'tdata', 'private']);
 function safePath(raw){
@@ -472,6 +474,7 @@ http.createServer((req, res) => {
       res.writeHead(302, { Location: '/' + (qs ? '?' + qs : ''), 'Cache-Control': 'no-store', Vary: 'Referer' }); res.end(); return;
     }
   }
+  if (en.langRedirect(req, res, urlPath)) return;   // cliente qui a choisi l'anglais
   // Onaé Makeup retiré du site pour le moment (03/12/2026) : page gardée sur le disque, redirection temporaire
   if (urlPath === '/makeup.html' || urlPath === '/makeup') { res.writeHead(302, { Location: '/soins-visage.html', 'Cache-Control': 'no-store' }); res.end(); return; }
   if (process.env.PRELAUNCH !== '1' && (urlPath === '/concours' || urlPath === '/concours.html')) { res.writeHead(301, { Location: '/', 'Cache-Control': 'public, max-age=3600' }); res.end(); return; }
@@ -488,6 +491,7 @@ http.createServer((req, res) => {
       res.end(JSON.stringify(cat)); return;
     } catch (e) { console.error('products.json', e); }
   }
+  if (en.route(req, res, urlPath)) return;          // /en/… : version anglaise
   if (seoRoute(req, res, urlPath)) return;          // robots.txt, sitemap.xml, llms.txt, /produits/<slug>
 
   if ((urlPath === '/api/guide' || urlPath === '/api/me/guide') && require('./guide').route(req, res, urlPath, accountsRoute)) return;

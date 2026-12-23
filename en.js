@@ -1,0 +1,226 @@
+'use strict';
+/* Onaé — version anglaise de la boutique, servie sous /en/ (jamais servi au public : module serveur).
+   Les pages françaises restent la seule source : chaque page /en/x est la page /x traduite à la volée
+   par le dictionnaire i18n/en.json (correspondance exacte de chaque texte, voir onae-en.js).
+   Une page absente de PAGES n'existe pas en anglais : /en/x renvoie vers /x. */
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const core = require('./onae-en.js');
+
+const SITE = 'https://www.onaeparis.fr';
+const PAGES = [
+  '/', '/soins-visage.html', '/soins-yeux.html', '/soins-cheveux.html', '/nos-gammes.html',
+  '/gamme-boost.html', '/gamme-care.html', '/gamme-hydraline.html', '/gamme-repare.html',
+  '/coffrets-duos.html', '/coffret-decouverte.html', '/carte-cadeau.html', '/panier.html', '/paiement.html', '/checkout.html',
+  '/livraison-retours.html', '/cgv.html', '/faq.html', '/contact.html', '/mentions-legales.html', '/notre-histoire.html',
+  '/suivi-commande.html', '/routine-peptides.html', '/serum-peptides.html',
+  '/banniere-noel-peptides.html', '/banniere-bar.html', '/banniere-stress.html',
+];
+const PAGESET = new Set(PAGES);
+
+module.exports = function (ROOT, seo) {
+  const DICT_FILE = path.join(ROOT, 'i18n', 'en.json');
+  let cache = { mtime: 0, dict: {}, T: core.make({}), hash: '0' };
+  function load() {
+    try {
+      const st = fs.statSync(DICT_FILE);
+      if (st.mtimeMs !== cache.mtime) {
+        const raw = fs.readFileSync(DICT_FILE, 'utf8');
+        const dict = JSON.parse(raw);
+        delete dict._comment;
+        cache = { mtime: st.mtimeMs, dict, T: core.make(dict), hash: crypto.createHash('sha1').update(raw).digest('hex').slice(0, 10) };
+      }
+    } catch (e) { if (cache.mtime === 0) console.error('[en] dictionnaire', e.message); }
+    return cache;
+  }
+  let rec = null;   // relevé des textes (scripts d'extraction)
+  const tr = s => { if (rec) rec(s); return load().T.translate(s); };
+
+  const pageOf = p => {
+    if (p === '/' || p === '/index.html' || p === '/index') return '/';
+    if (/^\/produits\/[a-z0-9-]+$/.test(p)) return p;
+    return path.extname(p) ? p : p + '.html';
+  };
+  const hasPage = p => { const pg = pageOf(p); return PAGESET.has(pg) || /^\/produits\/[a-z0-9-]+$/.test(pg); };
+
+  /* ---------- Catalogue anglais : chaque texte du catalogue passe par le dictionnaire ---------- */
+  const SKIP = new Set(['id', 'slug', 'image', 'images', 'gallery', 'gallery_lead', 'img', 'url', 'href', 'category', 'gamme', 'add_id', 'product_images', 'items', 'c', 'drop', 'page_bg', 'gallery_gradient', 'ingredients_full', 'box_items', 'popular', 'tag_color', 'color', 'bg', 'x', 'y', 'icon']);
+  function deep(v, k) {
+    if (typeof v === 'string') return SKIP.has(k) || /^(https?:|\/|[\w-]+\.(jpe?g|png|webp|svg|mp4))/.test(v) ? v : tr(v);
+    if (Array.isArray(v)) return SKIP.has(k) ? v : v.map(x => deep(x, k));
+    if (v && typeof v === 'object') { const o = {}; for (const kk of Object.keys(v)) o[kk] = deep(v[kk], kk); return o; }
+    return v;
+  }
+  const jcache = {};
+  function jsonFile(name) {
+    try { const f = path.join(ROOT, 'i18n', name), st = fs.statSync(f), c = jcache[name];
+      if (!c || c.m !== st.mtimeMs) jcache[name] = { m: st.mtimeMs, v: JSON.parse(fs.readFileSync(f, 'utf8')) };
+      return jcache[name].v; } catch (_) { return {}; }
+  }
+  let names = { mtime: 0, v: {} };
+  function nameTable() {
+    try { const f = path.join(ROOT, 'i18n', 'en-names.json'), st = fs.statSync(f); if (st.mtimeMs !== names.mtime) names = { mtime: st.mtimeMs, v: JSON.parse(fs.readFileSync(f, 'utf8')) }; } catch (_) {}
+    return names.v;
+  }
+  const englishProduct = p => {
+    const o = deep(Object.assign({}, p, { name: '', name_line2: '' }), '');
+    const n = nameTable()[p.id];
+    o.name = n ? n[0] : tr(p.name || ''); o.name_line2 = n ? n[1] : tr(p.name_line2 || '');
+    const inci = jsonFile('en-inci.json')[p.id]; if (inci) o.ingredients_full = inci;
+    o._en = true;
+    return o;
+  };
+  function catalog(cat) { return Object.assign({}, cat, { products: (cat.products || []).map(englishProduct) }); }
+
+  /* ---------- Traduction d'une page HTML ---------- */
+  const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0', rsquo: '’', lsquo: '‘', laquo: '«', raquo: '»', hellip: '…', ndash: '–', mdash: '—', eacute: 'é', egrave: 'è', agrave: 'à', ccedil: 'ç', ecirc: 'ê', ocirc: 'ô', uuml: 'ü', euml: 'ë', iuml: 'ï', middot: '·', euro: '€', times: '×', copy: '©', reg: '®', trade: '™', rarr: '→', larr: '←', thinsp: '\u2009', shy: '' };
+  const decode = s => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+    if (e[0] === '#') { const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return isNaN(n) ? m : String.fromCodePoint(n); }
+    return Object.prototype.hasOwnProperty.call(NAMED, e.toLowerCase()) ? NAMED[e.toLowerCase()] : m;
+  });
+  const escText = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const escAttr = s => escText(s).replace(/"/g, '&quot;');
+  function trChunk(raw) {
+    if (!/[A-Za-zÀ-ÖØ-öø-ÿ0-9]/.test(raw)) return raw;
+    const dec = decode(raw), out = tr(dec);
+    return out === dec ? raw : escText(out);
+  }
+  function enHref(h) {
+    if (!h || /^(#|mailto:|tel:|javascript:|data:)/i.test(h)) return null;
+    let u;
+    try { u = new URL(h, SITE + '/'); } catch (_) { return null; }
+    if (u.origin !== SITE && !/^\/\//.test(h)) { if (!/^https?:/i.test(h)) {} else return null; }
+    if (/^https?:/i.test(h) && u.origin !== SITE) return null;
+    if (/^\/en(\/|$)/.test(u.pathname)) return null;
+    if (!hasPage(u.pathname)) return null;
+    const pg = pageOf(u.pathname);
+    return '/en' + (pg === '/' ? '/' : pg) + u.search + u.hash;
+  }
+  const TR_ATTR = /\b(alt|title|placeholder|aria-label)="([^"]*)"/gi;
+  function trTag(tag) {
+    if (/^<\//.test(tag) || /^<!/.test(tag)) return tag;
+    const name = (tag.match(/^<([a-z0-9-]+)/i) || [])[1] || '';
+    tag = tag.replace(TR_ATTR, (m, a, v) => { const d = decode(v), t = tr(d); return t === d ? m : `${a}="${escAttr(t)}"`; });
+    if (/^meta$/i.test(name) && /\b(name|property)="(description|og:title|og:description|og:image:alt|twitter:title|twitter:description)"/i.test(tag))
+      tag = tag.replace(/\bcontent="([^"]*)"/i, (m, v) => { const d = decode(v), t = tr(d); return t === d ? m : `content="${escAttr(t)}"`; });
+    if (/^input$/i.test(name) && /\btype="(submit|button)"/i.test(tag))
+      tag = tag.replace(/\bvalue="([^"]*)"/i, (m, v) => { const d = decode(v), t = tr(d); return t === d ? m : `value="${escAttr(t)}"`; });
+    if (/^(a|link)$/i.test(name) && !/\brel="(canonical|alternate)"/i.test(tag)) tag = tag.replace(/\bhref="([^"]*)"/i, (m, v) => { const n = enHref(decode(v)); return n ? `href="${escAttr(n)}"` : m; });
+    if (/^iframe$/i.test(name)) tag = tag.replace(/\bsrc="([^"]*)"/i, (m, v) => { const n = enHref(decode(v)); return n ? `src="${escAttr(n)}"` : m; });
+    return tag;
+  }
+  const LD_SKIP = /^(@id|@type|@context|url|item|image|logo|contentUrl|thumbnailUrl|sameAs|sku|mpn|gtin\d*|priceCurrency|availability|itemCondition|addressCountry|applicableCountry|returnPolicyCategory|returnMethod|returnFees|merchantReturnLink|inLanguage|email|priceValidUntil|datePublished|dateModified)$/;
+  function trLd(v, k) {
+    if (typeof v === 'string') return LD_SKIP.test(k || '') ? (k === 'inLanguage' ? 'en-US' : v) : tr(v);
+    if (Array.isArray(v)) return v.map(x => trLd(x, k));
+    if (v && typeof v === 'object') { const o = {}; for (const kk of Object.keys(v)) o[kk] = trLd(v[kk], kk); return o; }
+    return v;
+  }
+  function translateHtml(html) {
+    const parts = html.split(/(<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<[^>]+>)/i);
+    for (let i = 0; i < parts.length; i++) {
+      const s = parts[i];
+      if (!s) continue;
+      if (i % 2 === 0) { parts[i] = trChunk(s); continue; }
+      if (/^<!--/.test(s) || /^<style/i.test(s)) continue;
+      if (/^<script/i.test(s)) {
+        const m = s.match(/^(<script\b[^>]*>)([\s\S]*?)(<\/script>)$/i);
+        if (m && /application\/ld\+json/i.test(m[1])) { try { parts[i] = m[1] + JSON.stringify(trLd(JSON.parse(m[2]), '')).replace(/</g, '\\u003c') + m[3]; } catch (_) {} }
+        continue;
+      }
+      parts[i] = trTag(s);
+    }
+    return parts.join('');
+  }
+
+  /* ---------- En-tête : langue, adresses canoniques, versions FR/EN ---------- */
+  const frUrl = pg => SITE + (pg === '/' ? '/' : pg);
+  const enUrl = pg => SITE + '/en' + (pg === '/' ? '/' : pg);
+  function headFix(html, pg) {
+    const v = load().hash;
+    const boot = `<script src="/en/dict.js?v=${v}"></script>\n<script src="/onae-en.js?v=${v}"></script>\n<link rel="stylesheet" href="/onae-en.css?v=${v}">`;
+    html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + '\n' + boot) : boot + '\n' + html;
+    html = html.replace(/<html\b([^>]*)>/i, (m, a) => '<html' + a.replace(/\s+lang="[^"]*"/i, '') + ' lang="en">');
+    html = html.replace(/<link rel="canonical" href="[^"]*">/i, `<link rel="canonical" href="${enUrl(pg)}">`);
+    html = html.replace(/<link rel="alternate" hreflang="fr-FR" href="[^"]*">\s*<link rel="alternate" hreflang="x-default" href="[^"]*">/i,
+      `<link rel="alternate" hreflang="fr-FR" href="${frUrl(pg)}">\n<link rel="alternate" hreflang="en" href="${enUrl(pg)}">\n<link rel="alternate" hreflang="x-default" href="${frUrl(pg)}">`);
+    html = html.replace(/<meta property="og:url" content="[^"]*">/i, `<meta property="og:url" content="${enUrl(pg)}">`);
+    html = html.replace(/<meta property="og:locale" content="[^"]*">/i, '<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="fr_FR">');
+    return html;
+  }
+  // côté français : annoncer la version anglaise aux moteurs
+  function frAlternate(html, urlPath) {
+    const pg = pageOf(urlPath);
+    if (!hasPage(pg)) return html;
+    return html.replace(/(<link rel="alternate" hreflang="fr-FR" href="[^"]*">)/i, `$1\n<link rel="alternate" hreflang="en" href="${enUrl(pg)}">`);
+  }
+
+  function sendHtml(res, status, html, lang) {
+    const h = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Language': lang || 'en' };
+    if (lang !== 'fr') h['Set-Cookie'] = 'onae_lang=en; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
+    res.writeHead(status, h); res.end(html);
+  }
+  // capture la réponse d'une route existante (fiche produit rendue par seo.js) pour la traduire
+  function capture(run, done) {
+    const fake = { status: 200, headers: {}, writeHead(c, h) { this.status = c; Object.assign(this.headers, h || {}); return this; }, setHeader(k, v) { this.headers[k] = v; }, end(b) { done(this.status, this.headers, b == null ? '' : String(b)); } };
+    return run(fake);
+  }
+
+  /* ---------- Routes ---------- */
+  function route(req, res, urlPath) {
+    if (urlPath === '/en/dict.js') {
+      const c = load();
+      const body = 'window.ONAE_EN=' + JSON.stringify({ d: c.dict, pages: PAGES }) + ';';
+      res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=31536000, immutable' });
+      res.end(body); return true;
+    }
+    if (urlPath === '/en/products.json') {
+      try {
+        const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'products.json'), 'utf8'));
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
+        res.end(JSON.stringify(catalog(cat)));
+      } catch (e) { res.writeHead(500); res.end('{}'); }
+      return true;
+    }
+    if (!(urlPath === '/en' || urlPath.startsWith('/en/'))) return false;
+    const q = (req.url.match(/\?.*$/) || [''])[0];
+    const src = urlPath === '/en' || urlPath === '/en/' ? '/' : urlPath.slice(3);
+    const pg = pageOf(src);
+    if (!hasPage(pg)) { res.writeHead(302, { Location: src + q, 'Cache-Control': 'no-store' }); res.end(); return true; }
+    if (urlPath === '/en' && !/^\/en\//.test(req.url)) { res.writeHead(301, { Location: '/en/' + q }); res.end(); return true; }
+    if (/^\/produits\//.test(pg)) {
+      const ok = seo.renderProductPage(pg.slice(10), englishProduct, html => {
+        if (html == null) { res.writeHead(404); res.end('Not found'); return; }
+        sendHtml(res, 200, headFix(translateHtml(html), pg));
+      });
+      if (!ok) { res.writeHead(302, { Location: src + q }); res.end(); }
+      return true;
+    }
+    const file = path.join(ROOT, pg === '/' ? 'index.html' : pg.slice(1));
+    fs.readFile(file, 'utf8', (err, html) => {
+      if (err) { res.writeHead(404); res.end('Not found'); return; }
+      html = seo.enhance(html, pg === '/' ? '/' : pg);
+      sendHtml(res, 200, headFix(translateHtml(html), pg));
+    });
+    return true;
+  }
+
+  /* Cliente qui a choisi l'anglais : une page française qui existe en anglais la renvoie vers /en/.
+     ?lang=fr (sélecteur de langue) revient au français et l'enregistre. Les robots n'ont pas de cookie : non concernés. */
+  function langRedirect(req, res, urlPath) {
+    if (req.method !== 'GET' || urlPath.startsWith('/en/') || urlPath === '/en' || urlPath.startsWith('/api/') || urlPath.startsWith('/admin')) return false;
+    const q = new URL(req.url, 'http://x').searchParams;
+    if (q.get('lang') === 'fr') { res.setHeader('Set-Cookie', 'onae_lang=fr; Path=/; Max-Age=31536000; SameSite=Lax; Secure'); return false; }
+    if (!/(?:^|;\s*)onae_lang=en(?:;|$)/.test(String(req.headers.cookie || ''))) return false;
+    const ext = path.extname(urlPath);
+    if (ext && ext !== '.html') return false;
+    if (!hasPage(urlPath)) return false;
+    const pg = pageOf(urlPath);
+    const qs = (req.url.match(/\?.*$/) || [''])[0];
+    res.writeHead(302, { Location: '/en' + (pg === '/' ? '/' : pg) + qs, 'Cache-Control': 'no-store', Vary: 'Cookie' }); res.end();
+    return true;
+  }
+
+  return { setRecorder: f => { rec = f; }, route, langRedirect, frAlternate, hasPage, translate: tr, translateHtml, englishProduct, catalog, PAGES, dict: () => load().dict };
+};

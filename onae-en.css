@@ -1,0 +1,6 @@
+/* Version anglaise (/en/) : le Journal n'est pas encore traduit, ses blocs sont masqués. */
+html[lang="en"] .ojr, html[lang="en"] #pdJournal { display: none !important; }
+html[lang="en"] .dk-i[data-m="journal"], html[lang="en"] .om-tab[data-k="journal"], html[lang="en"] .of-c:has(a[href*="blog"]) { display: none !important; }
+html[lang="en"] .rsr li:nth-child(3) span::after { content: 'Card, Apple Pay'; }
+html[lang="en"] body::before { content: "✦  Holiday Edition  ·  −20% on any 3-product routine  ✦"; }
+@media (max-width: 860px) { html[lang="en"] body::before { content: "✦  Holiday Edition  ✦"; } }
