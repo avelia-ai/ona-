@@ -107,6 +107,7 @@
     var url;
     try { url = new URL(h, w.location.origin + '/'); } catch (_) { return null; }
     if (url.origin !== w.location.origin) return null;
+    if (url.searchParams.get('lang') === 'fr') return null;
     var p = url.pathname;
     if (/^\/en(\/|$)/.test(p)) return null;
     var page = p === '/' ? '/' : p.replace(/\/$/, '');
@@ -120,7 +121,7 @@
       if (v) { var t = T.translate(v); if (t !== v) el.setAttribute(a, t); }
     }
     if (el.tagName === 'INPUT' && /^(submit|button)$/i.test(el.type) && el.value) { var tv = T.translate(el.value); if (tv !== el.value) el.value = tv; }
-    if (el.tagName === 'A') { var h = el.getAttribute('href'), n = enHref(h); if (n) el.setAttribute('href', n); }
+    if (el.tagName === 'A' && !el.hasAttribute('hreflang') && !el.hasAttribute('data-nolang')) { var h = el.getAttribute('href'), n = enHref(h); if (n) el.setAttribute('href', n); }
     if (el.tagName === 'IFRAME') { var s = el.getAttribute('src'), ns = enHref(s); if (ns) el.setAttribute('src', ns); }
   }
   function trText(n) {
