@@ -29,7 +29,7 @@ const CANON = { '/serum-peptides.html': '/produits/serum-anti-age-peptides' };
 /* Fiches retirées du catalogue, redirigées vers l'offre qui les remplace (adresse complète, paramètres compris) */
 const RETIRED_TO = { 'box-anti-age-peptides': '/produits/serum-anti-age-peptides?formule=routine' };
 // Pages privées ou transactionnelles : jamais indexées
-const NOINDEX = new Set(['/box.html', '/banniere-peptides.html', '/banniere-retinol.html', '/banniere-routine.html', '/banniere-noel.html', '/banniere-antistress.html', '/banniere-stress.html', '/banniere-noel-peptides.html', '/banniere-peptides-fatigue.html', '/banniere-eclat.html', '/banniere-fatigue.html', '/banniere-nuit.html', '/makeup.html', '/banniere-bar.html', '/apercu-banniere-serum.html', '/apercu-banniere-routine.html', '/panier.html', '/checkout.html', '/paiement.html', '/compte.html', '/mon-compte.html', '/suivi-commande.html', '/product.html', '/mentions-legales-concours.html', '/reglement-concours.html', '/reglement-concours', '/cgv.html', '/mentions-legales.html']);
+const NOINDEX = new Set(['/box.html', '/banniere-peptides.html', '/banniere-retinol.html', '/banniere-routine.html', '/banniere-noel.html', '/banniere-antistress.html', '/banniere-stress.html', '/banniere-noel-peptides.html', '/banniere-peptides-fatigue.html', '/banniere-eclat.html', '/banniere-fatigue.html', '/banniere-nuit.html', '/makeup.html', '/banniere-bar.html', '/apercu-banniere-serum.html', '/apercu-banniere-routine.html', '/panier.html', '/checkout.html', '/paiement.html', '/compte.html', '/mon-compte.html', '/suivi-commande.html', '/product.html', '/product-signature.html', '/mentions-legales-concours.html', '/reglement-concours.html', '/reglement-concours', '/cgv.html', '/mentions-legales.html']);
 /* 05/12/2026 : banniere-eclat/fatigue/nuit + cgv + mentions-legales avaient un <meta robots noindex> codé en dur dans leur HTML
    mais manquaient de cette liste → enhancePage() leur ajoutait EN PLUS un 2e <meta robots content="index, follow"> contradictoire,
    et les 3 bannières se retrouvaient quand même listées dans le sitemap. Corrigé ici ; garde-fou générique ci-dessous (hardNoindex)
@@ -229,6 +229,26 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     return html;
   }
 
+  /* Fiches « signature » (24/12/2026) : gabarit product-signature.html, contenu rempli ici pour les moteurs, les IA et l'anglais */
+  const SIGNATURE = new Set(['serum-anti-age-peptides']);
+  const tplOf = p => SIGNATURE.has(p.id) ? 'product-signature.html' : 'product.html';
+  function fillSignature(html, p) {
+    const L = (a, f) => Array.isArray(a) ? a.map(f).join('') : '';
+    const arts = journal().filter(a => (a.products || []).includes(p.id)).slice(0, 4);
+    const S = {
+      bf: L(p.benefits, b => `<li><b>${esc(b.title)}</b><span>${esc(b.desc)}</span></li>`),
+      ops: L(p.bundles, b => `<p><span>${esc(b.name)}</span> : <span>${esc(b.price)}</span></p>`),
+      desc: `<p>${esc(p.description || '')}</p>`,
+      how: L(p.how_to_use, x => `<li>${esc(x.desc)}</li>`),
+      inci: esc(p.ingredients_full || ''),
+      fa: L((p.fatigue_active || {}).actions, a => `<li><span class="dm">${esc(a.damage)}</span><div class="up"><b>${esc(a.title)}</b><span>${esc(a.text)}</span></div></li>`),
+      al: L(p.science, x => `<div><b>${esc(x.name)}</b> <small>${esc(x.tag)}</small><p>${esc(x.feel)}</p><p>${esc(x.short)}</p></div>`),
+      fq: L((p.faq || []).slice(0, 5), q => `<details><summary>${esc(q.q)}</summary><div>${esc(q.a)}</div></details>`),
+      journal: arts.length && !p._en ? `<details><summary>À lire dans Le Journal</summary><div>${arts.map(a => `<a href="${esc(a.url)}" style="display:block;padding:5px 0;text-decoration:underline;text-underline-offset:3px">${esc(a.title)}</a>`).join('')}</div></details>` : '',
+    };
+    if (p._en) html = html.replace(/<h1>[\s\S]*?<\/h1>/, '<h1>Anti-Aging Face Serum<br><span class="g">with Peptides</span></h1>');
+    return html.replace(/<!--SSR:(\w+)-->/g, (m, k) => S[k] || '');
+  }
   function renderProduct(html, p) {
     const o = mainOffer(p);
     const title = p.seo_title || (() => { const n = fullName(p); let s = `${n} — ${BRAND}`; if (s.length <= 60) return s; s = `${n} | Onaé`; if (s.length <= 60) return s;
@@ -238,6 +258,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>\n<base href="/">\n<meta name="description" content="${esc(description)}">`);
     html = inject(html, headTags({ title, description, canonical: purl(p), image: ogImg(p), imageAlt: fullName(p) + ' — Onaé', type: 'product', robots,
       extra: productLd(p) + (o ? `\n<meta property="product:price:amount" content="${o.price_raw.toFixed(2)}">\n<meta property="product:price:currency" content="EUR">\n<meta property="product:availability" content="in stock">\n<meta property="product:brand" content="${BRAND}">` : '') }));
+    if (html.includes('<!--SSR:')) return fillSignature(html, p);
     html = html.replace(/<div id="app">[\s\S]*?<\/div>/, `<div id="app">${productBody(p)}</div>`);
     return html;
   }
@@ -453,13 +474,13 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
   function fingerprints() {
     const h = t => crypto.createHash('sha1').update(String(t).replace(/\?v=\d+/g, '')).digest('hex').slice(0, 16);
     const read = f => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (_) { return ''; } };
-    const tpl = h(read('product.html')), out = {};
+    const tpls = { 'product.html': h(read('product.html')), 'product-signature.html': h(read('product-signature.html')) }, out = {};
     const prods = new Map(real().map(p => [purl(p), p]));
     const dict = read('i18n/en.json');
     for (const u of allUrls()) {
-      if (u.startsWith(SITE + '/en/')) { const fr = SITE + u.slice(SITE.length + 3); const pf = prods.get(fr); const f = fr === SITE + '/' ? 'index.html' : decodeURIComponent(new URL(fr).pathname.slice(1)); out[u] = h((pf ? tpl + JSON.stringify(pf) : read(f)) + dict); continue; }
+      if (u.startsWith(SITE + '/en/')) { const fr = SITE + u.slice(SITE.length + 3); const pf = prods.get(fr); const f = fr === SITE + '/' ? 'index.html' : decodeURIComponent(new URL(fr).pathname.slice(1)); out[u] = h((pf ? tpls[tplOf(pf)] + JSON.stringify(pf) : read(f)) + dict); continue; }
       const p = prods.get(u);
-      if (p) { out[u] = h(tpl + JSON.stringify(p)); continue; }
+      if (p) { out[u] = h(tpls[tplOf(p)] + JSON.stringify(p)); continue; }
       const f = u === SITE + '/' ? 'index.html' : decodeURIComponent(new URL(u).pathname.slice(1));
       out[u] = h(read(f));
     }
@@ -525,7 +546,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     if (urlPath === '/feeds/produits.xml' || urlPath === '/feeds/google.xml') { send('application/xml; charset=utf-8', feedXml()); return true; }
     if (urlPath === `/${INDEXNOW_KEY}.txt`) { send('text/plain; charset=utf-8', INDEXNOW_KEY); return true; }
 
-    if (urlPath === '/product.html' || urlPath === '/product' || urlPath === '/product/serum-anti-age') {
+    if (urlPath === '/product.html' || urlPath === '/product-signature.html' || urlPath === '/product-signature' || urlPath === '/product' || urlPath === '/product/serum-anti-age') {
       const q = new URL(req.url, 'http://x').searchParams;
       const id = q.get('id') || 'serum-anti-age-peptides';
       const p = find(RETIRED[id] || id);
@@ -541,7 +562,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       if (RETIRED[m[1]]) { res.writeHead(301, { Location: `/produits/${RETIRED[m[1]]}` }); res.end(); return true; }
       const p = find(m[1]);
       if (!p) return false;
-      fs.readFile(path.join(ROOT, 'product.html'), 'utf8', (err, html) => {
+      fs.readFile(path.join(ROOT, tplOf(p)), 'utf8', (err, html) => {
         if (err) { res.writeHead(500); res.end('Erreur'); return; }
         send('text/html; charset=utf-8', renderProduct(html, p), 'no-cache');
       });
@@ -556,7 +577,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     if (RETIRED_TO[slug] || RETIRED[slug]) return false;
     const p = find(slug);
     if (!p) return false;
-    fs.readFile(path.join(ROOT, 'product.html'), 'utf8', (err, html) => done(err ? null : renderProduct(html, transform ? transform(p) : p)));
+    fs.readFile(path.join(ROOT, tplOf(p)), 'utf8', (err, html) => done(err ? null : renderProduct(html, transform ? transform(p) : p)));
     return true;
   };
   return route;
