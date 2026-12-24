@@ -230,7 +230,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
   }
 
   /* Fiches « signature » (24/12/2026) : gabarit product-signature.html, contenu rempli ici pour les moteurs, les IA et l'anglais */
-  const SIGNATURE = new Set(['serum-anti-age-peptides']);
+  const SIGNATURE = new Set([]);
   const tplOf = p => SIGNATURE.has(p.id) ? 'product-signature.html' : 'product.html';
   function fillSignature(html, p) {
     const L = (a, f) => Array.isArray(a) ? a.map(f).join('') : '';
