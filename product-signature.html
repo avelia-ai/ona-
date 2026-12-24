@@ -198,6 +198,13 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .sig .ac ol{padding-left:18px}
 .sig .av{background:var(--blush);padding:84px 0}
 .sig .avh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.sig .rtg{display:inline-flex;align-items:center;gap:9px;margin:12px 0 20px;text-decoration:none;color:var(--tx)}
+.sig .rtg[hidden]{display:none}
+.sig .rtg-s{position:relative;display:inline-block;font-size:15px;letter-spacing:2.5px;line-height:1;color:#e6dcd5;white-space:nowrap}
+.sig .rtg-s i{position:absolute;left:0;top:0;overflow:hidden;font-style:normal;color:#c9a227;width:0}
+.sig .rtg b{font-size:14.5px;font-weight:600}
+.sig .rtg u{font-size:13.5px;color:var(--soft);text-underline-offset:3px;text-decoration-thickness:1px}
+.sig .rtg:hover u{color:var(--tx)}
 .sig .nt{text-align:right}
 .sig .nt b{font:400 76px/.8 var(--d);background:linear-gradient(160deg,#e2be86,#a8794a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sig .nt span{display:block;font-size:13px;color:var(--soft);margin-top:12px}
@@ -532,7 +539,7 @@ html body::before{content:none!important}
 .sig .rn{margin-top:22px}.sig .rv .mo{display:none}.sig .rv.all .mo{display:flex}.sig .vr{color:#2a7a4b}.sig .rv footer b{color:var(--ink);font-weight:600}.sig .rp{display:flex;gap:8px;margin-top:14px}.sig .rp button{width:74px;height:74px;border-radius:12px;overflow:hidden}.sig .rp img{width:100%;height:100%;object-fit:cover}
 .sig .gw{min-width:0}.sig .rl{white-space:nowrap}
 .sig button:focus-visible,.sig a:focus-visible,.sig summary:focus-visible{outline:2px solid #b4845a;outline-offset:3px}
-@media(max-width:980px){html{scroll-padding-top:66px}.sig .top{display:flex!important;flex-direction:column;align-items:stretch!important;gap:0!important}.sig .by{display:contents!important}.sig .by>*{order:3;margin-left:20px;margin-right:20px}.sig .by>.kr{display:flex!important;order:1;margin-top:32px}.sig .by>h1{display:block!important;order:1;margin:16px 20px 30px;font-size:clamp(30px,9vw,37px)}.sig .by>.btn{width:auto}.sig .by>.pr{display:none}.sig .gw{order:2;margin:0 20px}.sig .by>.bf{margin-top:34px}.sig .by>.ops{margin-top:0}
+@media(max-width:980px){html{scroll-padding-top:66px}.sig .top{display:flex!important;flex-direction:column;align-items:stretch!important;gap:0!important}.sig .by{display:contents!important}.sig .by>*{order:3;margin-left:20px;margin-right:20px}.sig .by>.kr{display:flex!important;order:1;margin-top:32px}.sig .by>h1{display:block!important;order:1;margin:16px 20px 14px;font-size:clamp(30px,9vw,37px)}.sig .by>.rtg{order:1;margin:0 20px 28px;align-self:flex-start}.sig .by>.btn{width:auto}.sig .by>.pr{display:none}.sig .gw{order:2;margin:0 20px}.sig .by>.bf{margin-top:34px}.sig .by>.ops{margin-top:0}
 .sig .rv.all{flex-wrap:nowrap}.sig .rv .mo{display:flex}.sig #rvAll{display:none}body{padding-bottom:76px}}
 </style>
 <style>
@@ -709,6 +716,7 @@ html body::before{content:none!important}
 <div class="gw pd-media" id="gal"><!--SSR:gal--></div>
 <div class="by">
  <div class="kr"><p class="k">Le sérum signature</p><a class="rl" id="rl" href="#res"><u>Voir les résultats</u></a></div><h1>Sérum Visage<br><span style="white-space:nowrap">Anti-âge <span class="g">aux Peptides</span></span></h1>
+ <a class="rtg" id="rtg" href="#reviews" hidden><span class="rtg-s" aria-hidden="true">★★★★★<i>★★★★★</i></span><b></b><u></u></a>
  <p class="pr">Le matin, dans le miroir, on ne lit plus la semaine sur votre visage.</p>
  <ul class="bf" id="bf"><!--SSR:bf--></ul>
  <div class="ops" id="ops" role="radiogroup" aria-label="Choisissez votre formule"><!--SSR:ops--></div>
@@ -899,8 +907,10 @@ const S=()=>{const r=$('#buy').getBoundingClientRect();{const o=r.bottom<0;$('#s
 
 /* avis publiés */
 fetch('/api/reviews?product='+ID).then(r=>r.json()).then(d=>{if(!d||!d.count){$('#rv').innerHTML='<p class="p">Partagez le premier avis après avoir essayé ce soin.</p>';return}
-const st=n=>'★'.repeat(n)+'☆'.repeat(5-n),ok=d.reviews.filter(r=>r.verified||r.gifted);
-if(ok.length>=5){const av=(ok.reduce((a,r)=>a+r.rating,0)/ok.length).toFixed(1).replace('.',EN?'.':',');document.querySelectorAll('[data-avg]').forEach(e=>e.textContent=av);$('[data-cnt5]').textContent='sur 5 · '+ok.length+' avis';$('.nt').hidden=false;$('#rl').innerHTML='<b>'+av+'</b> ★ <u>'+ok.length+' avis</u>';$('#rl').href='#reviews'}
+const st=n=>'★'.repeat(n)+'☆'.repeat(5-n),all=d.reviews;
+if(all.length){const nb=all.reduce((a,r)=>a+r.rating,0)/all.length,av=nb.toFixed(1).replace('.',EN?'.':',');
+document.querySelectorAll('[data-avg]').forEach(e=>e.textContent=av);$('[data-cnt5]').textContent='sur 5 · '+all.length+' avis';$('.nt').hidden=false;
+const nv=$('#rtg');if(nv){nv.querySelector('i').style.width=(nb/5*100).toFixed(2)+'%';nv.querySelector('b').textContent=av;nv.querySelector('u').textContent=all.length+' avis';nv.setAttribute('aria-label',av+' sur 5, '+all.length+' avis');nv.hidden=false}}
 $('#rv').innerHTML=d.reviews.map((r,i)=>`<article${i>2?' class="mo"':''}><span class="st" aria-label="${r.rating} / 5">${st(r.rating)}</span>${r.title?`<h3>${esc(r.title)}</h3>`:''}<p>${esc(r.text)}</p>${(r.photos||[]).length?`<div class="rp">${r.photos.map(u=>`<button type="button" data-zoom="${esc(u)}" aria-label="Agrandir la photo"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}<footer><b>${esc(r.name)}</b>${r.skin?` · <span>peau ${esc(String(r.skin).toLowerCase())}</span>`:''}<br><span>${new Date(r.date).toLocaleDateString(EN?'en-US':'fr-FR',{day:'numeric',month:'long',year:'numeric'})}</span>${r.verified?' · <span class="vr">✓ Achat vérifié</span>':''}${r.gifted?' · <span class="vr">Produit offert</span>':''}</footer></article>`).join('');
 if(d.count>3){const b=$('#rvAll');b.hidden=false;b.textContent='Voir les '+d.count+' avis';b.onclick=()=>{$('#rv').classList.add('all');b.hidden=true}}}).catch(()=>{});
 $('#rvNew').onclick=()=>window.openReview&&openReview();if(location.hash==='#avis')(function w(n){product&&window.openReview?(document.getElementById('reviews').scrollIntoView(),openReview()):n&&setTimeout(()=>w(n-1),150)})(40);
