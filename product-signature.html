@@ -526,7 +526,8 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 html body::before{content:none!important}
 .header{height:66px}html{scroll-padding-top:80px}
 .sig .btn b{letter-spacing:.04em}.sig .btn b::before{content:"·";margin-right:9px}.sig .btn.ok{background:linear-gradient(135deg,#2f7d52,#1d5a39)!important;color:#fff}
-.sig .pp:empty{display:none}.sig .pp{margin-top:12px;text-align:center}
+/* jamais display:none : PayPal n'affiche rien dans un bloc masqué */
+.sig .pp{margin-top:12px;text-align:center}.sig .pp[data-wait]{margin-top:0;height:0;overflow:hidden;opacity:0;pointer-events:none}
 .sig .ra{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:34px}.sig .b2{border-radius:14px;box-shadow:inset 0 0 0 1px var(--bx);color:var(--bx);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:15px 26px;transition:.3s}.sig .b2:hover{background:var(--bx);color:#fff}
 .sig .rn{margin-top:22px}.sig .rv .mo{display:none}.sig .rv.all .mo{display:flex}.sig .vr{color:#2a7a4b}.sig .rv footer b{color:var(--ink);font-weight:600}.sig .rp{display:flex;gap:8px;margin-top:14px}.sig .rp button{width:74px;height:74px;border-radius:12px;overflow:hidden}.sig .rp img{width:100%;height:100%;object-fit:cover}
 .sig .gw{min-width:0}.sig .rl{white-space:nowrap}
@@ -712,7 +713,7 @@ html body::before{content:none!important}
  <ul class="bf" id="bf"><!--SSR:bf--></ul>
  <div class="ops" id="ops" role="radiogroup" aria-label="Choisissez votre formule"><!--SSR:ops--></div>
  <button type="button" class="btn" id="buy"><span>J'ajoute au panier</span> <b data-solo></b></button>
- <div id="pd4x" class="pp"></div>
+ <div id="pd4x" class="pp" data-wait></div>
  <div class="un"><span id="pj"><b id="pjv"></b> par jour</span><span id="dlw">Livré en France vers <b id="dl"></b></span><span>30 jours pour changer d'avis</span></div>
  <div class="gf"><div class="ph"><img src="/bombe-bain-menthe-eucalyptus.jpg" alt="Bombe de bain" loading="lazy" decoding="async"><img src="/cadeau-guide-beaute.jpg" alt="Guide Beauté" loading="lazy" decoding="async"></div><div><em>Vos cadeaux, offerts.</em><span>Une bombe de bain menthe &amp; eucalyptus dans votre colis, et le Guide Beauté Onaé par e-mail.</span></div></div>
  <div class="ac"><details><summary>Le soin en détail</summary><div><!--SSR:desc--></div></details><details><summary>Comment l'utiliser</summary><div><ol id="how"><!--SSR:how--></ol></div></details><details><summary>Ingrédients</summary><div id="inci" style="font-size:12.5px"><!--SSR:inci--></div></details><details><summary>Livraison et retours</summary><div>Livraison offerte en France et en Europe. Expédié sous 24 h, livré 3 à 4 jours après la commande en France. Vous avez 30 jours pour nous renvoyer un produit non ouvert ; les frais de retour vous sont remboursés jusqu'à 6 €.</div></details><!--SSR:journal--></div>
@@ -1001,7 +1002,7 @@ $('#rvNew').onclick=()=>window.openReview&&openReview();if(location.hash==='#avi
     P.Messages({
       amount: v, placement: 'product', currency: window.ONAE_CUR === 'usd' ? 'USD' : 'EUR',
       style: { layout: 'text', logo: { type: 'primary', position: 'left' }, text: { color: 'black', size: 12, align: 'center' } },
-          }).render('#pd4x');
+          }).render('#pd4x').then(function(){ var n=0, t=setInterval(function(){ var fr=el.querySelector('iframe'); if(fr&&fr.offsetHeight>10){ clearInterval(t); el.removeAttribute('data-wait'); } else if(++n>40) clearInterval(t); },250); }).catch(function(){});
   }
   window.__pp4x = draw;
   function go(){
