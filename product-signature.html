@@ -533,8 +533,27 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 html body::before{content:none!important}
 .header{height:66px}html{scroll-padding-top:80px}
 .sig .btn b{letter-spacing:.04em}.sig .btn b::before{content:"·";margin-right:9px}.sig .btn.ok{background:linear-gradient(135deg,#2f7d52,#1d5a39)!important;color:#fff}
-/* jamais display:none : PayPal n'affiche rien dans un bloc masqué */
-.sig .pp{margin-top:12px;text-align:center}.sig .pp[data-wait]{margin-top:0;height:0;overflow:hidden;opacity:0;pointer-events:none}
+/* 4X PayPal : écrin + message officiel. Jamais display:none : PayPal n'affiche rien dans un bloc masqué */
+.sig .pp{text-align:center;padding-top:11px;border-top:1px solid var(--line);min-height:18px}
+.sig .x4{position:relative;overflow:hidden;margin-top:14px;padding:15px 18px 13px;border-radius:18px;background:linear-gradient(150deg,#fffaf7,var(--blush));box-shadow:inset 0 0 0 1px var(--line)}
+.sig .x4[data-wait]{visibility:hidden;height:0!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;box-shadow:none}
+.sig .x4::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(226,190,134,.3) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:130% 0;animation:x4sh 7s ease-in-out infinite}
+@keyframes x4sh{0%,58%{background-position:130% 0}86%,100%{background-position:-30% 0}}
+.sig .x4-t{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.sig .x4-h{font-family:var(--d);font-size:19px;line-height:1.1}
+.sig .x4-g{font:600 9.5px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:#fffaf4;background:linear-gradient(135deg,#c79a63,#9d6f45);padding:7px 10px;border-radius:999px;white-space:nowrap}
+.sig .x4-l{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:12px}
+.sig .x4-l::before{content:"";position:absolute;left:12.5%;right:12.5%;top:11px;height:1px;background:linear-gradient(90deg,var(--or),rgba(180,132,90,.3));transform-origin:left;transform:scaleX(0);transition:transform 1.3s cubic-bezier(.2,.7,.2,1) .25s}
+.sig .x4.in .x4-l::before{transform:scaleX(1)}
+.sig .x4-s{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(5px);transition:opacity .55s,transform .55s}
+.sig .x4.in .x4-s{opacity:1;transform:none}
+.sig .x4.in .x4-s:nth-child(2){transition-delay:.3s}.sig .x4.in .x4-s:nth-child(3){transition-delay:.6s}.sig .x4.in .x4-s:nth-child(4){transition-delay:.9s}
+.sig .x4-s b{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font:400 13px/1 var(--d);color:var(--or);background:#fffaf7;box-shadow:inset 0 0 0 1px var(--line)}
+.sig .x4-s:first-child b{color:#fffaf4;background:linear-gradient(135deg,#c79a63,#9d6f45);box-shadow:0 0 0 4px rgba(226,190,134,.22)}
+.sig .x4-s span{font-size:10.5px;letter-spacing:.03em;color:var(--soft);text-align:center}
+.sig .x4-s:first-child span{color:var(--ink);font-weight:500}
+@media(prefers-reduced-motion:reduce){.sig .x4::after{animation:none}.sig .x4-l::before,.sig .x4-s{transition:none}}
+@media(max-width:420px){.sig .x4{padding:13px 14px 11px}.sig .x4-h{font-size:17px}.sig .x4-g{font-size:9px;padding:6px 8px}.sig .x4-s span{font-size:9.5px}}
 .sig .ra{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:34px}.sig .b2{border-radius:14px;box-shadow:inset 0 0 0 1px var(--bx);color:var(--bx);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:15px 26px;transition:.3s}.sig .b2:hover{background:var(--bx);color:#fff}
 .sig .rn{margin-top:22px}.sig .rv .mo{display:none}.sig .rv.all .mo{display:flex}.sig .vr{color:#2a7a4b}.sig .rv footer b{color:var(--ink);font-weight:600}.sig .rp{display:flex;gap:8px;margin-top:14px}.sig .rp button{width:74px;height:74px;border-radius:12px;overflow:hidden}.sig .rp img{width:100%;height:100%;object-fit:cover}
 .sig .gw{min-width:0}.sig .rl{white-space:nowrap}
@@ -721,7 +740,7 @@ html body::before{content:none!important}
  <ul class="bf" id="bf"><!--SSR:bf--></ul>
  <div class="ops" id="ops" role="radiogroup" aria-label="Choisissez votre formule"><!--SSR:ops--></div>
  <button type="button" class="btn" id="buy"><span>J'ajoute au panier</span> <b data-solo></b></button>
- <div id="pd4x" class="pp" data-wait></div>
+ <div class="x4" id="pd4xW" data-wait><div class="x4-t"><span class="x4-h">Votre rituel, <span class="g">en 4 fois.</span></span><span class="x4-g">Avec PayPal</span></div><div class="x4-l" aria-hidden="true"><div class="x4-s"><b>1</b><span>Aujourd'hui</span></div><div class="x4-s"><b>2</b><span>Dans 1 mois</span></div><div class="x4-s"><b>3</b><span>Dans 2 mois</span></div><div class="x4-s"><b>4</b><span>Dans 3 mois</span></div></div><div id="pd4x" class="pp"></div></div>
  <div class="un"><span id="pj"><b id="pjv"></b> par jour</span><span id="dlw">Livré en France vers <b id="dl"></b></span><span>30 jours pour changer d'avis</span></div>
  <div class="gf"><div class="ph"><img src="/bombe-bain-menthe-eucalyptus.jpg" alt="Bombe de bain" loading="lazy" decoding="async"><img src="/cadeau-guide-beaute.jpg" alt="Guide Beauté" loading="lazy" decoding="async"></div><div><em>Vos cadeaux, offerts.</em><span>Une bombe de bain menthe &amp; eucalyptus dans votre colis, et le Guide Beauté Onaé par e-mail.</span></div></div>
  <div class="ac"><details><summary>Le soin en détail</summary><div><!--SSR:desc--></div></details><details><summary>Comment l'utiliser</summary><div><ol id="how"><!--SSR:how--></ol></div></details><details><summary>Ingrédients</summary><div id="inci" style="font-size:12.5px"><!--SSR:inci--></div></details><details><summary>Livraison et retours</summary><div>Livraison offerte en France et en Europe. Expédié sous 24 h, livré 3 à 4 jours après la commande en France. Vous avez 30 jours pour nous renvoyer un produit non ouvert ; les frais de retour vous sont remboursés jusqu'à 6 €.</div></details><!--SSR:journal--></div>
@@ -1003,16 +1022,25 @@ $('#rvNew').onclick=()=>window.openReview&&openReview();if(location.hash==='#avi
 /* 4X PayPal : message officiel, recalculé selon la formule ; rien ne s'affiche si PayPal ne répond pas */
 (function(){
   var P = null, last = 0;
+  function show(W){
+    if (W.dataset.seen) return; W.dataset.seen = '1';
+    /* Pay in 4 américain : les échéances ne sont pas mensuelles → libellés neutres */
+    if (window.ONAE_CUR === 'usd') { var L = ['Today', '2nd payment', '3rd payment', '4th payment'];
+      W.querySelectorAll('.x4-s span').forEach(function(s, i){ s.textContent = L[i] || s.textContent; }); }
+    if (!window.IntersectionObserver) { W.classList.add('in'); return; }
+    var o = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { W.classList.add('in'); o.disconnect(); } }); }, { threshold: .3 });
+    o.observe(W);
+  }
   function amount(){
     try { var b = product && product.bundles.find(function(x){ return x.id === currentBundle; }); return b ? Number(b.price_raw) || 0 : 0; } catch(_) { return 0; }
   }
   function draw(){
-    var el = document.getElementById('pd4x'); if (!el || !P || !P.Messages) return;
+    var el = document.getElementById('pd4x'), W = document.getElementById('pd4xW'); if (!el || !W || !P || !P.Messages) return;
     var v = amount(); if (!v || Math.abs(v - last) < 0.005) return; last = v;
     P.Messages({
       amount: v, placement: 'product', currency: window.ONAE_CUR === 'usd' ? 'USD' : 'EUR',
       style: { layout: 'text', logo: { type: 'primary', position: 'left' }, text: { color: 'black', size: 12, align: 'center' } },
-          }).render('#pd4x').then(function(){ var n=0, t=setInterval(function(){ var fr=el.querySelector('iframe'); if(fr&&fr.offsetHeight>10){ clearInterval(t); el.removeAttribute('data-wait'); } else if(++n>40) clearInterval(t); },250); }).catch(function(){});
+          }).render('#pd4x').then(function(){ var n=0, t=setInterval(function(){ var fr=el.querySelector('iframe'); if(fr&&fr.offsetHeight>10){ clearInterval(t); W.removeAttribute('data-wait'); show(W); } else if(++n>40) clearInterval(t); },250); }).catch(function(){});
   }
   window.__pp4x = draw;
   function go(){
