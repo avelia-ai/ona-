@@ -230,13 +230,24 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
   }
 
   /* Fiches « signature » (24/12/2026) : gabarit product-signature.html, contenu rempli ici pour les moteurs, les IA et l'anglais */
-  const SIGNATURE = new Set([]);
+  const SIGNATURE = new Set(['serum-anti-age-peptides']);
   const tplOf = p => SIGNATURE.has(p.id) ? 'product-signature.html' : 'product.html';
   function fillSignature(html, p) {
     const L = (a, f) => Array.isArray(a) ? a.map(f).join('') : '';
     const arts = journal().filter(a => (a.products || []).includes(p.id)).slice(0, 4);
+    /* carrousel photo : mêmes photos et même ordre que product.html (gallery_lead puis gallery) */
+    const ph = [].concat(p.gallery_lead || [], (p.gallery || []).length ? p.gallery : (p.image ? [p.image] : []));
+    const nm = fullName(p).trim();
+    const alt = (src, i) => { if (i === 0) return p.image_alt || nm;
+      const R = [[/avant-apres-[23]/, 'Avant / après, 2e testeuse'], [/avant-apres/, 'Avant / après d\u2019une testeuse'], [/texture/, 'Texture'], [/avantages/, 'Ses avantages en image'], [/details/, 'Formule et résultats du test d\u2019usage'], [/comparatif/, 'Comparatif avec un soin classique'], [/infographie|science|peptides\.jpg/, 'Ses actifs expliqués'], [/principale|packshot/, 'Flacon et emballage']];
+      const f = R.find(([re]) => re.test(src)); return f ? `${f[1]} : ${nm}` : `${nm}, photo ${i + 1}`; };
+    const gal = `<div class="gallery" id="gallery">${ph.map((x, i) => `<div class="gallery-slide${i ? '' : ' active'}" style="background:${esc(p.page_bg || '#fbf3f1')}"><img ${i ? `data-src="/${esc(x)}" decoding="async"` : `src="/${esc(x)}" fetchpriority="high"`} alt="${esc(alt(x, i))}"></div>`).join('')}`
+      + (ph.length > 1 ? `<button type="button" class="gallery-prev" aria-label="Précédent">\u2039</button><button type="button" class="gallery-next" aria-label="Suivant">\u203a</button><div class="gallery-dots">${ph.map((_, i) => `<span${i ? '' : ' class="active"'}></span>`).join('')}</div>` : '')
+      + (p.badge ? `<span class="badge-pill">${esc(p.badge)}</span>` : '') + '</div>'
+      + (ph.length > 1 ? `<div class="pd-thumbs">${ph.map((x, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="Photo ${i + 1}"><img src="/${esc(x)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : '');
     const S = {
-      bf: L(p.benefits, b => `<li><b>${esc(b.title)}</b><span>${esc(b.desc)}</span></li>`),
+      gal,
+      bf: L(p.benefits, b => `<li><b>${esc(b === p.benefits[0] ? 'Des rides qui se font discrètes' : b.title)}</b><span>${esc(b.desc)}</span></li>`),
       ops: L(p.bundles, b => `<p><span>${esc(b.name)}</span> : <span>${esc(b.price)}</span></p>`),
       desc: `<p>${esc(p.description || '')}</p>`,
       how: L(p.how_to_use, x => `<li>${esc(x.desc)}</li>`),

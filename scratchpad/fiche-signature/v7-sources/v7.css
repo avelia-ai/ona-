@@ -1,0 +1,32 @@
+/* ── v7 : décor 3D, porcelaine et or, film de la goutte ── */
+.sig .sc{background:#f8cfd2}
+.sig .sc .pl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;transition:opacity .8s}
+.sig .sc .pl.on{opacity:1}
+.sig .sc .pl[data-set=solo]{animation:zm 2.6s cubic-bezier(.2,.8,.2,1) both;opacity:1}
+@keyframes zm{from{transform:scale(1.09)}}
+.sig .sc .ry{position:absolute;inset:-20%;z-index:4;pointer-events:none;background:linear-gradient(112deg,transparent 44%,rgba(255,250,240,.34) 50%,transparent 56%) no-repeat;background-size:260% 100%;background-position:120% 0;animation:gl 7.5s 1.2s ease-in-out infinite}
+.sig .rl{color:var(--tx)}.sig .rl u{color:var(--tx)}
+.sig .vl{background:#2a1c22!important;isolation:isolate}
+.sig .vl .skn{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.sig .vl.nogl{background:radial-gradient(70% 90% at 30% 60%,#a13a5f,#5d1833 45%,#23070f 100%)!important}
+.sig .vl .l1{color:#d9cdd0}
+.sig .vl #fa .dm{color:#d9cdd0}
+.sig .vl #fa .on .dm{color:#e0b3bd}
+.sig .vl #fa .up span,.sig .vl li span{color:#ecd3d1}
+.sig .vl .h,.sig .vl #fa .up b{text-shadow:0 1px 18px rgba(40,5,20,.45)}
+.sig .vs .bo{filter:drop-shadow(0 26px 22px rgba(40,4,18,.55)) grayscale(.85) brightness(.7)}
+.sig .vl.b1 .bo{filter:drop-shadow(0 26px 22px rgba(60,8,25,.5)) grayscale(0) brightness(1)}
+.sig .lq{background:radial-gradient(75% 95% at 28% 52%,#6a1c39 0%,#3f0f22 52%,#1f060d 100%)}
+.sig .hal{background:radial-gradient(closest-side,rgba(255,150,160,.30),rgba(255,120,140,.09) 55%,transparent)}
+.sig .go{aspect-ratio:1/1;cursor:default;margin:-40px -30px}
+.sig .go video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-mask:radial-gradient(50% 52% at 50% 50%,#000 62%,transparent 99%);mask:radial-gradient(50% 52% at 50% 50%,#000 62%,transparent 99%)}
+.sig .lq .pn{opacity:1;transform:none;width:56px;height:56px;margin:-28px}
+.sig .lq .pn::before{inset:10px;background:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.0);transition:.5s}
+.sig .lq .pn:hover::before{box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
+.sig .lq .pn.on::before{inset:7px;box-shadow:0 0 0 1.5px #fff6e6,0 0 22px 4px var(--pc)}
+.sig .lq .pn::after{inset:7px}
+.sig .tn{position:absolute;width:74%;aspect-ratio:1/.62;margin:-23% 0 0 -37%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,var(--c),transparent);mix-blend-mode:soft-light;opacity:0}
+.sig .tn.go{animation:tn 3.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes tn{0%{opacity:0;transform:scale(.1)}22%{opacity:1}100%{opacity:.42;transform:none}}
+@media(max-width:980px){.sig .go{margin:-6px -20px -26px}.sig .gal .sc.sc,.sig .gal .t.t{aspect-ratio:1/.96!important}.sig .sc .pl{object-position:50% 40%}.sig .vl .vt{padding-top:34px}}
+@media(prefers-reduced-motion:reduce){.sig .tn{opacity:.4}}
