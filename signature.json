@@ -1,0 +1,2490 @@
+{
+ "sn": {
+  "serum-anti-age-peptides": "Sérum Peptides",
+  "huile-fortifiante-romarin": "Huile Romarin",
+  "masque-cheveux-keratine": "Masque Kératine",
+  "shampoing-keratine": "Shampoing Kératine",
+  "shampoing-boucles": "Shampoing Boucles",
+  "apres-shampoing-hydratant": "Après-shampoing",
+  "shampoing-sec-quick-refresh": "Shampoing sec",
+  "apres-shampoing-agrumes": "Après-shampoing Agrumes",
+  "shampoing-doux-hydratant": "Shampoing doux",
+  "gommage-cuir-chevelu-romarin-menthe": "Gommage",
+  "brume-capillaire-keratine": "Brume Kératine",
+  "serum-cuir-chevelu-revitalisant": "Sérum Cuir chevelu",
+  "creme-anti-age-peptides": "Crème Peptides",
+  "serum-gelee-prebiotiques": "Sérum Prébiotiques",
+  "serum-booster-cafeine": "Sérum Caféine",
+  "serum-vitamine-c-boost": "Sérum Vitamine C",
+  "serum-correcteur-pigmentation": "Sérum Pigmentation",
+  "serum-alternatif-retinol": "Sérum alternatif Rétinol",
+  "creme-contour-yeux-lissante": "Contour des yeux lissant",
+  "gel-contour-yeux-hydratation-booster": "Sérum Contour des yeux",
+  "creme-contour-yeux-peptides": "Contour des yeux Peptides",
+  "serum-contour-yeux-retinol": "Contour alternatif Rétinol",
+  "creme-contour-cannabidiol": "Contour des yeux Cannabidiol",
+  "patchs-yeux-hydrogel-anti-fatigue": "Patchs",
+  "patchs-yeux-cafeine-vitamine-c": "Patchs",
+  "patchs-yeux-niacinamide-acide-hyaluronique": "Patchs",
+  "peeling-visage-aha": "Peeling AHA",
+  "serum-niacinamide": "Sérum Niacinamide",
+  "serum-hydratant-reparateur": "Sérum Hydratant",
+  "creme-onctueuse-nourrissante": "Crème Onctueuse",
+  "creme-alternative-retinol": "Crème alternative Rétinol",
+  "soin-hydratant-cheveux-boucles": "Soin Boucles",
+  "brume-capillaire-anti-frisottis": "Brume Anti-frisottis",
+  "creme-anti-rides-acide-hyaluronique": "Crème Hyaluronique",
+  "brume-visage-prebiotiques-acide-hyaluronique": "Brume Prébiotiques",
+  "creme-jour-hydratante-anti-age": "Crème de Jour"
+ },
+ "p": {
+  "serum-anti-age-peptides": {
+   "pep": 1,
+   "k": "Le sérum signature",
+   "n": "Le sérum",
+   "l": [
+    "Votre peau est épuisée.",
+    "Rendez-lui son éclat."
+   ],
+   "f": [
+    "Ce soir,",
+    "tout commence.",
+    "Deux pressions sur peau propre. La suite, votre miroir vous la racontera."
+   ],
+   "ba": [
+    "ba-peptides-1",
+    "ba-peptides-4",
+    "ba-peptides-2",
+    "ba-peptides-3"
+   ],
+   "im": 0.352
+  },
+  "creme-anti-age-peptides": {
+   "k": "La crème qui retend",
+   "n": "La crème",
+   "l": [
+    "Votre peau se relâche.",
+    "Redonnez-lui de la tenue."
+   ],
+   "f": [
+    "Ce soir,",
+    "enveloppez-vous.",
+    "Une noisette, un massage qui remonte. Le reste se passe pendant votre sommeil."
+   ],
+   "sc": {
+    "av": "froisse",
+    "ap": "creme",
+    "u": [
+     "#2a0b1a",
+     "#c4637b",
+     "#ffe3d6"
+    ],
+    "v": [
+     "#231419",
+     "#a88b90"
+    ]
+   },
+   "g": [
+    "creme",
+    "#f7d9d3",
+    "#c98a8c"
+   ],
+   "r": [
+    "Elle se tient.",
+    "La peau paraît plus souple, plus confortable, dès le réveil.",
+    "Elle rebondit.",
+    "Les traits semblent moins creusés, les contours mieux dessinés.",
+    "Elle rayonne.",
+    "Une peau visiblement plus ferme, repulpée, éclatante."
+   ],
+   "ba": [
+    "ba-creme-peptides-1",
+    "ba-creme-peptides-2",
+    "ba-creme-peptides-3",
+    "ba-creme-peptides-4"
+   ],
+   "im": 0.211
+  },
+  "serum-gelee-prebiotiques": {
+   "k": "Le sérum équilibre",
+   "n": "Le sérum",
+   "l": [
+    "Votre peau s'enflamme pour un rien.",
+    "Rendez-lui la paix."
+   ],
+   "f": [
+    "Ce soir,",
+    "faites la paix.",
+    "Trois à quatre gouttes de gelée fraîche, tapotées du bout des doigts."
+   ],
+   "sc": {
+    "av": "braise",
+    "ap": "bulles",
+    "u": [
+     "#1c0f33",
+     "#7d5bb0",
+     "#f0dcff"
+    ],
+    "v": [
+     "#0f0808",
+     "#6d5250"
+    ]
+   },
+   "g": [
+    "clair",
+    "#cbb6f2",
+    "#7a5fc0"
+   ],
+   "r": [
+    "Elle se calme.",
+    "Moins de réactions, une peau qui se sent enfin tranquille.",
+    "Elle s'éclaircit.",
+    "Les imperfections se font plus discrètes, le grain paraît plus net.",
+    "Elle est en équilibre.",
+    "Un teint plus éclatant, une peau repulpée qui vous laisse vivre."
+   ],
+   "ba": [
+    "ba-prebiotiques-1",
+    "ba-prebiotiques-2",
+    "ba-prebiotiques-3",
+    "ba-prebiotiques-4"
+   ],
+   "im": 0.344
+  },
+  "serum-booster-cafeine": {
+   "k": "Le sérum réveil",
+   "n": "Le sérum",
+   "l": [
+    "Votre teint dort encore.",
+    "Réveillez-le."
+   ],
+   "f": [
+    "Demain matin,",
+    "sautez du lit.",
+    "Une à deux pressions au réveil. Votre visage démarre avant vous."
+   ],
+   "sc": {
+    "av": "fumee",
+    "ap": "aube",
+    "u": [
+     "#101a33",
+     "#5d7fb8",
+     "#ffd9cf"
+    ],
+    "v": [
+     "#15161c",
+     "#9a9aa6"
+    ]
+   },
+   "g": [
+    "clair",
+    "#b9d3f5",
+    "#4f7fc4"
+   ],
+   "r": [
+    "Il se réveille.",
+    "Un teint moins brouillé, même quand la nuit a été courte.",
+    "Il se défroisse.",
+    "Les traits paraissent reposés, le regard plus ouvert.",
+    "Il a la forme.",
+    "Une mine reboostée et lumineuse, café ou pas."
+   ],
+   "ba": [
+    "ba-cafeine-1",
+    "ba-cafeine-2",
+    "ba-cafeine-3",
+    "ba-cafeine-4"
+   ],
+   "im": 0.349
+  },
+  "serum-vitamine-c-boost": {
+   "k": "Le sérum lumière",
+   "n": "Le sérum",
+   "l": [
+    "Votre éclat s'est terni.",
+    "Rallumez la lumière."
+   ],
+   "f": [
+    "Demain matin,",
+    "captez la lumière.",
+    "Une à deux pressions, puis votre crème et votre protection solaire. L'éclat fait le reste."
+   ],
+   "sc": {
+    "av": "patine",
+    "ap": "soleil",
+    "u": [
+     "#2c1204",
+     "#d9862a",
+     "#fff0c2"
+    ],
+    "v": [
+     "#120e0a",
+     "#8a7c62"
+    ]
+   },
+   "g": [
+    "clair",
+    "#ffd48a",
+    "#c97f1e"
+   ],
+   "r": [
+    "La lumière revient.",
+    "Le teint paraît moins gris, la peau plus fraîche.",
+    "Le teint s'unifie.",
+    "Une peau plus lisse, plus régulière, qui capte la lumière.",
+    "On le remarque.",
+    "Bonne mine sans maquillage, ridules plus discrètes."
+   ],
+   "ba": [
+    "ba-vitc-1",
+    "ba-vitc-2",
+    "ba-vitc-3"
+   ],
+   "im": 0.288
+  },
+  "serum-correcteur-pigmentation": {
+   "k": "Le sérum teint net",
+   "n": "Le sérum",
+   "l": [
+    "Votre teint garde des traces.",
+    "Rendez-lui son unité."
+   ],
+   "f": [
+    "Ce soir,",
+    "repartez à blanc.",
+    "Une à deux pressions, en insistant sur les taches. La régularité fait la différence."
+   ],
+   "sc": {
+    "av": "encre",
+    "ap": "nacre",
+    "u": [
+     "#2a1420",
+     "#c98f86",
+     "#fff1e4"
+    ],
+    "v": [
+     "#171012",
+     "#c9b8ae"
+    ]
+   },
+   "g": [
+    "lait",
+    "#fbeee2",
+    "#c9a48c"
+   ],
+   "r": [
+    "Les contrastes s'adoucissent.",
+    "Le teint paraît plus homogène, la peau plus lumineuse.",
+    "Les taches s'estompent.",
+    "Elles se fondent peu à peu dans le teint.",
+    "Vous sortez sans rien cacher.",
+    "Un teint visiblement plus uni, éclatant."
+   ],
+   "ba": [
+    "ba-pigmentation-1",
+    "ba-pigmentation-2",
+    "ba-pigmentation-3",
+    "ba-pigmentation-4",
+    "ba-pigmentation-5"
+   ],
+   "im": 0.341
+  },
+  "serum-alternatif-retinol": {
+   "k": "Le sérum lissant",
+   "n": "Le sérum",
+   "l": [
+    "Le temps creuse des sillons.",
+    "Lissez-les, sans brusquer."
+   ],
+   "f": [
+    "Ce soir,",
+    "la douceur suffit.",
+    "Une à deux pressions sur peau propre, même si le rétinol n'a jamais voulu de vous."
+   ],
+   "sc": {
+    "av": "dune",
+    "ap": "soie",
+    "u": [
+     "#2a1206",
+     "#b86a24",
+     "#ffe2a8"
+    ],
+    "v": [
+     "#24180f",
+     "#b59a7c"
+    ]
+   },
+   "g": [
+    "lait",
+    "#f3e6fb",
+    "#a97fc4"
+   ],
+   "r": [
+    "Le grain s'affine.",
+    "La peau est plus douce sous les doigts, sans tiraillement.",
+    "Les ridules s'adoucissent.",
+    "Les traits paraissent plus lisses, le teint ravivé.",
+    "La peau est neuve.",
+    "Plus lisse, plus nette, plus lumineuse. Et toujours confortable."
+   ],
+   "ba": [
+    "ba-retinol-1",
+    "ba-retinol-2",
+    "ba-retinol-3"
+   ],
+   "im": 0.301
+  },
+  "creme-alternative-retinol": {
+   "k": "La crème sève",
+   "n": "La crème",
+   "l": [
+    "Votre peau s'est fanée.",
+    "Rendez-lui sa sève."
+   ],
+   "f": [
+    "Ce soir,",
+    "laissez-la refleurir.",
+    "Une à deux pressions, de l'intérieur du visage vers l'extérieur. Un geste, une nuit."
+   ],
+   "sc": {
+    "av": "feuille",
+    "ap": "creme",
+    "u": [
+     "#211706",
+     "#bb8f3e",
+     "#fff3c8"
+    ],
+    "v": [
+     "#1c1208",
+     "#9a7d55"
+    ]
+   },
+   "g": [
+    "creme",
+    "#fff6e3",
+    "#cdb079"
+   ],
+   "r": [
+    "Elle boit.",
+    "La peau est nourrie, souple, enfin confortable.",
+    "Elle se lisse.",
+    "Les rides paraissent adoucies, les traits détendus.",
+    "Elle refleurit.",
+    "Une peau repulpée, un teint plus lumineux."
+   ],
+   "ba": [
+    "ba-creme-retinol-1",
+    "ba-creme-retinol-2",
+    "ba-creme-retinol-3"
+   ],
+   "im": 0.233
+  },
+  "peeling-visage-aha": {
+   "k": "Le peeling peau neuve",
+   "n": "Le peeling",
+   "l": [
+    "Votre peau a perdu son poli.",
+    "Révélez sa matière."
+   ],
+   "f": [
+    "Un soir par semaine,",
+    "changez de peau.",
+    "Quelques gouttes, une nuit, une à deux fois par semaine. Protection solaire le matin."
+   ],
+   "sc": {
+    "av": "pierre",
+    "ap": "marbre",
+    "u": [
+     "#240916",
+     "#a83e63",
+     "#ffd9dd"
+    ],
+    "v": [
+     "#171214",
+     "#a3969a"
+    ]
+   },
+   "g": [
+    "clair",
+    "#ffb9cb",
+    "#c04d76"
+   ],
+   "r": [
+    "Le grain se polit.",
+    "Au toucher, la peau est déjà plus lisse.",
+    "Le teint s'éclaire.",
+    "Moins de voile, plus de lumière au réveil.",
+    "La peau repart de zéro.",
+    "Un teint plus uniforme, une surface nette et éclatante."
+   ],
+   "ba": [
+    "ba-peeling-1",
+    "ba-peeling-2",
+    "ba-peeling-3"
+   ],
+   "im": 0.359
+  },
+  "serum-niacinamide": {
+   "k": "Le sérum barrière",
+   "n": "Le sérum",
+   "l": [
+    "Votre barrière s'est défaite.",
+    "Resserrez les mailles."
+   ],
+   "f": [
+    "Ce soir,",
+    "refermez les brèches.",
+    "Une à deux pressions, du centre du visage vers l'extérieur. Matin et soir, sans y penser."
+   ],
+   "sc": {
+    "av": "alveoles",
+    "ap": "ruche",
+    "u": [
+     "#290a1c",
+     "#b4557f",
+     "#ffe3e6"
+    ],
+    "v": [
+     "#140d11",
+     "#a08a92"
+    ]
+   },
+   "g": [
+    "clair",
+    "#ffc9d6",
+    "#c9607f"
+   ],
+   "r": [
+    "Elle s'équilibre.",
+    "Moins de brillances, une peau qui tient la journée.",
+    "Elle se resserre.",
+    "Le grain paraît plus net, les marques plus discrètes.",
+    "Elle résiste.",
+    "Un teint uni et lumineux, une peau lissée et réhydratée."
+   ],
+   "ba": [
+    "ba-niacinamide-1",
+    "ba-niacinamide-2",
+    "ba-niacinamide-3"
+   ],
+   "im": 0.214
+  },
+  "serum-hydratant-reparateur": {
+   "k": "Le sérum source",
+   "n": "Le sérum",
+   "l": [
+    "Votre peau crie sa soif.",
+    "Donnez-lui la source."
+   ],
+   "f": [
+    "Ce soir,",
+    "étanchez sa soif.",
+    "Une à deux pressions, une texture légère comme l'air. Votre peau boit tout."
+   ],
+   "sc": {
+    "av": "terre",
+    "ap": "eau",
+    "u": [
+     "#330d1d",
+     "#c8607a",
+     "#ffe6e2"
+    ],
+    "v": [
+     "#1c0f0b",
+     "#b0846e"
+    ]
+   },
+   "g": [
+    "lait",
+    "#ffd3d6",
+    "#d9808e"
+   ],
+   "r": [
+    "Elle se désaltère.",
+    "Fini les tiraillements après la douche.",
+    "Elle s'apaise.",
+    "Les rougeurs paraissent plus discrètes, la peau détendue.",
+    "Elle déborde de vie.",
+    "Un teint plus éclatant, un visage défatigué."
+   ],
+   "ba": [
+    "ba-hydratant-1",
+    "ba-hydratant-2",
+    "ba-hydratant-3",
+    "ba-hydratant-4"
+   ],
+   "im": 0.288
+  },
+  "creme-onctueuse-nourrissante": {
+   "k": "La crème cocon",
+   "n": "La crème",
+   "l": [
+    "Votre peau est devenue rêche.",
+    "Rendez-lui sa douceur."
+   ],
+   "f": [
+    "Ce soir,",
+    "blottissez-vous.",
+    "Réchauffez une pression entre vos doigts, puis massez. C'est votre peau qui dit merci."
+   ],
+   "sc": {
+    "av": "cuir",
+    "ap": "creme",
+    "u": [
+     "#2c0f12",
+     "#cf8d72",
+     "#fff0e2"
+    ],
+    "v": [
+     "#190f0c",
+     "#8f6a58"
+    ]
+   },
+   "g": [
+    "creme",
+    "#fffaf2",
+    "#cbb49c"
+   ],
+   "r": [
+    "Elle s'assouplit.",
+    "Le confort dure du matin au soir.",
+    "Elle se nourrit.",
+    "La peau est douce, les traits moins tirés.",
+    "Elle a tout ce qu'il faut.",
+    "Une peau souple, confortable, éclatante."
+   ],
+   "ba": [
+    "ba-onctueuse-1",
+    "ba-onctueuse-4"
+   ],
+   "im": 0.211
+  },
+  "creme-anti-rides-acide-hyaluronique": {
+   "k": "La crème rebond",
+   "n": "La crème",
+   "l": [
+    "Votre peau se creuse, faute d'eau.",
+    "Gorgez-la de rosée."
+   ],
+   "f": [
+    "Ce soir,",
+    "faites le plein d'eau.",
+    "Une à deux pressions pour le visage et le cou. Le matin, ça se voit."
+   ],
+   "sc": {
+    "av": "dune",
+    "ap": "rosee",
+    "u": [
+     "#1d1038",
+     "#8a68bd",
+     "#f6eaff"
+    ],
+    "v": [
+     "#1c1820",
+     "#a39aa8"
+    ]
+   },
+   "g": [
+    "creme",
+    "#f3ecff",
+    "#a893cf"
+   ],
+   "r": [
+    "Elle se remplit.",
+    "Les tiraillements s'effacent, la peau est souple.",
+    "Elle se repulpe.",
+    "Les rides de déshydratation paraissent moins marquées.",
+    "Elle rebondit.",
+    "Un teint plus éclatant, l'air de vos meilleurs jours."
+   ],
+   "a": [
+    {
+     "name": "Acide hyaluronique",
+     "tag": "Deux tailles de molécule",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "c": "#6f9fd6",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     }
+    },
+    {
+     "name": "Aloe vera",
+     "tag": "L'eau végétale",
+     "feel": "Une sensation fraîche et apaisante dès l'application.",
+     "short": "Ses sucres naturels captent l'eau : l'hydratation de la peau, mesurée chez des volontaires, s'est améliorée.",
+     "c": "#7fae7c",
+     "ref": {
+      "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+     }
+    },
+    {
+     "name": "Karité & jojoba",
+     "tag": "Le cocon nourrissant",
+     "feel": "Le confort d'une peau nourrie, douce au toucher.",
+     "short": "Une revue scientifique leur attribue des effets favorables sur l'hydratation et la barrière de la peau.",
+     "c": "#b07a4f",
+     "ref": {
+      "label": "Lin et al., International Journal of Molecular Sciences, 2017",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/"
+     }
+    }
+   ],
+   "ba": [
+    "ba-hyaluronique-1",
+    "ba-hyaluronique-2",
+    "ba-hyaluronique-3"
+   ],
+   "im": 0.214
+  },
+  "brume-visage-prebiotiques-acide-hyaluronique": {
+   "k": "La brume respiration",
+   "n": "La brume",
+   "l": [
+    "Votre peau surchauffe.",
+    "Rafraîchissez-la d'un geste."
+   ],
+   "f": [
+    "À tout moment,",
+    "respirez.",
+    "Deux à trois vaporisations, les yeux fermés. Au bureau, en voyage, après le sérum."
+   ],
+   "sc": {
+    "av": "braise",
+    "ap": "rosee",
+    "u": [
+     "#131a3d",
+     "#6a7cc6",
+     "#eef1ff"
+    ],
+    "v": [
+     "#0f0808",
+     "#6d5250"
+    ]
+   },
+   "g": [
+    "brume",
+    "#d9d2ff",
+    "#7d74cc"
+   ],
+   "r": [
+    "Elle respire.",
+    "Un voile frais, et les tiraillements se calment.",
+    "Elle se tonifie.",
+    "La peau est plus confortable, tout au long de la journée.",
+    "Elle est fraîche.",
+    "Un teint ravivé, une peau intensément hydratée."
+   ],
+   "a": [
+    {
+     "name": "Lysat de Lactobacillus",
+     "tag": "Le postbiotique signature",
+     "feel": "Une peau qui se calme et se sent protégée.",
+     "short": "Chez des volontaires à la peau sensible, un lysat de ferments lactiques a réduit en 30 jours la perte d'eau de la peau et les rougeurs mesurées.",
+     "c": "#9b7fd0",
+     "ref": {
+      "label": "Cui et al., Scientific Reports, 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10558477/"
+     }
+    },
+    {
+     "name": "Acide hyaluronique",
+     "tag": "Deux tailles de molécule",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "c": "#6f9fd6",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     }
+    },
+    {
+     "name": "Sucres prébiotiques",
+     "tag": "L'équilibre de la flore",
+     "feel": "Une peau qui retrouve son calme.",
+     "short": "Rhamnose et glucose nourrissent les bonnes bactéries à la surface de la peau.",
+     "c": "#c4a0dc"
+    }
+   ],
+   "im": 0.215
+  },
+  "creme-jour-hydratante-anti-age": {
+   "k": "La crème du matin",
+   "n": "La crème",
+   "l": [
+    "Votre peau affronte chaque journée à nu.",
+    "Habillez-la de soleil."
+   ],
+   "f": [
+    "Demain matin,",
+    "partez du bon pied.",
+    "Une à deux pressions, votre protection solaire, et la journée peut commencer."
+   ],
+   "sc": {
+    "av": "givre",
+    "ap": "aube",
+    "u": [
+     "#2b1506",
+     "#c98a3e",
+     "#ffe9b8"
+    ],
+    "v": [
+     "#17191d",
+     "#a7adb4"
+    ]
+   },
+   "g": [
+    "creme",
+    "#fff3d6",
+    "#d9b160"
+   ],
+   "r": [
+    "Elle tient la journée.",
+    "Plus de tiraillements à midi.",
+    "Elle se défroisse.",
+    "Les ridules paraissent lissées, le teint tonique.",
+    "Elle est prête à tout.",
+    "Une peau réhydratée, un éclat qui dure."
+   ],
+   "a": [
+    {
+     "name": "Acide hyaluronique",
+     "tag": "Deux tailles de molécule",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "c": "#6f9fd6",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     }
+    },
+    {
+     "name": "Aloe vera",
+     "tag": "L'eau végétale",
+     "feel": "Une sensation fraîche et apaisante dès l'application.",
+     "short": "Ses sucres naturels captent l'eau : l'hydratation de la peau, mesurée chez des volontaires, s'est améliorée.",
+     "c": "#7fae7c",
+     "ref": {
+      "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+     }
+    },
+    {
+     "name": "Karité & jojoba",
+     "tag": "Le cocon nourrissant",
+     "feel": "Le confort d'une peau nourrie, douce au toucher.",
+     "short": "Une revue scientifique leur attribue des effets favorables sur l'hydratation et la barrière de la peau.",
+     "c": "#b07a4f",
+     "ref": {
+      "label": "Lin et al., International Journal of Molecular Sciences, 2017",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/"
+     }
+    }
+   ],
+   "ba": [
+    "ba-sig-creme-jour-hydratante-anti-age-1",
+    "ba-sig-creme-jour-hydratante-anti-age-2"
+   ],
+   "im": 0.212
+  },
+  "creme-contour-yeux-lissante": {
+   "k": "Le contour défroissé",
+   "n": "La crème",
+   "l": [
+    "Votre regard est froissé.",
+    "Défroissez-le."
+   ],
+   "f": [
+    "Ce soir,",
+    "tout en douceur.",
+    "Une pression, tapotée du bout de l'annulaire. Quelques secondes suffisent."
+   ],
+   "sc": {
+    "av": "froisse",
+    "ap": "soie",
+    "u": [
+     "#240b1c",
+     "#a85a80",
+     "#ffdfe6"
+    ],
+    "v": [
+     "#1d1519",
+     "#a5949b"
+    ]
+   },
+   "g": [
+    "creme",
+    "#ffeef1",
+    "#d49aa8"
+   ],
+   "r": [
+    "Il se détend.",
+    "Le contour est souple, il ne tiraille plus.",
+    "Il se lisse.",
+    "Poches et ridules paraissent atténuées.",
+    "Il se raffermit.",
+    "Un regard visiblement plus lisse, reposé."
+   ],
+   "a": [
+    {
+     "name": "Acide hyaluronique",
+     "tag": "Deux tailles de molécule",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "c": "#6f9fd6",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     }
+    },
+    {
+     "name": "Aloe vera",
+     "tag": "L'eau végétale",
+     "feel": "Une sensation fraîche et apaisante dès l'application.",
+     "short": "Ses sucres naturels captent l'eau : l'hydratation de la peau, mesurée chez des volontaires, s'est améliorée.",
+     "c": "#7fae7c",
+     "ref": {
+      "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+     }
+    },
+    {
+     "name": "Karité & jojoba",
+     "tag": "Le cocon nourrissant",
+     "feel": "Le confort d'une peau nourrie, douce au toucher.",
+     "short": "Une revue scientifique leur attribue des effets favorables sur l'hydratation et la barrière de la peau.",
+     "c": "#b07a4f",
+     "ref": {
+      "label": "Lin et al., International Journal of Molecular Sciences, 2017",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5796020/"
+     }
+    },
+    {
+     "name": "Marron d'Inde",
+     "tag": "La plante du regard",
+     "feel": "Un contour qui paraît moins gonflé.",
+     "short": "Son extrait bio est un classique des soins des yeux, pour un contour plus tonique.",
+     "c": "#a8683f"
+    }
+   ],
+   "ba": [
+    "ba-yeux-lissante-1",
+    "ba-yeux-lissante-2",
+    "ba-yeux-lissante-3"
+   ],
+   "im": 0.399
+  },
+  "gel-contour-yeux-hydratation-booster": {
+   "k": "Le regard clair",
+   "n": "Le sérum",
+   "l": [
+    "Votre regard s'est voilé.",
+    "Rendez-lui sa clarté."
+   ],
+   "f": [
+    "Demain matin,",
+    "ouvrez grand les yeux.",
+    "Une petite pression de gel frais, tapotée. Le regard suit."
+   ],
+   "sc": {
+    "av": "givre",
+    "ap": "eau",
+    "u": [
+     "#071c33",
+     "#2f7fae",
+     "#d8f4ff"
+    ],
+    "v": [
+     "#141b22",
+     "#a9b8c2"
+    ]
+   },
+   "g": [
+    "clair",
+    "#aee0f5",
+    "#2f8fc0"
+   ],
+   "r": [
+    "Le voile se lève.",
+    "Une fraîcheur immédiate, un contour hydraté.",
+    "Le regard s'ouvre.",
+    "La peau est plus lisse, les ridules plus discrètes.",
+    "Les yeux pétillent.",
+    "Un contour plus ferme, un regard réveillé."
+   ],
+   "a": [
+    {
+     "name": "Acide hyaluronique",
+     "tag": "Deux tailles de molécule",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "c": "#6f9fd6",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     }
+    },
+    {
+     "name": "Aloe vera",
+     "tag": "L'eau végétale",
+     "feel": "Une sensation fraîche et apaisante dès l'application.",
+     "short": "Ses sucres naturels captent l'eau : l'hydratation de la peau, mesurée chez des volontaires, s'est améliorée.",
+     "c": "#7fae7c",
+     "ref": {
+      "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+     }
+    },
+    {
+     "name": "Glycérine",
+     "tag": "L'hydratant de la barrière",
+     "feel": "Une peau désaltérée, qui ne tiraille plus.",
+     "short": "Elle améliore l'hydratation de la couche superficielle de la peau, soutient sa barrière et l'aide à mieux supporter les irritants.",
+     "c": "#b58bc9",
+     "ref": {
+      "label": "Fluhr et al., British Journal of Dermatology, 2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+     }
+    },
+    {
+     "name": "Thé blanc & sauge",
+     "tag": "Le duo fraîcheur",
+     "feel": "Un regard frais, réveillé.",
+     "short": "Deux extraits bio aux notes fraîches, choisis pour le confort du contour de l'œil.",
+     "c": "#9cc4a0"
+    }
+   ],
+   "ba": [
+    "ba-hydratation-booster-1",
+    "ba-hydratation-booster-2",
+    "ba-hydratation-booster-3"
+   ],
+   "im": 0.355
+  },
+  "creme-contour-yeux-peptides": {
+   "k": "Le regard signature",
+   "n": "La crème",
+   "l": [
+    "Votre regard porte encore la nuit.",
+    "Ramenez-y la lumière."
+   ],
+   "f": [
+    "Ce soir,",
+    "éclairez votre regard.",
+    "Une pression, du coin interne vers l'extérieur. Demain, on vous demandera si vous rentrez de vacances."
+   ],
+   "sc": {
+    "av": "nuit",
+    "ap": "lune",
+    "u": [
+     "#1e0b24",
+     "#a85a7d",
+     "#ffeae2"
+    ],
+    "v": [
+     "#0a0a14",
+     "#6a6478"
+    ]
+   },
+   "g": [
+    "creme",
+    "#fbe3dc",
+    "#cf9790"
+   ],
+   "r": [
+    "L'ombre recule.",
+    "Le regard paraît plus frais, moins cerné.",
+    "Le contour se lisse.",
+    "Les pattes d'oie se font plus discrètes.",
+    "La lumière est là.",
+    "Un contour raffermi, un regard défatigué."
+   ],
+   "a": [
+    {
+     "name": "Hexapeptide-11",
+     "tag": "Le peptide signature",
+     "feel": "Une peau qui paraît plus ferme, plus rebondie.",
+     "short": "Sur des cellules de peau, il renforce leurs défenses face au stress oxydatif ; chez des volontaires, la peau a gagné en élasticité.",
+     "c": "#c98a3a",
+     "ref": {
+      "label": "Sklirou et al., Redox Biology, 2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4434199/"
+     }
+    },
+    {
+     "name": "Vitamines C & E",
+     "tag": "Le duo antioxydant",
+     "feel": "Un teint plus lumineux, moins terne.",
+     "short": "Antioxydants de référence de la peau, elles soutiennent sa barrière face au stress oxydatif.",
+     "c": "#e0a33a",
+     "ref": {
+      "label": "Thiele et al., Dermatologic Surgery, 2005",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
+     }
+    },
+    {
+     "name": "Glycérine",
+     "tag": "L'hydratant de la barrière",
+     "feel": "Une peau désaltérée, qui ne tiraille plus.",
+     "short": "Elle améliore l'hydratation de la couche superficielle de la peau, soutient sa barrière et l'aide à mieux supporter les irritants.",
+     "c": "#b58bc9",
+     "ref": {
+      "label": "Fluhr et al., British Journal of Dermatology, 2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+     }
+    }
+   ],
+   "ba": [
+    "ba-sig-creme-contour-yeux-peptides-1",
+    "ba-sig-creme-contour-yeux-peptides-2"
+   ],
+   "im": 0.4
+  },
+  "serum-contour-yeux-retinol": {
+   "k": "Le regard lissé",
+   "n": "Le sérum",
+   "l": [
+    "Votre regard retient chaque pli.",
+    "Estompez-les, en douceur."
+   ],
+   "f": [
+    "Ce soir,",
+    "effacez la semaine.",
+    "Une pression, tapotée sur l'os orbital. L'alternative végétale au rétinol fait le reste."
+   ],
+   "sc": {
+    "av": "froisse",
+    "ap": "nacre",
+    "u": [
+     "#2a1408",
+     "#c08a52",
+     "#fff0d8"
+    ],
+    "v": [
+     "#201812",
+     "#ad9a86"
+    ]
+   },
+   "g": [
+    "lait",
+    "#fff0d2",
+    "#d3a55e"
+   ],
+   "r": [
+    "La peau se détend.",
+    "Un contour hydraté, sans tiraillement.",
+    "Les plis s'adoucissent.",
+    "Ridules et poches paraissent atténuées.",
+    "Le regard s'éclaire.",
+    "Lisse, frais, visiblement défatigué."
+   ],
+   "a": [
+    {
+     "name": "Bidens Pilosa",
+     "tag": "L'alternative végétale au rétinol",
+     "feel": "Une peau qui paraît plus lisse, en douceur.",
+     "short": "En laboratoire, son extrait a stimulé le collagène et l'élastine de la peau humaine, avec des effets comparés à ceux du rétinol.",
+     "c": "#b58bd0",
+     "ref": {
+      "label": "Dieamant et al., Evidence-Based Complementary and Alternative Medicine, 2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4391488/"
+     }
+    },
+    {
+     "name": "Acide hyaluronique",
+     "tag": "Deux tailles de molécule",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "c": "#6f9fd6",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     }
+    },
+    {
+     "name": "Vitamines C & E",
+     "tag": "Le duo antioxydant",
+     "feel": "Un teint plus lumineux, moins terne.",
+     "short": "Antioxydants de référence de la peau, elles soutiennent sa barrière face au stress oxydatif.",
+     "c": "#e0a33a",
+     "ref": {
+      "label": "Thiele et al., Dermatologic Surgery, 2005",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
+     }
+    },
+    {
+     "name": "Aloe vera",
+     "tag": "L'eau végétale",
+     "feel": "Une sensation fraîche et apaisante dès l'application.",
+     "short": "Ses sucres naturels captent l'eau : l'hydratation de la peau, mesurée chez des volontaires, s'est améliorée.",
+     "c": "#7fae7c",
+     "ref": {
+      "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+     }
+    }
+   ],
+   "ba": [
+    "ba-sig-serum-contour-yeux-retinol-1",
+    "ba-sig-serum-contour-yeux-retinol-2"
+   ],
+   "im": 0.322
+  },
+  "creme-contour-cannabidiol": {
+   "k": "Le contour apaisé",
+   "n": "La crème",
+   "l": [
+    "Votre regard est sous tension.",
+    "Ramenez le calme."
+   ],
+   "f": [
+    "Ce soir,",
+    "lâchez prise.",
+    "Une noisette, tapotée du bout des doigts. Un instant de calme, matin et soir."
+   ],
+   "sc": {
+    "av": "houle",
+    "ap": "lac",
+    "u": [
+     "#14201f",
+     "#6a958a",
+     "#f1fff6"
+    ],
+    "v": [
+     "#0c0f14",
+     "#7d8c97"
+    ]
+   },
+   "g": [
+    "creme",
+    "#f4f2e4",
+    "#b8b48c"
+   ],
+   "r": [
+    "La tension retombe.",
+    "Le contour est apaisé, confortable.",
+    "Les poches dégonflent.",
+    "Le regard paraît plus frais, moins marqué.",
+    "C'est le grand calme.",
+    "Un regard reposé, une peau nourrie."
+   ],
+   "a": [
+    {
+     "name": "Chanvre & cannabidiol",
+     "tag": "Le duo apaisant",
+     "feel": "Un contour qui se détend, plus calme.",
+     "short": "Chez des volontaires, une crème à 3 % d'extrait de graines de chanvre a réduit les rougeurs mesurées sur les joues en 12 semaines.",
+     "c": "#8fae6c",
+     "ref": {
+      "label": "Pakistan Journal of Pharmaceutical Sciences, 2015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26142529/"
+     }
+    },
+    {
+     "name": "Acide hyaluronique",
+     "tag": "Deux tailles de molécule",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "c": "#6f9fd6",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     }
+    },
+    {
+     "name": "Aloe vera",
+     "tag": "L'eau végétale",
+     "feel": "Une sensation fraîche et apaisante dès l'application.",
+     "short": "Ses sucres naturels captent l'eau : l'hydratation de la peau, mesurée chez des volontaires, s'est améliorée.",
+     "c": "#7fae7c",
+     "ref": {
+      "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+     }
+    },
+    {
+     "name": "Marron d'Inde",
+     "tag": "La plante du regard",
+     "feel": "Un contour qui paraît moins gonflé.",
+     "short": "Son extrait bio est un classique des soins des yeux, pour un contour plus tonique.",
+     "c": "#a8683f"
+    }
+   ],
+   "ba": [
+    "ba-sig-creme-contour-cannabidiol-1",
+    "ba-sig-creme-contour-cannabidiol-2"
+   ],
+   "im": 0.343
+  },
+  "patchs-yeux-hydrogel-anti-fatigue": {
+   "k": "Le quart d'heure anti-fatigue",
+   "n": "Les patchs",
+   "l": [
+    "Vos yeux n'ont pas dormi.",
+    "Offrez-leur l'aube."
+   ],
+   "f": [
+    "Dans quinze minutes,",
+    "on n'y verra rien.",
+    "Un patch sous chaque œil, les yeux fermés. Une vraie pause."
+   ],
+   "sc": {
+    "av": "nuit",
+    "ap": "aube",
+    "u": [
+     "#25102a",
+     "#b76a86",
+     "#ffd8b8"
+    ],
+    "v": [
+     "#0a0a14",
+     "#6a6478"
+    ]
+   },
+   "g": [
+    "patch",
+    "#ffb27a",
+    "#c4562c"
+   ],
+   "a": [
+    {
+     "name": "Annona Cherimola",
+     "tag": "Le fruit signature",
+     "feel": "Un regard qui semble avoir dormi.",
+     "short": "L'extrait de ce fruit des Andes imprègne l'hydrogel et fond sur le contour de l'œil pendant la pose.",
+     "c": "#9cc46c"
+    },
+    {
+     "name": "Rooibos",
+     "tag": "Le thé rouge antioxydant",
+     "feel": "Une vraie pause, les yeux fermés.",
+     "short": "Riche en polyphénols, il complète le cocktail antioxydant de l'hydrogel.",
+     "c": "#c4603a"
+    },
+    {
+     "name": "Acide hyaluronique",
+     "tag": "Deux tailles de molécule",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "c": "#6f9fd6",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     }
+    },
+    {
+     "name": "Panthénol",
+     "tag": "La provitamine B5",
+     "feel": "Un contour confortable, apaisé.",
+     "short": "Deux études contre témoin chez des volontaires : un soin au panthénol a amélioré l'hydratation et la barrière de la peau.",
+     "c": "#8fb4dc",
+     "ref": {
+      "label": "Deux études randomisées, PubMed 27425824",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27425824/"
+     }
+    }
+   ],
+   "ba": [
+    "ba-patchs-1",
+    "ba-patchs-2",
+    "ba-patchs-3",
+    "ba-patchs-4"
+   ],
+   "im": 0.979
+  },
+  "patchs-yeux-cafeine-vitamine-c": {
+   "k": "Le café du regard",
+   "n": "Les patchs",
+   "l": [
+    "Votre regard cherche son café.",
+    "Le voici."
+   ],
+   "f": [
+    "Demain matin,",
+    "avant le café.",
+    "Un patch sous chaque œil, quinze minutes. Le temps que la cafetière chante."
+   ],
+   "sc": {
+    "av": "fumee",
+    "ap": "nacre",
+    "u": [
+     "#0e1a33",
+     "#5f86c0",
+     "#e6f2ff"
+    ],
+    "v": [
+     "#15161c",
+     "#9a9aa6"
+    ]
+   },
+   "g": [
+    "patch",
+    "#c4e2ff",
+    "#5a94cf"
+   ],
+   "a": [
+    {
+     "name": "Caféine",
+     "tag": "L'actif qui réveille",
+     "feel": "Un regard qui paraît plus reposé.",
+     "short": "Contre placebo, un soin sous les yeux à la caféine (associée à la vitamine K) a atténué en 4 semaines ridules et cernes mesurés, sur 11 femmes.",
+     "c": "#5b8fd6",
+     "ref": {
+      "label": "Ahmadraji et Shatalebi, Advanced Biomedical Research, 2015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25625116/"
+     }
+    },
+    {
+     "name": "Vitamines C & E",
+     "tag": "Le duo antioxydant",
+     "feel": "Un teint plus lumineux, moins terne.",
+     "short": "Antioxydants de référence de la peau, elles soutiennent sa barrière face au stress oxydatif.",
+     "c": "#e0a33a",
+     "ref": {
+      "label": "Thiele et al., Dermatologic Surgery, 2005",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
+     }
+    },
+    {
+     "name": "Panthénol",
+     "tag": "La provitamine B5",
+     "feel": "Un contour confortable, apaisé.",
+     "short": "Deux études contre témoin chez des volontaires : un soin au panthénol a amélioré l'hydratation et la barrière de la peau.",
+     "c": "#8fb4dc",
+     "ref": {
+      "label": "Deux études randomisées, PubMed 27425824",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27425824/"
+     }
+    },
+    {
+     "name": "Rose & fleur de grenade",
+     "tag": "La douceur florale",
+     "feel": "Un moment à soi, avant de sortir.",
+     "short": "Deux extraits de fleurs pour envelopper le contour de l'œil de douceur.",
+     "c": "#e08aa0"
+    }
+   ],
+   "ba": [
+    "ba-sig-patchs-yeux-cafeine-vitamine-c-1",
+    "ba-sig-patchs-yeux-cafeine-vitamine-c-2"
+   ],
+   "im": 0.979
+  },
+  "patchs-yeux-niacinamide-acide-hyaluronique": {
+   "k": "Le masque de lumière",
+   "n": "Les patchs",
+   "l": [
+    "Votre regard se ride et se ternit.",
+    "Faites-le briller."
+   ],
+   "f": [
+    "Ce soir,",
+    "quinze minutes d'or.",
+    "Un patch sous chaque œil, avant une soirée ou juste pour vous."
+   ],
+   "sc": {
+    "av": "froisse",
+    "ap": "ruche",
+    "u": [
+     "#1d1038",
+     "#8d6cc0",
+     "#f4e8ff"
+    ],
+    "v": [
+     "#1a161f",
+     "#a29aac"
+    ]
+   },
+   "g": [
+    "patch",
+    "#ffdf8a",
+    "#c99226"
+   ],
+   "a": [
+    {
+     "name": "Niacinamide",
+     "tag": "La vitamine B3",
+     "feel": "Un regard plus net, plus lumineux.",
+     "short": "À 5 % sur le visage de 50 femmes : moins de ridules, de taches et de rougeurs en 12 semaines, contre placebo.",
+     "c": "#d06b8a",
+     "ref": {
+      "label": "Bissett et al., Dermatologic Surgery, 2005",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16029679/"
+     }
+    },
+    {
+     "name": "Acide hyaluronique",
+     "tag": "Deux tailles de molécule",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "c": "#6f9fd6",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     }
+    },
+    {
+     "name": "Panthénol",
+     "tag": "La provitamine B5",
+     "feel": "Un contour confortable, apaisé.",
+     "short": "Deux études contre témoin chez des volontaires : un soin au panthénol a amélioré l'hydratation et la barrière de la peau.",
+     "c": "#8fb4dc",
+     "ref": {
+      "label": "Deux études randomisées, PubMed 27425824",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27425824/"
+     }
+    }
+   ],
+   "ba": [
+    "ba-sig-patchs-yeux-niacinamide-acide-hyaluronique-1",
+    "ba-sig-patchs-yeux-niacinamide-acide-hyaluronique-2"
+   ],
+   "im": 0.981
+  },
+  "huile-fortifiante-romarin": {
+   "k": "L'huile des racines",
+   "n": "L'huile",
+   "l": [
+    "Vos cheveux ont perdu leur force.",
+    "Nourrissez la racine."
+   ],
+   "f": [
+    "Ce soir,",
+    "massez, respirez.",
+    "Quelques gouttes, deux à trois minutes de massage. Votre soir de spa."
+   ],
+   "sc": {
+    "ch": {
+     "w": 3,
+     "fz": 1.0
+    },
+    "u": [
+     "#160a07",
+     "#6b3a22",
+     "#f7cb94"
+    ],
+    "v": [
+     "#150e0b",
+     "#6c584d"
+    ]
+   },
+   "g": [
+    "clair",
+    "#ffdc7a",
+    "#b98312"
+   ],
+   "r": [
+    "Le cuir chevelu se détend.",
+    "Un massage, et la tête est plus légère.",
+    "Les longueurs brillent.",
+    "Les cheveux paraissent plus doux, mieux nourris.",
+    "La matière est là.",
+    "Une chevelure renforcée, visiblement plus belle."
+   ],
+   "a": [
+    {
+     "name": "Huile essentielle de romarin",
+     "tag": "L'huile signature",
+     "feel": "Un massage tonique, des racines réveillées.",
+     "short": "La plante des rituels capillaires : elle parfume et accompagne le massage du cuir chevelu.",
+     "c": "#7f9c6b"
+    },
+    {
+     "name": "Menthe poivrée",
+     "tag": "La fraîcheur immédiate",
+     "feel": "Un frisson de fraîcheur, la tête plus légère.",
+     "short": "Son menthol active les récepteurs du froid de la peau : c'est lui qui donne cette sensation de fraîcheur.",
+     "c": "#7fc4a8",
+     "ref": {
+      "label": "Kamatou et al., Phytochemistry, 2013",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23061635/"
+     }
+    },
+    {
+     "name": "Huile d'argan",
+     "tag": "L'or des longueurs",
+     "feel": "Une chevelure lumineuse, douce au toucher.",
+     "short": "En laboratoire, un soin rincé à l'argan a mieux préservé la résistance de cheveux décolorés.",
+     "c": "#d9a441",
+     "ref": {
+      "label": "Lee et Ahn, Fashion and Textiles, 2022",
+      "url": "https://doi.org/10.1186/s40691-021-00282-5"
+     }
+    }
+   ],
+   "ba": [
+    "ba-sig-huile-fortifiante-romarin-1",
+    "ba-sig-huile-fortifiante-romarin-2"
+   ],
+   "im": 0.343
+  },
+  "masque-cheveux-keratine": {
+   "k": "Le masque de force",
+   "n": "Le masque",
+   "l": [
+    "Vos cheveux cassent.",
+    "Renforcez chaque fibre."
+   ],
+   "f": [
+    "Dimanche,",
+    "prenez dix minutes.",
+    "Du masque sur les longueurs, une serviette chaude, un bon livre. Puis rincez."
+   ],
+   "sc": {
+    "ch": {
+     "w": 0,
+     "fz": 1.1,
+     "ca": 1.0
+    },
+    "u": [
+     "#1a0705",
+     "#84301f",
+     "#ffbf8f"
+    ],
+    "v": [
+     "#160c0a",
+     "#73574e"
+    ]
+   },
+   "g": [
+    "creme",
+    "#fff2e4",
+    "#cfa988"
+   ],
+   "r": [
+    "Ils se démêlent.",
+    "Le peigne glisse, les pointes sont plus douces.",
+    "Ils tiennent bon.",
+    "Moins de casse sur la brosse, plus de souplesse.",
+    "Ils font salon.",
+    "Des cheveux plus forts, souples et brillants."
+   ],
+   "a": [
+    {
+     "name": "Kératine hydrolysée",
+     "tag": "La protéine du cheveu",
+     "feel": "Des cheveux qui paraissent plus denses, plus forts.",
+     "short": "Sur des cheveux fragilisés, testés en laboratoire, elle pénètre la fibre et réduit la casse.",
+     "c": "#c98a3a",
+     "ref": {
+      "label": "International Journal of Cosmetic Science, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7820954/"
+     }
+    },
+    {
+     "name": "Protéines de blé",
+     "tag": "Le soutien de la fibre",
+     "feel": "Des longueurs plus souples, plus toniques.",
+     "short": "Suivies au microscope, elles pénètrent largement le cheveu, où elles aident à retenir l'eau.",
+     "c": "#e0b45a",
+     "ref": {
+      "label": "Swift et al., Journal of Cosmetic Science, 2000",
+      "url": "https://library.scconline.org/v051n03/40"
+     }
+    },
+    {
+     "name": "Huile de coco",
+     "tag": "Le bouclier des longueurs",
+     "feel": "Des cheveux nourris, qui glissent entre les doigts.",
+     "short": "Des trois huiles comparées en laboratoire, la seule à réduire nettement la perte de protéines du cheveu.",
+     "c": "#f0e2c4",
+     "ref": {
+      "label": "Rele et Mohile, Journal of Cosmetic Science, 2003",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12715094/"
+     }
+    }
+   ],
+   "ba": [
+    "ba-sig-masque-cheveux-keratine-1",
+    "ba-sig-masque-cheveux-keratine-2"
+   ],
+   "im": 0.927
+  },
+  "shampoing-keratine": {
+   "k": "Le shampoing volume",
+   "n": "Le shampoing",
+   "l": [
+    "Vos cheveux manquent de souffle.",
+    "Redonnez-leur du corps."
+   ],
+   "f": [
+    "Demain matin,",
+    "prenez du volume.",
+    "Une noisette, un massage, on rince. Le miroir fait le reste."
+   ],
+   "sc": {
+    "ch": {
+     "w": 1,
+     "fz": 0.7
+    },
+    "u": [
+     "#2a1708",
+     "#c4854a",
+     "#fff0d2"
+    ],
+    "v": [
+     "#1d130c",
+     "#937c68"
+    ]
+   },
+   "g": [
+    "lait",
+    "#eef3fb",
+    "#9db6d6"
+   ],
+   "r": [
+    "Ils se redressent.",
+    "Des racines plus légères, du mouvement.",
+    "Ils prennent du corps.",
+    "La chevelure paraît plus dense, mieux nourrie.",
+    "Ils en imposent.",
+    "Du volume, de la brillance, de la force."
+   ],
+   "a": [
+    {
+     "name": "Kératine hydrolysée",
+     "tag": "La protéine du cheveu",
+     "feel": "Des cheveux qui paraissent plus denses, plus forts.",
+     "short": "Sur des cheveux fragilisés, testés en laboratoire, elle pénètre la fibre et réduit la casse.",
+     "c": "#c98a3a",
+     "ref": {
+      "label": "International Journal of Cosmetic Science, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7820954/"
+     }
+    },
+    {
+     "name": "Menthe poivrée",
+     "tag": "La fraîcheur immédiate",
+     "feel": "Un frisson de fraîcheur, la tête plus légère.",
+     "short": "Son menthol active les récepteurs du froid de la peau : c'est lui qui donne cette sensation de fraîcheur.",
+     "c": "#7fc4a8",
+     "ref": {
+      "label": "Kamatou et al., Phytochemistry, 2013",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23061635/"
+     }
+    },
+    {
+     "name": "Glycérine",
+     "tag": "L'hydratant de la barrière",
+     "feel": "Une peau désaltérée, qui ne tiraille plus.",
+     "short": "Elle améliore l'hydratation de la couche superficielle de la peau, soutient sa barrière et l'aide à mieux supporter les irritants.",
+     "c": "#b58bc9",
+     "ref": {
+      "label": "Fluhr et al., British Journal of Dermatology, 2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+     }
+    }
+   ],
+   "ba": [
+    "ba-sig-shampoing-keratine-1",
+    "ba-sig-shampoing-keratine-2"
+   ],
+   "im": 0.401
+  },
+  "shampoing-boucles": {
+   "k": "Le shampoing des boucles",
+   "n": "Le shampoing",
+   "l": [
+    "Vos boucles ont perdu le fil.",
+    "Redessinez-les."
+   ],
+   "f": [
+    "Au prochain lavage,",
+    "laissez-les vivre.",
+    "Une noisette dans la paume, un massage doux, un rinçage tiède."
+   ],
+   "sc": {
+    "ch": {
+     "w": 2,
+     "fz": 1.1
+    },
+    "u": [
+     "#120705",
+     "#5e2f1c",
+     "#f3bd86"
+    ],
+    "v": [
+     "#130c0a",
+     "#665349"
+    ]
+   },
+   "g": [
+    "lait",
+    "#fff6e2",
+    "#dcb978"
+   ],
+   "r": [
+    "Elles se détendent.",
+    "Un démêlage plus facile, des longueurs souples.",
+    "Elles se dessinent.",
+    "Des boucles plus définies, moins de frisottis.",
+    "Elles dansent.",
+    "Rebond, hydratation, éclat. Vos boucles, en mieux."
+   ],
+   "a": [
+    {
+     "name": "Aloe vera",
+     "tag": "L'eau végétale",
+     "feel": "Une sensation fraîche et apaisante dès l'application.",
+     "short": "Ses sucres naturels captent l'eau : l'hydratation de la peau, mesurée chez des volontaires, s'est améliorée.",
+     "c": "#7fae7c",
+     "ref": {
+      "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+     }
+    },
+    {
+     "name": "Huile d'argan",
+     "tag": "L'or des longueurs",
+     "feel": "Une chevelure lumineuse, douce au toucher.",
+     "short": "En laboratoire, un soin rincé à l'argan a mieux préservé la résistance de cheveux décolorés.",
+     "c": "#d9a441",
+     "ref": {
+      "label": "Lee et Ahn, Fashion and Textiles, 2022",
+      "url": "https://doi.org/10.1186/s40691-021-00282-5"
+     }
+    },
+    {
+     "name": "Graines de lin & raisin",
+     "tag": "La définition des boucles",
+     "feel": "Des boucles dessinées, sans effet carton.",
+     "short": "Leurs extraits gainent la boucle en douceur et aident à garder son dessin.",
+     "c": "#b58bc9"
+    }
+   ],
+   "ba": [
+    "ba-sig-shampoing-boucles-1",
+    "ba-sig-shampoing-boucles-2"
+   ],
+   "im": 0.399
+  },
+  "apres-shampoing-hydratant": {
+   "k": "L'après-shampoing soie",
+   "n": "L'après-shampoing",
+   "l": [
+    "Vos longueurs s'emmêlent.",
+    "Faites-les glisser."
+   ],
+   "f": [
+    "Au prochain lavage,",
+    "passez la main.",
+    "Une noisette sur les longueurs, quelques minutes, un rinçage. Et ça glisse."
+   ],
+   "sc": {
+    "ch": {
+     "w": 0,
+     "ti": 0.52,
+     "fz": 1.5
+    },
+    "u": [
+     "#231206",
+     "#b4763f",
+     "#ffe9c0"
+    ],
+    "v": [
+     "#1a110b",
+     "#8c7462"
+    ]
+   },
+   "g": [
+    "creme",
+    "#fff8e8",
+    "#d9c08a"
+   ],
+   "r": [
+    "Le peigne passe.",
+    "Des nœuds qui cèdent sans tirer.",
+    "Les longueurs se nourrissent.",
+    "Plus de douceur, plus de mouvement.",
+    "La soie est là.",
+    "Des cheveux doux, faciles à coiffer."
+   ],
+   "a": [
+    {
+     "name": "Huile de coco",
+     "tag": "Le bouclier des longueurs",
+     "feel": "Des cheveux nourris, qui glissent entre les doigts.",
+     "short": "Des trois huiles comparées en laboratoire, la seule à réduire nettement la perte de protéines du cheveu.",
+     "c": "#f0e2c4",
+     "ref": {
+      "label": "Rele et Mohile, Journal of Cosmetic Science, 2003",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12715094/"
+     }
+    },
+    {
+     "name": "Protéines de blé",
+     "tag": "Le soutien de la fibre",
+     "feel": "Des longueurs plus souples, plus toniques.",
+     "short": "Suivies au microscope, elles pénètrent largement le cheveu, où elles aident à retenir l'eau.",
+     "c": "#e0b45a",
+     "ref": {
+      "label": "Swift et al., Journal of Cosmetic Science, 2000",
+      "url": "https://library.scconline.org/v051n03/40"
+     }
+    },
+    {
+     "name": "Huile d'argan",
+     "tag": "L'or des longueurs",
+     "feel": "Une chevelure lumineuse, douce au toucher.",
+     "short": "En laboratoire, un soin rincé à l'argan a mieux préservé la résistance de cheveux décolorés.",
+     "c": "#d9a441",
+     "ref": {
+      "label": "Lee et Ahn, Fashion and Textiles, 2022",
+      "url": "https://doi.org/10.1186/s40691-021-00282-5"
+     }
+    },
+    {
+     "name": "Aloe vera",
+     "tag": "L'eau végétale",
+     "feel": "Une sensation fraîche et apaisante dès l'application.",
+     "short": "Ses sucres naturels captent l'eau : l'hydratation de la peau, mesurée chez des volontaires, s'est améliorée.",
+     "c": "#7fae7c",
+     "ref": {
+      "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+     }
+    }
+   ],
+   "ba": [
+    "ba-sig-apres-shampoing-hydratant-1",
+    "ba-sig-apres-shampoing-hydratant-2"
+   ],
+   "im": 0.399
+  },
+  "shampoing-sec-quick-refresh": {
+   "k": "Le sauveur de matin",
+   "n": "Le shampoing sec",
+   "l": [
+    "Vos racines étouffent.",
+    "Laissez-les respirer."
+   ],
+   "f": [
+    "Demain matin,",
+    "dormez dix minutes de plus.",
+    "À vingt centimètres des racines, massez, brossez. Personne ne saura."
+   ],
+   "sc": {
+    "ch": {
+     "w": 3,
+     "fz": 0.55,
+     "ca": 0.3
+    },
+    "u": [
+     "#15100f",
+     "#6a5248",
+     "#f0d6c2"
+    ],
+    "v": [
+     "#14100e",
+     "#72645b"
+    ]
+   },
+   "g": [
+    "brume",
+    "#f0e6ff",
+    "#a48fd0"
+   ],
+   "r": [
+    "Trente secondes.",
+    "Des racines fraîches, sans passer par la douche.",
+    "Du relief.",
+    "La chevelure paraît plus légère, plus volumineuse.",
+    "Un réflexe.",
+    "Plus de jours entre deux lavages, sans que ça se voie."
+   ],
+   "a": [
+    {
+     "name": "Amidon",
+     "tag": "L'absorbeur de sébum",
+     "feel": "Des racines nettes en quelques secondes.",
+     "short": "Sa poudre très fine capte l'excès de sébum, puis s'élimine au brossage.",
+     "c": "#efe6da"
+    },
+    {
+     "name": "Panthénol",
+     "tag": "La provitamine B5",
+     "feel": "Des cheveux souples, faciles à coiffer.",
+     "short": "Suivi au cœur du cheveu en laboratoire, il interagit avec ses protéines et améliore sa résistance.",
+     "c": "#8fb4dc",
+     "ref": {
+      "label": "International Journal of Cosmetic Science, 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40905518/"
+     }
+    },
+    {
+     "name": "Rhodiola & échinacée",
+     "tag": "Les plantes toniques",
+     "feel": "Un cuir chevelu frais, un regain de vitalité.",
+     "short": "Deux extraits végétaux choisis pour le confort du cuir chevelu entre deux lavages.",
+     "c": "#c98aa8"
+    }
+   ],
+   "ba": [
+    "ba-sig-shampoing-sec-quick-refresh-1",
+    "ba-sig-shampoing-sec-quick-refresh-2"
+   ],
+   "im": 0.253
+  },
+  "apres-shampoing-agrumes": {
+   "k": "L'après-shampoing vitaminé",
+   "n": "L'après-shampoing",
+   "l": [
+    "Vos cheveux sont en sourdine.",
+    "Faites-les pétiller."
+   ],
+   "f": [
+    "Au prochain lavage,",
+    "pressez l'orange.",
+    "Une noisette sur les longueurs, une à trois minutes, on rince. Bonne humeur comprise."
+   ],
+   "sc": {
+    "ch": {
+     "w": 1,
+     "ti": 0.42,
+     "fz": 1.0
+    },
+    "u": [
+     "#240c04",
+     "#b5531f",
+     "#ffd59a"
+    ],
+    "v": [
+     "#1a0e0a",
+     "#866655"
+    ]
+   },
+   "g": [
+    "creme",
+    "#fff0d8",
+    "#e2a95c"
+   ],
+   "r": [
+    "La douche réveille.",
+    "Une bouffée d'agrumes, des longueurs souples.",
+    "Les longueurs brillent.",
+    "Un démêlage facile, des pointes plus lisses.",
+    "Ça pétille.",
+    "Des cheveux doux, lumineux, pleins de vitalité."
+   ],
+   "a": [
+    {
+     "name": "Protéines de blé",
+     "tag": "Le soutien de la fibre",
+     "feel": "Des longueurs plus souples, plus toniques.",
+     "short": "Suivies au microscope, elles pénètrent largement le cheveu, où elles aident à retenir l'eau.",
+     "c": "#e0b45a",
+     "ref": {
+      "label": "Swift et al., Journal of Cosmetic Science, 2000",
+      "url": "https://library.scconline.org/v051n03/40"
+     }
+    },
+    {
+     "name": "Panthénol",
+     "tag": "La provitamine B5",
+     "feel": "Des cheveux souples, faciles à coiffer.",
+     "short": "Suivi au cœur du cheveu en laboratoire, il interagit avec ses protéines et améliore sa résistance.",
+     "c": "#8fb4dc",
+     "ref": {
+      "label": "International Journal of Cosmetic Science, 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40905518/"
+     }
+    },
+    {
+     "name": "Citron & orange douce",
+     "tag": "L'éclat des agrumes",
+     "feel": "Une bouffée de fraîcheur sous la douche.",
+     "short": "Leurs huiles essentielles signent la fraîcheur du soin et réveillent les sens.",
+     "c": "#f0a33a"
+    }
+   ],
+   "ba": [
+    "ba-sig-apres-shampoing-agrumes-1",
+    "ba-sig-apres-shampoing-agrumes-2"
+   ],
+   "im": 0.433
+  },
+  "shampoing-doux-hydratant": {
+   "k": "Le shampoing tendresse",
+   "n": "Le shampoing",
+   "l": [
+    "Vos cheveux ont soif.",
+    "Désaltérez-les en douceur."
+   ],
+   "f": [
+    "Demain matin,",
+    "commencez en douceur.",
+    "Une noisette, un massage du bout des doigts, un rinçage tiède."
+   ],
+   "sc": {
+    "ch": {
+     "w": 0,
+     "ti": -0.38,
+     "fz": 0.8
+    },
+    "u": [
+     "#1c0f08",
+     "#85583a",
+     "#ffdcae"
+    ],
+    "v": [
+     "#17100c",
+     "#7a665a"
+    ]
+   },
+   "g": [
+    "clair",
+    "#fbe9a8",
+    "#c9a233"
+   ],
+   "r": [
+    "Le lavage devient doux.",
+    "Un cuir chevelu confortable, des cheveux souples.",
+    "Les pointes revivent.",
+    "La chevelure paraît réhydratée, plus légère.",
+    "La lumière glisse.",
+    "Des cheveux doux, naturellement lumineux."
+   ],
+   "a": [
+    {
+     "name": "Aloe vera",
+     "tag": "L'eau végétale",
+     "feel": "Une sensation fraîche et apaisante dès l'application.",
+     "short": "Ses sucres naturels captent l'eau : l'hydratation de la peau, mesurée chez des volontaires, s'est améliorée.",
+     "c": "#7fae7c",
+     "ref": {
+      "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+     }
+    },
+    {
+     "name": "Glycérine",
+     "tag": "L'hydratant de la barrière",
+     "feel": "Une peau désaltérée, qui ne tiraille plus.",
+     "short": "Elle améliore l'hydratation de la couche superficielle de la peau, soutient sa barrière et l'aide à mieux supporter les irritants.",
+     "c": "#b58bc9",
+     "ref": {
+      "label": "Fluhr et al., British Journal of Dermatology, 2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+     }
+    },
+    {
+     "name": "Ginkgo & bardane",
+     "tag": "Les plantes douces",
+     "feel": "Un cuir chevelu léger, confortable.",
+     "short": "Deux extraits végétaux qui accompagnent un lavage tout en douceur.",
+     "c": "#d9b94a"
+    }
+   ],
+   "ba": [
+    "ba-sig-shampoing-doux-hydratant-1",
+    "ba-sig-shampoing-doux-hydratant-2"
+   ],
+   "im": 0.398
+  },
+  "gommage-cuir-chevelu-romarin-menthe": {
+   "k": "Le grand nettoyage",
+   "n": "Le gommage",
+   "l": [
+    "Votre cuir chevelu suffoque.",
+    "Faites place nette."
+   ],
+   "f": [
+    "Une fois par semaine,",
+    "libérez votre tête.",
+    "Massez raie par raie, laissez poser cinq à quinze minutes, rincez longuement."
+   ],
+   "sc": {
+    "ch": {
+     "w": 3,
+     "pe": 1,
+     "fz": 0.8
+    },
+    "u": [
+     "#1a0a0a",
+     "#74362c",
+     "#ffc7a6"
+    ],
+    "v": [
+     "#160e0c",
+     "#705950"
+    ]
+   },
+   "g": [
+    "creme",
+    "#f3ece2",
+    "#a99682"
+   ],
+   "r": [
+    "La tête respire.",
+    "Un frisson de menthe, un cuir chevelu net.",
+    "L'équilibre revient.",
+    "Moins de résidus, des racines plus légères.",
+    "Les cheveux suivent.",
+    "Plus légers, plus éclatants, dès la racine."
+   ],
+   "a": [
+    {
+     "name": "Noyau de cerise",
+     "tag": "L'exfoliant naturel",
+     "feel": "Un cuir chevelu net, enfin libéré.",
+     "short": "Finement broyé, il décolle résidus et cellules mortes sous les doigts.",
+     "c": "#c4688a"
+    },
+    {
+     "name": "Menthe poivrée",
+     "tag": "La fraîcheur immédiate",
+     "feel": "Un frisson de fraîcheur, la tête plus légère.",
+     "short": "Son menthol active les récepteurs du froid de la peau : c'est lui qui donne cette sensation de fraîcheur.",
+     "c": "#7fc4a8",
+     "ref": {
+      "label": "Kamatou et al., Phytochemistry, 2013",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23061635/"
+     }
+    },
+    {
+     "name": "Huile essentielle de romarin",
+     "tag": "L'huile signature",
+     "feel": "Un massage tonique, des racines réveillées.",
+     "short": "La plante des rituels capillaires : elle parfume et accompagne le massage du cuir chevelu.",
+     "c": "#7f9c6b"
+    },
+    {
+     "name": "Kératine hydrolysée",
+     "tag": "La protéine du cheveu",
+     "feel": "Des cheveux qui paraissent plus denses, plus forts.",
+     "short": "Sur des cheveux fragilisés, testés en laboratoire, elle pénètre la fibre et réduit la casse.",
+     "c": "#c98a3a",
+     "ref": {
+      "label": "International Journal of Cosmetic Science, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7820954/"
+     }
+    }
+   ],
+   "ba": [
+    "ba-sig-gommage-cuir-chevelu-romarin-menthe-1",
+    "ba-sig-gommage-cuir-chevelu-romarin-menthe-2"
+   ],
+   "im": 0.956
+  },
+  "brume-capillaire-keratine": {
+   "k": "La brume miroir",
+   "n": "La brume",
+   "l": [
+    "Vos cheveux n'en font qu'à leur tête.",
+    "Reprenez la main."
+   ],
+   "f": [
+    "Demain matin,",
+    "coiffez moins, brillez plus.",
+    "À vingt centimètres, mèche par mèche, sans rincer. Puis coiffez."
+   ],
+   "sc": {
+    "ch": {
+     "w": 0,
+     "ti": 0.12,
+     "fz": 1.4
+    },
+    "u": [
+     "#0c0606",
+     "#4a281f",
+     "#f4c7a0"
+    ],
+    "v": [
+     "#110c0b",
+     "#605048"
+    ]
+   },
+   "g": [
+    "brume",
+    "#ffe9b8",
+    "#d9a94a"
+   ],
+   "r": [
+    "Le coiffage va vite.",
+    "Quelques vaporisations, et le peigne glisse.",
+    "Les longueurs se lissent.",
+    "Moins de frisottis, plus de tenue.",
+    "Elles font miroir.",
+    "Des cheveux lissés, fortifiés, brillants."
+   ],
+   "a": [
+    {
+     "name": "Kératine hydrolysée",
+     "tag": "La protéine du cheveu",
+     "feel": "Des cheveux qui paraissent plus denses, plus forts.",
+     "short": "Sur des cheveux fragilisés, testés en laboratoire, elle pénètre la fibre et réduit la casse.",
+     "c": "#c98a3a",
+     "ref": {
+      "label": "International Journal of Cosmetic Science, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7820954/"
+     }
+    },
+    {
+     "name": "Acide lactique",
+     "tag": "Le lisseur de cuticule",
+     "feel": "Une surface qui renvoie la lumière.",
+     "short": "Son acidité douce aide les écailles du cheveu à rester bien à plat.",
+     "c": "#e0a33a"
+    },
+    {
+     "name": "Algue Furcellaria",
+     "tag": "Le voile lissant",
+     "feel": "Des longueurs lisses, faciles à coiffer.",
+     "short": "Son extrait marin dépose un voile fin sur la fibre et facilite le peigne.",
+     "c": "#7fb0a8"
+    }
+   ],
+   "ba": [
+    "ba-sig-brume-capillaire-keratine-1",
+    "ba-sig-brume-capillaire-keratine-2"
+   ],
+   "im": 0.213
+  },
+  "serum-cuir-chevelu-revitalisant": {
+   "k": "Le sérum des racines",
+   "n": "Le sérum",
+   "l": [
+    "Vos racines sont à sec.",
+    "Ravivez la source."
+   ],
+   "f": [
+    "Ce soir,",
+    "préparez le terrain.",
+    "Quelques gouttes, raie par raie, un petit massage. On ne rince pas."
+   ],
+   "sc": {
+    "ch": {
+     "w": 3,
+     "fz": 1.2,
+     "ca": 0.9
+    },
+    "u": [
+     "#1f1208",
+     "#96613a",
+     "#ffe4b8"
+    ],
+    "v": [
+     "#18110c",
+     "#806b5c"
+    ]
+   },
+   "g": [
+    "clair",
+    "#ffe6a6",
+    "#c99a35"
+   ],
+   "r": [
+    "Le cuir chevelu se calme.",
+    "Hydraté, frais, confortable.",
+    "Les racines se tonifient.",
+    "Les cheveux paraissent plus résistants.",
+    "La chevelure suit.",
+    "Plus forte, plus brillante, plus vivante."
+   ],
+   "a": [
+    {
+     "name": "Acide lactique",
+     "tag": "L'AHA doux",
+     "feel": "Un cuir chevelu net, qui respire.",
+     "short": "Appliqué sur la peau de volontaires pendant 3 mois, il l'a rendue plus lisse et plus ferme.",
+     "c": "#d9a441",
+     "ref": {
+      "label": "Smith, Journal of the American Academy of Dermatology, 1996",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8784274/"
+     }
+    },
+    {
+     "name": "Acide hyaluronique",
+     "tag": "Deux tailles de molécule",
+     "feel": "Une peau souple, repulpée, confortable toute la journée.",
+     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "c": "#6f9fd6",
+     "ref": {
+      "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
+     }
+    },
+    {
+     "name": "Glycérine",
+     "tag": "L'hydratant de la barrière",
+     "feel": "Une peau désaltérée, qui ne tiraille plus.",
+     "short": "Elle améliore l'hydratation de la couche superficielle de la peau, soutient sa barrière et l'aide à mieux supporter les irritants.",
+     "c": "#b58bc9",
+     "ref": {
+      "label": "Fluhr et al., British Journal of Dermatology, 2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+     }
+    },
+    {
+     "name": "Ortie bio",
+     "tag": "La plante des racines",
+     "feel": "Des racines revitalisées, un cuir chevelu équilibré.",
+     "short": "Un extrait végétal bio, traditionnellement choisi pour le soin du cuir chevelu.",
+     "c": "#7f9c6b"
+    }
+   ],
+   "ba": [
+    "ba-revitalisant-1",
+    "ba-revitalisant-2",
+    "ba-revitalisant-3"
+   ],
+   "im": 0.345
+  },
+  "soin-hydratant-cheveux-boucles": {
+   "k": "Le soin ressort",
+   "n": "Le soin",
+   "l": [
+    "Vos boucles sont retombées.",
+    "Rendez-leur leur ressort."
+   ],
+   "f": [
+    "Au prochain lavage,",
+    "faites ressort.",
+    "Une noix, mèche par mèche, trois à trente minutes. Froissez, rincez, admirez."
+   ],
+   "sc": {
+    "ch": {
+     "w": 2,
+     "fz": 0.8,
+     "cd": 1.15
+    },
+    "u": [
+     "#1d0d05",
+     "#94552a",
+     "#ffd59b"
+    ],
+    "v": [
+     "#180f0a",
+     "#7c6656"
+    ]
+   },
+   "g": [
+    "creme",
+    "#fff3da",
+    "#d8b373"
+   ],
+   "r": [
+    "Elles se regonflent.",
+    "Des boucles plus souples, plus hydratées.",
+    "Elles se redessinent.",
+    "Moins de frisottis, un dessin plus net.",
+    "Elles rebondissent.",
+    "Des boucles définies, pleines de vie."
+   ],
+   "a": [
+    {
+     "name": "Protéine de riz hydrolysée",
+     "tag": "La tenue des boucles",
+     "feel": "Des boucles rebondies, qui gardent leur forme.",
+     "short": "Petite et légère, elle se dépose sur la fibre et lui donne du corps sans l'alourdir.",
+     "c": "#e8d3a4"
+    },
+    {
+     "name": "Huile d'argan",
+     "tag": "L'or des longueurs",
+     "feel": "Une chevelure lumineuse, douce au toucher.",
+     "short": "En laboratoire, un soin rincé à l'argan a mieux préservé la résistance de cheveux décolorés.",
+     "c": "#d9a441",
+     "ref": {
+      "label": "Lee et Ahn, Fashion and Textiles, 2022",
+      "url": "https://doi.org/10.1186/s40691-021-00282-5"
+     }
+    },
+    {
+     "name": "Graines de lin & raisin",
+     "tag": "La définition des boucles",
+     "feel": "Des boucles dessinées, sans effet carton.",
+     "short": "Leurs extraits gainent la boucle en douceur et aident à garder son dessin.",
+     "c": "#b58bc9"
+    }
+   ],
+   "ba": [
+    "ba-cheveux-boucles-1",
+    "ba-cheveux-boucles-2",
+    "ba-cheveux-boucles-3"
+   ],
+   "im": 0.955
+  },
+  "brume-capillaire-anti-frisottis": {
+   "k": "La brume discipline",
+   "n": "La brume",
+   "l": [
+    "Vos cheveux boivent l'humidité.",
+    "Gardez le dessin."
+   ],
+   "f": [
+    "Demain,",
+    "qu'il pleuve ou non.",
+    "Quelques vaporisations sur les longueurs, un coup de doigts. C'est tout."
+   ],
+   "sc": {
+    "ch": {
+     "w": 1,
+     "ti": 0.24,
+     "fz": 1.7
+    },
+    "u": [
+     "#170b07",
+     "#6f4126",
+     "#fccf9c"
+    ],
+    "v": [
+     "#150e0b",
+     "#6e5b4f"
+    ]
+   },
+   "g": [
+    "brume",
+    "#ffeec2",
+    "#dcb04e"
+   ],
+   "r": [
+    "Les frisottis se calment.",
+    "Un voile léger, et tout se remet en place.",
+    "Les ondulations reviennent.",
+    "Des longueurs réhydratées, plus souples.",
+    "Même sous la pluie.",
+    "Une chevelure disciplinée, douce et brillante."
+   ],
+   "a": [
+    {
+     "name": "Glycérine",
+     "tag": "L'hydratant de la barrière",
+     "feel": "Une peau désaltérée, qui ne tiraille plus.",
+     "short": "Elle améliore l'hydratation de la couche superficielle de la peau, soutient sa barrière et l'aide à mieux supporter les irritants.",
+     "c": "#b58bc9",
+     "ref": {
+      "label": "Fluhr et al., British Journal of Dermatology, 2008",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/"
+     }
+    },
+    {
+     "name": "Aloe vera",
+     "tag": "L'eau végétale",
+     "feel": "Une sensation fraîche et apaisante dès l'application.",
+     "short": "Ses sucres naturels captent l'eau : l'hydratation de la peau, mesurée chez des volontaires, s'est améliorée.",
+     "c": "#7fae7c",
+     "ref": {
+      "label": "Dal'Belo et al., Skin Research and Technology, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17026654/"
+     }
+    },
+    {
+     "name": "Protéine de riz hydrolysée",
+     "tag": "La tenue des boucles",
+     "feel": "Des boucles rebondies, qui gardent leur forme.",
+     "short": "Petite et légère, elle se dépose sur la fibre et lui donne du corps sans l'alourdir.",
+     "c": "#e8d3a4"
+    }
+   ],
+   "ba": [
+    "ba-brume-frisottis-1",
+    "ba-brume-frisottis-2",
+    "ba-brume-frisottis-3"
+   ],
+   "im": 0.312
+  }
+ }
+}

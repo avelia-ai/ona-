@@ -8,7 +8,8 @@
 <script src="/onae-cookies.js?v=6" defer></script><!-- cookies -->
 <title>Produit — Onaé Paris</title>
 <!-- Fiche « signature » v7 (24/12/2026) : gabarit des soins mis en scène. Servie par seo.js (SIGNATURE) sur /produits/<id> et /en/produits/<id>.
-     Les blocs SSR:xxx sont remplis côté serveur (Google, IA, version anglaise) puis repeints par le script. -->
+     Les blocs SSR:xxx sont remplis côté serveur (Google, IA, version anglaise) puis repeints par le script.
+     Commun aux 36 soins (25/12/2026) : textes, scènes et actifs de chaque soin dans signature.json (source : scratchpad/fiche-signature/fiches.py). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -440,6 +441,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .sig .vl #fa .dm::after{content:"";position:absolute;left:-3px;right:-3px;top:58%;height:1.5px;background:linear-gradient(90deg,#fbeccb,#ddb573);transform:scaleX(0);transform-origin:0 0;box-shadow:0 0 10px rgba(226,190,134,.8)}
 .sig .vl #fa .on .dm{color:#b98795}
 .sig .vl #fa .on .dm::after{transform:none;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.sig .vl #fa .dm i{font-style:normal}.sig .vl #fa .dm.w2::after{display:none}.sig .vl #fa .dm.w2 i{background:linear-gradient(90deg,#fbeccb,#ddb573) 0 60%/0 1.5px no-repeat}.sig .vl #fa .on .dm.w2 i{background-size:100% 1.5px;transition:background-size .9s cubic-bezier(.5,0,.2,1)}
 .sig .vl #fa .up{--m:-20%;-webkit-mask:linear-gradient(100deg,#000 var(--m),transparent calc(var(--m) + 20%));mask:linear-gradient(100deg,#000 var(--m),transparent calc(var(--m) + 20%));transform:translateX(26px)}
 .sig .vl #fa .on .up{--m:105%;transform:none;transition:--m 1.3s .35s cubic-bezier(.4,.1,.2,1),transform 1.2s .35s cubic-bezier(.2,.8,.2,1)}
 .sig .vl #fa .up b{font-size:25px}
@@ -503,6 +505,43 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 @media(max-width:980px){.sig .go{margin:-6px -20px -26px}.sig .gal .sc.sc,.sig .gal .t.t{aspect-ratio:1/.96!important}.sig .sc .pl{object-position:50% 40%}.sig .vl .vt{padding-top:34px}}
 @media(prefers-reduced-motion:reduce){.sig .tn{opacity:.4}}
 
+/* ── scènes communes (25/12) : le soin se pose dans sa matière, l'onde répare tout ── */
+.sig .vl.vx{background:var(--u0)!important}
+.sig .vl.vx.nogl{background:radial-gradient(70% 90% at 30% 60%,var(--u1),var(--u0) 78%)!important}
+.sig .vl.vx .vt{position:relative}.sig .vl.vx .vt::before{content:"";position:absolute;z-index:-1;inset:-90px -110px -90px -130px;background:radial-gradient(closest-side,var(--u0) 30%,transparent);opacity:.62;pointer-events:none}
+.sig .vl.vx .up span{color:#f1e2df!important}
+.sig .vs2{position:absolute;left:50%;top:0;width:520px;height:100%;margin-left:-260px}
+.sig .vs2 canvas,.sig .vs2 .fbk{position:absolute;left:50%;top:auto;height:auto;bottom:calc(16% - var(--fh)/2);width:var(--fw);height:var(--fh);margin-left:calc(var(--fw)/-2);transform:none;filter:none}
+.sig .vs2.cr canvas,.sig .vs2.cr .fbk{margin-left:calc(var(--fw)*-.13);bottom:calc(16% - var(--fh)*.74)}
+@media(min-width:981px){.sig .vs2.cr canvas,.sig .vs2.cr .fbk{bottom:calc(16% - var(--fh)*.6)}}
+.sig .vs2 .fbk[hidden],.sig .vs2 canvas[hidden]{display:none}
+.sig .vs2 .bo{position:absolute;left:50%;bottom:15%;height:var(--bh);width:calc(var(--bh)*var(--ar));margin-left:calc(var(--bh)*var(--ar)/-2);transform:translateY(-46px) rotate(-2.5deg);transform-origin:50% 100%;filter:drop-shadow(0 30px 22px rgba(20,2,8,.55)) grayscale(.9) brightness(.52)!important;transition:transform 1.15s cubic-bezier(.5,0,.2,1.25),filter 2s .1s}
+.sig .vl.b1 .vs2 .bo{transform:none;filter:drop-shadow(0 14px 14px rgba(20,2,8,.45)) grayscale(0) brightness(1)!important}
+.sig .vl.bz .vs2 .bo{animation:lv 7s 1.2s ease-in-out infinite}
+@keyframes lv{50%{transform:translateY(-9px)}}
+.sig .vs2 .bo .gl{-webkit-mask:var(--im) 0 0/100% 100%;mask:var(--im) 0 0/100% 100%}
+.sig .vs2 .som{position:absolute;left:50%;bottom:calc(15% - 16px);width:calc(var(--bh)*var(--ar)*1.25);height:34px;margin-left:calc(var(--bh)*var(--ar)*-.625);border-radius:50%;background:radial-gradient(closest-side,rgba(20,2,8,.75),transparent);transform:scale(.7);opacity:.35;transition:1.1s}
+.sig .vl.b1 .vs2 .som{transform:none;opacity:.8}
+.sig .vs2 .on{position:absolute;left:50%;bottom:15%;width:460px;height:170px;margin:0 0 -85px -230px;border-radius:50%;border:1.5px solid #fbe3b8;opacity:0;transform:scale(.18)}
+.sig .vl.b1 .vs2 .on{animation:on 2.3s var(--w,0s) cubic-bezier(.15,.7,.3,1) both}
+@keyframes on{0%{opacity:0;transform:scale(.18)}12%{opacity:.95}100%{opacity:0;transform:scale(1.35);border-width:.4px}}
+.sig .rg .mt{background:radial-gradient(90% 80% at 50% 100%,var(--u1),var(--u0))}
+.sig .rg .mt canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sig .rg.solo{grid-template-columns:minmax(0,340px) minmax(0,480px);justify-content:center;gap:64px;align-items:center}
+.sig .rg.solo .so b.n{font-size:112px;margin-top:0}.sig .rg.solo .so h3{font-size:25px;line-height:1.25;margin-top:8px}.sig .rg.solo .so p{max-width:none;margin:14px 0 0}
+.sig .rg.solo ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0}.sig .rg.solo li{font-size:12.5px;font-weight:600;color:var(--bx);background:#fff;box-shadow:inset 0 0 0 1px var(--line);border-radius:99px;padding:8px 14px}
+@media(max-width:980px){.sig .rg.solo{display:block;overflow:visible;margin:30px 0 0;padding:0}.sig .rg.solo article{max-width:280px;margin:0 auto}.sig .rg.solo .so{text-align:center;margin-top:26px}.sig .rg.solo .so b.n{font-size:84px}.sig .rg.solo ul{justify-content:center}
+.sig .vs2{width:390px;margin-left:-195px}.sig .vs2 .on{width:320px;height:120px;margin:0 0 -60px -160px}}
+/* perles d'actifs posées sur la matière */
+.sig .lq.pl .pn::before,.sig .lq.pl .pn:hover::before,.sig .lq.pl .pn.on::before{inset:16px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 9%,transparent 22%),radial-gradient(circle at 62% 74%,rgba(255,255,255,.55),transparent 38%),radial-gradient(circle at 45% 40%,var(--pc),color-mix(in srgb,var(--pc) 58%,#2a0610) 92%);box-shadow:0 7px 9px -3px rgba(25,2,10,.55),inset 0 0 6px rgba(255,255,255,.35);transition:box-shadow .5s,inset .5s}
+.sig .lq.pl .pn:hover::before{box-shadow:0 7px 9px -3px rgba(25,2,10,.55),0 0 0 5px rgba(255,255,255,.28)}
+.sig .lq.pl .pn.on::before{inset:13px;box-shadow:0 8px 10px -3px rgba(25,2,10,.55),0 0 0 4px rgba(255,246,230,.18),0 0 0 5.5px #fff6e6,0 0 30px 9px var(--pc)}
+.sig .lq.pl .pn.bob{animation:bob 1.5s var(--bd,0s) cubic-bezier(.3,0,.3,1)}
+@keyframes bob{0%,100%{transform:none}14%{transform:translateY(7px)}34%{transform:translateY(-9px)}55%{transform:translateY(5px)}76%{transform:translateY(-2px)}}
+.sig .fi img.lg{height:auto;width:min(460px,80vw)}@media(max-width:980px){.sig .fi img.lg{height:auto;width:min(280px,70vw)}}
+.sig .sk img{max-width:56px;object-fit:contain}.sig .o1 .im img{max-width:64px;object-fit:contain}
+@media(prefers-reduced-motion:reduce){.sig .vs2 .bo{transition:none}}
+
 /* carrousel photo : identique aux autres fiches (product.html) */
 .sig .gallery{position:relative;overflow:hidden;aspect-ratio:3/4;width:100%;border-radius:26px;touch-action:pan-y}
 .sig .gallery-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s cubic-bezier(.4,0,.2,1);pointer-events:none}
@@ -520,7 +559,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .sig .gallery:hover .gallery-prev,.sig .gallery:hover .gallery-next,.sig .gallery-prev:focus-visible,.sig .gallery-next:focus-visible{opacity:1}
 .sig .gallery-prev{left:14px}.sig .gallery-next{right:14px}
 .sig .gallery .badge-pill{position:absolute;top:16px;left:16px;z-index:3;background:#c9556e;color:#fff;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;transition:opacity .4s}
-.sig .gallery:has(.gallery-slide.active img[src*="-science."]) .badge-pill,.sig .gallery:has(.gallery-slide.active img[src*="-benefices"]) .badge-pill{opacity:0}
+.sig .gallery:has(.gallery-slide.active img[src*="-science."]) .badge-pill,.sig .gallery:has(.gallery-slide.active img[src*="-benefices"]) .badge-pill,.sig .gallery:has(.gallery-slide.active img[src*="avant-apres"]) .badge-pill{opacity:0}
 .sig .gallery:has(.gallery-slide.active img[src*="-benefices"]) .gallery-dots{bottom:6px}
 .sig .gallery-slide img[src*="-benefices"]{object-fit:contain;object-position:right bottom}
 .sig .pd-thumbs{display:none}
@@ -736,9 +775,9 @@ html body::before{content:none!important}
 <main class="w top" id="buy-box">
 <div class="gw pd-media" id="gal"><!--SSR:gal--></div>
 <div class="by">
- <div class="kr"><p class="k">Le sérum signature</p><a class="rl" id="rl" href="#res"><u>Voir les résultats</u></a></div><h1>Sérum Visage<br><span style="white-space:nowrap">Anti-âge <span class="g">aux Peptides</span></span></h1>
+ <div class="kr"><p class="k"><!--SSR:k--></p><a class="rl" id="rl" href="#res"><u>Voir les résultats</u></a></div><h1><!--SSR:h1--></h1>
  <a class="rtg" id="rtg" href="#reviews" hidden><span class="rtg-s" aria-hidden="true">★★★★★<i>★★★★★</i></span><b></b><u></u></a>
- <p class="pr">Le matin, dans le miroir, on ne lit plus la semaine sur votre visage.</p>
+ <p class="pr"><!--SSR:feel--></p>
  <ul class="bf" id="bf"><!--SSR:bf--></ul>
  <div class="ops" id="ops" role="radiogroup" aria-label="Choisissez votre formule"><!--SSR:ops--></div>
  <button type="button" class="btn" id="buy"><span>J'ajoute au panier</span> <b data-solo></b></button>
@@ -748,63 +787,69 @@ html body::before{content:none!important}
  <div class="ac"><details><summary>Le soin en détail</summary><div><!--SSR:desc--></div></details><details><summary>Comment l'utiliser</summary><div><ol id="how"><!--SSR:how--></ol></div></details><details><summary>Ingrédients</summary><div id="inci" style="font-size:12.5px"><!--SSR:inci--></div></details><details><summary>Livraison et retours</summary><div>Livraison offerte en France et en Europe. Expédié sous 24 h, livré 3 à 4 jours après la commande en France. Vous avez 30 jours pour nous renvoyer un produit non ouvert ; les frais de retour vous sont remboursés jusqu'à 6 €.</div></details><!--SSR:journal--></div>
 </div></main>
 
-<section class="av" id="reviews"><div class="w"><div class="avh"><div><p class="k">Vos avis</p><h2 class="h">Ce que <span class="g">leur peau en dit.</span></h2></div><div class="nt" hidden><b data-avg></b><span data-cnt5></span></div></div><div class="rv" id="rv"></div><div class="ra"><button type="button" class="b2" id="rvAll" hidden></button><button type="button" class="b2" id="rvNew">Écrire un avis</button></div><p class="sm rn">Les avis sont relus par notre équipe avant publication et publiés qu'ils soient positifs ou négatifs. « Achat vérifié » : avis déposé avec l'e-mail d'une commande de ce soin. « Produit offert » : soin envoyé gratuitement par Onaé.</p></div></section>
+<section class="av" id="reviews"><div class="w"><div class="avh"><div><p class="k">Vos avis</p><h2 class="h"><!--SSR:hav--></h2></div><div class="nt" hidden><b data-avg></b><span data-cnt5></span></div></div><div class="rv" id="rv"></div><div class="ra"><button type="button" class="b2" id="rvAll" hidden></button><button type="button" class="b2" id="rvNew">Écrire un avis</button></div><p class="sm rn">Les avis sont relus par notre équipe avant publication et publiés qu'ils soient positifs ou négatifs. « Achat vérifié » : avis déposé avec l'e-mail d'une commande de ce soin. « Produit offert » : soin envoyé gratuitement par Onaé.</p></div></section>
 
-<section class="vl" id="vl"><canvas class="skn" id="sk0"></canvas><div class="po" id="po"></div><div class="w"><div class="im"><div class="vs" id="vs"><canvas id="cv2" width="800" height="800"></canvas><img class="fbk" id="fb2" src="/serum-verse-flaque.webp" alt="" hidden><div class="bo"><img src="/serum-verse-flacon.webp" alt="Le Sérum Visage Anti-âge aux Peptides qui coule"><i class="gl"></i></div></div></div>
-<div class="vt"><p class="k">Face au burn-out cutané</p><h2 class="h"><span class="l1">Votre peau est épuisée.</span> <em class="l2">Rendez-lui son éclat.</em></h2><ul id="fa"><!--SSR:fa--></ul></div></div></section>
+<section class="vl<!--SSR:vlc-->" id="vl"><canvas class="skn" id="sk0"></canvas><div class="po" id="po"></div><div class="w"><div class="im"><!--SSR:vs--></div>
+<div class="vt"><p class="k"><!--SSR:kvl--></p><h2 class="h"><span class="l1"><!--SSR:l1--></span> <em class="l2"><!--SSR:l2--></em></h2><ul id="fa"><!--SSR:fa--></ul></div></div></section>
 
-<section class="aa" id="aa"><div class="w"><div class="at"><p class="k">Avant, après</p><h2 class="h">La différence <span class="g">se lit sur le visage.</span></h2><p class="p">Faites glisser pour comparer.</p><div class="th" id="th"></div><p class="sm" style="text-align:left;margin:22px 0 0">Résultats individuels, pouvant varier d'une personne à l'autre.</p></div>
-<div class="sl" id="sl2"><img id="bA" alt="Avant" src="/ba-peptides-1-avant.jpg" loading="lazy" decoding="async"><img id="bB" alt="Après" src="/ba-peptides-1-apres.jpg" loading="lazy" decoding="async"><i class="ln"></i><span class="lb a">Avant</span><span class="lb b">Après</span><input type="range" min="0" max="100" value="50" step=".1" aria-label="Comparer avant et après"></div></div></section>
+<!--SSR:aa-->
 
-<section class="rs" id="res"><div class="w"><div class="c"><p class="k c">Les résultats</p><h2 class="h">Votre peau, <span class="g">dans deux mois.</span></h2><p class="p">Ce que constatent 50 volontaires, semaine après semaine.*</p></div><div class="rg" id="rg"></div><p class="sm" id="sm"></p></div></section>
+<section class="rs" id="res"><div class="w"><div class="c"><p class="k c">Les résultats</p><!--SSR:hrs--></div><div class="rg" id="rg"></div><p class="sm" id="sm"></p></div></section>
 
-<section class="lq" id="lq"><div class="hal"></div><div class="w"><div class="go" id="go"><video id="vd" muted playsinline preload="none" poster="/goutte-film.jpg" aria-label="Une goutte de sérum tombe et anime la texture"><source src="/goutte-film.mp4" type="video/mp4"><source src="/goutte-film.webm" type="video/webm"></video><i class="tn" id="tn"></i><div id="pin"></div></div>
-<div class="lt"><p class="k rv1">La formule</p><h2 class="h rv1">Une goutte. <em>Quatre actifs étudiés.</em></h2><div class="al" id="al"><!--SSR:al--></div><p class="rv1 nt2">Études publiées sur les ingrédients, et non sur le sérum Onaé.</p></div></div></section>
+<section class="lq" id="lq"><div class="hal"></div><div class="w"><div class="go" id="go"><!--SSR:film--><i class="tn" id="tn"></i><div id="pin"></div></div>
+<div class="lt"><p class="k rv1">La formule</p><h2 class="h rv1"><!--SSR:hlq--></h2><div class="al" id="al"><!--SSR:al--></div><p class="rv1 nt2"><!--SSR:nt2--></p></div></div></section>
 
 <section class="fq"><div class="w"><div class="c"><p class="k c">Vos questions</p><h2 class="h">Avant de <span class="g">vous lancer.</span></h2></div><div class="ac" id="fq"><!--SSR:fq--></div></div></section>
 
-<section class="fi"><div class="w"><div><p class="k">Le sérum signature</p><h2 class="h">Ce soir, <em>tout commence.</em></h2><p class="p">Deux pressions sur peau propre. La suite, votre miroir vous la racontera.</p><button type="button" class="btn or" id="fb"><span>J'ajoute au panier</span> <b data-solo></b></button></div><img src="/serum-peptides-detoure.webp" alt="" loading="lazy"></div></section>
-<div class="sk sticky-cta" id="sk"><img src="/rituel-serum-peptides-m.webp" alt=""><div><b id="sp"></b><small id="sl">Le sérum</small></div><button type="button" class="btn" id="sb"><span>J'ajoute</span></button></div>
+<section class="fi"><div class="w"><div><p class="k"><!--SSR:k--></p><h2 class="h"><!--SSR:hfi--></h2><p class="p"><!--SSR:pfi--></p><button type="button" class="btn or" id="fb"><span>J'ajoute au panier</span> <b data-solo></b></button></div><!--SSR:ifi--></div></section>
+<div class="sk sticky-cta" id="sk"><!--SSR:isk--><div><b id="sp"></b><small id="sl"><!--SSR:n--></small></div><button type="button" class="btn" id="sb"><span>J'ajoute</span></button></div>
 </div>
 <!-- FOOTER-SEO -->
 <footer class="ofoot" aria-label="Plan du site Onaé"><div class="of-in"><div class="of-b"><a href="/" class="of-logo" aria-label="Onaé, accueil"><img src="/logo-onae.svg" alt="Onaé Paris" width="200" height="200"></a><p>Onaé est la marque des <strong>peaux en burn-out cutané</strong> et des cheveux mis à rude épreuve : soins visage, contour des yeux et cheveux aux peptides et actifs végétaux, pensés en routines simples de trois gestes. Quatre gammes — o·boost, o·care, o·hydraline et o·répare — pour retrouver équilibre et éclat. Marque élaborée en France.</p><p class="of-m"><a href="mailto:contact@onaeparis.fr">contact@onaeparis.fr</a><br>Livraison dans toute l’Europe, au Royaume-Uni, aux États-Unis, à Hong Kong et en Norvège · offerte en France et en Europe</p></div><div class="of-c"><p class="of-t">Nos soins</p><ul><li><a href="/soins-visage.html">Soins visage</a></li><li><a href="/soins-yeux.html">Soins contour des yeux</a></li><li><a href="/soins-cheveux.html">Soins cheveux</a></li><li><a href="/homme.html">Onaé Homme</a></li><li><a href="/coffret-decouverte.html">Coffret découverte</a></li><li><a href="/coffrets-duos.html">Coffrets &amp; duos</a></li><li><a href="/bar-a-routines.html">Bar à routines</a></li><li><a href="/carte-cadeau.html">Carte cadeau</a></li></ul></div><div class="of-c"><p class="of-t">Nos gammes</p><ul><li><a href="/gamme-boost.html">o·boost — énergie &amp; éclat</a></li><li><a href="/gamme-care.html">o·care — équilibre</a></li><li><a href="/gamme-hydraline.html">o·hydraline — hydratation</a></li><li><a href="/gamme-repare.html">o·répare — réparation</a></li><li><a href="/nos-gammes.html">Toutes nos gammes</a></li><li><a href="/serum-peptides.html">Sérum aux peptides</a></li><li><a href="/routine-peptides.html">Routine anti-âge peptides</a></li><li><a href="/alternatives-retinol.html">Alternatives au rétinol</a></li><li><a href="/routine.html">Nos routines</a></li></ul></div><div class="of-c"><p class="of-t">Le Journal</p><ul><li><a href="/blog-peau-fetes-de-fin-d-annee.html">Les fêtes sans que ça se voie</a></li><li><a href="/blog-burn-out-de-la-peau.html">Burn-out de la peau</a></li><li><a href="/blog-peptides-anti-age.html">Peptides en cosmétique</a></li><li><a href="/blog-ordre-application-soins-visage.html">Dans quel ordre appliquer ses soins visage</a></li><li><a href="/blog-cernes-et-poches.html">Cernes et poches</a></li><li><a href="/blog-routine-cheveux-boucles.html">Cheveux bouclés</a></li><li><a href="/blog.html">Tous les articles</a></li></ul></div><div class="of-c"><p class="of-t">La Maison</p><ul><li><a href="/notre-histoire.html">Notre histoire</a></li><li><a href="/nos-engagements.html">Nos engagements</a></li><li><a href="/nos-ingredients.html">Nos ingrédients</a></li><li><a href="/diagnostic.html">Diagnostic peau &amp; cheveux</a></li><li><a href="/fidelite.html">Onaé Privilège</a></li><li><a href="/presse-partenariats.html">Presse &amp; partenariats</a></li></ul></div><div class="of-c"><p class="of-t">Aide</p><ul><li><a href="/faq.html">Questions fréquentes</a></li><li><a href="/livraison-retours.html">Livraison &amp; retours</a></li><li><a href="/suivi-commande.html">Suivi de commande</a></li><li><a href="/contact.html">Nous contacter</a></li><li><a href="/cgv.html">Conditions générales de vente</a></li><li><a href="/mentions-legales.html">Mentions légales</a></li></ul></div></div><div class="of-bot"><p>© 2026 Onaé Paris · Marque élaborée en France · <a href="/mentions-legales.html#donnees">Confidentialité</a></p><p class="of-pay"><span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span><span>Bancontact</span></p></div></footer>
+<!--SSR:cfg-->
 <script src="/cart.js?v=16"></script>
 <script>
-let product=null,currentBundle='solo';const EN=document.documentElement.lang==='en',ID='serum-anti-age-peptides',$=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),eur=n=>n.toFixed(2).replace('.',',')+' €';
-const IMG={'serum-anti-age-peptides':'rituel-serum-peptides-m.webp','creme-anti-age-peptides':'rituel-creme-peptides-m.webp','creme-contour-yeux-peptides':'rituel-contour-peptides-m.webp'};
+let product=null,currentBundle='solo';const EN=document.documentElement.lang==='en',X=window.__SIG,ID=X.id,PEP=!!X.pep,$=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),eur=n=>n.toFixed(2).replace('.',',')+' €';
+const IMG=id=>PEP?{'serum-anti-age-peptides':'rituel-serum-peptides-m.webp','creme-anti-age-peptides':'rituel-creme-peptides-m.webp','creme-contour-yeux-peptides':'rituel-contour-peptides-m.webp'}[id]:'soin-'+id+'-m.webp';
 (()=>{const a=n=>{const d=new Date();let k=0;while(k<n){d.setDate(d.getDate()+1);const w=d.getDay(),h=d.getMonth()===11&&d.getDate()===25||d.getMonth()===0&&d.getDate()===1;if(w&&w<6&&!h)k++}return d.toLocaleDateString(EN?'en-US':'fr-FR',EN?{weekday:'long',month:'long',day:'numeric'}:{weekday:'long',day:'numeric',month:'long'})};if(window.ONAE_CUR==='usd')$('#dlw').remove();else $('#dl').textContent=(EN?'':'le ')+a(4)})();
 fetch('/products.json?v=313').then(r=>r.json()).then(({products:P})=>{
- const by=i=>P.find(x=>x.id===i),p=by(ID);product=p;let cur='solo';
- const L={solo:['Le sérum','30 ml · 2 mois de soin',''],duo:['Le duo',`Sérum + crème, pour ${eur(p.bundles[1].price_raw-p.bundles[0].price_raw).replace(',00','')} de plus`,'Notre conseil'],routine:['Le rituel complet','Sérum + crème + contour des yeux','Meilleure offre']};
- $('#ops').innerHTML=p.bundles.map(b=>{const it=b.product_images.map(x=>by(x.replace(/^cart-|\.jpg$/g,''))),sum=it.reduce((a,q)=>a+q.bundles[0].price_raw,0);
- return `<button class="op${b.id==='solo'?' on':''}" type="button" role="radio" aria-checked="${b.id==='solo'}" data-b="${b.id}"><span class="o1"><i></i><span class="im">${it.map(q=>`<img src="/${IMG[q.id]}" alt="">`).join('')}</span><span><b class="n">${L[b.id][0]}${L[b.id][2]?`<span class="tg">${L[b.id][2]}</span>`:''}</b><small>${L[b.id][1]}</small></span><span class="eu"><b>${b.price}</b><span>${b.original_price?`<s>${b.original_price}</s><em class="pc" style="font-style:normal">−${Math.floor((1-b.price_raw/b.original_price_raw)*100)} %</em>`:''}</span></span></span>${b.id==='solo'?'':`<span class="o2"><div><ul>${it.map(q=>`<li><img src="/${IMG[q.id]}" alt=""><div><b>${q.name} ${q.name_line2||''}</b><small>${q.volume}</small></div><span>${q.bundles[0].price}</span></li>`).join('')}</ul><p><span>Ensemble plutôt que séparément</span><b>−${eur(sum-b.price_raw)}</b></p></div></span>`}</button>`}).join('');
- const sel=i=>{cur=currentBundle=i;const b=p.bundles.find(x=>x.id===i);document.querySelectorAll('[data-solo]').forEach(e=>e.textContent=b.price);document.querySelectorAll('.op').forEach(o=>{o.classList.toggle('on',o.dataset.b===i);o.setAttribute('aria-checked',o.dataset.b===i)});{const q=$('#buy b');if(q)q.textContent=b.price}$('#sp').textContent=b.price;$('#sl').textContent=L[i][0];$('#pj').hidden=i!=='solo';window.__pp4x&&window.__pp4x()};
+ const by=i=>P.find(x=>x.id===i),p=by(ID);product=p;let cur=currentBundle=p.bundles[0].id;
+ const plus=b=>eur(b.price_raw-p.bundles[0].price_raw).replace(',00',''),vol=p.volume+(p.days?' · 2 mois de soin':/paires/.test(p.volume)?' · une pose par paire':''),L={},items=b=>b.product_images.map(x=>by(x.replace(/^cart-(.*?)(-v\d)?\.jpg$/,'$1'))).filter(Boolean);
+ p.bundles.forEach((b,i)=>{const it=items(b).sort((x,y)=>(y.id===ID)-(x.id===ID)),nm='+ '+it.filter(q=>q.id!==ID).map(q=>'<span>'+(X.sn[q.id]||q.name)+'</span>').join(' + ');
+ L[b.id]=i===0?[X.n,vol,'']:PEP?(i===1?['Le duo',`Sérum + crème, pour ${plus(b)} de plus`,'Notre conseil']:['Le rituel complet','Sérum + crème + contour des yeux','Meilleure offre']):it.length<3?['Le duo',`${nm}, <span>pour ${plus(b)} de plus</span>`,'Notre conseil']:['Le rituel complet',nm,'Meilleure offre']});
+ $('#ops').innerHTML=p.bundles.map(b=>{const it=items(b),sum=it.reduce((a,q)=>a+q.bundles[0].price_raw,0);
+ return `<button class="op${b.id===p.bundles[0].id?' on':''}" type="button" role="radio" aria-checked="${b.id===p.bundles[0].id}" data-b="${b.id}"><span class="o1"><i></i><span class="im">${it.map(q=>`<img src="/${IMG(q.id)}" alt="">`).join('')}</span><span><b class="n">${L[b.id][0]}${L[b.id][2]?`<span class="tg">${L[b.id][2]}</span>`:''}</b><small>${L[b.id][1]}</small></span><span class="eu"><b>${b.price}</b><span>${b.original_price?`<s>${b.original_price}</s><em class="pc" style="font-style:normal">−${Math.floor((1-b.price_raw/b.original_price_raw)*100)} %</em>`:''}</span></span></span>${b.id===p.bundles[0].id?'':`<span class="o2"><div><ul>${it.map(q=>`<li><img src="/${IMG(q.id)}" alt=""><div><b>${q.name} ${q.name_line2||''}</b><small>${q.volume}</small></div><span>${q.bundles[0].price}</span></li>`).join('')}</ul><p><span>Ensemble plutôt que séparément</span><b>−${eur(sum-b.price_raw)}</b></p></div></span>`}</button>`}).join('');
+ const sel=i=>{cur=currentBundle=i;const b=p.bundles.find(x=>x.id===i);document.querySelectorAll('[data-solo]').forEach(e=>e.textContent=b.price);document.querySelectorAll('.op').forEach(o=>{o.classList.toggle('on',o.dataset.b===i);o.setAttribute('aria-checked',o.dataset.b===i)});{const q=$('#buy b');if(q)q.textContent=b.price}$('#sp').textContent=b.price;$('#sl').textContent=L[i][0];$('#pj').hidden=i!==p.bundles[0].id||!p.days;window.__pp4x&&window.__pp4x()};
  $('#ops').onclick=e=>{const o=e.target.closest('.op');o&&sel(o.dataset.b)};
  const solo=p.bundles[0];document.querySelectorAll('[data-e0]').forEach(e=>e.textContent=p.efficacy.stats[0].pct+' %');$('#pjv').textContent=eur(Math.ceil(solo.price_raw/(p.days||60)*100-1e-6)/100);
  const add=(id,btn)=>{const b=p.bundles.find(x=>x.id===id);if(!b||!window.OnaeCart||btn.dataset.w)return;const base=OnaeCart.CATALOG[ID]||{};
-  const ok=b.id==='solo'?OnaeCart.addWithFeedback(ID):OnaeCart.addWithFeedback(ID+'--'+b.id,{name:b.name,sub:p.name+' '+(p.name_line2||''),gamme:base.gamme||p.gamme_label||'',color:base.color||'#f0ece8',deep:base.deep||'#9b6fb5',price:b.price_raw,vol:b.description||p.volume||'',img:base.img||p.image});
+  const ok=b.id===p.bundles[0].id?OnaeCart.addWithFeedback(ID):OnaeCart.addWithFeedback(ID+'--'+b.id,{name:b.name,sub:p.name+' '+(p.name_line2||''),gamme:base.gamme||p.gamme_label||'',color:base.color||'#f0ece8',deep:base.deep||'#9b6fb5',price:b.price_raw,vol:b.description||p.volume||'',img:base.img||p.image});
   if(ok===false)return;const h=btn.innerHTML;btn.dataset.w=1;btn.classList.add('ok');btn.innerHTML='<span>✓ Ajouté au panier</span>';setTimeout(()=>{btn.innerHTML=h;btn.classList.remove('ok');delete btn.dataset.w;const c=p.bundles.find(x=>x.id===cur);document.querySelectorAll('[data-solo]').forEach(e=>e.textContent=c.price)},2000)};
  $('#buy').onclick=e=>add(cur,e.currentTarget);$('#sb').onclick=e=>add(cur,e.currentTarget);$('#fb').onclick=e=>add(cur,e.currentTarget);
- const f0=new URLSearchParams(location.search).get('formule');sel(f0&&p.bundles.some(x=>x.id===f0)?f0:'solo');
+ const f0=new URLSearchParams(location.search).get('formule');sel(f0&&p.bundles.some(x=>x.id===f0)?f0:p.bundles[0].id);
  const tv=()=>{try{OnaeStats.viewItem(p,cur)}catch(_){}};if(window.OnaeStats&&OnaeStats.viewItem)tv();else addEventListener('onae:stats-ready',tv,{once:true});
- $('#bf').innerHTML=p.benefits.map((b,i)=>`<li><b>${i?b.title:'Des rides qui se font discrètes'}</b><span>${b.desc.replace(/ ([?!:;])/g,'\u00a0$1')}</span></li>`).join('');$('#how').innerHTML=p.how_to_use.map(s=>`<li>${s.desc}</li>`).join('');$('#inci').textContent=p.ingredients_full;
- $('#fa').innerHTML=p.fatigue_active.actions.map((a,i)=>`<li style="--i:${i}"><span class="dm">${a.damage}</span><div class="up"><b>${a.title}</b><span>${a.text.replace(/ ([?!:;])/g,'\u00a0$1')}</span></div></li>`).join('');
- $('#rg').innerHTML=p.projection.steps.map((s,i)=>`<article><div class="ph"><img src="/${s.img}" alt="" loading="lazy"><span>Après ${s.label}</span></div><b class="n">${p.efficacy.stats[i].pct} %</b><h3>${s.title}</h3><p>${s.text}</p></article>`).join('');
- $('#sm').innerHTML='<span>* Part des volontaires qui ont constaté une amélioration de leur peau.</span> <span>'+esc(p.efficacy.source.replace(/ Premiers.*?utilisation\./,''))+'</span> <span>Photos : mises en situation.</span>';
- LQ(p.science);VL();AP();
+ $('#bf').innerHTML=p.benefits.map((b,i)=>`<li><b>${i||!PEP?b.title:'Des rides qui se font discrètes'}</b><span>${b.desc.replace(/ ([?!:;])/g,'\u00a0$1')}</span></li>`).join('');$('#how').innerHTML=p.how_to_use.map(s=>`<li>${s.desc}</li>`).join('');$('#inci').textContent=p.ingredients_full;
+ $('#fa').innerHTML=p.fatigue_active.actions.map((a,i)=>`<li style="--i:${i}"><span class="dm"><i>${a.damage}</i></span><div class="up"><b>${a.title}</b><span>${a.text.replace(/ ([?!:;])/g,'\u00a0$1')}</span></div></li>`).join('');
+ const w2=()=>document.querySelectorAll('#fa .dm').forEach(d=>d.classList.toggle('w2',d.firstChild.getClientRects().length>1));w2();document.fonts&&document.fonts.ready.then(w2);addEventListener('resize',w2);
+ const E=p.efficacy,src=E.source.replace(/ Premiers.*?utilisation\./,'');
+ if(p.projection)$('#rg').innerHTML=p.projection.steps.map((s,i)=>`<article><div class="ph"><img src="/${s.img}" alt="" loading="lazy"><span>Après ${s.label}</span></div><b class="n">${E.stats[i].pct} %</b><h3>${s.title}</h3><p>${s.text}</p></article>`).join('');
+ else if(X.r)$('#rg').innerHTML=E.stats.map((s,i)=>`<article><div class="ph mt"><canvas data-r="${[.24,.47,2][i]}"></canvas><span>${s.when}</span></div><b class="n">${s.pct} %</b><h3>${X.r[i*2]}</h3><p>${X.r[i*2+1]}</p></article>`).join('');
+ else{$('#rg').classList.add('solo');$('#rg').innerHTML=`<article><div class="ph mt"><canvas data-r="2"></canvas><span>${E.stats[0].when}</span></div></article><div class="so"><b class="n">${E.stats[0].pct} %</b><h3>${E.stats[0].desc}</h3><p>${E.story}</p><ul>${(E.points||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
+ $('#sm').innerHTML='<span>* Part des volontaires qui ont constaté '+({yeux:'une amélioration de leur regard',cheveux:'une amélioration de leurs cheveux'}[X.cat]||'une amélioration de leur peau')+'.</span> <span>'+esc(src)+'</span> <span>'+(p.projection?'Photos : mises en situation.':"Visuels : illustrations de la matière, et non des photos de résultats.")+'</span>';
+ LQ(X.a||p.science);VL();AP();MT();
  $('#fq').innerHTML=p.faq.slice(0,5).map(f=>`<details><summary>${f.q.replace(/ ([?!:;])/g,'\u00a0$1')}</summary><div>${f.a}</div></details>`).join('');
 });
 /* avant / après */
-(()=>{const O=[1,4,2,3],sl=$('#sl2'),rg=sl.querySelector('input');let touched=0;const set=v=>{sl.style.setProperty('--p',v+'%');rg.value=v};
-$('#th').innerHTML=O.map((n,i)=>`<button class="${i?'':'on'}" data-n="${n}" aria-label="Avant après ${i+1}"><img src="/ba-peptides-${n}-mini.jpg" alt="" loading="lazy"></button>`).join('');
+(()=>{const O=X.ba,sl=$('#sl2');if(!sl)return;const rg=sl.querySelector('input');let touched=0;const set=v=>{sl.style.setProperty('--p',v+'%');rg.value=v};
+$('#th').innerHTML=O.map((n,i)=>`<button class="${i?'':'on'}" data-n="${n}" aria-label="Avant après ${i+1}"><img src="/${n}-mini.jpg" alt="" loading="lazy"></button>`).join('');
 const sweep=()=>{const t0=performance.now();touched=0;const f=t=>{if(touched)return;const u=Math.min(1,(t-t0)/2600),e=.5-.5*Math.cos(Math.PI*u);set(u<1?88-e*(88-22)+(u>.75?(u-.75)*4*28:0):50);u<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
 rg.oninput=()=>{touched=1;set(rg.value)};
-$('#th').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#th').children].forEach(x=>x.classList.toggle('on',x===b));sl.classList.add('sw');setTimeout(()=>{$('#bA').src=`/ba-peptides-${b.dataset.n}-avant.jpg`;$('#bB').src=`/ba-peptides-${b.dataset.n}-apres.jpg`;sl.classList.remove('sw');sweep()},330)};
+$('#th').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#th').children].forEach(x=>x.classList.toggle('on',x===b));sl.classList.add('sw');setTimeout(()=>{$('#bA').src=`/${b.dataset.n}-avant.jpg`;$('#bB').src=`/${b.dataset.n}-apres.jpg`;sl.classList.remove('sw');sweep()},330)};
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();sweep()}},{threshold:.45}).observe(sl)})();
 /* apparition douce des sections */
 function AP(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window))return;$('#sig').classList.add('js');
 const io=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.av .k,.av .h,.av .nt,.at>*,.rs .k,.rs .h,.rs .p,.rg article,.fq .k,.fq .h,.fi .k,.fi .h,.fi .p,.fi .btn').forEach(e=>{e.classList.add('ap');const s=[...e.parentElement.children].indexOf(e);e.style.setProperty('--dl',Math.min(s,4)*.11+'s');io.observe(e)})}
+document.querySelectorAll('.av .k,.av .h,.av .nt,.at>*,.rs .k,.rs .h,.rs .p,.rg article,.rg .so,.fq .k,.fq .h,.fi .k,.fi .h,.fi .p,.fi .btn').forEach(e=>{e.classList.add('ap');const s=[...e.parentElement.children].indexOf(e);e.style.setProperty('--dl',Math.min(s,4)*.11+'s');io.observe(e)})}
 /* matière liquide partagée */
 const FS=`precision highp float;varying vec2 v;uniform sampler2D s;uniform float t,r;uniform vec3 q[4];uniform vec2 pa;uniform vec3 pc;uniform vec2 oo;
 void main(){vec2 u=v,d=vec2(sin(u.y*8.+t*1.1)+.6*sin(u.y*15.-t*.8),cos(u.x*7.+t*.9)+.6*cos(u.x*13.+t*1.2))*.0042;float w=0.;vec2 n=vec2(0.);
@@ -867,12 +912,12 @@ try{for(const[t,c]of[[g.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main
 g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);const l=g.getAttribLocation(P,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
 const U={};['rs','t','R','z','fin','src','pt'].forEach(k=>U[k]=g.getUniformLocation(P,k));
 return o=>{g.viewport(0,0,cv.width,cv.height);g.uniform2f(U.rs,o.w,o.h);g.uniform1f(U.t,o.t);g.uniform1f(U.R,o.R);g.uniform1f(U.z,o.z);g.uniform1f(U.fin,o.fin);g.uniform2f(U.src,...o.src);g.uniform3f(U.pt,...o.pt);g.drawArrays(g.TRIANGLE_STRIP,0,4)}}
-function VL(){const root=$('#vl'),cv=$('#cv2'),bg=$('#sk0'),clk=()=>(window.__clk??performance.now())/1000,li=[...$('#fa').children],N=[.684,.5];
+function VL(){const root=$('#vl'),cv=$('#cv2'),bg=$('#sk0'),clk=()=>(window.__clk??performance.now())/1000,li=[...$('#fa').children],N=PEP?[.684,.5]:[.5,.5];
 $('#po').innerHTML=Array.from({length:22},(_,i)=>{const z=2+(i*5)%4;return `<i style="left:${(i*37+6)%100}%;width:${z}px;height:${z}px;--dx:${(i*29)%80-40}px;--t:${9+(i*3)%8}s;--w:${-((i*1.7)%12)}s;--o:${.35+((i*3)%5)/10}"></i>`}).join('');
-const draw=SKIN(bg);if(!draw){bg.remove();root.classList.add('nogl')}
+const draw=PEP?SKIN(bg):window.OnaeScene?OnaeScene(bg,X.sc):null;if(!draw){bg.remove();root.classList.add('nogl')}
 let W=0,H=0,Z=1,SRC=[0,0],FAR=1,D2=[],q=1;
-let LP=null;const size=()=>{const r=root.getBoundingClientRect(),c=cv.getBoundingClientRect();W=r.width;H=r.height;const m=W<981;Z=m?236:430;const px=Math.min(m?1.25:1,Math.sqrt((m?620e3:1.15e6)/(W*H)))*q;const bw=Math.round(W*px),bh=Math.round(H*px);if(bg.width!==bw||bg.height!==bh){bg.width=bw;bg.height=bh}
-SRC=[c.left-r.left+c.width*N[0],c.top-r.top+c.height*N[1]];FAR=Math.hypot(Math.max(SRC[0],W-SRC[0]),Math.max(SRC[1],H-SRC[1]))+Z*.7;D2=li.map(l=>{const b=l.getBoundingClientRect();return Math.hypot(b.left-r.left+60-SRC[0],b.top-r.top+30-SRC[1])})};
+let LP=null;const size=()=>{const r=root.getBoundingClientRect(),c=cv.getBoundingClientRect();W=r.width;H=r.height;const m=W<981;Z=m?236:430;if(X.sc&&X.sc.ch)Z*=m?1:.80;const px=Math.min(m?1.25:1,Math.sqrt((m?620e3:1.15e6)/(W*H)))*q;const bw=Math.round(W*px),bh=Math.round(H*px);if(bg.width!==bw||bg.height!==bh){bg.width=bw;bg.height=bh}
+SRC=[c.left-r.left+c.width*N[0],c.top-r.top+c.height*N[1]];if(!c.width||!PEP){const v=$('#vs').getBoundingClientRect();SRC=PEP?[v.left-r.left+v.width*.5,v.top-r.top+v.height*.8]:[v.left-r.left+v.width*.5,v.top-r.top+v.height*.85]}FAR=Math.hypot(Math.max(SRC[0],W-SRC[0]),Math.max(SRC[1],H-SRC[1]))+Z*.7;D2=li.map(l=>{const b=l.getBoundingClientRect();return Math.hypot(b.left-r.left+60-SRC[0],b.top-r.top+30-SRC[1])})};
 const pt=[.4,.3,0];let pz=0;root.addEventListener('pointermove',e=>{const r=root.getBoundingClientRect();pt[0]=(e.clientX-r.left)/r.width;pt[1]=(e.clientY-r.top)/r.height;pz=1},{passive:true});
 size();addEventListener('resize',()=>{size();LP&&draw&&draw({...LP,w:W,h:H,src:SRC})});
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){cv.hidden=true;$('#fb2').hidden=false;root.classList.add('b0','b1','bz');li.forEach(l=>l.classList.add('on'));draw&&draw({w:W,h:H,t:3,R:9e3,z:Z,fin:1,src:SRC,pt:[.4,.3,0]});return}
@@ -887,14 +932,24 @@ li.forEach((l,i)=>{if(a>S+.4&&Rr>D2[i]+Z*.25)l.classList.add('on')});if(a>S+2.6)
 pt[2]+=((pz?1:0)-pt[2])*.05;
 LP={w:W,h:H,t:a,R:Rr,z:Z,fin:Math.max(0,Math.min(1,(u-.93)/.07)),src:SRC,pt};draw&&draw(LP);
 let e=Math.max(0,Math.min(1,(a-S)/2.3));e=1-Math.pow(1-e,2.6);D&&D(a,e,rip,[9,9],[1,.6,.6])}window.__frame2=fr;
-GEL(cv,'/serum-verse-flaque.webp',$('#fb2'),N,d=>{D=d});
+GEL(cv,PEP?'/serum-verse-flaque.webp':$('#fb2').getAttribute('src'),$('#fb2'),N,d=>{D=d});
 draw&&draw({w:W,h:H,t:0,R:-Z*1.2,z:Z,fin:0,src:SRC,pt});
 new IntersectionObserver(E=>{const y=E[0].isIntersecting;if(y&&!t0&&E[0].intersectionRatio>.3){size();t0=clk();root.classList.add('b0')}const w=vis;vis=y&&!!t0;if(vis&&!w)fr()},{threshold:[0,.32,.6]}).observe(root)}
 
+/* les résultats : la matière du soin à 3 semaines, 1 mois, 2 mois (la même que « Face au burn-out cutané ») */
+function MT(){const cs=[...document.querySelectorAll('.mt canvas')];if(!cs.length||!window.OnaeScene)return;const box=$('#rg');
+const go=anim=>{const g=document.createElement('canvas'),dpr=Math.min(2,devicePixelRatio||1),b=cs[0].getBoundingClientRect(),W=Math.max(200,b.width),H=Math.max(240,b.height),k=Math.min(dpr,Math.sqrt(420e3/(W*H)));g.width=Math.round(W*k);g.height=Math.round(H*k);
+const d=OnaeScene(g,X.sc,{preserveDrawingBuffer:true});if(!d){box.classList.add('nogl');return}const Z=X.sc.ch?300:250,src=[W*.5,H*.64],F=Math.hypot(W*.5,H*.64)+Z*.7;cs.forEach(c=>{c.width=g.width;c.height=g.height});
+const paint=(e,t)=>cs.forEach(c=>{const r=+c.dataset.r;d({w:W,h:H,t:2+t,g:1,R:-Z*.4+(Math.min(r,1.25)*F+Z*.4)*e,z:Z,fin:r>1?Math.max(0,e*6-5):0,src,pt:[.4,.3,0]});c.getContext('2d').drawImage(g,0,0)});
+const end=()=>{const x=g.getContext('webgl').getExtension('WEBGL_lose_context');x&&x.loseContext()};if(!anim){paint(1,0);end();return}
+const t0=performance.now();let slow=0,l=t0;const f=n=>{if(n-l>70)slow++;l=n;const u=slow>6?1:Math.min(1,(n-t0)/2600),e=1-Math.pow(1-u,2.4);paint(e,u*2.6);u<1?requestAnimationFrame(f):end()};paint(0,0);requestAnimationFrame(f)};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||window.__still){go(0);return}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();go(1)}},{threshold:.35}).observe(box)}
+
 /* la formule : une goutte tombe, la texture ondule, un actif se raconte. Film rendu en 3D, 24 i/s. */
-function LQ(sc){const root=$('#lq'),v=$('#vd'),tn=$('#tn'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,XY=/*PINS*/[[40.04, 51.5], [56.71, 62.12], [29.19, 66.48], [64.85, 46.67]],IMPACT=.92,HOLD=1.1;
+function LQ(sc){const root=$('#lq'),v=$('#vd'),tn=$('#tn'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,XY={creme:[[25,55],[77,53],[50,46.5],[31,72]],patch:[[42,72],[76,57],[55,32],[24,51]],brume:[[34,62],[70,54],[55,72],[46,48]]}[X.g&&X.g[0]]||/*PINS*/[[40.04, 51.5], [56.71, 62.12], [29.19, 66.48], [64.85, 46.67]],IMPACT=X.g&&X.g[0]==='brume'?1.3:.92,HOLD=1.1;if(!PEP)root.classList.add('pl');
 [...root.querySelectorAll('.rv1')].forEach((e,i)=>e.style.setProperty('--dl',[.2,.35,1.3][i]+'s'));
-$('#al').innerHTML=sc.map((s,i)=>`<button type="button" style="--dl:${.55+i*.13}s"><i class="br"></i><span class="q"><b>${s.name}</b><small>${s.tag}</small></span><span class="d"><span><em>${s.feel}</em><p>${s.short}</p><small>${s.ref.label}</small></span></span></button>`).join('');
+$('#al').innerHTML=sc.map((s,i)=>`<button type="button" style="--dl:${.55+i*.13}s"><i class="br"></i><span class="q"><b>${s.name}</b><small>${s.tag}</small></span><span class="d"><span><em>${s.feel}</em><p>${s.short}</p>${s.ref?`<small>${s.ref.label}</small>`:''}</span></span></button>`).join('');
 $('#pin').innerHTML=sc.map((s,i)=>`<button type="button" class="pn" style="left:${XY[i][0]}%;top:${XY[i][1]}%;--pc:${s.c}" aria-label="${s.name}"></button>`).join('');
 const al=$('#al'),rows=[...al.children],pins=[...$('#pin').children];let cur=-1,nx=0,vis=0,hold=0,tm=0,seen=0;
 /* hauteur réservée : la page ne bouge pas quand un actif s'ouvre */
@@ -906,7 +961,7 @@ let hit=0,ok=1;
 const run=()=>{clearTimeout(tm);if(!vis)return;hit=0;try{v.currentTime=0}catch(_){}const p=v.play();p&&p.catch(e=>{if(!vis)return;if(e.name==='AbortError'){tm=setTimeout(run,80);return}ok=0;fall()})};
 /* lecture refusée (économie d'énergie) : l'image reste, les actifs défilent */
 const fall=()=>{clearTimeout(tm);if(!vis)return;if(!hold){act(nx);nx=(nx+1)%sc.length}bar(1);tm=setTimeout(fall,5200)};
-const step=()=>{if(!vis||!ok)return;const t=v.currentTime,d=v.duration||4.33;if(!hit&&t>=IMPACT-.02&&t<IMPACT+1){hit=1;root.classList.add('go2');if(!hold){act(nx);nx=(nx+1)%sc.length}else act(cur)}
+const step=()=>{if(!vis||!ok)return;const t=v.currentTime,d=v.duration||4.33;if(!hit&&t>=IMPACT-.02&&t<IMPACT+1){hit=1;root.classList.add('go2');if(!PEP)pins.forEach((q,k)=>{q.classList.remove('bob');void q.offsetWidth;q.style.setProperty('--bd',(Math.hypot(XY[k][0]-XY[0][0],XY[k][1]-XY[0][1])/90).toFixed(2)+'s');q.classList.add('bob')});if(!hold){act(nx);nx=(nx+1)%sc.length}else act(cur)}
 if(cur>=0)bar(hold?1:Math.min(1,(t>=IMPACT||!hit?Math.max(0,t-IMPACT):0)/(d-IMPACT+HOLD)));requestAnimationFrame(step)};
 v.onended=()=>{tm=setTimeout(run,HOLD*1000)};
 const pick=i=>{hold=1;act(i);bar(1);run()};rows.forEach((r,i)=>r.onclick=()=>pick(i));pins.forEach((r,i)=>r.onclick=()=>pick(i));
