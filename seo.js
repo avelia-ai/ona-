@@ -234,6 +234,10 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
   const TOUTES = true, CLASSIQUE = new Set([]);
   let sigC = { m: 0, v: { p: {}, sn: {} } };
   const sig = () => { try { const f = path.join(ROOT, 'signature.json'), m = fs.statSync(f).mtimeMs; if (m !== sigC.m) sigC = { m, v: JSON.parse(fs.readFileSync(f, 'utf8')) }; } catch (_) {} return sigC.v; };
+  /* matières « La formule » (25/12) : photo 3600 px, relief, cadrages macro (scratchpad/fiche-signature/v9-sources/tout.py) */
+  let mtC = { m: 0, v: {} };
+  const mats = () => { try { const f = path.join(ROOT, 'film.json'), m = fs.statSync(f).mtimeMs; if (m !== mtC.m) mtC = { m, v: JSON.parse(fs.readFileSync(f, 'utf8')) }; } catch (_) {} return mtC.v; };
+  const clair = (h, k) => '#' + [1, 3, 5].map(i => { const v = parseInt(h.substr(i, 2), 16); return Math.round(v + (255 - v) * k).toString(16).padStart(2, '0'); }).join('');
   const tplOf = p => TOUTES && !CLASSIQUE.has(p.id) && sig().p[p.id] ? 'product-signature.html' : 'product.html';
   function fillSignature(html, p) {
     const L = (a, f) => Array.isArray(a) ? a.map(f).join('') : '';
@@ -250,12 +254,12 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       + (ph.length > 1 ? `<div class="pd-thumbs">${ph.map((x, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="Photo ${i + 1}"><img src="/${esc(x)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : '');
     /* ── mise en scène propre au soin ── */
     const X = sig().p[p.id], cat = p.category === 'cheveux' || p.category === 'yeux' ? p.category : 'visage', acts = X.a || p.science || [], st = (p.efficacy || {}).stats || [], last = (st[st.length - 1] || {}).when || '';
-    const pic = X.pep ? { b: 'serum-peptides-detoure.webp', m: 'rituel-serum-peptides-m.webp' } : { b: `soin-${p.id}.webp`, m: `soin-${p.id}-m.webp` };
-    const film = X.pep ? 'goutte-film' : 'formule-' + p.id, mat = fs.existsSync(path.join(ROOT, `texture-${p.id}-m.webp`)) ? `texture-${p.id}-m.webp` : `texture-sig-${p.id}.webp`;
+    const pic = X.pep ? { b: 'serum-peptides-detoure.webp', m: 'rituel-serum-peptides-m.webp' } : { b: `flacon-${p.id}.webp`, m: `soin-${p.id}-m.webp` };
+    const MT = mats()[p.id] || { T: '#fbe0d8', p: [], m: [[0, .5, .5, 1.5]], o: 0, e: 0 }, mat = MT.D ? `film-${p.id}-d.webp` : '';
     const g = X.g ? X.g[0] : 'goutte', NB = ['', 'Un', 'Deux', 'Trois', 'Quatre'][acts.length] || acts.length;
     const T = (a, b) => `${esc(a)} <span class="g">${esc(b)}</span>`;
     /* taille du flacon dans la scène, selon sa forme */
-    const ar = X.im || .35, bh = ar > .8 ? [Math.round(430 / Math.max(ar, .95)), Math.round(255 / Math.max(ar, .95))] : [560, 318], fw = g === 'creme' ? [370, 226] : [470, 286], ratio = g === 'patch' ? .34 : .50;
+    const ar = X.im || .35, bh = ar > .8 ? [Math.round(430 / Math.max(ar, .95)), Math.round(255 / Math.max(ar, .95))] : [560, 318], fw = g === 'creme' ? [370, 226] : [470, 286], ratio = Math.min(.56, Math.max(.30, MT.D ? MT.D[1] / MT.D[0] * .60 : .4));
     const css = X.sc ? `--u0:${X.sc.u[0]};--u1:${X.sc.u[1]}` : '';
     const S = {
       k: esc(X.k), n: esc(X.n), feel: esc((p.fatigue_active || {}).feel || ''), l1: esc(X.l[0]), l2: esc(X.l[1]),
@@ -263,15 +267,15 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       hav: { visage: T('Ce que', 'leur peau en dit.'), yeux: T('Ce que', 'leur regard en dit.'), cheveux: T('Ce que', 'leurs cheveux en disent.') }[cat],
       vlc: X.pep ? '' : ' vx', kvl: cat === 'cheveux' ? 'Vos cheveux, mis à rude épreuve' : 'Face au burn-out cutané',
       vs: X.pep ? '<div class="vs" id="vs"><canvas id="cv2" width="800" height="800"></canvas><img class="fbk" id="fb2" src="/serum-verse-flaque.webp" alt="" hidden><div class="bo"><img src="/serum-verse-flacon.webp" alt="Le Sérum Visage Anti-âge aux Peptides qui coule"><i class="gl"></i></div></div>'
-        : `<style>.sig .vl.vx,.sig .rg{${css}}.sig .vs2{--ar:${ar};--bh:${bh[0]}px;--fw:${fw[0]}px;--fh:${Math.round(fw[0] * ratio)}px;--im:url(/${pic.b})}@media(max-width:980px){.sig .vs2{--bh:${bh[1]}px;--fw:${fw[1]}px;--fh:${Math.round(fw[1] * ratio)}px}}</style><div class="vs2${g === 'creme' ? ' cr' : ''}" id="vs"><canvas id="cv2" width="720" height="${Math.round(720 * ratio)}"></canvas><img class="fbk" id="fb2" src="/${mat}" alt="" hidden><i class="on"></i><i class="on" style="--w:.28s"></i><i class="som"></i><div class="bo"><img src="/${pic.b}" alt="${esc(nm)}"><i class="gl"></i></div></div>`,
+        : `<style>.sig .vl.vx,.sig .rg{${css}}.sig .vs2{--ar:${ar};--bh:${bh[0]}px;--fw:${fw[0]}px;--fh:${Math.round(fw[0] * ratio)}px;--im:url(/${pic.b})}@media(max-width:980px){.sig .vs2{--bh:${bh[1]}px;--fw:${fw[1]}px;--fh:${Math.round(fw[1] * ratio)}px}}</style><div class="vs2${g === 'creme' ? ' cr' : ''}" id="vs"><canvas id="cv2" width="720" height="${Math.round(720 * ratio)}"></canvas><img class="fbk" id="fb2"${mat ? ` src="/${mat}"` : ''} alt="" hidden><i class="on"></i><i class="on" style="--w:.28s"></i><i class="som"></i><div class="bo"><img src="/${pic.b}" alt="${esc(nm)}"><i class="gl"></i></div></div>`,
       aa: X.ba && X.ba.length ? `<section class="aa" id="aa"><div class="w"><div class="at"><p class="k">Avant, après</p><h2 class="h">${{ visage: T('La différence', 'se lit sur le visage.'), yeux: T('La différence', 'se lit dans le regard.'), cheveux: T('La différence', 'se voit à chaque mèche.') }[cat]}</h2><p class="p">Faites glisser pour comparer.</p><div class="th" id="th"></div><p class="sm" style="text-align:left;margin:22px 0 0">Résultats individuels, pouvant varier d'une personne à l'autre.</p></div>
 <div class="sl" id="sl2"><img id="bA" alt="Avant" src="/${X.ba[0]}-avant.jpg" loading="lazy" decoding="async"><img id="bB" alt="Après" src="/${X.ba[0]}-apres.jpg" loading="lazy" decoding="async"><i class="ln"></i><span class="lb a">Avant</span><span class="lb b">Après</span><input type="range" min="0" max="100" value="50" step=".1" aria-label="Comparer avant et après"></div></div></section>` : '',
       hrs: `<h2 class="h">${T({ visage: 'Votre peau,', yeux: 'Votre regard,', cheveux: 'Vos cheveux,' }[cat], st.length === 1 ? 'dans quinze minutes.' : /3 mois/.test(last) ? 'dans trois mois.' : 'dans deux mois.')}</h2><p class="p">${st.length === 1 ? 'Ce que constatent 50 volontaires, dès la première pose.*' : 'Ce que constatent 50 volontaires, semaine après semaine.*'}</p>`,
-      film: `<video id="vd" muted playsinline preload="none" poster="/${film}.jpg" aria-label="${X.pep ? 'Une goutte de sérum tombe et anime la texture' : 'La texture du soin, en mouvement'}"><source src="/${film}.mp4" type="video/mp4"><source src="/${film}.webm" type="video/webm"></video>`,
+      mtcss: `<style>.sig .lq{--mT:${MT.T || '#f4e8dd'};--mL:${clair(MT.T || '#f4e8dd', .62)}}</style>`, mtimg: `film-${p.id}-${MT.o}-m.webp`,
       hlq: `${{ creme: 'Une noisette.', patch: 'Une pose.', brume: 'Un voile.' }[g] || 'Une goutte.'} <em>${NB} actifs ${acts.every(a => a.ref) ? 'étudiés' : 'choisis'}.</em>`,
-      nt2: X.pep ? 'Études publiées sur les ingrédients, et non sur le sérum Onaé.' : acts.some(a => a.ref) ? 'Les études citées portent sur les ingrédients, et non sur le soin Onaé.' : '',
+      nt2: (X.pep ? '<span>Études publiées sur les ingrédients, et non sur le sérum Onaé.</span>' : acts.some(a => a.ref) ? '<span>Les études citées portent sur les ingrédients, et non sur le soin Onaé.</span>' : ''),
       hfi: `${esc(X.f[0])} <em>${esc(X.f[1])}</em>`, pfi: esc(X.f[2]), ifi: `<img src="/${pic.b}" alt="" loading="lazy"${ar > .8 ? ' class="lg"' : ''}>`, isk: `<img src="/${pic.m}" alt="">`,
-      cfg: `<script>window.__SIG=${JSON.stringify({ id: p.id, cat, pep: X.pep ? 1 : 0, n: X.n, r: X.r, a: X.a, g: X.g, sc: X.sc, ba: X.ba, sn: sig().sn }).replace(/</g, '\\u003c')}</script>${X.pep ? '' : '\n<script src="/onae-scenes.js?v=1"></script>'}`,
+      cfg: `<script>window.__SIG=${JSON.stringify({ id: p.id, cat, pep: X.pep ? 1 : 0, n: X.n, r: X.r, a: X.a, g: X.g, sc: X.sc, ba: X.ba, sn: sig().sn }).replace(/</g, '\\u003c')}</script>\n<script>window.__MT=${JSON.stringify(MT)}</script>\n<script src="/onae-film.js?v=1"></script>${X.pep ? '' : '\n<script src="/onae-scenes.js?v=1"></script>'}`,
       gal,
       bf: L(p.benefits, b => `<li><b>${esc(X.pep && b === p.benefits[0] ? 'Des rides qui se font discrètes' : b.title)}</b><span>${esc(b.desc)}</span></li>`),
       ops: L(p.bundles, b => `<p><span>${esc(b.name)}</span> : <span>${esc(b.price)}</span></p>`),
