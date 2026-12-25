@@ -413,7 +413,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .sig .vl.b1 .lit{opacity:1;--r:120%;transition:--r 2.8s cubic-bezier(.3,.1,.25,1),opacity .5s}
 .sig .vl .w{position:relative}
 .sig .vs{position:absolute;left:50%;top:22px;height:680px;aspect-ratio:882/1300;transform:translateX(-46%)}
-.sig .vs canvas,.sig .vs .fbk{position:absolute;left:-4.42%;top:53.08%;width:79.4%;height:53.85%;cursor:pointer;touch-action:pan-y}
+.sig .vl .vs canvas,.sig .vl .vs .fbk{max-width:none;transform:none;filter:none;position:absolute;left:-4.42%;top:53.08%;width:79.4%;height:53.85%;cursor:pointer;touch-action:pan-y}
 .sig .vs .halo{position:absolute;left:-22%;top:44%;width:120%;aspect-ratio:1/.72;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,190,.55),rgba(255,150,165,.14) 60%,transparent);opacity:0;transform:scale(.3);transition:opacity 1.6s,transform 2.4s cubic-bezier(.2,.8,.2,1)}
 .sig .b1 .halo{opacity:1;transform:none}
 .sig .vs .bo{position:absolute;inset:0;pointer-events:none;transform-origin:50% 79%;opacity:0;transform:translate(120px,-330px) rotate(34deg);filter:drop-shadow(0 16px 14px rgba(60,8,25,.42)) grayscale(.75) brightness(.62)}
@@ -511,10 +511,10 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .sig .vl.vx .vt{position:relative}.sig .vl.vx .vt::before{content:"";position:absolute;z-index:-1;inset:-90px -110px -90px -130px;background:radial-gradient(closest-side,var(--u0) 30%,transparent);opacity:.62;pointer-events:none}
 .sig .vl.vx .up span{color:#f1e2df!important}
 .sig .vs2{position:absolute;left:50%;top:0;width:520px;height:100%;margin-left:-260px}
-.sig .vs2 canvas,.sig .vs2 .fbk{position:absolute;left:50%;top:auto;height:auto;bottom:calc(16% - var(--fh)/2);width:var(--fw);height:var(--fh);margin-left:calc(var(--fw)/-2);transform:none;filter:none}
-.sig .vs2.cr canvas,.sig .vs2.cr .fbk{margin-left:calc(var(--fw)*-.13);bottom:calc(16% - var(--fh)*.74)}
-@media(min-width:981px){.sig .vs2.cr canvas,.sig .vs2.cr .fbk{bottom:calc(16% - var(--fh)*.6)}}
-.sig .vs2 .fbk[hidden],.sig .vs2 canvas[hidden]{display:none}
+.sig .vl .vs2 canvas,.sig .vl .vs2 .fbk{max-width:none;position:absolute;left:50%;top:auto;height:auto;bottom:calc(16% - var(--fh)/2);width:var(--fw);height:var(--fh);margin-left:calc(var(--fw)/-2);transform:none;filter:none}
+.sig .vl .vs2.cr canvas,.sig .vl .vs2.cr .fbk{margin-left:calc(var(--fw)*-.13);bottom:calc(16% - var(--fh)*.74)}
+@media(min-width:981px){.sig .vl .vs2.cr canvas,.sig .vl .vs2.cr .fbk{bottom:calc(16% - var(--fh)*.6)}}
+.sig .vl .vs2 .fbk[hidden],.sig .vl .vs2 canvas[hidden]{display:none}
 .sig .vs2 .bo{position:absolute;left:50%;bottom:15%;height:var(--bh);width:calc(var(--bh)*var(--ar));margin-left:calc(var(--bh)*var(--ar)/-2);transform:translateY(-46px) rotate(-2.5deg);transform-origin:50% 100%;filter:drop-shadow(0 30px 22px rgba(20,2,8,.55)) grayscale(.9) brightness(.52)!important;transition:transform 1.15s cubic-bezier(.5,0,.2,1.25),filter 2s .1s}
 .sig .vl.b1 .vs2 .bo{transform:none;filter:drop-shadow(0 14px 14px rgba(20,2,8,.45)) grayscale(0) brightness(1)!important}
 .sig .vl.bz .vs2 .bo{animation:lv 7s 1.2s ease-in-out infinite}
@@ -939,7 +939,7 @@ new IntersectionObserver(E=>{const y=E[0].isIntersecting;if(y&&!t0&&E[0].interse
 /* les résultats : la matière du soin à 3 semaines, 1 mois, 2 mois (la même que « Face au burn-out cutané ») */
 function MT(){const cs=[...document.querySelectorAll('.mt canvas')];if(!cs.length||!window.OnaeScene)return;const box=$('#rg');
 const go=anim=>{const g=document.createElement('canvas'),dpr=Math.min(2,devicePixelRatio||1),b=cs[0].getBoundingClientRect(),W=Math.max(200,b.width),H=Math.max(240,b.height),k=Math.min(dpr,Math.sqrt(420e3/(W*H)));g.width=Math.round(W*k);g.height=Math.round(H*k);
-const d=OnaeScene(g,X.sc,{preserveDrawingBuffer:true});if(!d){box.classList.add('nogl');return}const Z=X.sc.ch?300:250,src=[W*.5,H*.64],F=Math.hypot(W*.5,H*.64)+Z*.7;cs.forEach(c=>{c.width=g.width;c.height=g.height});
+const d=OnaeScene(g,X.sc,{preserveDrawingBuffer:true});if(!d){box.classList.add('nogl');const f=document.querySelector('#vs .fbk'),u=f&&(f.getAttribute('src')||f.dataset.src);if(u)box.querySelectorAll('.mt').forEach(m=>{m.style.background=`url(${u}) 50% 44%/80% auto no-repeat,radial-gradient(90% 80% at 50% 100%,var(--u1),var(--u0))`});return}const Z=X.sc.ch?300:250,src=[W*.5,H*.64],F=Math.hypot(W*.5,H*.64)+Z*.7;cs.forEach(c=>{c.width=g.width;c.height=g.height});
 const paint=(e,t)=>cs.forEach(c=>{const r=+c.dataset.r;d({w:W,h:H,t:2+t,g:1,R:-Z*.4+(Math.min(r,1.25)*F+Z*.4)*e,z:Z,fin:r>1?Math.max(0,e*6-5):0,src,pt:[.4,.3,0]});c.getContext('2d').drawImage(g,0,0)});
 const end=()=>{const x=g.getContext('webgl').getExtension('WEBGL_lose_context');x&&x.loseContext()};if(!anim){paint(1,0);end();return}
 const t0=performance.now();let slow=0,l=t0;const f=n=>{if(n-l>70)slow++;l=n;const u=slow>6?1:Math.min(1,(n-t0)/2600),e=1-Math.pow(1-u,2.4);paint(e,u*2.6);u<1?requestAnimationFrame(f):end()};paint(0,0);requestAnimationFrame(f)};
