@@ -73,7 +73,7 @@
       else hit = numeric(r.key, r.nums);
       if (hit == null) hit = pattern(norm(raw), depth || 0);
       if (hit == null) return raw;
-      hit = String(hit).replace(/(^|[^\d.,])1 (month|week|day|pair|product|point|hour)s\b/g, '$11 $2');
+      hit = String(hit).replace(/(^|[^\d.,])1 (month|week|day|pair|product|point|hour|review)s\b/g, '$11 $2');
       return lead + hit + trail;
     }
     function translate(text) { return tr(text, 0); }
