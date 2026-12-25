@@ -161,6 +161,9 @@ COM=['pour 18,00 € de plus|for €18.00 more','Ce que|What','leur peau en dit.
 ACT={'huile-fortifiante-romarin':'rom men arg','masque-cheveux-keratine':'ker ble coco','shampoing-keratine':'ker men gly','shampoing-boucles':'aloe arg lin','apres-shampoing-hydratant':'coco ble arg aloe','shampoing-sec-quick-refresh':'ami pan rho','apres-shampoing-agrumes':'ble pan agr','shampoing-doux-hydratant':'aloe gly gin','gommage-cuir-chevelu-romarin-menthe':'cer men rom ker','brume-capillaire-keratine':'ker aci alg','serum-cuir-chevelu-revitalisant':'lac ha gly ort','creme-contour-yeux-lissante':'ha aloe kar mar','gel-contour-yeux-hydratation-booster':'ha aloe gly the','creme-contour-yeux-peptides':'hexa ce gly','serum-contour-yeux-retinol':'bidens ha ce aloe','creme-contour-cannabidiol':'chv ha aloe mar','patchs-yeux-hydrogel-anti-fatigue':'ann roo ha panp','patchs-yeux-cafeine-vitamine-c':'caf ce panp ros','patchs-yeux-niacinamide-acide-hyaluronique':'nia ha panp','soin-hydratant-cheveux-boucles':'riz arg lin','brume-capillaire-anti-frisottis':'gly aloe riz','creme-anti-rides-acide-hyaluronique':'ha aloe kar','brume-visage-prebiotiques-acide-hyaluronique':'lys ha pre','creme-jour-hydratante-anti-age':'ha aloe kar'}
 BA={'serum-gelee-prebiotiques':('prebiotiques',4),'serum-booster-cafeine':('cafeine',4),'patchs-yeux-hydrogel-anti-fatigue':('patchs',4),'serum-correcteur-pigmentation':('pigmentation',5),'serum-vitamine-c-boost':('vitc',3),'serum-alternatif-retinol':('retinol',3),'soin-hydratant-cheveux-boucles':('cheveux-boucles',3),'brume-capillaire-anti-frisottis':('brume-frisottis',3),'creme-anti-rides-acide-hyaluronique':('hyaluronique',3),'creme-alternative-retinol':('creme-retinol',3),'creme-anti-age-peptides':('creme-peptides',4),'serum-niacinamide':('niacinamide',3),'creme-onctueuse-nourrissante':('onctueuse',[1,4]),'serum-hydratant-reparateur':('hydratant',4),'peeling-visage-aha':('peeling',3),'serum-cuir-chevelu-revitalisant':('revitalisant',3),'creme-contour-yeux-lissante':('yeux-lissante',3),'gel-contour-yeux-hydratation-booster':('hydratation-booster',3)}
 FMT,NL=0,''
+# le même actif, dit pour les cheveux
+CH={'gly':'Des cheveux désaltérés, souples au toucher.|Hair that feels quenched and soft to the touch.'}
+CUIR={'gly':'Un cuir chevelu désaltéré, qui ne tiraille plus.|A quenched scalp that no longer feels tight.','ha':'Un cuir chevelu souple, confortable toute la journée.|A supple scalp that stays comfortable all day long.'}
 if __name__=='__main__':
     P={p['id']:p for p in json.load(open(ROOT+'/products.json'))['products']};D={};out={};bad=re.compile(r'cliniquement|guéri|soigne[rz]? l|100 %|sans paraben|Made in France|anti-chute|repousse',re.I)
     def tr(x):
@@ -175,7 +178,7 @@ if __name__=='__main__':
         if not p.get('science'):
             o['a']=[]
             for k in ACT[i].split():
-                a=A[k];o['a'].append(dict(name=tr(a[0]),tag=tr(a[1]),feel=tr(a[2]),short=tr(a[3]),c=a[6],**({'ref':{'label':tr(a[4]),'url':a[5]}} if a[4] else {})))
+                a=A[k];o['a'].append(dict(name=tr(a[0]),tag=tr(a[1]),feel=tr((CUIR if 'cuir-chevelu' in i else CH if p.get('category')=='cheveux' else {}).get(k,a[2])),short=tr(a[3]),c=a[6],**({'ref':{'label':tr(a[4]),'url':a[5]}} if a[4] else {})))
         if i in BA:b,n=BA[i];o['ba']=[f'ba-{b}-{k}' for k in(range(1,n+1) if isinstance(n,int) else n)]
         out[i]=o
     miss=[i for i in P if not i.startswith('carte') and i not in F and i!='serum-anti-age-peptides'];assert not miss,miss
