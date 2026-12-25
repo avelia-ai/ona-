@@ -8,7 +8,7 @@ const c=await b.newContext({viewport:vp,deviceScaleFactor:m?1.5:1,isMobile:!!m,h
 p.on('pageerror',e=>console.log(n,'ERR',e.message));p.on('response',r=>{if(r.status()>=400&&r.url().includes('4321'))console.log(n,r.status(),r.url())});
 await p.route('**/fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:css}));await p.route('**/__f/**',r=>r.fulfill({path:F+r.request().url().split('/__f/')[1]}));
 await p.route('**/api/reviews?product=*',r=>r.fulfill({json:RV}));
-await p.goto('http://localhost:4321'+url,{waitUntil:'load'});await p.waitForTimeout(3000);
+await p.goto('http://localhost:4330'+url,{waitUntil:'load'});await p.waitForTimeout(3000);
 await p.addStyleTag({content:'#oc,.oc,.ox{display:none!important}'});
 const info=await p.evaluate(()=>({btn:((document.querySelector('#buy').getBoundingClientRect().bottom+scrollY)/innerHeight).toFixed(2),over:document.documentElement.scrollWidth-innerWidth,h1:document.querySelectorAll('h1').length,buy:document.querySelector('#buy').textContent.trim(),un:document.querySelector('.un').innerText.replace(/\n/g,' | '),hdr:!!document.querySelector('.header'),mb:getComputedStyle(document.querySelector('.mbtn')).display,on:document.querySelector('.op.on')?.dataset.b,rl:document.querySelector('.rl').innerText}));console.log(n,JSON.stringify(info));
 await p.screenshot({path:`t-${n}-top.jpg`,type:'jpeg',quality:85});

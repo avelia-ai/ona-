@@ -8035,5 +8035,7 @@
 "✦ {n} € économisés · Livraison offerte": "✦ €{n} saved · Free shipping",
 "✦ {n} € économisés, soit −{n} %": "✦ €{n} saved, that's {n}% off",
 "✦ Édition de Noël": "✦ Holiday Edition",
-"✦ −{n} % avec le code NOELONAE · jusqu'au {*} ✦": "✦ {n}% off with code NOELONAE · until {*} ✦"
+"✦ −{n} % avec le code NOELONAE · jusqu'au {*} ✦": "✦ {n}% off with code NOELONAE · until {*} ✦",
+"Proposé par PayPal, sous réserve d'acceptation.": "Offered by PayPal, subject to approval.",
+"Attention ! Un crédit coûte de l'argent et doit être remboursé.": "Caution! Credit costs money and must be repaid."
 }

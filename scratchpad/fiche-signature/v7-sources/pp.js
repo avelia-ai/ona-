@@ -1,12 +1,19 @@
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});
-for(const m of[1,0]){const c=await b.newContext({viewport:m?{width:390,height:844}:{width:1440,height:900},isMobile:!!m,hasTouch:!!m});const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
-await p.route('**/api/paypal/config',r=>r.fulfill({json:{enabled:true,clientId:'test'}}));
-// imitation du SDK : comme le vrai, il n'affiche rien si le conteneur est en display:none
-await p.route('**/www.paypal.com/sdk/js**',r=>r.fulfill({contentType:'text/javascript',body:`window.paypalMsg={Messages:o=>({render:s=>{const e=document.querySelector(s);if(getComputedStyle(e).display==='none')return Promise.resolve();e.innerHTML='';const f=document.createElement('iframe');f.style.cssText='width:100%;height:0;border:0';f.srcdoc='<p style="font:12px sans-serif;margin:4px;text-align:center">message '+o.amount+'</p>';e.append(f);return new Promise(k=>setTimeout(()=>{f.style.height='34px';k()},500))}})}`}));
-await p.goto('http://localhost:4330/produits/serum-anti-age-peptides');await p.waitForTimeout(6000);
-const g=()=>p.evaluate(()=>{const W=document.querySelector('#pd4xW'),e=document.querySelector('#pd4x'),r=W.getBoundingClientRect();return ['wait='+W.hasAttribute('data-wait'),'h='+Math.round(r.height),'in='+W.classList.contains('in'),(e.querySelector('iframe')||{}).srcdoc?.replace(/<[^>]+>/g,''),'ov='+(document.documentElement.scrollWidth-innerWidth)].join(' ')});
-console.log(m?'mob':'pc',await g());
-await p.evaluate(()=>document.querySelector('#pd4xW').scrollIntoView({block:'center'}));await p.waitForTimeout(1800);console.log('   visible',await g());
-await p.evaluate(()=>document.querySelector('.op[data-b=routine]').click());await p.waitForTimeout(1500);console.log('   rituel',await g());
-await p.screenshot({path:'/tmp/sig/4x-'+(m?'mob':'pc')+'.jpg',quality:82,type:'jpeg',clip:await p.evaluate(()=>{const r=document.querySelector('#ops').getBoundingClientRect();return{x:Math.max(0,r.x-14),y:Math.max(0,r.y-6),width:Math.min(r.width+28,innerWidth),height:Math.min(innerHeight-Math.max(0,r.y-6),520)}})});}
-const p=await(await b.newContext({viewport:{width:390,height:844}})).newPage();await p.goto('http://localhost:4330/produits/serum-anti-age-peptides');await p.waitForTimeout(3500);console.log('sans PayPal, hauteur de l\'ecrin',await p.evaluate(()=>document.querySelector('#pd4xW').offsetHeight));await b.close()})()
+// 4X PayPal (onae-4x.js) avec un SDK simulé : éligible sans message (cas réel du 25/12), avec message, non éligible.
+const {chromium}=require('playwright');const B=process.env.BASE||'http://localhost:4331';
+const sdk=(el,msg)=>`(function(){var P={FUNDING:{PAYLATER:'paylater',PAYPAL:'paypal'},isFundingEligible:f=>f==='paypal'||${el},Buttons:o=>({isEligible:()=>${el},render:()=>Promise.resolve()}),Messages:o=>({render:e=>{window.__amt=o.amount;e.innerHTML='';const f=document.createElement('iframe');f.style.cssText='width:100%;height:0;border:0;display:block';e.append(f);if(${msg})setTimeout(()=>f.style.height='32px',300);return Promise.resolve()}})};window.paypalMsg=P;window.paypal=P})()`;
+(async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});let bad=0;
+const run=async(tag,url,el,msg,m,opt={})=>{const c=await b.newContext({viewport:m?{width:390,height:844}:{width:1440,height:900},isMobile:!!m,hasTouch:!!m,deviceScaleFactor:2,timezoneId:opt.tz||'Europe/Paris'});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/api/paypal/config',r=>r.fulfill({json:{enabled:true,clientId:'test'}}));await p.route('**/www.paypal.com/sdk/js**',r=>r.fulfill({contentType:'text/javascript',body:sdk(el,msg)}));
+if(opt.cart)await p.addInitScript(()=>{});await p.goto(B+url);
+if(opt.cart){await p.evaluate(()=>OnaeCart.add('serum-anti-age-peptides--routine'));await p.reload()}
+await p.waitForTimeout(5000);const id=opt.cart?'#pp4xW':'#pd4xW';await p.evaluate(i=>document.querySelector(i).scrollIntoView({block:'center'}),id);await p.waitForTimeout(2000);
+const g=()=>p.evaluate(i=>{const W=document.querySelector(i);return{h:W.offsetHeight,in:W.classList.contains('in'),msg:W.classList.contains('has-msg'),amt:window.__amt,ov:document.documentElement.scrollWidth-innerWidth,t:W.offsetHeight?W.innerText.replace(/\s+/g,' '):''}},id);
+let r=await g();const ok=el?r.h>60&&r.in&&r.msg===!!msg:r.h===0;if(!ok||errs.length||r.ov>0)bad++;console.log(ok?'OK ':'KO ',tag,JSON.stringify(r),errs.join('|'));
+if(el){const box=await p.locator(id).boundingBox();await p.screenshot({path:'/tmp/sig/n4-'+tag+'.png',clip:{x:0,y:Math.max(0,box.y-90),width:m?390:1440,height:box.height+180}})}
+await c.close()};
+const S='/produits/serum-anti-age-peptides',C='/produits/creme-anti-age-peptides',N='/produits/huile-fortifiante-romarin';
+await run('sig-mob',S,1,0,1);await run('sig-pc',S,1,0,0);await run('sig-msg',S,1,1,1);await run('sig-non',S,0,0,1);
+await run('creme-mob',C,1,0,1);await run('creme-pc',C,1,0,0);await run('creme-msg',C,1,1,1);await run('huile-mob',N,1,0,1);
+await run('panier-mob','/panier.html',1,0,1,{cart:1});await run('panier-pc','/panier.html',1,0,0,{cart:1});
+await run('en-eur','/en'+S,1,0,1);await run('en-usd','/en'+C,1,0,1,{tz:'America/New_York'});
+console.log('echecs',bad);await b.close()})()

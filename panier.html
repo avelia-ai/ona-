@@ -872,7 +872,7 @@ body{background:#fbf7f8}
       <div class="sum-row save" id="svRow" hidden><span>Vos économies sur cette commande</span><b id="svAmt"></b></div>
       <div class="sum-total"><span>Total</span><b id="sumTotal">0,00 €</b></div>
       <p class="sum-tax">TVA incluse</p>
-      <div class="x4" id="pp4xW" data-wait="1"><div class="x4-top"><div><span class="x4-k">✦ Facilité de paiement</span><span class="x4-h">Réglez <i>en 4 fois.</i></span></div><span class="x4-tag">Avec PayPal</span></div><div class="x4-tl" aria-hidden="true"><div class="x4-s"><b>1</b><span>Aujourd'hui</span></div><div class="x4-s"><b>2</b><span>Dans 1 mois</span></div><div class="x4-s"><b>3</b><span>Dans 2 mois</span></div><div class="x4-s"><b>4</b><span>Dans 3 mois</span></div></div><div class="x4-msg" id="pp4x"></div></div>
+      <div class="x4" id="pp4xW" data-wait="1"><div class="x4-top"><div><span class="x4-h">Réglez <i>en 4 fois.</i></span></div><span class="x4-tag">Avec PayPal</span></div><div class="x4-tl" aria-hidden="true"><div class="x4-s"><b>1</b><span>Aujourd'hui</span></div><div class="x4-s"><b>2</b><span>Dans 1 mois</span></div><div class="x4-s"><b>3</b><span>Dans 2 mois</span></div><div class="x4-s"><b>4</b><span>Dans 3 mois</span></div></div><div class="x4-msg" id="pp4x"></div><p class="x4-n"><span class="x4-o">Proposé par PayPal, sous réserve d'acceptation.</span> <span>Attention ! Un crédit coûte de l'argent et doit être remboursé.</span></p></div>
       <div class="pe" id="pe" hidden></div>
       <details class="promo">
         <summary>Code avantage ou carte cadeau</summary>
@@ -1438,9 +1438,13 @@ body{background:#fbf7f8}
 .x4-msg{padding-top:7px;min-height:16px}
 @media (max-width:420px){.x4{padding:10px 12px 8px}.x4-h{font-size:15.5px}}
 /* 18/12 : en attente du message PayPal, l'écrin reste dans la page (invisible) pour que PayPal puisse mesurer et afficher son message */
+.x4-n{margin:0;text-wrap:balance;font:400 11px/1.45 'DM Sans',sans-serif;color:rgba(255,255,255,.86);text-align:center}
+.x4.has-msg .x4-o{display:none}.x4:not(.has-msg) .x4-msg{height:0;min-height:0!important;padding:7px 0 0}
+.x4.has-msg .x4-n{margin-top:6px}
 html .x4[data-wait]{visibility:hidden;height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
 .pp-busy #ppBtn{opacity:.45;pointer-events:none}
 </style>
+<script src="/onae-4x.js?v=1"></script>
 <script>
 /* PayPal direct : bouton affiché seulement si le serveur a ses identifiants (PAYPAL_CLIENT_ID / SECRET) */
 (function(){
@@ -1450,22 +1454,19 @@ html .x4[data-wait]{visibility:hidden;height:0!important;min-height:0!important;
   fetch('/api/paypal/config', { cache: 'no-store' }).then(r => r.json()).then(cfg => {
     if (!cfg || !cfg.enabled || !cfg.clientId) return;
     const sdk = document.createElement('script');
-    sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=' + (window.ONAE_CUR === 'usd' ? 'USD' : 'EUR') + '&intent=capture&locale=' + (document.documentElement.lang === 'en' ? 'en_US' : 'fr_FR') + '&components=buttons,messages&disable-funding=card,sepa,bancontact,blik,eps,giropay,ideal,mybank,p24,sofort';
+    sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=' + (window.ONAE_CUR === 'usd' ? 'USD' : 'EUR') + '&intent=capture&locale=' + (document.documentElement.lang === 'en' ? 'en_US' : 'fr_FR') + '&components=buttons,messages,funding-eligibility&enable-funding=paylater&disable-funding=card,sepa,bancontact,blik,eps,giropay,ideal,mybank,p24,sofort';
     sdk.onload = () => {
       if (!window.paypal || !window.paypal.Buttons) return;
       const show = () => { wrap.hidden = !C.count(); };
       show(); C.onChange(show);
-      (function(){ /* Paiement en 4X sous le total (message officiel PayPal, mis à jour avec le total) */
-        var box = document.getElementById('pp4x'), W = document.getElementById('pp4xW'), tot = document.getElementById('sumTotal'), last = 0;
-        if (!box || !W || !tot || !window.paypal.Messages) return;
-        var draw = function(){
-          var v = (function(s){s=String(s).replace(/[^\d.,]/g,'');if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');return Number(s)||0;})(tot.textContent);
-          if (!C.count() || v < 20) { W.hidden = true; last = 0; return; }
-          W.hidden = false; if (Math.abs(v - last) < 0.005) return; last = v;
-          window.paypal.Messages({ amount: v, placement: 'cart', currency: window.ONAE_CUR === 'usd' ? 'USD' : 'EUR',
-            style: { layout: 'text', logo: { type: 'primary', position: 'left' }, text: { color: 'white', size: 12 } },
-            onRender: function(){ if (W.hasAttribute('data-wait')) { W.removeAttribute('data-wait'); if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.disconnect();}});},{threshold:.3}).observe(W);}else W.classList.add('in'); } } }).render('#pp4x').then(function(){ var n=0, t=setInterval(function(){ var fr=document.querySelector('#pp4x iframe'); if(fr&&fr.offsetHeight>10){ clearInterval(t); if(W.hasAttribute('data-wait')){ W.removeAttribute('data-wait'); W.classList.add('in'); } } else if(++n>40) clearInterval(t); },250); }).catch(function(){});
-        };
+      (function(){ /* Paiement en 4X sous le total : voir onae-4x.js */
+        var box = document.getElementById('pp4x'), W = document.getElementById('pp4xW'), tot = document.getElementById('sumTotal');
+        if (!box || !W || !tot || !window.Onae4X) return;
+        var draw = Onae4X.mount({ P: window.paypal, wrap: W, box: box, color: 'white', placement: 'cart', amount: function(){
+          if (!C.count()) return 0;
+          var s = tot.textContent.replace(/[^\d.,]/g, '');
+          if (/,\d{1,2}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.'); else s = s.replace(/,/g, '');
+          return Number(s) || 0; } });
         draw(); new MutationObserver(draw).observe(tot, { childList: true, characterData: true, subtree: true });
       })();
       window.paypal.Buttons({

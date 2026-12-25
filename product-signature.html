@@ -536,6 +536,8 @@ html body::before{content:none!important}
 /* 4X PayPal : écrin + message officiel. Jamais display:none : PayPal n'affiche rien dans un bloc masqué */
 .sig .pp{text-align:center;padding-top:11px;border-top:1px solid var(--line);min-height:18px}
 .sig .x4{position:relative;overflow:hidden;margin-top:14px;padding:15px 18px 13px;border-radius:18px;background:linear-gradient(150deg,#fffaf7,var(--blush));box-shadow:inset 0 0 0 1px var(--line)}
+.sig .x4-n{margin:0;text-wrap:balance;font-size:11.5px;line-height:1.45;color:var(--soft);text-align:center}
+.sig .x4.has-msg .x4-o{display:none}.sig .x4:not(.has-msg) .pp{height:0;min-height:0!important;padding:10px 0 0}.sig .x4.has-msg .x4-n{margin-top:6px}
 .sig .x4[data-wait]{visibility:hidden;height:0!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;box-shadow:none}
 .sig .x4::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(226,190,134,.3) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:130% 0;animation:x4sh 7s ease-in-out infinite}
 @keyframes x4sh{0%,58%{background-position:130% 0}86%,100%{background-position:-30% 0}}
@@ -740,7 +742,7 @@ html body::before{content:none!important}
  <ul class="bf" id="bf"><!--SSR:bf--></ul>
  <div class="ops" id="ops" role="radiogroup" aria-label="Choisissez votre formule"><!--SSR:ops--></div>
  <button type="button" class="btn" id="buy"><span>J'ajoute au panier</span> <b data-solo></b></button>
- <div class="x4" id="pd4xW" data-wait><div class="x4-t"><span class="x4-h">Votre rituel, <span class="g">en 4 fois.</span></span><span class="x4-g">Avec PayPal</span></div><div class="x4-l" aria-hidden="true"><div class="x4-s"><b>1</b><span>Aujourd'hui</span></div><div class="x4-s"><b>2</b><span>Dans 1 mois</span></div><div class="x4-s"><b>3</b><span>Dans 2 mois</span></div><div class="x4-s"><b>4</b><span>Dans 3 mois</span></div></div><div id="pd4x" class="pp"></div></div>
+ <div class="x4" id="pd4xW" data-wait><div class="x4-t"><span class="x4-h">Votre rituel, <span class="g">en 4 fois.</span></span><span class="x4-g">Avec PayPal</span></div><div class="x4-l" aria-hidden="true"><div class="x4-s"><b>1</b><span>Aujourd'hui</span></div><div class="x4-s"><b>2</b><span>Dans 1 mois</span></div><div class="x4-s"><b>3</b><span>Dans 2 mois</span></div><div class="x4-s"><b>4</b><span>Dans 3 mois</span></div></div><div id="pd4x" class="pp"></div><p class="x4-n"><span class="x4-o">Proposé par PayPal, sous réserve d'acceptation.</span> <span>Attention ! Un crédit coûte de l'argent et doit être remboursé.</span></p></div>
  <div class="un"><span id="pj"><b id="pjv"></b> par jour</span><span id="dlw">Livré en France vers <b id="dl"></b></span><span>30 jours pour changer d'avis</span></div>
  <div class="gf"><div class="ph"><img src="/bombe-bain-menthe-eucalyptus.jpg" alt="Bombe de bain" loading="lazy" decoding="async"><img src="/cadeau-guide-beaute.jpg" alt="Guide Beauté" loading="lazy" decoding="async"></div><div><em>Vos cadeaux, offerts.</em><span>Une bombe de bain menthe &amp; eucalyptus dans votre colis, et le Guide Beauté Onaé par e-mail.</span></div></div>
  <div class="ac"><details><summary>Le soin en détail</summary><div><!--SSR:desc--></div></details><details><summary>Comment l'utiliser</summary><div><ol id="how"><!--SSR:how--></ol></div></details><details><summary>Ingrédients</summary><div id="inci" style="font-size:12.5px"><!--SSR:inci--></div></details><details><summary>Livraison et retours</summary><div>Livraison offerte en France et en Europe. Expédié sous 24 h, livré 3 à 4 jours après la commande en France. Vous avez 30 jours pour nous renvoyer un produit non ouvert ; les frais de retour vous sont remboursés jusqu'à 6 €.</div></details><!--SSR:journal--></div>
@@ -1018,46 +1020,10 @@ $('#rvNew').onclick=()=>window.openReview&&openReview();if(location.hash==='#avi
 
 })();
 </script>
+<script src="/onae-4x.js?v=1"></script>
 <script>
-/* 4X PayPal : message officiel, recalculé selon la formule ; rien ne s'affiche si PayPal ne répond pas */
-(function(){
-  var P = null, last = 0;
-  function show(W){
-    if (W.dataset.seen) return; W.dataset.seen = '1';
-    /* Pay in 4 américain : les échéances ne sont pas mensuelles → libellés neutres */
-    if (window.ONAE_CUR === 'usd') { var L = ['Today', '2nd payment', '3rd payment', '4th payment'];
-      W.querySelectorAll('.x4-s span').forEach(function(s, i){ s.textContent = L[i] || s.textContent; }); }
-    if (!window.IntersectionObserver) { W.classList.add('in'); return; }
-    var o = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { W.classList.add('in'); o.disconnect(); } }); }, { threshold: .3 });
-    o.observe(W);
-  }
-  function amount(){
-    try { var b = product && product.bundles.find(function(x){ return x.id === currentBundle; }); return b ? Number(b.price_raw) || 0 : 0; } catch(_) { return 0; }
-  }
-  function draw(){
-    var el = document.getElementById('pd4x'), W = document.getElementById('pd4xW'); if (!el || !W || !P || !P.Messages) return;
-    var v = amount(); if (!v || Math.abs(v - last) < 0.005) return; last = v;
-    P.Messages({
-      amount: v, placement: 'product', currency: window.ONAE_CUR === 'usd' ? 'USD' : 'EUR',
-      style: { layout: 'text', logo: { type: 'primary', position: 'left' }, text: { color: 'black', size: 12, align: 'center' } },
-          }).render('#pd4x').then(function(){ var n=0, t=setInterval(function(){ var fr=el.querySelector('iframe'); if(fr&&fr.offsetHeight>10){ clearInterval(t); W.removeAttribute('data-wait'); show(W); } else if(++n>40) clearInterval(t); },250); }).catch(function(){});
-  }
-  window.__pp4x = draw;
-  function go(){
-    var el = document.getElementById('pd4x');
-    if (!el) { if ((go.n = (go.n||0) + 1) < 40) setTimeout(go, 250); return; }
-    fetch('/api/paypal/config', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(cfg){
-      if (!cfg || !cfg.enabled || !cfg.clientId) return;
-      var s = document.createElement('script');
-      s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(cfg.clientId) + '&currency=' + (window.ONAE_CUR === 'usd' ? 'USD' : 'EUR') + '&locale=' + (document.documentElement.lang === 'en' ? 'en_US' : 'fr_FR') + '&components=messages';
-      s.setAttribute('data-namespace', 'paypalMsg');
-      s.onload = function(){ P = window.paypalMsg; draw(); };
-      document.head.appendChild(s);
-    }).catch(function(){});
-  }
-  function later(){ setTimeout(function(){ if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2000 }); else go(); }, 600); }
-  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
-})();
+/* 4X PayPal : voir onae-4x.js. window.__pp4x() est rappelé à chaque changement de formule */
+Onae4X.product({ color: 'black', amount: function(){ try { var b = product && product.bundles.find(function(x){ return x.id === currentBundle; }); return b ? Number(b.price_raw) || 0 : 0; } catch(_) { return 0; } } });
 </script>
 <script src="/perf.js?v=1" defer></script>
 <script src="/onae-menu.js?v=62" defer></script>
