@@ -4699,7 +4699,7 @@
       "label": "Thiele et al., Dermatologic Surgery, 2005",
       "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
      },
-     "short": "Antioxydants de référence de la peau, elles soutiennent sa barrière face au stress oxydatif.",
+     "short": "Avec la vitamine E, elle forme un duo antioxydant de référence, qui soutient la barrière de la peau face au stress oxydatif.",
      "bar": "Vitamine C"
     },
     {
@@ -7806,19 +7806,19 @@
     {
      "name": "Acide hyaluronique",
      "inci": "Hyaluronate de sodium",
-     "tag": "Deux tailles de molécule",
+     "tag": "Le réservoir d'eau",
      "c": "#6f9fd6",
      "x": 62,
      "y": 58,
      "role": "Une molécule qui retient l'eau à la surface de la peau : elle garde le confort pendant que l'AHA exfolie.",
-     "study": "Dans une étude contrôlée contre placebo, des crèmes à 0,1 % d'acide hyaluronique ont amélioré l'hydratation et l'élasticité de la peau ; les formes de petite taille ont aussi réduit la profondeur des rides.",
+     "study": "Dans une étude contrôlée contre placebo, des crèmes à 0,1 % d'acide hyaluronique ont amélioré l'hydratation et l'élasticité de la peau après 60 jours d'application.",
      "kind": "Étude sur volontaires contre placebo",
      "feel": "Une peau souple, repulpée, confortable toute la journée.",
      "ref": {
       "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
       "url": "https://pubmed.ncbi.nlm.nih.gov/22052267/"
      },
-     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "short": "Contre placebo, il a amélioré en 60 jours l'hydratation et l'élasticité de la peau.",
      "bar": "Hyaluronique"
     },
     {

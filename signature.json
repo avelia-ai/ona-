@@ -1265,9 +1265,9 @@
     },
     {
      "name": "Acide hyaluronique",
-     "tag": "Deux tailles de molécule",
+     "tag": "Le réservoir d'eau",
      "feel": "Une peau souple, repulpée, confortable toute la journée.",
-     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "short": "Contre placebo, il a amélioré en 60 jours l'hydratation et l'élasticité de la peau.",
      "c": "#6f9fd6",
      "ref": {
       "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
@@ -1337,15 +1337,11 @@
      }
     },
     {
-     "name": "Vitamines C & E",
-     "tag": "Le duo antioxydant",
-     "feel": "Un teint plus lumineux, moins terne.",
-     "short": "Antioxydants de référence de la peau, elles soutiennent sa barrière face au stress oxydatif.",
-     "c": "#e0a33a",
-     "ref": {
-      "label": "Thiele et al., Dermatologic Surgery, 2005",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/16029671/"
-     }
+     "name": "Vitamine C",
+     "tag": "L'actif éclat",
+     "feel": "Un regard plus lumineux, moins terne.",
+     "short": "Une forme stable de vitamine C, antioxydante, glissée dans l'hydrogel.",
+     "c": "#e0a33a"
     },
     {
      "name": "Panthénol",
@@ -1416,9 +1412,9 @@
     },
     {
      "name": "Acide hyaluronique",
-     "tag": "Deux tailles de molécule",
+     "tag": "Le réservoir d'eau",
      "feel": "Une peau souple, repulpée, confortable toute la journée.",
-     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "short": "Contre placebo, il a amélioré en 60 jours l'hydratation et l'élasticité de la peau.",
      "c": "#6f9fd6",
      "ref": {
       "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",
@@ -2297,9 +2293,9 @@
     },
     {
      "name": "Acide hyaluronique",
-     "tag": "Deux tailles de molécule",
+     "tag": "Le réservoir d'eau",
      "feel": "Un cuir chevelu souple, confortable toute la journée.",
-     "short": "Contre placebo, il a amélioré l'hydratation et l'élasticité de la peau ; sa forme fine a réduit la profondeur des rides.",
+     "short": "Contre placebo, il a amélioré en 60 jours l'hydratation et l'élasticité de la peau.",
      "c": "#6f9fd6",
      "ref": {
       "label": "Pavicic et al., Journal of Drugs in Dermatology, 2011",

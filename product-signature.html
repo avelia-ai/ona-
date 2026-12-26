@@ -802,7 +802,7 @@ html body::before{content:none!important}
 let product=null,currentBundle='solo';const EN=document.documentElement.lang==='en',X=window.__SIG,ID=X.id,PEP=!!X.pep,$=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),eur=n=>n.toFixed(2).replace('.',',')+' €';
 const IMG=id=>PEP?{'serum-anti-age-peptides':'rituel-serum-peptides-m.webp','creme-anti-age-peptides':'rituel-creme-peptides-m.webp','creme-contour-yeux-peptides':'rituel-contour-peptides-m.webp'}[id]:'soin-'+id+'-m.webp';
 (()=>{const a=n=>{const d=new Date();let k=0;while(k<n){d.setDate(d.getDate()+1);const w=d.getDay(),h=d.getMonth()===11&&d.getDate()===25||d.getMonth()===0&&d.getDate()===1;if(w&&w<6&&!h)k++}return d.toLocaleDateString(EN?'en-US':'fr-FR',EN?{weekday:'long',month:'long',day:'numeric'}:{weekday:'long',day:'numeric',month:'long'})};if(window.ONAE_CUR==='usd')$('#dlw').remove();else $('#dl').textContent=(EN?'':'le ')+a(4)})();
-fetch('/products.json?v=313').then(r=>r.json()).then(({products:P})=>{
+fetch('/products.json?v=314').then(r=>r.json()).then(({products:P})=>{
  const by=i=>P.find(x=>x.id===i),p=by(ID);product=p;let cur=currentBundle=p.bundles[0].id;
  const plus=b=>eur(b.price_raw-p.bundles[0].price_raw).replace(',00',''),vol=p.volume+(p.days?' · 2 mois de soin':/paires/.test(p.volume)?' · une pose par paire':''),L={},items=b=>b.product_images.map(x=>by(x.replace(/^cart-(.*?)(-v\d)?\.jpg$/,'$1'))).filter(Boolean);
  p.bundles.forEach((b,i)=>{const it=items(b).sort((x,y)=>(y.id===ID)-(x.id===ID)),nm='+ '+it.filter(q=>q.id!==ID).map(q=>'<span>'+(X.sn[q.id]||q.name)+'</span>').join(' + ');
@@ -827,7 +827,7 @@ fetch('/products.json?v=313').then(r=>r.json()).then(({products:P})=>{
  else if(X.r)$('#rg').innerHTML=E.stats.map((s,i)=>`<article>${JG(s.pct,s.when)}<h3>${X.r[i*2]}</h3><p>${X.r[i*2+1]}</p></article>`).join('');
  else{$('#rg').classList.add('solo');$('#rg').innerHTML=`<article>${JG(E.stats[0].pct,E.stats[0].when)}</article><div class="so"><h3>${E.stats[0].desc}</h3><p>${E.story}</p><ul>${(E.points||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
  $('#sm').innerHTML='<span>* Part des volontaires qui ont constaté '+({yeux:'une amélioration de leur regard',cheveux:'une amélioration de leurs cheveux'}[X.cat]||'une amélioration de leur peau')+'.</span> <span>'+esc(src)+'</span> <span>'+(p.projection?'Photos : mises en situation.':'')+'</span>';
- (PEP&&window.OnaeFormule&&OnaeFormule($('#lq'),X.a||p.science,{id:ID,en:EN}))||LQ(X.a||p.science);VL();AP();MT();
+ (window.OnaeFormule&&window.__FX&&OnaeFormule($('#lq'),X.a||p.science,{fx:__FX}))||LQ(X.a||p.science);VL();AP();MT();
  $('#fq').innerHTML=p.faq.slice(0,5).map(f=>`<details><summary>${f.q.replace(/ ([?!:;])/g,'\u00a0$1')}</summary><div>${f.a}</div></details>`).join('');
 });
 /* avant / après */
@@ -941,10 +941,10 @@ rg.classList.add('nogl');const io=new IntersectionObserver((E,o)=>E.forEach(x=>{
 /* la formule : les photos fournies par la maison, filmées en direct (onae-film.js) : la goutte tombe, puis un plan par actif */
 function LQ(sc){const root=$('#lq'),go=$('#go'),cv=$('#mtc'),i0=$('#mtp'),cap=$('#mtk'),C=window.__MT,N=C.p.length,still=matchMedia('(prefers-reduced-motion:reduce)').matches,clk=()=>(window.__clk??performance.now())/1000;
 [...root.querySelectorAll('.rv1')].forEach((e,i)=>e.style.setProperty('--dl',[.2,.35,1.3][i]+'s'));
-$('#al').innerHTML=sc.map((s,i)=>`<button type="button" style="--dl:${.55+i*.13}s"><i class="br"></i><span class="q"><b>${s.name}</b><small>${s.tag}</small></span><span class="d"><span><em>${s.feel}</em><p>${s.short.replace(/ ([?!:;])/g,'\u00a0$1')}</p>${s.ref?`<small>${s.ref.label}</small>`:''}</span></span></button>`).join('');
-const al=$('#al'),rows=[...al.children],TT=(product&&product.texture||{}).title||'';
+const PN=window.OnaeFormule&&window.__FX&&OnaeFormule.fiches(root,sc,{fx:__FX});if(!PN)$('#al').innerHTML=sc.map((s,i)=>`<button type="button" style="--dl:${.55+i*.13}s"><i class="br"></i><span class="q"><b>${s.name}</b><small>${s.tag}</small></span><span class="d"><span><em>${s.feel}</em><p>${s.short.replace(/ ([?!:;])/g,'\u00a0$1')}</p>${s.ref?`<small>${s.ref.label}</small>`:''}</span></span></button>`).join('');
+const al=$('#al'),rows=PN?PN.tabs:[...al.children],TT=(product&&product.texture||{}).title||'';
 /* hauteur réservée : la page ne bouge pas quand un actif s'ouvre */
-const fit=()=>{al.style.minHeight='';const q=rows.reduce((a,r)=>a+r.firstElementChild.nextElementSibling.offsetHeight+(innerWidth<981?31:37),0);al.style.minHeight=q+Math.max(...rows.map(r=>r.querySelector('.d>span').scrollHeight))+'px'};fit();document.fonts&&document.fonts.ready.then(fit);
+const fit=()=>{if(PN)return;al.style.minHeight='';const q=rows.reduce((a,r)=>a+r.firstElementChild.nextElementSibling.offsetHeight+(innerWidth<981?31:37),0);al.style.minHeight=q+Math.max(...rows.map(r=>r.querySelector('.d>span').scrollHeight))+'px'};fit();document.fonts&&document.fonts.ready.then(fit);
 let W=1,H=1,m=1,cur=-1,vis=0,hold=0,M=null,t0=0,last=0,ph='',tp=0,DU=1;
 const say=(tx,c)=>{cap.classList.add('x');clearTimeout(say.t);say.t=setTimeout(()=>{if(!tx)return;cap.textContent=tx;cap.style.setProperty('--pc',c||'#c9a063');cap.classList.remove('x')},cap.textContent?380:0)};cap.classList.add('x');
 /* cadrages. Une unité = la largeur de la photo ; z = largeur affichée / petit côté du cadre. */
@@ -963,7 +963,7 @@ let A=null,B=null,tx=0;const FX=1.05,rip=[];let ri=0;const wave=(x,y,a,t)=>{rip[
 /* la goutte photographiée tombe, se pose et tremble (chaque goutte de la photo tombe à son tour) */
 const DR=.66;let tf=-1;const chute=t=>{const q=C.p[A.i];if(tf<0||!q.co)return null;let fini=1;const h=q.co.map((_,k)=>{const s=t-tf-[0,.30,.52][k],J=q.g?1:.45;if(s<0){fini=0;return[1,1,0]}if(s<DR){fini=0;return[1-Math.pow(s/DR,2),1-.13*J,0]}const u=s-DR;if(u<2.6)fini=0;return[0,1-.13*J*Math.exp(-4.3*u)*Math.cos(8.4*u),1.5*J*Math.exp(-2.5*u)]});if(fini){tf=-1;return null}return h};
 const to=(i,g,s,t)=>{if(!M)return css(i,[g[0],g[1],Math.exp(g[2])]);if(A&&A.i===i&&!s){A.g=g;return}B=A;A=S(i,g,s);tx=t;if(B)B.g=[...B.g.slice(0,6),.016,B.g[7]]};
-const on=k=>rows.forEach((r,i)=>{r.classList.toggle('on',i===k);r.setAttribute('aria-expanded',i===k)}),bar=x=>rows.forEach((r,k)=>r.style.setProperty('--v',k===cur?x:0));
+const on=k=>{if(PN)PN.on(k);rows.forEach((r,i)=>{r.classList.toggle('on',i===k);r.setAttribute(PN?'aria-selected':'aria-expanded',i===k)})},bar=x=>rows.forEach((r,k)=>r.style.setProperty('--v',k===cur?x:0));
 const flou=i=>K(i)==='t'||C.p[i].pl?{fo:0}:{fo:.020,fd:C.p[i].d};
 /* le film : ouverture, matière, un plan par actif, final */
 const plan=(p,t)=>{const i=p.i;if(M&&!M.has(i))return 0;ph=p.t;tp=t;DU=p.d;cur=p.t==='a'?p.k:-1;on(cur);bar(0);

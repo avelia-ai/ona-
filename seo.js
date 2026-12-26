@@ -236,6 +236,8 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
   const sig = () => { try { const f = path.join(ROOT, 'signature.json'), m = fs.statSync(f).mtimeMs; if (m !== sigC.m) sigC = { m, v: JSON.parse(fs.readFileSync(f, 'utf8')) }; } catch (_) {} return sigC.v; };
   /* matières « La formule » (25/12) : photo 3600 px, relief, cadrages macro (scratchpad/fiche-signature/v9-sources/tout.py) */
   let mtC = { m: 0, v: {} };
+  /* « La formule » : repères sur la photo de texture, chiffres clés et lumière de scène (formule.json, écrit par reperes.py) */
+  let fxC = { m: 0, v: {} }; const fxs = () => { try { const f = path.join(ROOT, 'formule.json'), m = fs.statSync(f).mtimeMs; if (m !== fxC.m) fxC = { m, v: JSON.parse(fs.readFileSync(f, 'utf8')) }; } catch (_) {} return fxC.v; };
   const mats = () => { try { const f = path.join(ROOT, 'film.json'), m = fs.statSync(f).mtimeMs; if (m !== mtC.m) mtC = { m, v: JSON.parse(fs.readFileSync(f, 'utf8')) }; } catch (_) {} return mtC.v; };
   const clair = (h, k) => '#' + [1, 3, 5].map(i => { const v = parseInt(h.substr(i, 2), 16); return Math.round(v + (255 - v) * k).toString(16).padStart(2, '0'); }).join('');
   const tplOf = p => TOUTES && !CLASSIQUE.has(p.id) && sig().p[p.id] ? 'product-signature.html' : 'product.html';
@@ -275,7 +277,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       hlq: `${{ creme: 'Une noisette.', patch: 'Une pose.', brume: 'Un voile.' }[g] || 'Une goutte.'} <em>${NB} actifs ${acts.every(a => a.ref) ? 'étudiés' : 'choisis'}.</em>`,
       nt2: (X.pep ? '<span>Études publiées sur les ingrédients, et non sur le sérum Onaé.</span>' : acts.some(a => a.ref) ? '<span>Les études citées portent sur les ingrédients, et non sur le soin Onaé.</span>' : ''),
       hfi: `${esc(X.f[0])} <em>${esc(X.f[1])}</em>`, pfi: esc(X.f[2]), ifi: `<img src="/${pic.b}" alt="" loading="lazy"${ar > .8 ? ' class="lg"' : ''}>`, isk: `<img src="/${pic.m}" alt="">`,
-      cfg: `<script>window.__SIG=${JSON.stringify({ id: p.id, cat, pep: X.pep ? 1 : 0, n: X.n, r: X.r, a: X.a, g: X.g, sc: X.sc, ba: X.ba, sn: sig().sn }).replace(/</g, '\\u003c')}</script>\n<script>window.__MT=${JSON.stringify(MT)}</script>\n<script src="/onae-film.js?v=1"></script>${X.pep ? '\n<script src="/onae-formule.js?v=3"></script>' : '\n<script src="/onae-scenes.js?v=1"></script>\n<script src="/onae-jauges.js?v=1"></script>'}`,
+      cfg: `<script>window.__SIG=${JSON.stringify({ id: p.id, cat, pep: X.pep ? 1 : 0, n: X.n, r: X.r, a: X.a, g: X.g, sc: X.sc, ba: X.ba, sn: sig().sn }).replace(/</g, '\\u003c')}</script>\n<script>window.__MT=${JSON.stringify(MT)}</script>\n<script src="/onae-film.js?v=1"></script>${fxs()[p.id] ? `\n<script>window.__FX=${JSON.stringify(fxs()[p.id]).replace(/</g, '\\u003c')}</script>\n<script src="/onae-formule.js?v=4"></script>` : ''}${X.pep ? '' : '\n<script src="/onae-scenes.js?v=1"></script>\n<script src="/onae-jauges.js?v=1"></script>'}`,
       gal,
       bf: L(p.benefits, b => `<li><b>${esc(X.pep && b === p.benefits[0] ? 'Des rides qui se font discrètes' : b.title)}</b><span>${esc(b.desc)}</span></li>`),
       ops: L(p.bundles, b => `<p><span>${esc(b.name)}</span> : <span>${esc(b.price)}</span></p>`),

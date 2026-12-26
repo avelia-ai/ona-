@@ -1,36 +1,24 @@
-/* Onaé — « La formule » du Sérum Peptides (v3, 26/12/2026) : chaque actif posé sur la vraie photo de texture.
+/* Onaé — « La formule » (v4, 26/12/2026) : chaque actif posé sur la vraie photo de texture du soin.
    La photo de Guillaume reste la seule matière : rien n'est redessiné.
    Une seule scène (.fx-cam) porte la photo, les fils d'or, les numéros et la loupe : l'or ne peut pas se décaler de la texture.
    · la photo est une vraie image (4096 px, 2880 px sur téléphone), affichée à sa définition, jamais par la carte graphique ;
    · les fils d'or sont tracés une fois en canvas, puis ne bougent plus ;
    · seule la loupe passe par WebGL (petite surface : réfraction du verre) ; sans WebGL, même loupe avec la même photo ;
    · tout ce qui bouge bouge par transform / opacity.
-   « Réduire les animations » respecté. OnaeFormule(section, actifs, {id, en}) -> true si la section est prise en charge
-   (sinon la page garde l'ancienne version). */
+   Repères, chiffres clés et lumière de chaque soin : formule.json (écrit par scratchpad/fiche-signature/formule-4k/reperes.py), posé dans la page par seo.js (window.__FX).
+   OnaeFormule(section, actifs, {fx, en}) -> true si le soin a sa photo de texture (sinon la page garde son film photo) ;
+   OnaeFormule.fiches(section, actifs, {fx}) -> le même panneau de droite (nom, chiffre clé, onglets) à côté du film photo.
+   « Réduire les animations » respecté. */
 (function () {
   'use strict';
-  /* ── repères posés à la main sur la photo de texture (unité = largeur de la photo) ── */
-  const CFG = {
-    'serum-anti-age-peptides': {
-      tex: 'formule4k-serum-anti-age-peptides', box: [.052, .058, .945, .942], macro: [.66, .4, .43],
-      alt: 'La texture du Sérum Visage Anti-âge aux Peptides : un fluide rose et translucide',
-      A: [
-        { re: /hexapeptide/i, fig: '6', unit: 'acides aminés', sub: "Une chaîne courte, isolée à l'origine dans la levure.", lens: [.621, .303, 2.35], rings: [[.621, .303, .034]], mk: [.705, .228] },
-        { re: /hyaluron/i, fig: '2', unit: 'tailles de molécule', sub: "La grande retient l'eau en surface ; la petite pénètre mieux les couches superficielles.", lens: [.781, .468, 2.15], rings: [[.772, .445, .043], [.797, .501, .02]], mk: [.868, .372] },
-        { re: /aloe/i, fig: '1er', unit: 'ingrédient de la formule', sub: "La base du sérum : du jus d'aloès, avant même l'eau.", lens: [.285, .652, 2.25], path: 1, mk: [.165, .79] },
-        { re: /vitamin/i, fig: 'C + E', unit: 'le duo antioxydant', sub: 'La vitamine C aide la vitamine E à se régénérer.', lens: [.79, .788, 1.75], rings: [[.2065, .1743, .099], [.7955, .7913, .142]], mk: [.335, .085] },
-      ],
-      /* contour de la flaque principale, relevé sur la photo puis écarté d'une distance constante */
-      path: /*@PATH@*/[[0.5909,0.0781],[0.5653,0.0814],[0.5405,0.0868],[0.5153,0.0945],[0.4922,0.1038],[0.4697,0.1149],[0.4468,0.128],[0.4255,0.1419],[0.4048,0.157],[0.3834,0.1738],[0.3634,0.1908],[0.3437,0.2083],[0.323,0.2268],[0.3027,0.2431],[0.2815,0.2572],[0.2584,0.2697],[0.2358,0.2804],[0.213,0.2906],[0.1893,0.3019],[0.1673,0.314],[0.1462,0.3282],[0.1255,0.3456],[0.108,0.3646],[0.0935,0.3855],[0.0814,0.4088],[0.0729,0.4323],[0.0678,0.4571],[0.0664,0.4841],[0.0688,0.5098],[0.0738,0.5348],[0.0808,0.5602],[0.0888,0.5839],[0.0977,0.6073],[0.108,0.6313],[0.1189,0.6538],[0.1307,0.676],[0.1435,0.699],[0.1572,0.7203],[0.1736,0.7405],[0.1931,0.7602],[0.213,0.7772],[0.2339,0.792],[0.2567,0.8053],[0.2791,0.8163],[0.3023,0.8258],[0.3272,0.8339],[0.3518,0.8397],[0.3772,0.8436],[0.4047,0.8456],[0.4313,0.8455],[0.4574,0.8433],[0.4836,0.8383],[0.5076,0.831],[0.5306,0.8212],[0.5536,0.8082],[0.5745,0.7935],[0.5945,0.7768],[0.6147,0.7576],[0.6337,0.7387],[0.653,0.7202],[0.6741,0.7029],[0.6953,0.6888],[0.7173,0.6766],[0.7407,0.6648],[0.7629,0.6532],[0.7846,0.6401],[0.8064,0.6246],[0.8261,0.6076],[0.8443,0.5887],[0.8615,0.5676],[0.8756,0.5464],[0.8873,0.5243],[0.8973,0.5001],[0.9049,0.4762],[0.911,0.4517],[0.9156,0.4253],[0.9178,0.3992],[0.9181,0.3725],[0.9167,0.3448],[0.9133,0.3192],[0.9077,0.2945],[0.8998,0.2694],[0.8901,0.2464],[0.8784,0.2242],[0.8641,0.2019],[0.8481,0.1815],[0.83,0.1625],[0.8094,0.1444],[0.7887,0.1292],[0.7671,0.116],[0.7436,0.1043],[0.7204,0.0951],[0.6965,0.0876],[0.6706,0.0818],[0.645,0.0784],[0.6186,0.0771]]/*@*/,
-    },
-  };
   const cl = x => x < 0 ? 0 : x > 1 ? 1 : x, ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
   const eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), two = n => String(n + 1).padStart(2, '0');
   const nb = s => String(s).replace(/ ([?!:;])/g, '\u00a0$1');
 
   const CSS = `
-.sig .lq.fx{background:linear-gradient(180deg,#fffdfb,#fdf3ef)}
+.sig .lq.fx{background:linear-gradient(180deg,#fffdfb,var(--fl,#fdf3ef))}
 .sig .fx .fx-w{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);align-items:stretch;min-height:clamp(700px,94vh,1000px)}
 .sig .fx-pl b{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;font:italic 12px/1 var(--d);color:#fff;background:linear-gradient(140deg,#d7b277,#a8763a);box-shadow:0 0 0 3px rgba(201,160,99,.18)}
 .sig .fx-tx{display:flex;flex-direction:column;justify-content:center;max-width:820px;padding:50px clamp(36px,6.2vw,128px) 46px clamp(40px,4.6vw,92px)}
@@ -54,17 +42,18 @@
 .sig .fx-c.on .fx-nm span{transform:none;background-position:0 0}
 .sig .fx-fg{display:flex;align-items:center;gap:20px;margin:16px 0 0;padding:15px 0;border-top:1px solid rgba(201,160,99,.38);border-bottom:1px solid rgba(201,160,99,.38)}
 .sig .fx-fg>b{flex:none;font:400 clamp(52px,4.6vw,76px)/.9 var(--d);white-space:nowrap;background:linear-gradient(105deg,#a8763a 0%,#e9cd93 38%,#b8873f 56%,#d9b87a 80%,#9c6b32 100%);background-size:220% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 2.6s cubic-bezier(.3,.1,.2,1) .5s}
-.sig .fx-c.on .fx-fg>b{background-position:0 0}
+.sig .fx-c.on .fx-fg>b{background-position:0 0}.sig .fx-fg>b.et{font-size:clamp(40px,3.4vw,56px)}
+.sig .lq.fx-film .w{grid-template-columns:minmax(0,57fr) minmax(0,43fr)}
 .sig .fx-fg span{display:block;font:italic 22px/1.2 var(--d);color:#2c0e1a}.sig .fx-fg small{display:block;margin-top:6px;font:400 14px/1.5 var(--s,'DM Sans');color:#7d5a66;max-width:34ch}
 .sig .fx-fe{margin:16px 0 0;font:italic 21px/1.32 var(--d);color:#8a2a4b}
 .sig .fx-sh{margin:9px 0 0;max-width:50ch;font:400 15px/1.62 var(--s,'DM Sans');color:#5d3a47}
 .sig .fx-ev{display:flex;gap:11px;align-items:baseline;margin:12px 0 0;font:400 12.5px/1.55 var(--s,'DM Sans');color:#8a6673}
 .sig .fx-ev::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1d9a8,#b8873f);transform:translateY(-1px)}
 .sig .fx-ev b{font-weight:600;color:#6d4553}
-.sig .fx-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
-.sig .fx-tabs button{position:relative;display:block;text-align:left;padding:14px 0 0;margin:0;border:0;border-top:1px solid rgba(122,36,67,.16);background:none;cursor:pointer;font:italic 16px/1.25 var(--d);color:#9a7480;transition:color .4s}
+.sig .fx-tabs{display:grid;grid-template-columns:repeat(var(--fn,4),minmax(0,1fr));gap:16px;margin-top:26px}
+.sig .fx-tabs button{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;padding:14px 0 0;margin:0;border:0;border-top:1px solid rgba(122,36,67,.16);background:none;cursor:pointer;font:italic 16px/1.25 var(--d);color:#9a7480;transition:color .4s}
 .sig .fx-tabs button small{display:block;margin-bottom:5px;font:600 10px/1 var(--s,'DM Sans');letter-spacing:.18em;font-style:normal;color:#b8956a}
-.sig .fx-tabs button i{position:absolute;left:0;top:-1px;height:2px;width:100%;transform-origin:0 0;transform:scaleX(0);will-change:transform;background:linear-gradient(90deg,#c9a063,#8a2a4b)}
+.sig .fx-tabs button i{position:absolute;left:0;top:-1px;height:2px;width:100%;transform-origin:0 0;transform:scaleX(var(--v,0));will-change:transform;background:linear-gradient(90deg,#c9a063,#8a2a4b)}
 .sig .fx-tabs button.on,.sig .fx-tabs button:hover{color:#2c0e1a}
 .sig .fx-nt{margin:20px 0 0;font:400 12px/1.5 var(--s,'DM Sans');color:#8a6673}
 @media(min-width:1500px){.sig .fx-sh{font-size:16px}.sig .fx-fe{font-size:23px}.sig .fx-fg span{font-size:23px}.sig .fx-tabs button{font-size:17px}}
@@ -78,7 +67,7 @@
  .sig .fx-fe{font-size:20px;margin-top:16px}.sig .fx-sh{font-size:14.5px}.sig .fx-ev{font-size:12px}
 }
 /* la scène : une photo, des fils d'or et une loupe, dans le même cadre (.fx-cam) : rien ne peut se décaler */
-.sig .fx-st{position:relative;overflow:hidden;border-radius:0 46px 46px 0;background:radial-gradient(110% 90% at 48% 44%,#fffaf7 0%,#fdf0ea 46%,#f7dfd6 100%);touch-action:pan-y;isolation:isolate;contain:layout paint}
+.sig .fx-st{position:relative;overflow:hidden;border-radius:0 46px 46px 0;background:radial-gradient(110% 90% at 48% 44%,var(--f0,#fffaf7) 0%,var(--f1,#fdf0ea) 46%,var(--f2,#f7dfd6) 100%);touch-action:pan-y;isolation:isolate;contain:layout paint}
 .sig .fx-cam{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;transition:opacity .7s}
 .sig .fx.im .fx-cam{opacity:1}
 .sig .fx-cam.mv,.sig .fx-cam.mv>.fx-ph,.sig .fx-cam.mv>.fx-mac{will-change:transform}
@@ -95,12 +84,12 @@
 .sig .fx.pl .fx-m{opacity:1;transform:none}.sig .fx.pl .fx-m.dm{opacity:.86}.sig .fx.pl .fx-m.ac{opacity:0;transform:scale(.6);pointer-events:none}
 .sig .fx-m::after{content:"";position:absolute;inset:-6px;border-radius:50%}
 .sig .fx-m:hover,.sig .fx-m:focus-visible{box-shadow:inset 0 0 0 1.75px #b8873f,0 0 0 5px rgba(255,255,255,.5),0 10px 24px -8px rgba(80,20,40,.55);outline:0}
-.sig .fx-sd{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;opacity:0;will-change:transform,opacity;background:radial-gradient(circle closest-side,rgba(96,22,40,.42) 0 56%,rgba(96,22,40,.26) 72%,rgba(96,22,40,.09) 88%,transparent 100%)}
+.sig .fx-sd{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;opacity:0;will-change:transform,opacity;background:radial-gradient(circle closest-side,rgba(var(--fo,96,22,40),.42) 0 56%,rgba(var(--fo,96,22,40),.26) 72%,rgba(var(--fo,96,22,40),.09) 88%,transparent 100%)}
 .sig .fx-ln{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;opacity:0;will-change:transform,opacity}
-.sig .fx-gl{position:absolute;inset:var(--bw,18px);border-radius:50%;overflow:hidden;background:#fdf0ea}
+.sig .fx-gl{position:absolute;inset:var(--bw,18px);border-radius:50%;overflow:hidden;background:var(--f1,#fdf0ea)}
 .sig .fx-gl canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .sig .fx-gl img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}
-.sig .fx-ln.im .fx-gl::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 -20px 32px -14px rgba(120,40,50,.24),inset 0 18px 26px -16px rgba(255,255,255,.8)}
+.sig .fx-ln.im .fx-gl::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 -20px 32px -14px rgba(var(--fo,96,22,40),.24),inset 0 18px 26px -16px rgba(255,255,255,.8)}
 .sig .fx-bz{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sig .fx-eng{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .42s;animation:fxrot 90s linear infinite}@keyframes fxrot{to{transform:rotate(360deg)}}
 .sig .fx-eng.on{opacity:1}
@@ -124,21 +113,20 @@
   /* ── le verre de la loupe : la photo regardée à travers une lentille bombée (petite surface, une seule photo) ── */
   const VS = '#version 300 es\nin vec2 p;out vec2 v;void main(){v=vec2(p.x,-p.y);gl_Position=vec4(p,0.,1.);}';
   const FS = `#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform sampler2D P;uniform vec2 c;uniform float k,t,R;
-const vec3 B=vec3(.996,.957,.937);
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D P;uniform vec2 c;uniform float k,t,R;uniform vec3 B,E;
 vec3 ph(vec2 u){vec4 a=texture(P,u,-.6);return (u.x<0.||u.y<0.||u.x>1.||u.y>1.)?B:a.rgb+B*(1.-a.a);}
 void main(){float r=length(v);if(r>1.02){o=vec4(0.);return;}
  float f=1.+.2*r*r+.36*pow(r,7.),ca=.02*r*r*r;vec2 q=v*k*f;
  vec3 l=vec3(ph(c+q*(1.+ca)).r,ph(c+q).g,ph(c+q*(1.-ca)).b);
  vec2 e=vec2(.0004,0.);l+=clamp((ph(c+q)*4.-ph(c+q+e)-ph(c+q-e)-ph(c+q+e.yx)-ph(c+q-e.yx))*.4,-.08,.08)*(1.-smoothstep(.6,.85,r));
- l*=mix(vec3(1.),vec3(.95,.78,.76),pow(smoothstep(.62,1.,r),2.));
+ l*=mix(vec3(1.),E,pow(smoothstep(.62,1.,r),2.));
  l+=vec3(1.,.95,.92)*.24*smoothstep(.84,.985,r)*(1.-smoothstep(.985,1.,r));
  float an=atan(v.y,v.x)+2.3-.3*sin(t*.37);an=mod(an+3.14159,6.28318)-3.14159;
  l=mix(l,vec3(1.),exp(-an*an/.2)*smoothstep(.80,.88,r)*(1.-smoothstep(.915,.96,r))*.72);
  vec2 s=(v-vec2(-.34,-.42))*vec2(1.,1.7);l=mix(l,vec3(1.),exp(-dot(s,s)/.03)*.16);
  s=(v-vec2(.32,.52))*vec2(1.,2.2);l+=vec3(1.,.9,.85)*exp(-dot(s,s)/.02)*.08;
  float a=1.-smoothstep(1.-1.5/R,1.,r);o=vec4(min(l,1.)*a,a);}`;
-  function Glass(cv) {
+  function Glass(cv, B, E) {
     const gl = cv.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: !!window.__clk, powerPreference: 'high-performance' });
     if (!gl) return null;
     const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
@@ -146,7 +134,8 @@ void main(){float r=length(v);if(r>1.02){o=vec4(0.);return;}
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { if (window.__dbg) console.error(gl.getProgramInfoLog(pr)); return null; }
     gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; ['c', 'k', 't', 'R'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+    const U = {}; ['c', 'k', 't', 'R', 'B', 'E'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+    gl.uniform3fv(U.B, B); gl.uniform3fv(U.E, E);
     return {
       max: gl.getParameter(gl.MAX_TEXTURE_SIZE),
       set(im) { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
@@ -162,7 +151,7 @@ void main(){float r=length(v);if(r>1.02){o=vec4(0.);return;}
   const OR = [[122, 80, 32], [168, 118, 58], [201, 160, 99], [232, 203, 148], [255, 244, 214]];
   const teinte = x => { const a = Math.min(3, Math.max(0, x) | 0), f = Math.min(1, x - a); return `rgb(${OR[a].map((c, j) => Math.round(c + (OR[a + 1][j] - c) * f)).join()})`; };
   const TEINTES = Array.from({ length: 33 }, (_, i) => teinte(.55 + i / 32 * 2.05));
-  function Fil(cv) {
+  function Fil(cv, om) {
     let P = [], n = 0, D = 1, ox = 0, oy = 0, lw = 2, done = 0, off = null; const g = cv.getContext('2d');
     const ligne = (c, a, b, d) => { c.beginPath(); for (let i = a; i <= b; i++) { const p = P[i % n]; c.lineTo(p[0] - ox + d, p[1] - oy + d); } };
     const repere = c => { c.setTransform(D, 0, 0, D, 0, 0); c.lineJoin = 'round'; c.lineCap = 'butt'; };
@@ -176,7 +165,7 @@ void main(){float r=length(v);if(r>1.02){o=vec4(0.);return;}
         lw = w; D = dpr; const pad = 6, X = P.map(p => p[0]), Y = P.map(p => p[1]); ox = Math.floor(Math.min(...X)) - pad; oy = Math.floor(Math.min(...Y)) - pad; const w2 = Math.ceil(Math.max(...X)) + pad - ox, h2 = Math.ceil(Math.max(...Y)) + pad - oy;
         cv.width = Math.round(w2 * D); cv.height = Math.round(h2 * D); cv.style.cssText = `left:${ox}px;top:${oy}px;width:${w2}px;height:${h2}px`;
         off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height; const o = off.getContext('2d'); repere(o); repere(g);
-        ligne(o, 0, n, lw * .55); o.closePath(); o.lineWidth = lw * 1.3; o.strokeStyle = 'rgba(110,34,46,.13)'; o.stroke();
+        ligne(o, 0, n, lw * .55); o.closePath(); o.lineWidth = lw * 1.3; o.strokeStyle = om; o.stroke();
         o.lineWidth = lw; ligne(o, 0, n, 0); o.closePath(); o.strokeStyle = '#b98f50'; o.stroke();
         for (let i = 0; i < n;) { const t = P[i][2]; let j = i + 1; while (j < n && P[j][2] === t) j++; ligne(o, i, j + 1, 0); o.strokeStyle = TEINTES[t]; o.stroke(); i = j; }
         const d = done; done = 0; if (d) this.to(d); },
@@ -188,42 +177,59 @@ void main(){float r=length(v);if(r>1.02){o=vec4(0.);return;}
     };
   }
 
+  /* ── le panneau de droite, commun à tous les soins : nom, chiffre clé, sensation, étude, onglets ── */
+  const style = () => { if (document.getElementById('fx-css')) return; const st = document.createElement('style'); st.id = 'fx-css'; st.textContent = CSS; document.head.appendChild(st); };
+  const titres = root => { const h = root.querySelector('.h'), n = root.querySelector('.nt2'); return { title: h ? h.innerHTML : 'Une goutte. <em>Des actifs étudiés.</em>', note: n ? n.innerHTML : '' }; };
+  const ORD = { '1er': '1st', '1re': '1st', '2e': '2nd', '3e': '3rd', '4e': '4th' }, chif = x => document.documentElement.lang === 'en' && ORD[x] || x;
+  const panneau = (A, title, note) => `<div class="fx-tx"><p class="k">La formule</p><h2 class="h">${title}</h2>
+<div class="fx-cs">${A.map(({ s, f }, k) => `<article class="fx-c" data-k="${k}" aria-hidden="true"><b class="fx-wm" aria-hidden="true">${two(k)}</b>
+<p class="fx-hd r" style="--t:.05s"><b>${two(k)}</b><i></i><span>${esc(s.inci || s.tag)}</span></p>
+<h3 class="fx-nm"><span>${esc(s.name)}</span></h3>
+<div class="fx-fg r" style="--t:.32s"><b${f[0] === '✦' ? ' class="et"' : ''}>${esc(chif(f[0]))}</b><div><span>${esc(f[1])}</span><small>${esc(nb(f[2]))}</small></div></div>
+<p class="fx-fe r" style="--t:.5s">${esc(s.feel)}</p>
+<p class="fx-sh r" style="--t:.62s">${esc(nb(s.short || s.study || ''))}</p>
+${s.ref ? `<p class="fx-ev r" style="--t:.74s"><span>${s.kind ? `<b>${esc(s.kind)}</b> · ` : ''}${esc(s.ref.label)}</span></p>` : ''}
+</article>`).join('')}</div>
+<div class="fx-tabs" role="tablist" aria-label="Les actifs">${A.map(({ s, f }, k) => `<button type="button" role="tab" data-k="${k}" aria-selected="false"><i></i><small>${two(k)}</small>${esc(s.bar || f[3] || s.name)}</button>`).join('')}</div>
+${note ? `<p class="fx-nt">${note}</p>` : ''}</div>`;
+  /* le chiffre clé se compte quand la fiche s'ouvre */
+  function fiches(root, sc, opt) {
+    const f = ((opt || {}).fx || {}).f || [], old = root && root.querySelector('.lt'); if (!old || !Array.isArray(sc) || !sc.length || f.length !== sc.length) return null;
+    style(); const { title, note } = titres(root); root.classList.add('fx', 'fx-film'); root.style.setProperty('--fn', sc.length);
+    const d = document.createElement('div'); d.innerHTML = panneau(sc.map((s, k) => ({ s, f: f[k] })), title, note); old.replaceWith(d.firstElementChild);
+    const CA = [...root.querySelectorAll('.fx-c')], tabs = [...root.querySelectorAll('.fx-tabs button')], still = matchMedia('(prefers-reduced-motion:reduce)').matches; let cur = -1, raf = 0;
+    const on = k => { if (k < 0) k = cur < 0 ? 0 : cur; if (k === cur) return; cur = k; CA.forEach((c, i) => { c.classList.toggle('on', i === k); c.setAttribute('aria-hidden', i === k ? 'false' : 'true'); });
+      cancelAnimationFrame(raf); CA.forEach((c, i) => { c.querySelector('.fx-fg>b').textContent = chif(f[i][0]); }); if (still || !/^\d+$/.test(f[k][0])) return;
+      const el = CA[k].querySelector('.fx-fg>b'), n = +f[k][0], t0 = (window.__clk ?? performance.now()) + 450; el.textContent = '0'; const go = () => { const p = cl(((window.__clk ?? performance.now()) - t0) / 1050); el.textContent = String(Math.round(eio(p) * n)); if (p < 1) raf = requestAnimationFrame(go); }; raf = requestAnimationFrame(go);
+      setTimeout(() => { if (cur === k) { cancelAnimationFrame(raf); el.textContent = f[k][0]; } }, 2600); };
+    new IntersectionObserver((E, o) => { if (E[0].isIntersecting) { o.disconnect(); root.classList.add('in'); on(-1); } }, { threshold: .18 }).observe(root);
+    return { tabs, on };
+  }
+
   /* ── la section ── */
   function mount(root, sc, opt) {
     opt = opt || {};
-    const C = CFG[opt.id]; if (!C || !root || !Array.isArray(sc) || !sc.length) return false;
-    /* chaque actif du soin retrouve son repère sur la photo (par son nom, en français comme en anglais) */
-    const A = sc.map(s => ({ s, c: C.A.find(a => a.re.test(s.name)) })).filter(x => x.c);
-    if (A.length !== sc.length) return false;
+    const X = opt.fx || {}, C = X.c, f = X.f || []; if (!C || !root || !Array.isArray(sc) || !sc.length || C.A.length !== sc.length || f.length !== sc.length) return false;
+    /* chaque actif du soin et son repère sur la photo (même ordre que sur la fiche) */
+    const A = sc.map((s, k) => ({ s, c: C.A[k], f: f[k] })), th = C.th || ['#fffaf7', '#fdf0ea', '#f7dfd6', '#60162a'];
     const N = A.length, still = matchMedia('(prefers-reduced-motion:reduce)').matches, clk = () => (window.__clk ?? performance.now()) / 1000;
-    if (!document.getElementById('fx-css')) { const st = document.createElement('style'); st.id = 'fx-css'; st.textContent = CSS; document.head.appendChild(st); }
-    const h2 = root.querySelector('.h'), title = h2 ? h2.innerHTML : 'Une goutte. <em>Quatre actifs étudiés.</em>';
-    const note = (root.querySelector('.nt2') || {}).innerHTML || '';
-    const two = n => String(n + 1).padStart(2, '0');
+    style(); const { title, note } = titres(root);
+    [['--f0', th[0]], ['--f1', th[1]], ['--f2', th[2]], ['--fo', rgb(th[3]).join()], ['--fl', `color-mix(in srgb,${th[1]} 55%,#fff)`], ['--fn', N]].forEach(([a, b]) => root.style.setProperty(a, b));
     const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
     const src = x => ['', '-m'].map((s, i) => `/${C.tex}-${i ? 1440 : 2048}.${x} ${i ? 1440 : 2048}w`).reverse().join(',');
     /* les fils d'or : le contour de la flaque, un anneau par bulle ou par goutte */
-    const FIL = []; A.forEach(({ c }, k) => c.path ? FIL.push({ k, cnt: 1, lap: 9, dl: .1 }) : c.rings.forEach((r, j) => FIL.push({ k, r, j, u: Math.hypot(r[0] - c.lens[0], r[1] - c.lens[1]) < .09, lap: 5.5, dl: .55 + k * .16 + j * .12 })));
+    const FIL = []; if (!A.some(({ c }) => c.path)) FIL.push({ k: -1, cnt: 1, lap: 9, dl: .1 });
+    A.forEach(({ c }, k) => c.path ? FIL.push({ k, cnt: 1, lap: 9, dl: .1 }) : c.rings.forEach((r, j) => FIL.push({ k, r, j, u: Math.hypot(r[0] - c.lens[0], r[1] - c.lens[1]) < .09, lap: 5.5, dl: .55 + k * .16 + j * .12 })));
     root.classList.add('fx');
     root.innerHTML = `<div class="fx-w"><div class="fx-st" id="fxSt"><div class="fx-cam mv"><picture><source type="image/avif" srcset="${src('avif')}" sizes="100vw"><img class="fx-ph" src="/${C.tex}-1440.webp" srcset="${src('webp')}" sizes="100vw" alt="${esc(C.alt)}" decoding="async"></picture>
 ${FIL.map(f => `<canvas class="fx-or${f.cnt ? ' cnt' : ''}" aria-hidden="true"></canvas>`).join('')}${A.map(({ c }) => c.rings ? '<i class="fx-ld"></i>' : '').join('')}${FIL.map(() => '<i class="fx-gt"></i>').join('')}
 ${A.map(({ s, c }, k) => `<button type="button" class="fx-m" data-k="${k}" style="left:${c.mk[0] * 100}%;top:${c.mk[1] * 100}%;transition-delay:${(.5 + k * .14).toFixed(2)}s" aria-label="${esc(s.name)}">${two(k)}</button>`).join('')}
 <div class="fx-pu"><i></i></div><i class="fx-sd"></i><div class="fx-ln"><div class="fx-gl"></div><canvas class="fx-bz"></canvas><canvas class="fx-eng"></canvas></div><p class="fx-pl"><b></b><span></span></p></div>
 <p class="fx-hi">${fine ? 'Survolez la texture, la loupe vous suit' : 'Touchez un numéro pour l\u2019explorer'}</p></div>
-<div class="fx-tx"><p class="k">La formule</p><h2 class="h">${title}</h2>
-<div class="fx-cs">${A.map(({ s, c }, k) => `<article class="fx-c" data-k="${k}" aria-hidden="true"><b class="fx-wm" aria-hidden="true">${two(k)}</b>
-<p class="fx-hd r" style="--t:.05s"><b>${two(k)}</b><i></i><span>${esc(s.inci || s.tag)}</span></p>
-<h3 class="fx-nm"><span>${esc(s.name)}</span></h3>
-<div class="fx-fg r" style="--t:.32s"><b>${esc(c.fig)}</b><div><span>${esc(c.unit)}</span><small>${esc(nb(c.sub))}</small></div></div>
-<p class="fx-fe r" style="--t:.5s">${esc(s.feel)}</p>
-<p class="fx-sh r" style="--t:.62s">${esc(nb(s.short || s.study || ''))}</p>
-${s.ref ? `<p class="fx-ev r" style="--t:.74s"><span>${s.kind ? `<b>${esc(s.kind)}</b> · ` : ''}${esc(s.ref.label)}</span></p>` : ''}
-</article>`).join('')}</div>
-<div class="fx-tabs" role="tablist" aria-label="Les actifs">${A.map(({ s }, k) => `<button type="button" role="tab" data-k="${k}" aria-selected="false"><i></i><small>${two(k)}</small>${esc(s.bar || s.name)}</button>`).join('')}</div>
-${note ? `<p class="fx-nt">${note}</p>` : ''}</div></div>`;
+${panneau(A, title, note)}</div>`;
     const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
     const st = $('#fxSt'), CAM = $('.fx-cam'), img = $('.fx-ph'), OC = $$('.fx-or'), GT = $$('.fx-gt'), LD = $$('.fx-ld'), MK = $$('.fx-m'), LN = $('.fx-ln'), SD = $('.fx-sd'), GLS = $('.fx-gl'), BZ = $('.fx-bz'), ENG = $('.fx-eng'), PU = $('.fx-pu'), PL = $('.fx-pl'), CA = $$('.fx-c'), TB = $$('.fx-tabs button'), TBi = TB.map(b => b.querySelector('i'));
-    FIL.forEach((f, i) => { f.cv = OC[i]; f.gt = GT[i]; f.w = Fil(OC[i]); }); const LDk = A.map((a, k) => k).filter(k => A[k].c.rings);
+    FIL.forEach((f, i) => { f.cv = OC[i]; f.gt = GT[i]; f.w = Fil(OC[i], `rgba(${rgb(th[3]).join()},.15)`); }); const LDk = A.map((a, k) => k).filter(k => A[k].c.rings);
     const mobile = () => innerWidth < 981;
     /* ── état ── */
     let W = 1, H = 1, S = 1, X0 = 0, Y0 = 0, R = 100, BW = 19, dpr = 1, z0 = 2, t0 = 0, last = 0, vis = 0, cur = -1, ph = 'open', tp = 0, hold = 0, hov = null, lift = 0, cnt = null, or0 = 0, glass = null, big = null, gcv = null, gim = null, anim = null, busy = 0, ready = 0, vu = 0, att = 0, want = -1;
@@ -259,7 +265,7 @@ ${note ? `<p class="fx-nt">${note}</p>` : ''}</div></div>`;
       let a = -Math.PI / 2; for (const ch of tx) { const w = (g.measureText(ch).width + ex) / rr; g.save(); g.rotate(a + w / 2 + Math.PI / 2); g.fillStyle = 'rgba(255,246,222,.6)'; g.fillText(ch, 0, -rr + .7); g.fillStyle = ch === '•' ? '#8a5d27' : 'rgba(74,42,12,.85)'; g.fillText(ch, 0, -rr); g.restore(); a += w; } };
     /* ── l'actif à l'écran : sa fiche, son onglet, son or ── */
     const prog = (i, v) => { if (TBi[i]._v !== v) { TBi[i]._v = v; TBi[i].style.transform = `scaleX(${v})`; } };
-    const compte = (k, t) => { if (cnt) cnt.el.textContent = String(cnt.n); const el = CA[k].querySelector('.fx-fg>b'), n = /^\d+$/.test(A[k].c.fig) ? +A[k].c.fig : 0; cnt = n && !still ? { el, n, t: t + .5, v: -1 } : null; if (cnt) el.textContent = '0'; };
+    const compte = (k, t) => { if (cnt) cnt.el.textContent = String(cnt.n); const el = CA[k].querySelector('.fx-fg>b'), n = /^\d+$/.test(A[k].f[0]) ? +A[k].f[0] : 0; cnt = n && !still ? { el, n, t: t + .5, v: -1 } : null; if (cnt) el.textContent = '0'; };
     const card = (k, t) => { if (!CA[k].classList.contains('on')) compte(k, t); CA.forEach((c, i) => { const on = i === k; c.classList.toggle('on', on); c.setAttribute('aria-hidden', on ? 'false' : 'true'); });
       TB.forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-selected', i === k ? 'true' : 'false'); }); };
     let plw = 0, engT = 0; const mes = () => { plw = mobile() ? PL.offsetWidth || 150 : 0; };
@@ -333,7 +339,7 @@ ${note ? `<p class="fx-nt">${note}</p>` : ''}</div></div>`;
       p1.then(() => { ready = 1; const x = /\.avif/.test(img.currentSrc) ? 'avif' : 'webp', need = S * dpr * Math.max(z0, 2.4), sv = (navigator.connection || {}).saveData, b = new Image(); start(); b.decoding = 'async';
         b.onload = () => dec(b).then(() => { b._ok = 1; big = b; verre(b); start(); }); b.onerror = () => verre(img); b.src = `/${C.tex}-${need > 2950 && innerWidth > 700 && !sv ? 4096 : 2880}.${x}`; });
       setTimeout(() => { ready = 1; start(); }, 7000); if (f) f.then(() => { const k = engK; engK = -2; engrave(k); }); };
-    const verre = im => { let cv = document.createElement('canvas'), g = null; try { g = Glass(cv); if (g && (im.naturalWidth > g.max || !g.set(im))) g = null; } catch (e) { g = null; }
+    const verre = im => { let cv = document.createElement('canvas'), g = null; try { g = Glass(cv, rgb(th[1]).map(v => v / 255), rgb(th[2]).map((v, j) => Math.min(1, .6 * (.35 * v / 255 + .65 * (.25 + .75 * rgb(th[3])[j] / 255) + .28) + .37))); if (g && (im.naturalWidth > g.max || !g.set(im))) g = null; } catch (e) { g = null; }
       const plat = () => { glass = null; if (gcv) gcv.remove(); gcv = null; gim = new Image(); gim.src = im.currentSrc || im.src; gim.alt = ''; gim.style.width = gim.style.height = S + 'px'; GLS.appendChild(gim); LN.classList.add('im'); };
       if (!g) { plat(); return; } gcv = cv; cv.width = cv.height = Math.round(2 * R * Math.min(3, dpr * 1.05)); GLS.appendChild(cv); glass = g; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); plat(); }); };
     /* fenêtre redimensionnée, téléphone tourné : tout se recale sur la photo, d'un coup */
@@ -346,5 +352,5 @@ ${note ? `<p class="fx-nt">${note}</p>` : ''}</div></div>`;
       else if (!e.isIntersecting && vis) { vis = 0; pa = clk(); if (anim) anim.forEach(x => x.pause()); } }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }).observe(root);
     return true;
   }
-  window.OnaeFormule = mount;
+  mount.fiches = fiches; window.OnaeFormule = mount;
 })();

@@ -43,6 +43,14 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
+# ⚑ EN ATTENTE DE SON ACCORD — 26/12/2026, nuit : « LA FORMULE » SUR TOUS LES SOINS (branche `formule-tous`, rien en ligne)
+Guillaume : « Il faut faire les autres produits également ». S'il dit oui : fusionner `formule-tous` dans main, pousser, contrôler. S'il veut des retouches : sur la branche, puis remontrer.
+- **12 soins avec sa vraie photo de texture** (Sérum Peptides + 11 nouveaux) : loupe, contour doré, numéros, photo 4096 px. **Les 24 autres** (cheveux, yeux, patchs, 3 visage) gardent leur film sur ses photos (`onae-film.js`) mais avec le même panneau de droite (nom, chiffre clé, onglets). **Photos de texture à lui demander pour ces 24 soins.**
+- `onae-formule.js?v=4` : ne contient plus aucun repère. Tout vient de **`formule.json`** (posé dans la page par seo.js, `window.__FX`) : `f` = chiffres clés des actifs, `c` = photo, contour, anneaux, loupe, lumière de scène. Fichier écrit par **`scratchpad/fiche-signature/formule-4k/reperes.py`** : ne pas le modifier à la main. `OnaeFormule.fiches()` = panneau seul, appelé par `LQ()`.
+- **Nouvelle photo de texture reçue** : `texture-<id>.jpg` → l'ajouter à `M` de base.py, `T` + `OM` de fin2.py, `M` + `TH` de reperes.py → `base.py <id>` (6 min si la photo est molle ou petite), `fin2.py <id> 1024` + `sheet.py` pour voir, `fin2.py <id> 4096`, `grille.py` pour poser les repères, `reperes.py`, `anglais.py` (traductions). Contrôle : `tous.js` (images), `montage.js` (vidéo), `test-36.js fr|en mob`.
+- Gels = vraiment transparents (la couleur de scène passe à travers, reflets blancs) ; crèmes = opaques, ombre teintée. Couleurs de la photo jamais changées, seulement la lumière.
+- Chiffres clés : liste d'ingrédients, étude citée ou chimie de la molécule uniquement ; sinon étoile ✦. Corrigé au passage : « Deux tailles de molécule » retiré de 4 soins qui n'ont qu'une forme d'acide hyaluronique (peeling, sérum cuir chevelu, 2 patchs), « Vitamines C & E » → « Vitamine C » sur les patchs caféine (pas de vitamine E dans l'INCI). products.json?v=314.
+
 # ⚑ EN LIGNE — 26/12/2026, 20 h 35 : « LA FORMULE » v3 EN 4K (Guillaume : « Ok ») — Sérum Peptides seulement
 Guillaume, après la mise en ligne de la v2 : « l'image doit vraiment être en 4K ultra haute qualité ; le contour doré de la texture bug ; l'animation ne doit pas buguer, ça doit être fluide ». Aperçu et vidéos montrés le 26/12 au soir.
 - **Causes (v2)** : photo source de 1200 px seulement, agrandie et trop compressée, puis floutée par le shader ; contour = SVG en unités 0..1 redimensionné à chaque image (tirets, lignes cassées) ; toute la scène calculée par la carte graphique (12 à 25 lectures par pixel) + flous d'arrière-plan.
