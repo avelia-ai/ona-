@@ -38,12 +38,18 @@ vec3 shot#(vec2 s){
  p*=1.+dot(n,vec2(-.6,-.8))*m*.16;return min(p,1.)*L;}
 `;
   const FS = `#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform vec2 rs,par;uniform float t,mx;uniform vec4 rp[4];
+precision highp float;in vec2 v;out vec4 o;uniform vec2 rs,par;uniform float t,mx;uniform vec4 rp[4],la,lw;uniform vec3 ld;uniform vec2 ce;
 float hz(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 /* soleil de fin de journée : de larges bandes de lumière, très douces, qui glissent */
 float sun(vec2 s){float a=.62;vec2 r=mat2(cos(a),sin(a),-sin(a),cos(a))*s;float x=r.x*4.4+.5*sin(r.y*1.6)+t*.16;float b=smoothstep(-.75,.55,sin(x))*.72+.28*smoothstep(-.5,.8,sin(x*2.3+1.7+.7*sin(r.y*2.1)));return b;}
 ${SLOT.replace(/#/g, '0')}${SLOT.replace(/#/g, '1')}
-void main(){vec2 s=v*vec2(1.,-1.)*rs*.5/min(rs.x,rs.y);vec3 c;if(mx<=.001)c=shot0(s);else if(mx>=.999)c=shot1(s);else c=mix(shot0(s),shot1(s),mx);
+/* reseau de lumiere au fond de l'eau */
+float cau(vec2 p){float v=1.;vec2 q=p*6.5;for(int i=0;i<3;i++){float k=float(i);q=mat2(.80,.60,-.60,.80)*q+.75*sin(q.yx*1.35+vec2(t*.9+k,-t*.7+k*2.));v=min(v,abs(sin(q.x)+sin(q.y))*.5);}return pow(1.-v,9.);}
+void main(){vec2 s=v*vec2(1.,-1.)*rs*.5/min(rs.x,rs.y),s0=s;if(lw.z!=0.){vec2 e=s-lw.xy;s-=e*lw.z*exp(-dot(e,e)/(lw.w*lw.w));}vec3 c;if(mx<=.001)c=shot0(s);else if(mx>=.999)c=shot1(s);else c=mix(shot0(s),shot1(s),mx);
+ if(la.x>0.)c*=mix(vec3(1.),ld,la.x*(.26+.74*smoothstep(.12,.82,length(s0-ce))));
+ if(la.y>0.)c*=1.+la.y*(cau(s0)*1.9-.32);
+ if(la.z>0.){vec2 sc=s0-ce;float l=length(sc),a=atan(sc.y,sc.x),r=.5+.5*sin(a*9.+t*.5+2.*sin(a*3.-t*.3));r*=.55+.45*sin(a*23.-t*.8);c=1.-(1.-c)*(1.-clamp(la.z*vec3(1.,.80,.50)*(r*.42*smoothstep(.03,.16,l)*exp(-l*1.5)+.30*exp(-l*4.)),0.,1.));}
+ c*=1.+la.w;
  c+=(hz(gl_FragCoord.xy+fract(t)*61.)-.5)*.010;o=vec4(c,1.);}`;
   const hx = s => [1, 3, 5].map(k => parseInt(s.substr(k, 2), 16) / 255);
   window.OnaeFilm = function (cv, opt) {
@@ -51,7 +57,7 @@ void main(){vec2 s=v*vec2(1.,-1.)*rs*.5/min(rs.x,rs.y);vec3 c;if(mx<=.001)c=shot
     const P = g.createProgram(), U = {}, ph = [];
     try { for (const [ty, src] of [[g.VERTEX_SHADER, VS], [g.FRAGMENT_SHADER, FS]]) { const h = g.createShader(ty); g.shaderSource(h, src); g.compileShader(h); if (!g.getShaderParameter(h, g.COMPILE_STATUS)) throw g.getShaderInfoLog(h); g.attachShader(P, h); } g.linkProgram(P); if (!g.getProgramParameter(P, g.LINK_STATUS)) throw g.getProgramInfoLog(P); } catch (e) { window.__mtErr = String(e); return null; }
     g.useProgram(P); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW); const l = g.getAttribLocation(P, 'p'); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 2, g.FLOAT, false, 0, 0);
-    'rs par t mx rp'.split(' ').concat(...[0, 1].map(i => 'P A c f va vb La Lb h co as tx ti'.split(' ').map(k => k + i))).forEach(k => U[k] = g.getUniformLocation(P, k));
+    'rs par t mx rp la lw ld ce'.split(' ').concat(...[0, 1].map(i => 'P A c f va vb La Lb h co as tx ti'.split(' ').map(k => k + i))).forEach(k => U[k] = g.getUniformLocation(P, k));
     g.uniform1i(U.P0, 0); g.uniform1i(U.A0, 1); g.uniform1i(U.P1, 2); g.uniform1i(U.A1, 3);
     const an = g.getExtension('EXT_texture_filter_anisotropic');
     const tex = (im, fine) => { const T = g.createTexture(); g.activeTexture(g.TEXTURE7); g.bindTexture(g.TEXTURE_2D, T); g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); g.texImage2D(g.TEXTURE_2D, 0, g.RGB8, g.RGB, g.UNSIGNED_BYTE, im); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); an && fine && g.texParameterf(g.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4); return T; };
@@ -62,9 +68,20 @@ void main(){vec2 s=v*vec2(1.,-1.)*rs*.5/min(rs.x,rs.y);vec3 c;if(mx<=.001)c=shot
       (k.co || []).forEach((e, i) => co.set(e, i * 2)); for (let i = 0; i < 3; i++) h.set(s.h && s.h[i] || [0, 1, 0], i * 3);
       g.uniform4f(U['c' + n], ...s.cam); g.uniform4f(U['f' + n], s.fd, s.fo, s.bl, q.w); g.uniform4fv(U['va' + n], va); g.uniform4fv(U['vb' + n], vb); g.uniform2fv(U['co' + n], co); g.uniform3fv(U['h' + n], h); g.uniform1f(U['as' + n], k.r); g.uniform1f(U['tx' + n], k.k === 't' ? 1 : 0); g.uniform1f(U['ti' + n], s.til || 0); g.uniform3f(U['La' + n], ...hx(k.a || '#ffffff')); g.uniform3f(U['Lb' + n], ...hx(k.c || '#ffffff'));
     };
+    let CA = null, erC = 0; const calque = () => { if (!CA && !erC) try { CA = window.OnaeActifs && OnaeActifs.calque(g); } catch (e) { erC = 1; window.__mtErr = String(e); } return CA; };
+    const quadF = g.createVertexArray(), qb = g.getParameter(g.ARRAY_BUFFER_BINDING); g.bindVertexArray(quadF); g.bindBuffer(g.ARRAY_BUFFER, qb); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 2, g.FLOAT, false, 0, 0);
     const rp = new Float32Array(16);
     return { gl: g, has: i => !!ph[i],
       load: (i, q, src, aux) => Promise.all([get(src), get(aux)]).then(([a, b]) => { ph[i] = { q, P: tex(a, 1), A: tex(b), w: a.naturalWidth }; }),
-      draw(s) { if (g.isContextLost() || !ph[s.a.i]) return; g.viewport(0, 0, cv.width, cv.height); g.uniform2f(U.rs, cv.width, cv.height); g.uniform2f(U.par, ...s.par); g.uniform1f(U.t, s.t); rp.fill(-1); (s.rip || []).forEach((r, i) => rp.set(r, i * 4)); g.uniform4fv(U.rp, rp); slot(0, s.a); const m = s.b && ph[s.b.i] ? s.mx : 0; g.uniform1f(U.mx, m); slot(1, m ? s.b : s.a); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); } };
+      pret: () => !!calque(),
+      /* s.ge = [{k, u, a, c}] : geste(s) d'actif joués devant la photo */
+      draw(s) {
+        if (g.isContextLost() || !ph[s.a.i]) return; const R = s.ge && s.ge.length && calque(), m0 = Math.min(cv.width, cv.height), B = R ? OnaeActifs.scene(s.ge, cv.width / m0, cv.height / m0, s.ox, s.oy) : null, L = B ? B.L : { dim: 0, dc: [1, 1, 1], caus: 0, ray: 0, up: 0 }, tx = ph[s.a.i].q.k === 't', su = tx || !!ph[s.a.i].q.pl;
+        if (B) R.cible(cv.width, cv.height); else g.bindFramebuffer(g.FRAMEBUFFER, null);
+        g.disable(g.BLEND); g.useProgram(P); g.bindVertexArray(quadF); g.viewport(0, 0, cv.width, cv.height); g.uniform2f(U.rs, cv.width, cv.height); g.uniform2f(U.par, ...s.par); g.uniform1f(U.t, s.t);
+        g.uniform4f(U.la, L.dim, L.caus * (tx ? 1 : .55), L.ray, L.up); g.uniform3f(U.ld, ...L.dc); g.uniform2f(U.ce, ...(L.ce || [0, 0])); g.uniform4f(U.lw, ...(tx && L.sw || [0, 0, 0, 1]));
+        rp.fill(-1); (s.rip || []).forEach((r, i) => rp.set(r, i * 4)); g.uniform4fv(U.rp, rp); slot(0, s.a); const m = s.b && ph[s.b.i] ? s.mx : 0; g.uniform1f(U.mx, m); slot(1, m ? s.b : s.a); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+        if (B) R.rendu(B, su, 0, s.t);
+      } };
   };
 })();

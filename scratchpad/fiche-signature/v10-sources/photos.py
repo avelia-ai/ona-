@@ -61,6 +61,7 @@ if __name__=='__main__':
         c=S[i];ph=[];dp=[]
         for n,q in enumerate(c['p']):
             a,p=(texture if q.get('tex') else scene)(i,n,q) ;ph.append(a);dp.append(p)
+            if q.get('v') and a['k']=='s':a['f']=1 # visage : jamais de geste d'actif devant
         o=dict(p=ph,o=c.get('o',0),e=c.get('e',0))
         if 'chute' in c:o['z']=c['chute']
         m=c.get('m')
