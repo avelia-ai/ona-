@@ -1,26 +1,27 @@
-/* Onaé — « La formule » du Sérum Peptides (27/12/2026) : chaque actif posé sur la vraie photo de texture.
-   La photo de Guillaume reste la seule matière : rien n'est redessiné. La carte graphique la filme en direct :
-   la goutte du flacon tombe, la texture se pose, puis une loupe de verre glisse d'un actif à l'autre
-   (vraie réfraction de la photo, reflet, ombre portée), cerclée d'or, pendant que sa fiche s'ouvre à côté.
-   Sur ordinateur, la loupe suit la souris. Sans WebGL : mêmes photos, même loupe, en CSS. « Réduire les animations » respecté.
-   OnaeFormule(section, actifs, {id, en}) -> true si la section est prise en charge (sinon la page garde l'ancienne version). */
+/* Onaé — « La formule » du Sérum Peptides (v3, 26/12/2026) : chaque actif posé sur la vraie photo de texture.
+   La photo de Guillaume reste la seule matière : rien n'est redessiné.
+   Une seule scène (.fx-cam) porte la photo, les fils d'or, les numéros et la loupe : l'or ne peut pas se décaler de la texture.
+   · la photo est une vraie image (4096 px, 2880 px sur téléphone), affichée à sa définition, jamais par la carte graphique ;
+   · les fils d'or sont tracés une fois en canvas, puis ne bougent plus ;
+   · seule la loupe passe par WebGL (petite surface : réfraction du verre) ; sans WebGL, même loupe avec la même photo ;
+   · tout ce qui bouge bouge par transform / opacity.
+   « Réduire les animations » respecté. OnaeFormule(section, actifs, {id, en}) -> true si la section est prise en charge
+   (sinon la page garde l'ancienne version). */
 (function () {
   'use strict';
   /* ── repères posés à la main sur la photo de texture (unité = largeur de la photo) ── */
   const CFG = {
     'serum-anti-age-peptides': {
-      tex: 'film-serum-anti-age-peptides-0', drip: 'film-serum-anti-age-peptides-1', drop: [.262, .222],
-      box: [.076, .087, .924, .912], blobs: [[.4995, .459], [.2065, .1743], [.7955, .7913]],
-      bub: [[.672, .186, .016], [.621, .303, .019], [.713, .328, .009], [.729, .333, .006], [.772, .445, .028], [.797, .501, .011], [.579, .583, .013], [.281, .674, .02]],
+      tex: 'formule4k-serum-anti-age-peptides', box: [.052, .058, .945, .942], macro: [.66, .4, .43],
       alt: 'La texture du Sérum Visage Anti-âge aux Peptides : un fluide rose et translucide',
       A: [
-        { re: /hexapeptide/i, fig: '6', unit: 'acides aminés', sub: "Une chaîne courte, isolée à l'origine dans la levure.", lens: [.621, .303, 2.5], rings: [[.621, .303, .034]], mk: [.705, .228] },
+        { re: /hexapeptide/i, fig: '6', unit: 'acides aminés', sub: "Une chaîne courte, isolée à l'origine dans la levure.", lens: [.621, .303, 2.35], rings: [[.621, .303, .034]], mk: [.705, .228] },
         { re: /hyaluron/i, fig: '2', unit: 'tailles de molécule', sub: "La grande retient l'eau en surface ; la petite pénètre mieux les couches superficielles.", lens: [.781, .468, 2.15], rings: [[.772, .445, .043], [.797, .501, .02]], mk: [.868, .372] },
-        { re: /aloe/i, fig: '1er', unit: 'ingrédient de la formule', sub: "La base du sérum : du jus d'aloès, avant même l'eau.", lens: [.298, .618, 2.4], path: 1, mk: [.165, .79] },
+        { re: /aloe/i, fig: '1er', unit: 'ingrédient de la formule', sub: "La base du sérum : du jus d'aloès, avant même l'eau.", lens: [.285, .652, 2.25], path: 1, mk: [.165, .79] },
         { re: /vitamin/i, fig: 'C + E', unit: 'le duo antioxydant', sub: 'La vitamine C aide la vitamine E à se régénérer.', lens: [.79, .788, 1.75], rings: [[.2065, .1743, .099], [.7955, .7913, .142]], mk: [.335, .085] },
       ],
       /* contour de la flaque principale, relevé sur la photo puis écarté d'une distance constante */
-      path: [[0.8185,0.1485],[0.7955,0.131],[0.767,0.1135],[0.729,0.0955],[0.687,0.0825],[0.6425,0.075],[0.6025,0.074],[0.573,0.077],[0.5395,0.084],[0.4945,0.0995],[0.449,0.1235],[0.412,0.1485],[0.3745,0.178],[0.3,0.2465],[0.245,0.275],[0.182,0.3025],[0.16,0.315],[0.1265,0.34],[0.108,0.3595],[0.0935,0.38],[0.071,0.4295],[0.065,0.454],[0.0635,0.4915],[0.0725,0.539],[0.0985,0.6155],[0.1255,0.671],[0.1655,0.7295],[0.1935,0.758],[0.227,0.7855],[0.266,0.8095],[0.304,0.826],[0.3295,0.8345],[0.382,0.845],[0.4305,0.8465],[0.4555,0.844],[0.4825,0.839],[0.5015,0.8335],[0.5325,0.821],[0.556,0.808],[0.5835,0.7885],[0.5975,0.776],[0.6505,0.7215],[0.6665,0.7075],[0.687,0.693],[0.705,0.683],[0.758,0.6585],[0.7755,0.6485],[0.801,0.6315],[0.828,0.6095],[0.8395,0.598],[0.8425,0.592],[0.8695,0.5605],[0.887,0.5305],[0.899,0.502],[0.9065,0.4785],[0.9175,0.4295],[0.921,0.393],[0.921,0.3625],[0.9175,0.328],[0.9125,0.303],[0.9035,0.272],[0.892,0.244],[0.8805,0.2225],[0.861,0.1935],[0.842,0.1705]],
+      path: /*@PATH@*/[[0.5909,0.0781],[0.5653,0.0814],[0.5405,0.0868],[0.5153,0.0945],[0.4922,0.1038],[0.4697,0.1149],[0.4468,0.128],[0.4255,0.1419],[0.4048,0.157],[0.3834,0.1738],[0.3634,0.1908],[0.3437,0.2083],[0.323,0.2268],[0.3027,0.2431],[0.2815,0.2572],[0.2584,0.2697],[0.2358,0.2804],[0.213,0.2906],[0.1893,0.3019],[0.1673,0.314],[0.1462,0.3282],[0.1255,0.3456],[0.108,0.3646],[0.0935,0.3855],[0.0814,0.4088],[0.0729,0.4323],[0.0678,0.4571],[0.0664,0.4841],[0.0688,0.5098],[0.0738,0.5348],[0.0808,0.5602],[0.0888,0.5839],[0.0977,0.6073],[0.108,0.6313],[0.1189,0.6538],[0.1307,0.676],[0.1435,0.699],[0.1572,0.7203],[0.1736,0.7405],[0.1931,0.7602],[0.213,0.7772],[0.2339,0.792],[0.2567,0.8053],[0.2791,0.8163],[0.3023,0.8258],[0.3272,0.8339],[0.3518,0.8397],[0.3772,0.8436],[0.4047,0.8456],[0.4313,0.8455],[0.4574,0.8433],[0.4836,0.8383],[0.5076,0.831],[0.5306,0.8212],[0.5536,0.8082],[0.5745,0.7935],[0.5945,0.7768],[0.6147,0.7576],[0.6337,0.7387],[0.653,0.7202],[0.6741,0.7029],[0.6953,0.6888],[0.7173,0.6766],[0.7407,0.6648],[0.7629,0.6532],[0.7846,0.6401],[0.8064,0.6246],[0.8261,0.6076],[0.8443,0.5887],[0.8615,0.5676],[0.8756,0.5464],[0.8873,0.5243],[0.8973,0.5001],[0.9049,0.4762],[0.911,0.4517],[0.9156,0.4253],[0.9178,0.3992],[0.9181,0.3725],[0.9167,0.3448],[0.9133,0.3192],[0.9077,0.2945],[0.8998,0.2694],[0.8901,0.2464],[0.8784,0.2242],[0.8641,0.2019],[0.8481,0.1815],[0.83,0.1625],[0.8094,0.1444],[0.7887,0.1292],[0.7671,0.116],[0.7436,0.1043],[0.7204,0.0951],[0.6965,0.0876],[0.6706,0.0818],[0.645,0.0784],[0.6186,0.0771]]/*@*/,
     },
   };
   const cl = x => x < 0 ? 0 : x > 1 ? 1 : x, ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -28,50 +29,13 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nb = s => String(s).replace(/ ([?!:;])/g, '\u00a0$1');
 
-  /* ── feuille de style (tout sous .sig .fx) ── */
   const CSS = `
 .sig .lq.fx{background:linear-gradient(180deg,#fffdfb,#fdf3ef)}
 .sig .fx .fx-w{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);align-items:stretch;min-height:clamp(700px,94vh,1000px)}
-.sig .fx-st{position:relative;overflow:hidden;border-radius:0 46px 46px 0;background:radial-gradient(120% 95% at 46% 45%,#fdf4ef 0%,#fae9e2 58%,#f4dbd2 100%);touch-action:pan-y;isolation:isolate}
-.sig .fx-st img.fx-ph{position:absolute;left:0;top:0;width:100px;height:100px;max-width:none;mix-blend-mode:multiply;transform-origin:0 0;transition:opacity .8s}
-.sig .fx-st canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
-.sig .fx-st.gl canvas{opacity:1}.sig .fx-st.gl img.fx-ph{opacity:0}
-.sig .fx-ov{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.sig .fx-ov .rg{fill:none;stroke:url(#fxG);stroke-width:calc(var(--sw,.0015)*1.3);stroke-dasharray:1;stroke-dashoffset:1;opacity:.95;transition:stroke-dashoffset 1.6s cubic-bezier(.6,.05,.2,1),opacity .6s}
-.sig .fx-ov .rg.cnt{stroke-width:calc(var(--sw,.0015)*1.5)}
-.sig .fx-ov .ld{stroke:#c9a063;stroke-width:var(--sw,.0015);stroke-dasharray:1;stroke-dashoffset:1;opacity:.85;transition:stroke-dashoffset .9s cubic-bezier(.6,.05,.2,1) .5s,opacity .6s}
-.sig .fx.pl .fx-ov .rg,.sig .fx.pl .fx-ov .ld{stroke-dashoffset:0}
-.sig .fx-ov g.dm .rg,.sig .fx-ov g.dm .ld{opacity:.28}.sig .fx-ov g.ac .rg.u,.sig .fx-ov g.ac .ld{opacity:0}.sig .fx-ov g.ac .rg:not(.u){opacity:1;stroke-width:calc(var(--sw,.0015)*1.9);animation:fxp 2.4s ease-in-out infinite}@keyframes fxp{50%{opacity:.55}}
-.sig .fx-ov g.ac .rg.cnt{opacity:.95;stroke-width:calc(var(--sw,.0015)*2)}
-.sig .fx-m{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(201,160,99,.95),0 0 0 4px rgba(255,255,255,.28),0 8px 20px -8px rgba(80,20,40,.5);font:italic 14px/34px var(--d);color:#7a2443;text-align:center;cursor:pointer;opacity:0;transition:opacity .6s,box-shadow .4s,background .4s;will-change:transform}
-.sig .fx.pl .fx-m{opacity:1}.sig .fx-m.dm{opacity:.55!important}.sig .fx-m.ac{opacity:0!important;pointer-events:none}
-.sig .fx-m:hover,.sig .fx-m:focus-visible{background:#fff;box-shadow:inset 0 0 0 1.5px #c9a063,0 0 0 5px rgba(255,255,255,.45),0 10px 24px -8px rgba(80,20,40,.55);outline:0}
-.sig .fx-sc{position:absolute;inset:0;transform-origin:50% 48%;will-change:transform;background:radial-gradient(120% 95% at 46% 45%,#fdf4ef 0%,#fae9e2 58%,#f4dbd2 100%)}
-.sig .fx-ln{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;opacity:0;will-change:transform,opacity}
-.sig .fx-gl{position:absolute;inset:var(--bw,18px);border-radius:50%;background-repeat:no-repeat}
-.sig .fx-st:not(.gl) .fx-ln{box-shadow:0 32px 60px -26px rgba(70,15,35,.6)}
-.sig .fx-st:not(.gl) .fx-gl{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 -20px 32px -14px rgba(120,40,50,.22),inset 0 18px 26px -16px rgba(255,255,255,.75)}
-.sig .fx-bz{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 205deg,#6f4a1e,#b8873f 5%,#fff4d6 11%,#e2c286 16%,#8a5d27 28%,#a8763a 40%,#f3dfb2 49%,#c9a063 55%,#7d5424 66%,#b8873f 78%,#fbe9c2 88%,#8a5d27 95%,#6f4a1e);
- -webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - var(--bw,18px) - .7px),#000 calc(100% - var(--bw,18px)),#000 calc(100% - .7px),transparent 100%);mask:radial-gradient(circle closest-side,transparent calc(100% - var(--bw,18px) - .7px),#000 calc(100% - var(--bw,18px)),#000 calc(100% - .7px),transparent 100%)}
-.sig .fx-eng{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.sig .fx-eng text{font-family:'DM Sans',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.22em}
-.sig .fx-eng .tx{transition:opacity .5s}.sig .fx-eng .sp{fill:#8a5d27}.sig .fx-eng text+text .sp{fill:rgba(120,78,28,.9)}.sig .fx-eng .tx.x{opacity:0}
-.sig .fx-rot{animation:fxrot 90s linear infinite}@keyframes fxrot{to{transform:rotate(360deg)}}
-.sig .fx-pu{position:absolute;left:0;top:0;pointer-events:none}
-.sig .fx-pu i{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1.5px rgba(226,194,134,.95),0 0 30px 3px rgba(233,205,147,.5);opacity:0}
-.sig .fx-pu.go i{animation:fxpu 1.7s cubic-bezier(.2,.7,.2,1)}@keyframes fxpu{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
-.sig .fx-ov .rr{fill:none;stroke:#fff1cc;stroke-width:calc(var(--sw,.0015)*2.4);stroke-linecap:round;stroke-dasharray:.05 .95;opacity:0;animation:fxrun 7.5s linear infinite;transition:opacity .9s}
-@keyframes fxrun{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.sig .fx.pl .fx-ov .rr{opacity:.9}.sig .fx-ov g.dm .rr{opacity:.3}.sig .fx-ov g.ac .rr.u{opacity:0}
-.sig .fx-ov g.ac .rr.cnt{opacity:1;stroke-dasharray:.09 .91;animation-duration:4.8s;stroke-width:calc(var(--sw,.0015)*3)}
-.sig .fx-pl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;white-space:nowrap;padding:9px 18px 10px 11px;border-radius:99px;background:rgba(255,255,255,.76);-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 12px 30px -14px rgba(70,20,40,.4);font:italic 18px/1.15 var(--d);color:#3a0f20;pointer-events:none;opacity:0;will-change:transform}
-@media(min-width:981px){.sig .fx-pl{display:none}}
 .sig .fx-pl b{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;font:italic 12px/1 var(--d);color:#fff;background:linear-gradient(140deg,#d7b277,#a8763a);box-shadow:0 0 0 3px rgba(201,160,99,.18)}
-.sig .fx-hi{position:absolute;left:30px;bottom:24px;margin:0;font:500 11px/1.3 var(--s,'DM Sans');letter-spacing:.16em;text-transform:uppercase;color:rgba(122,36,67,.62);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .8s}
-.sig .fx.pl .fx-hi{opacity:1}
 .sig .fx-tx{display:flex;flex-direction:column;justify-content:center;max-width:820px;padding:50px clamp(36px,6.2vw,128px) 46px clamp(40px,4.6vw,92px)}
 .sig .fx .h{font-size:clamp(34px,3vw,50px);line-height:1.06}.sig .fx .k{color:#9c6b32}.sig .fx .k::before{background:#c9a063}.sig .fx .h{color:#2c0e1a}
-.sig .fx .h em{background:linear-gradient(100deg,#8a2a4b,#c9707f 45%,#8a2a4b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.sig .fx .h em{background:linear-gradient(100deg,#8a2a4b,#c9707f 45%,#8a2a4b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:none!important}
 .sig .fx-tx>.k,.sig .fx-tx>.h,.sig .fx-tabs,.sig .fx-cs,.sig .fx-nt{opacity:0;transform:translateY(18px);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .sig .fx.in .fx-tx>.k{opacity:1;transform:none;transition-delay:.1s}.sig .fx.in .fx-tx>.h{opacity:1;transform:none;transition-delay:.25s}
 .sig .fx.in .fx-cs{opacity:1;transform:none;transition-delay:.45s}.sig .fx.in .fx-tabs{opacity:1;transform:none;transition-delay:.6s}.sig .fx.in .fx-nt{opacity:1;transform:none;transition-delay:.8s}
@@ -81,8 +45,8 @@
 .sig .fx-c.on .fx-wm{opacity:1;transform:none}
 .sig .fx-c{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .45s,visibility 0s .5s}
 .sig .fx-c.on{visibility:visible;opacity:1;transition:opacity .5s .12s}
-.sig .fx-c .r{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--t,0s),transform 1.1s cubic-bezier(.2,.8,.2,1) var(--t,0s),filter .9s var(--t,0s)}
-.sig .fx-c.on .r{opacity:1;transform:none;filter:none}
+.sig .fx-c .r{opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--t,0s),transform 1.1s cubic-bezier(.2,.8,.2,1) var(--t,0s)}
+.sig .fx-c.on .r{opacity:1;transform:none}
 .sig .fx-hd{display:flex;align-items:center;gap:14px;margin:0;font:600 10.5px/1.45 var(--s,'DM Sans');letter-spacing:.2em;text-transform:uppercase;color:#9c6b32}
 .sig .fx-hd b{font:italic 400 17px/1 var(--d);letter-spacing:0;color:#a8763a}.sig .fx-hd i{flex:0 0 38px;height:1px;background:linear-gradient(90deg,#c9a063,rgba(201,160,99,.2))}
 .sig .fx-nm{display:block;overflow:hidden;margin:12px 0 0;padding:0 0 .1em;font:400 clamp(34px,3.3vw,52px)/1.04 var(--d);color:#2c0e1a;letter-spacing:-.005em}
@@ -100,10 +64,10 @@
 .sig .fx-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
 .sig .fx-tabs button{position:relative;display:block;text-align:left;padding:14px 0 0;margin:0;border:0;border-top:1px solid rgba(122,36,67,.16);background:none;cursor:pointer;font:italic 16px/1.25 var(--d);color:#9a7480;transition:color .4s}
 .sig .fx-tabs button small{display:block;margin-bottom:5px;font:600 10px/1 var(--s,'DM Sans');letter-spacing:.18em;font-style:normal;color:#b8956a}
-.sig .fx-tabs button i{position:absolute;left:0;top:-1px;height:2px;width:100%;transform-origin:0 0;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#c9a063,#8a2a4b)}
+.sig .fx-tabs button i{position:absolute;left:0;top:-1px;height:2px;width:100%;transform-origin:0 0;transform:scaleX(0);will-change:transform;background:linear-gradient(90deg,#c9a063,#8a2a4b)}
 .sig .fx-tabs button.on,.sig .fx-tabs button:hover{color:#2c0e1a}
 .sig .fx-nt{margin:20px 0 0;font:400 12px/1.5 var(--s,'DM Sans');color:#8a6673}
-@media(min-width:1500px){.sig .fx-sh{font-size:16px}.sig .fx-fe{font-size:23px}.sig .fx-fg span{font-size:23px}.sig .fx-tabs button{font-size:17px}.sig .fx-pl{font-size:20px}}
+@media(min-width:1500px){.sig .fx-sh{font-size:16px}.sig .fx-fe{font-size:23px}.sig .fx-fg span{font-size:23px}.sig .fx-tabs button{font-size:17px}}
 @media(max-width:980px){
  .sig .fx .fx-w{display:block;min-height:0}
  .sig .fx-st{aspect-ratio:1/1.1;border-radius:0 0 36px 36px}
@@ -112,93 +76,116 @@
  .sig .fx-tabs button{font-size:13.5px;padding-top:11px}.sig .fx-tabs button small{font-size:9.5px;margin-bottom:4px}
  .sig .fx-nm{font-size:38px;margin-top:13px}.sig .fx-wm{font-size:118px;top:-.04em}.sig .fx-fg{gap:16px;margin-top:16px;padding:15px 0}.sig .fx-fg>b{font-size:56px}.sig .fx-fg span{font-size:19px}.sig .fx-fg small{font-size:13px}
  .sig .fx-fe{font-size:20px;margin-top:16px}.sig .fx-sh{font-size:14.5px}.sig .fx-ev{font-size:12px}
+}
+/* la scène : une photo, des fils d'or et une loupe, dans le même cadre (.fx-cam) : rien ne peut se décaler */
+.sig .fx-st{position:relative;overflow:hidden;border-radius:0 46px 46px 0;background:radial-gradient(110% 90% at 48% 44%,#fffaf7 0%,#fdf0ea 46%,#f7dfd6 100%);touch-action:pan-y;isolation:isolate;contain:layout paint}
+.sig .fx-cam{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;transition:opacity .7s}
+.sig .fx.im .fx-cam{opacity:1}
+.sig .fx-cam.mv,.sig .fx-cam.mv>.fx-ph,.sig .fx-cam.mv>.fx-mac{will-change:transform}
+.sig .fx-cam picture{display:contents}
+.sig .fx-ph{position:absolute;left:0;top:0;display:block;width:100%;height:100%;max-width:none}
+.sig .fx-mac{position:absolute;left:0;top:0;display:block;max-width:none;transform-origin:0 0}
+.sig .fx-or{position:absolute;pointer-events:none;transition:opacity .7s}
+.sig .fx-or.dm{opacity:.5}.sig .fx-or.cnt.dm{opacity:.8}.sig .fx-or.of{opacity:0}
+.sig .fx-gt{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle closest-side,#fff 0 9%,rgba(255,246,214,.95) 17%,rgba(255,222,150,.42) 38%,rgba(255,214,140,.12) 66%,transparent 100%);opacity:0;pointer-events:none;will-change:transform;transition:opacity .7s}
+.sig .fx-gt.on{opacity:1}
+.sig .fx-ld{position:absolute;height:1px;background:linear-gradient(90deg,#b8873f,#d9b87a);transform-origin:0 50%;pointer-events:none;transition:opacity .5s 1.3s}
+.sig .fx-ld.dm{opacity:.5}.sig .fx-ld.of{opacity:0!important}
+.sig .fx-m{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border:0;border-radius:50%;background:#fffaf5;box-shadow:inset 0 0 0 1.25px #c9a063,0 0 0 4px rgba(255,255,255,.34),0 8px 18px -8px rgba(80,20,40,.5);font:italic 14px/34px var(--d);color:#7a2443;text-align:center;cursor:pointer;opacity:0;transform:scale(.6);transition:opacity .6s,transform .8s cubic-bezier(.2,.9,.2,1),box-shadow .4s}
+.sig .fx.pl .fx-m{opacity:1;transform:none}.sig .fx.pl .fx-m.dm{opacity:.86}.sig .fx.pl .fx-m.ac{opacity:0;transform:scale(.6);pointer-events:none}
+.sig .fx-m::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.sig .fx-m:hover,.sig .fx-m:focus-visible{box-shadow:inset 0 0 0 1.75px #b8873f,0 0 0 5px rgba(255,255,255,.5),0 10px 24px -8px rgba(80,20,40,.55);outline:0}
+.sig .fx-sd{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;opacity:0;will-change:transform,opacity;background:radial-gradient(circle closest-side,rgba(96,22,40,.42) 0 56%,rgba(96,22,40,.26) 72%,rgba(96,22,40,.09) 88%,transparent 100%)}
+.sig .fx-ln{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;opacity:0;will-change:transform,opacity}
+.sig .fx-gl{position:absolute;inset:var(--bw,18px);border-radius:50%;overflow:hidden;background:#fdf0ea}
+.sig .fx-gl canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.sig .fx-gl img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}
+.sig .fx-ln.im .fx-gl::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 -20px 32px -14px rgba(120,40,50,.24),inset 0 18px 26px -16px rgba(255,255,255,.8)}
+.sig .fx-bz{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sig .fx-eng{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .42s;animation:fxrot 90s linear infinite}@keyframes fxrot{to{transform:rotate(360deg)}}
+.sig .fx-eng.on{opacity:1}
+.sig .fx-pu{position:absolute;left:0;top:0;pointer-events:none}
+.sig .fx-pu i{position:absolute;inset:-28%;border-radius:50%;border:2px solid rgba(226,194,134,.95);opacity:0;will-change:transform,opacity}
+.sig .fx-pu.go i{animation:fxpu 1.7s cubic-bezier(.2,.7,.2,1)}@keyframes fxpu{0%{opacity:.9;transform:scale(.64)}100%{opacity:0;transform:scale(1)}}
+.sig .fx-pl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;white-space:nowrap;padding:7px 14px 8px 8px;border-radius:99px;background:rgba(255,253,251,.96);box-shadow:0 0 0 1px rgba(201,160,99,.4),0 12px 26px -14px rgba(70,20,40,.45);font:italic 14.5px/1.15 var(--d);color:#3a0f20;pointer-events:none;opacity:0;will-change:transform,opacity}
+@media(min-width:981px){.sig .fx-pl{display:none}}
+.sig .fx-pl b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:italic 10.5px/1 var(--d);color:#fff;background:linear-gradient(140deg,#d7b277,#a8763a)}
+.sig .fx-hi{position:absolute;left:30px;bottom:24px;margin:0;font:500 11px/1.3 var(--s,'DM Sans');letter-spacing:.16em;text-transform:uppercase;color:rgba(122,36,67,.66);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .8s}
+.sig .fx.pl .fx-hi{opacity:1}
+@media(min-width:981px) and (max-width:1240px){.sig .fx-tabs{gap:10px}.sig .fx-tabs button{font-size:13.5px}}
+@media(max-width:980px){
+ .sig .fx-st{aspect-ratio:1/1.1;border-radius:0 0 36px 36px}
  .sig .fx-m{width:28px;height:28px;margin:-14px 0 0 -14px;font-size:12px;line-height:28px}
- .sig .fx-pl{font-size:14.5px;padding:7px 14px 8px 8px;gap:8px}.sig .fx-pl b{width:22px;height:22px;font-size:10.5px}
  .sig .fx-hi{left:50%;transform:translateX(-50%);bottom:12px;font-size:9px}
 }
-@media(prefers-reduced-motion:reduce){.sig .fx *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.sig .fx *{transition:none!important;animation:none!important}}
 `;
 
-  /* ── la carte graphique : la photo filmée, la goutte du flacon, la loupe ── */
-  const VS = '#version 300 es\nin vec2 p;out vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
+  /* ── le verre de la loupe : la photo regardée à travers une lentille bombée (petite surface, une seule photo) ── */
+  const VS = '#version 300 es\nin vec2 p;out vec2 v;void main(){v=vec2(p.x,-p.y);gl_Position=vec4(p,0.,1.);}';
   const FS = `#version 300 es
-precision highp float;in vec2 v;out vec4 o;
-uniform sampler2D P,Z,Q;uniform vec2 res,par,zc;uniform vec3 cam,cq,LS,B0,B1,ld[3];uniform vec4 L,rp[4],bb[8];
-uniform float t,qa,qb,dim,sh,bl,ok,dof,lift,bw,zt,zp;uniform vec2 bc[3];
-float ss(float x){return x*x*(3.-2.*x);}
-float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-float lu(vec3 c){return dot(c,vec3(.3,.59,.11));}
-vec3 bg(vec2 px){vec2 q=(px/res-vec2(.46,.42))*vec2(1.,res.y/res.x)*1.5;return mix(B0,B1,smoothstep(.05,1.2,length(q)));}
-vec3 ph(vec2 u,float b){if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return vec3(1.);return texture(P,u,b).rgb;}
-/* la photo à un endroit : gouttes qui se posent, bulles qui respirent, ondes, halo des reflets, lumière qui passe */
-vec3 tex(vec2 u,float xb,out float m){
- vec3 z=texture(Z,u).rgb;int k=z.b>.45?1:z.b>.15?2:0;vec2 c=bc[k];vec3 s=ld[k];
- vec2 d=u-c;d.x/=s.x*(1.+s.y);d.y/=s.x*(1.-s.y);vec2 w=c+d;
- for(int i=0;i<8;i++){vec2 e=w-bb[i].xy;float r=bb[i].z,f=exp(-dot(e,e)/(r*r*2.4));w-=e*f*.075*sin(t*1.55+bb[i].w);}
- float th=texture(Z,w).g,sd=0.;
- for(int i=0;i<4;i++){float a=rp[i].z;if(a<=0.||a>3.5)continue;vec2 e=w-rp[i].xy;float r=length(e)+1e-4,f=a*.2;float g=rp[i].w*exp(-a*1.25)*exp(-pow((r-f)/.05,2.))*sin((r-f)*150.);w+=e/r*g*.0032*(.35+th);sd+=g;}
- z=texture(Z,w).rgb;m=z.r;vec3 c0=ph(w,bl+xb);
- vec3 g=textureLod(P,clamp(w,0.,1.),4.2).rgb;c0+=vec3(1.,.95,.92)*smoothstep(.8,.97,lu(g))*.15*m;
- c0=mix(vec3(1.),c0,s.z);
- float y=lu(c0),bd=exp(-pow((dot(w-.5,vec2(.8,.6))-sh)/.07,2.));
- c0+=vec3(1.,.97,.95)*bd*(smoothstep(.78,.97,y)*.34+.03)*m*s.z;c0*=1.+sd*.075*m;return c0;}
-void main(){
- vec2 px=vec2(v.x*.5+.5,.5-v.y*.5)*res;vec3 B=bg(px);
- float R=L.z,e=0.,dd=L.w>.002?length(px-L.xy)/max(R,1.):9.;
- /* profondeur de champ de macro : net sous la loupe, doux au loin */
- float xb=dof*smoothstep(1.35,3.8,dd)*1.45;
- vec2 u=cam.xy+(px-res*.5-par)/cam.z;float m;vec3 c=tex(u,xb,m)*B;
- if(zp>.004){vec3 a=vec3(0.);for(int i=0;i<10;i++){vec2 p2=res*.5+(px-res*.5)*(1.-zp*.22*float(i)/9.);a+=ph(cam.xy+(p2-res*.5-par)/cam.z,bl+.8)*bg(p2);}c=mix(c,a/10.,zp);}
- /* la loupe : la photo regardée à travers un verre bombé, sa monture, son ombre, la lumière qu'elle concentre */
- if(L.w>.002){vec2 d=px-L.xy;float r=dd,Ro=R+bw;
-  vec2 so=vec2(.05,.1+.16*lift)*Ro;float ds=length(d-so)/Ro,shd=(1.-smoothstep(.9,1.28+.34*lift,ds))*(.21-.08*lift);
-  vec2 kq=(d-vec2(.12,.22+.18*lift)*Ro)/Ro;kq.y*=1.45;float kc=exp(-dot(kq,kq)/.045);
-  if(r<1.){vec2 q=d/R;
-   float f=1.+.2*r*r+.36*pow(r,7.),g=mix(1.,LS.z,L.w);vec2 o2=q*(R/cam.z)/g*f;
-   float ca=.022*pow(r,3.);vec3 lc=vec3(ph(LS.xy+o2*(1.+ca),-.4).r,ph(LS.xy+o2,-.4).g,ph(LS.xy+o2*(1.-ca),-.4).b);
-   float y=lu(lc),bd=exp(-pow((dot(LS.xy+o2-.5,vec2(.8,.6))-sh)/.07,2.));lc+=vec3(1.,.97,.95)*bd*smoothstep(.78,.97,y)*.3;
-   lc*=bg(L.xy);lc*=1.-.18*pow(smoothstep(.42,1.,r),2.);
-   lc+=vec3(1.,.95,.92)*.24*smoothstep(.83,.985,r)*(1.-smoothstep(.985,1.,r));
-   float an=atan(q.y,q.x),sw=-2.3+.32*sin(t*.37),da=an-sw;da=mod(da+3.14159,6.28318)-3.14159;
-   lc=mix(lc,vec3(1.),exp(-da*da/.17)*smoothstep(.7,.92,r)*(1.-smoothstep(.95,.995,r))*.6);
-   vec2 s2=(q-vec2(-.33,-.40))*vec2(1.,1.7);lc=mix(lc,vec3(1.),exp(-dot(s2,s2)/.028)*.4);
-   vec2 s3=(q-vec2(.32,.5))*vec2(1.,2.2);lc+=vec3(1.,.9,.85)*exp(-dot(s3,s3)/.02)*.15;
-   e=(1.-smoothstep(1.-1.6/R,1.,r))*ss(L.w);c=mix(c,lc,e);}
-  float out_=(1.-e)*step(Ro,length(d)+.5);c*=1.-shd*out_*L.w;c+=vec3(1.,.92,.78)*kc*.13*out_*L.w;}
- c=mix(c,c*vec3(.972,.958,.958),dim*(1.-e));
- if(qa>.001){vec3 k=vec3(0.);int n=zt>.01?10:1;for(int i=0;i<10;i++){if(i>=n)break;float fz=1.-zt*.26*float(i)/9.;vec2 p2=zc+(px-zc)*fz;vec2 w=cq.xy+(p2-res*.5-par*.6)/cq.z;k+=(w.x<0.||w.y<0.||w.x>1.||w.y>1.)?vec3(.985,.965,.95):texture(Q,w,qb+zt*1.1).rgb;}c=mix(c,k/float(n),qa);}
- c+=(hs(px+fract(t*7.3)*131.)-.5)*.022;
- o=vec4(c*ok+B*(1.-ok),1.);}`;
-
-  function Film(cv) {
-    const gl = cv.getContext('webgl2', { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: !!window.__clk });
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D P;uniform vec2 c;uniform float k,t,R;
+const vec3 B=vec3(.996,.957,.937);
+vec3 ph(vec2 u){vec4 a=texture(P,u,-.6);return (u.x<0.||u.y<0.||u.x>1.||u.y>1.)?B:a.rgb+B*(1.-a.a);}
+void main(){float r=length(v);if(r>1.02){o=vec4(0.);return;}
+ float f=1.+.2*r*r+.36*pow(r,7.),ca=.02*r*r*r;vec2 q=v*k*f;
+ vec3 l=vec3(ph(c+q*(1.+ca)).r,ph(c+q).g,ph(c+q*(1.-ca)).b);
+ vec2 e=vec2(.0004,0.);l+=clamp((ph(c+q)*4.-ph(c+q+e)-ph(c+q-e)-ph(c+q+e.yx)-ph(c+q-e.yx))*.4,-.08,.08)*(1.-smoothstep(.6,.85,r));
+ l*=mix(vec3(1.),vec3(.95,.78,.76),pow(smoothstep(.62,1.,r),2.));
+ l+=vec3(1.,.95,.92)*.24*smoothstep(.84,.985,r)*(1.-smoothstep(.985,1.,r));
+ float an=atan(v.y,v.x)+2.3-.3*sin(t*.37);an=mod(an+3.14159,6.28318)-3.14159;
+ l=mix(l,vec3(1.),exp(-an*an/.2)*smoothstep(.80,.88,r)*(1.-smoothstep(.915,.96,r))*.72);
+ vec2 s=(v-vec2(-.34,-.42))*vec2(1.,1.7);l=mix(l,vec3(1.),exp(-dot(s,s)/.03)*.16);
+ s=(v-vec2(.32,.52))*vec2(1.,2.2);l+=vec3(1.,.9,.85)*exp(-dot(s,s)/.02)*.08;
+ float a=1.-smoothstep(1.-1.5/R,1.,r);o=vec4(min(l,1.)*a,a);}`;
+  function Glass(cv) {
+    const gl = cv.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: !!window.__clk, powerPreference: 'high-performance' });
     if (!gl) return null;
-    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
-    const pr = gl.createProgram();
-    try { gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr)); } catch (e) { if (window.__dbg) console.error(e); return null; }
-    gl.useProgram(pr);
-    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { if (window.__dbg) console.error(gl.getProgramInfoLog(pr)); return null; }
+    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; ['P', 'Z', 'Q', 'res', 'par', 'zc', 'cam', 'cq', 'LS', 'B0', 'B1', 'ld', 'L', 'rp', 'bb', 't', 'qa', 'qb', 'dim', 'sh', 'bl', 'ok', 'dof', 'lift', 'bw', 'zt', 'zp', 'bc'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
-    gl.uniform1i(U.P, 0); gl.uniform1i(U.Z, 1); gl.uniform1i(U.Q, 2);
-    const tx = [0, 1, 2].map(i => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255])); return t; });
-    const load = (i, url, mip) => new Promise((ok, ko) => { const im = new Image(); im.decoding = 'async'; im.onload = () => {
-      gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tx[i]); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
-      if (mip) gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); ok(im); }; im.onerror = ko; im.src = url; });
-    const draw = s => {
-      gl.viewport(0, 0, cv.width, cv.height);
-      gl.uniform2f(U.res, cv.width, cv.height); gl.uniform2f(U.par, s.par[0], s.par[1]);
-      gl.uniform3f(U.cam, s.cam[0], s.cam[1], s.cam[2]); gl.uniform3f(U.cq, s.cq[0], s.cq[1], s.cq[2]);
-      gl.uniform4f(U.L, s.L[0], s.L[1], s.L[2], s.L[3]); gl.uniform3f(U.LS, s.LS[0], s.LS[1], s.LS[2]);
-      gl.uniform3f(U.B0, .992, .957, .937); gl.uniform3f(U.B1, .957, .859, .824);
-      gl.uniform3fv(U.ld, s.ld.flat()); gl.uniform2fv(U.bc, s.bc.flat()); gl.uniform4fv(U.rp, s.rp.flat());
-      gl.uniform4fv(U.bb, s.bb.flat()); gl.uniform2f(U.zc, s.zc[0], s.zc[1]);
-      for (const k of ['t', 'qa', 'qb', 'dim', 'sh', 'bl', 'ok', 'dof', 'lift', 'bw', 'zt', 'zp']) gl.uniform1f(U[k], s[k] || 0);
-      gl.drawArrays(gl.TRIANGLES, 0, 3); };
-    return { gl, load, draw };
+    const U = {}; ['c', 'k', 't', 'R'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+    return {
+      max: gl.getParameter(gl.MAX_TEXTURE_SIZE),
+      set(im) { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameteri(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); return gl.getError() === 0; },
+      draw(x, y, k, t) { gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.c, x, y); gl.uniform1f(U.k, k); gl.uniform1f(U.t, t); gl.uniform1f(U.R, cv.width / 2); gl.drawArrays(gl.TRIANGLES, 0, 3); },
+    };
+  }
+
+  /* ── un fil d'or : dessiné une seule fois, en entier, hors écran ; puis dévoilé le long de son tracé. Aucun raccord possible. ── */
+  const OR = [[122, 80, 32], [168, 118, 58], [201, 160, 99], [232, 203, 148], [255, 244, 214]];
+  const teinte = x => { const a = Math.min(3, Math.max(0, x) | 0), f = Math.min(1, x - a); return `rgb(${OR[a].map((c, j) => Math.round(c + (OR[a + 1][j] - c) * f)).join()})`; };
+  const TEINTES = Array.from({ length: 33 }, (_, i) => teinte(.55 + i / 32 * 2.05));
+  function Fil(cv) {
+    let P = [], n = 0, D = 1, ox = 0, oy = 0, lw = 2, done = 0, off = null; const g = cv.getContext('2d');
+    const ligne = (c, a, b, d) => { c.beginPath(); for (let i = a; i <= b; i++) { const p = P[i % n]; c.lineTo(p[0] - ox + d, p[1] - oy + d); } };
+    const repere = c => { c.setTransform(D, 0, 0, D, 0, 0); c.lineJoin = 'round'; c.lineCap = 'butt'; };
+    return {
+      size(pts, w, dpr) { /* pts en pixels de la scène, répartis tous les 2 px : courbe parfaitement lisse */
+        const c = [0], m = pts.length; for (let i = 0; i < m; i++) { const a = pts[i], b = pts[(i + 1) % m]; c.push(c[i] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+        const L = c[m]; n = Math.max(40, Math.round(L / 2)); P = []; let k = 0;
+        for (let i = 0; i < n; i++) { const d = L * i / n; while (k < m - 1 && c[k + 1] < d) k++; const f = (d - c[k]) / ((c[k + 1] - c[k]) || 1), a = pts[k], b = pts[(k + 1) % m]; P.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 0]); }
+        /* la teinte suit l'orientation du fil, comme un jonc éclairé d'en haut à gauche */
+        for (let i = 0; i < n; i++) { const a = P[(i - 4 + n) % n], b = P[(i + 4) % n], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, x = (dx * .8 - dy * .6) / l; P[i][2] = Math.round((.12 + .88 * x * x) * 32); }
+        lw = w; D = dpr; const pad = 6, X = P.map(p => p[0]), Y = P.map(p => p[1]); ox = Math.floor(Math.min(...X)) - pad; oy = Math.floor(Math.min(...Y)) - pad; const w2 = Math.ceil(Math.max(...X)) + pad - ox, h2 = Math.ceil(Math.max(...Y)) + pad - oy;
+        cv.width = Math.round(w2 * D); cv.height = Math.round(h2 * D); cv.style.cssText = `left:${ox}px;top:${oy}px;width:${w2}px;height:${h2}px`;
+        off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height; const o = off.getContext('2d'); repere(o); repere(g);
+        ligne(o, 0, n, lw * .55); o.closePath(); o.lineWidth = lw * 1.3; o.strokeStyle = 'rgba(110,34,46,.13)'; o.stroke();
+        o.lineWidth = lw; ligne(o, 0, n, 0); o.closePath(); o.strokeStyle = '#b98f50'; o.stroke();
+        for (let i = 0; i < n;) { const t = P[i][2]; let j = i + 1; while (j < n && P[j][2] === t) j++; ligne(o, i, j + 1, 0); o.strokeStyle = TEINTES[t]; o.stroke(); i = j; }
+        const d = done; done = 0; if (d) this.to(d); },
+      to(f) { if (f <= done) return; done = f; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.restore(); const b = Math.min(n, Math.floor(f * n));
+        if (f >= 1) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(off, 0, 0); g.restore(); off = null; return; } if (b < 2) return;
+        ligne(g, 0, b, 0); g.lineWidth = lw * 5; g.strokeStyle = '#000'; g.stroke(); g.save(); g.globalCompositeOperation = 'source-in'; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(off, 0, 0); g.restore(); },
+      at(f) { f = (f % 1 + 1) % 1 * n; const i = f | 0, a = P[i % n], b = P[(i + 1) % n], u = f - i; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; },
+      get done() { return done; },
+    };
   }
 
   /* ── la section ── */
@@ -213,18 +200,15 @@ void main(){
     const h2 = root.querySelector('.h'), title = h2 ? h2.innerHTML : 'Une goutte. <em>Quatre actifs étudiés.</em>';
     const note = (root.querySelector('.nt2') || {}).innerHTML || '';
     const two = n => String(n + 1).padStart(2, '0');
-    const pts = C.path, P = pts.length, sp = (() => { let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 0; i < P; i++) { const p0 = pts[(i - 1 + P) % P], p1 = pts[i], p2 = pts[(i + 1) % P], p3 = pts[(i + 2) % P];
-      d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(4)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(4)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(4)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(4)} ${p2[0]} ${p2[1]}`; } return d + 'Z'; })();
-    const edge = (c, m) => { const r = c.rings ? c.rings[0] : null; if (!r) return m; const dx = m[0] - r[0], dy = m[1] - r[1], l = Math.hypot(dx, dy) || 1; return [r[0] + dx / l * r[2], r[1] + dy / l * r[2]]; };
-    const svg = `<svg class="fx-ov" aria-hidden="true"><defs><linearGradient id="fxG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7c88f"/><stop offset=".45" stop-color="#b8873f"/><stop offset="1" stop-color="#d9b87a"/></linearGradient></defs><g id="fxW">${A.map(({ c }, k) => {
-        const e = edge(c, c.mk), un = r => Math.hypot(r[0] - c.lens[0], r[1] - c.lens[1]) < .09 ? ' u' : '';
-        return `<g data-k="${k}">${c.path ? `<path class="rg cnt" pathLength="1" d="${sp}" style="transition-delay:${(.2 + k * .22).toFixed(2)}s"/><path class="rr cnt" pathLength="1" d="${sp}" style="animation-delay:-${k * 1.7}s"/>`
-          : c.rings.map((r, j) => `<circle class="rg${un(r)}" pathLength="1" cx="${r[0]}" cy="${r[1]}" r="${r[2]}" transform="rotate(${-90 + k * 40} ${r[0]} ${r[1]})" style="transition-delay:${(.2 + k * .22 + j * .12).toFixed(2)}s"/><circle class="rr${un(r)}" pathLength="1" cx="${r[0]}" cy="${r[1]}" r="${r[2]}" transform="rotate(${k * 70 + j * 120} ${r[0]} ${r[1]})" style="animation-delay:-${(k * 1.9 + j * 2.6).toFixed(1)}s"/>`).join('')}${c.path ? '' : `<line class="ld" pathLength="1" x1="${e[0]}" y1="${e[1]}" x2="${c.mk[0]}" y2="${c.mk[1]}" style="transition-delay:${(.7 + k * .22).toFixed(2)}s"/>`}</g>`; }).join('')}</g></svg>`;
     const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    const src = x => ['', '-m'].map((s, i) => `/${C.tex}-${i ? 1440 : 2048}.${x} ${i ? 1440 : 2048}w`).reverse().join(',');
+    /* les fils d'or : le contour de la flaque, un anneau par bulle ou par goutte */
+    const FIL = []; A.forEach(({ c }, k) => c.path ? FIL.push({ k, cnt: 1, lap: 9, dl: .1 }) : c.rings.forEach((r, j) => FIL.push({ k, r, j, u: Math.hypot(r[0] - c.lens[0], r[1] - c.lens[1]) < .09, lap: 5.5, dl: .55 + k * .16 + j * .12 })));
     root.classList.add('fx');
-    root.innerHTML = `<div class="fx-w"><div class="fx-st" id="fxSt"><div class="fx-sc"><img class="fx-ph" src="/${C.tex}-m.webp" alt="${esc(C.alt)}" decoding="async"><canvas aria-hidden="true"></canvas>${svg}
-${A.map(({ s }, k) => `<button type="button" class="fx-m" data-k="${k}" aria-label="${esc(s.name)}">${two(k)}</button>`).join('')}
-<div class="fx-pu"><i></i></div><div class="fx-ln"><div class="fx-gl"></div><i class="fx-bz"></i><svg class="fx-eng" aria-hidden="true"></svg></div><p class="fx-pl"><b></b><span></span></p></div>
+    root.innerHTML = `<div class="fx-w"><div class="fx-st" id="fxSt"><div class="fx-cam mv"><picture><source type="image/avif" srcset="${src('avif')}" sizes="100vw"><img class="fx-ph" src="/${C.tex}-1440.webp" srcset="${src('webp')}" sizes="100vw" alt="${esc(C.alt)}" decoding="async"></picture>
+${FIL.map(f => `<canvas class="fx-or${f.cnt ? ' cnt' : ''}" aria-hidden="true"></canvas>`).join('')}${A.map(({ c }) => c.rings ? '<i class="fx-ld"></i>' : '').join('')}${FIL.map(() => '<i class="fx-gt"></i>').join('')}
+${A.map(({ s, c }, k) => `<button type="button" class="fx-m" data-k="${k}" style="left:${c.mk[0] * 100}%;top:${c.mk[1] * 100}%;transition-delay:${(.5 + k * .14).toFixed(2)}s" aria-label="${esc(s.name)}">${two(k)}</button>`).join('')}
+<div class="fx-pu"><i></i></div><i class="fx-sd"></i><div class="fx-ln"><div class="fx-gl"></div><canvas class="fx-bz"></canvas><canvas class="fx-eng"></canvas></div><p class="fx-pl"><b></b><span></span></p></div>
 <p class="fx-hi">${fine ? 'Survolez la texture, la loupe vous suit' : 'Touchez un numéro pour l\u2019explorer'}</p></div>
 <div class="fx-tx"><p class="k">La formule</p><h2 class="h">${title}</h2>
 <div class="fx-cs">${A.map(({ s, c }, k) => `<article class="fx-c" data-k="${k}" aria-hidden="true"><b class="fx-wm" aria-hidden="true">${two(k)}</b>
@@ -238,147 +222,128 @@ ${s.ref ? `<p class="fx-ev r" style="--t:.74s"><span>${s.kind ? `<b>${esc(s.kind
 <div class="fx-tabs" role="tablist" aria-label="Les actifs">${A.map(({ s }, k) => `<button type="button" role="tab" data-k="${k}" aria-selected="false"><i></i><small>${two(k)}</small>${esc(s.bar || s.name)}</button>`).join('')}</div>
 ${note ? `<p class="fx-nt">${note}</p>` : ''}</div></div>`;
     const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
-    const st = $('#fxSt'), SCN = $('.fx-sc'), cv = st.querySelector('canvas'), img = st.querySelector('.fx-ph'), W0 = $('#fxW'), G = $$('#fxW>g'), MK = $$('.fx-m'), LN = $('.fx-ln'), GLS = $('.fx-gl'), ENG = $('.fx-eng'), PU = $('.fx-pu'), PL = $('.fx-pl'), CA = $$('.fx-c'), TB = $$('.fx-tabs button');
+    const st = $('#fxSt'), CAM = $('.fx-cam'), img = $('.fx-ph'), OC = $$('.fx-or'), GT = $$('.fx-gt'), LD = $$('.fx-ld'), MK = $$('.fx-m'), LN = $('.fx-ln'), SD = $('.fx-sd'), GLS = $('.fx-gl'), BZ = $('.fx-bz'), ENG = $('.fx-eng'), PU = $('.fx-pu'), PL = $('.fx-pl'), CA = $$('.fx-c'), TB = $$('.fx-tabs button'), TBi = TB.map(b => b.querySelector('i'));
+    FIL.forEach((f, i) => { f.cv = OC[i]; f.gt = GT[i]; f.w = Fil(OC[i]); }); const LDk = A.map((a, k) => k).filter(k => A[k].c.rings);
     const mobile = () => innerWidth < 981;
     /* ── état ── */
-    let W = 1, H = 1, px = 1, q = 1, fit = 1, M = null, t0 = 0, last = 0, vis = 0, cur = -1, ph = 'pro', tp = 0, hold = 0, hov = null, prol = 1;
-    const cam = { x: .5, y: .5, s: 1, vx: 0, vy: 0, vs: 0 }, lens = { x: .5, y: .5, w: 0, g: 2, vx: 0, vy: 0, vw: 0, vg: 0 }, cqs = [.42, .42, 1], dim = { x: 0, vx: 0 }, dof = { x: 0, vx: 0 }, tilt = { x: 0, y: 0 };
-    const ld = [[1, 0, 1], [1, 0, 1], [1, 0, 1]], rp = [[0, 0, -1, 0], [0, 0, -1, 0], [0, 0, -1, 0], [0, 0, -1, 0]]; let ri = 0, qa = 0, qb = 0, bl = 0, zt = 0, zp = 0, lift = 0, cnt = null;
-    const BUB = C.bub.map((b, i) => [b[0], b[1], b[2], i * 1.37]);
-    const wave = (x, y, a, t) => { rp[ri] = [x, y, t, a]; ri = (ri + 1) % 4; }, waves = [];
-    /* la scène est légèrement agrandie pour pouvoir s'incliner sans montrer ses bords */
-    const SC = () => mobile() ? 1.04 : 1.06, BW = () => mobile() ? 13 : 19;
-    const size = () => { const r = st.getBoundingClientRect(); W = r.width || 1; H = r.height || 1; const b = C.box;
-      fit = Math.min(W * (mobile() ? .88 : .86) / (b[2] - b[0]), H * (mobile() ? .8 : .84) / (b[3] - b[1])) / SC();
-      px = Math.min(devicePixelRatio || 1, mobile() ? 2.5 : 2, Math.sqrt(5.5e6 / (W * H))); const w = Math.round(W * px * q), h = Math.round(H * px * q); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } };
-    const R = () => mobile() ? Math.max(56, Math.min(W, H) * .178) : Math.max(104, Math.min(W, H) * .158);
-    const home = () => [(C.box[0] + C.box[2]) / 2, (C.box[1] + C.box[3]) / 2 + (mobile() ? .018 : -.004)];
-    const scr = (u, v) => [(u - cam.x) * cam.s + W / 2, (v - cam.y) * cam.s + H / 2];
-    const spr = (o, k, gx, dt) => { for (const [a, g] of gx) { const vk = 'v' + a; o[vk] += (k * k * (g - o[a]) - 2 * k * o[vk]) * dt; o[a] += o[vk] * dt; } };
-    /* la monture : or brossé, gravée du nom de l'actif, qui tourne lentement */
-    let engK = -2, engR = 0;
-    const engrave = k => { const r0 = R(), bw = BW(), rr = r0 + bw / 2, Rt = r0 + bw, Cf = 2 * Math.PI * rr, fs = bw * .46;
-      if (k === engK && Math.abs(engR - r0) < .5) return; engK = k; engR = r0;
-      LN.style.setProperty('--bw', bw + 'px');
-      const ticks = Array.from({ length: 96 }, (_, i) => { const a = i / 96 * Math.PI * 2, l = i % 8 ? 2.2 : 4.4, c = Math.cos(a), s2 = Math.sin(a); return `M${(c * (r0 + .8)).toFixed(2)} ${(s2 * (r0 + .8)).toFixed(2)}L${(c * (r0 + .8 + l)).toFixed(2)} ${(s2 * (r0 + .8 + l)).toFixed(2)}`; }).join('');
-      let tx = '';
-      if (k >= 0) { const sN = A[k].s.name, sT = A[k].s.tag || '', unit = (sN.length + sT.length + 6) * fs * .86, n = Math.max(1, Math.floor(Cf / unit));
-        const sep = '<tspan class="sp">\u2002\u2022\u2002</tspan>', one = `<tspan>${esc(sN)}</tspan>${sep}<tspan>${esc(sT)}</tspan>${sep}`;
-        tx = `<g class="fx-rot"><text font-size="${fs.toFixed(2)}" textLength="${(Cf * .985).toFixed(1)}" lengthAdjust="spacing" fill="rgba(255,246,222,.55)" transform="translate(0 .7)"><textPath href="#fxTP">${one.repeat(n)}</textPath></text><text font-size="${fs.toFixed(2)}" textLength="${(Cf * .985).toFixed(1)}" lengthAdjust="spacing" fill="rgba(74,42,12,.82)"><textPath href="#fxTP">${one.repeat(n)}</textPath></text></g>`; }
-      ENG.setAttribute('viewBox', `${-Rt} ${-Rt} ${2 * Rt} ${2 * Rt}`);
-      ENG.innerHTML = `<defs><path id="fxTP" d="M0 ${-rr + fs * .35}A${rr - fs * .35} ${rr - fs * .35} 0 1 1 0 ${rr - fs * .35}A${rr - fs * .35} ${rr - fs * .35} 0 1 1 0 ${-rr + fs * .35}"/></defs>
-<path d="${ticks}" stroke="rgba(70,40,12,.42)" stroke-width=".7" fill="none"/><circle r="${r0 + .4}" fill="none" stroke="rgba(60,34,10,.55)" stroke-width=".9"/><circle r="${Rt - .6}" fill="none" stroke="rgba(255,246,222,.7)" stroke-width=".9"/><circle r="${Rt + .3}" fill="none" stroke="rgba(90,55,18,.4)" stroke-width=".6"/><g class="tx">${tx}</g>`; };
+    let W = 1, H = 1, S = 1, X0 = 0, Y0 = 0, R = 100, BW = 19, dpr = 1, z0 = 2, t0 = 0, last = 0, vis = 0, cur = -1, ph = 'open', tp = 0, hold = 0, hov = null, lift = 0, cnt = null, or0 = 0, glass = null, big = null, gcv = null, gim = null, anim = null, busy = 0, ready = 0, vu = 0, att = 0;
+    const lens = { x: .5, y: .5, w: 0, g: 2, vx: 0, vy: 0, vw: 0, vg: 0 }, waves = [];
+    /* ressort exact (même trajectoire quelle que soit la cadence d'affichage) */
+    const spr = (o, a, g, k, dt) => { const d = o[a] - g, b = o['v' + a] + k * d, e = Math.exp(-k * dt); o[a] = g + (d + b * dt) * e; o['v' + a] = (b - k * (d + b * dt)) * e; };
+    /* le contour de la photo, lissé en courbe */
+    const CNT = (() => { const p = C.path, m = p.length, o = []; for (let i = 0; i < m; i++) { const a = p[(i - 1 + m) % m], b = p[i], c = p[(i + 1) % m], d = p[(i + 2) % m]; for (let j = 0; j < 8; j++) { const u = j / 8, u2 = u * u, u3 = u2 * u; o.push([0, 1].map(q => .5 * (2 * b[q] + (c[q] - a[q]) * u + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * u2 + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * u3))); } } return o; })();
+    /* ── mise en place : tout est calé en pixels entiers sur la photo ── */
+    const size = () => { const r = st.getBoundingClientRect(), m = mobile(); W = r.width || 1; H = r.height || 1; dpr = Math.min(3, Math.max(1, devicePixelRatio || 1)); const b = C.box;
+      S = Math.round(Math.min(W * (m ? .95 : .93) / (b[2] - b[0]), H * (m ? .88 : .9) / (b[3] - b[1])));
+      X0 = Math.round(W / 2 - (b[0] + b[2]) / 2 * S); Y0 = Math.round(H / 2 - (b[1] + b[3]) / 2 * S - (m ? 5 : 4));
+      CAM.style.width = CAM.style.height = S + 'px'; CAM.style.left = X0 + 'px'; CAM.style.top = Y0 + 'px';
+      img.sizes = S + 'px'; if (img.previousElementSibling) img.previousElementSibling.sizes = S + 'px';
+      R = Math.round(m ? Math.max(56, Math.min(W, H) * .18) : Math.max(100, Math.min(W, H) * .16)); BW = m ? 13 : 19;
+      z0 = Math.max(1.7, Math.min(2.6, Math.max(W, H * .9) / (S * C.macro[2])));
+      FIL.forEach(f => { const q = f.cnt ? CNT.map(p => [p[0] * S, p[1] * S]) : Array.from({ length: 180 }, (_, i) => { const a = i / 180 * 6.28318 - 1.9 + f.k * .7; return [(f.r[0] + Math.cos(a) * f.r[2]) * S, (f.r[1] + Math.sin(a) * f.r[2]) * S]; }); f.w.size(q, f.cnt ? (m ? 1.7 : 2.3) : (m ? 1.4 : 1.9), dpr); });
+      LDk.forEach((k, i) => { const c = A[k].c, r0 = c.rings[0], dx = c.mk[0] - r0[0], dy = c.mk[1] - r0[1], l = Math.hypot(dx, dy), a = r0[2] * S + 1, len = Math.max(0, l * S - a - (m ? 14 : 17)); LD[i].style.cssText = `left:${(r0[0] + dx / l * r0[2]) * S}px;top:${(r0[1] + dy / l * r0[2]) * S - .5}px;width:${len}px;transform:rotate(${Math.atan2(dy, dx)}rad);opacity:${or0 ? '' : 0}`; });
+      const T = R + BW; for (const e of [LN, PU]) { e.style.width = e.style.height = 2 * T + 'px'; e.style.margin = `${-T}px 0 0 ${-T}px`; } SD.style.width = SD.style.height = 2.5 * T + 'px'; SD.style.margin = `${-1.25 * T}px 0 0 ${-1.25 * T}px`; LN.style.setProperty('--bw', BW + 'px');
+      if (gcv) { const q = Math.round(2 * R * Math.min(3, dpr * 1.05)); if (gcv.width !== q) gcv.width = gcv.height = q; } monture(); engK = -2; };
+    /* la monture : or brossé et graduations, dessinés une fois */
+    const monture = () => { const T = R + BW, D = Math.min(3, Math.max(2, dpr * 1.1)), g = BZ.getContext('2d'); BZ.width = BZ.height = Math.round(2 * T * D); g.setTransform(D, 0, 0, D, T * D, T * D);
+      const rr = R + BW / 2, K = 240, stp = [[0, 0], [.05, 2], [.11, 4], [.16, 3], [.28, .5], [.4, 1.2], [.49, 3.6], [.55, 2], [.66, .3], [.78, 1.4], [.88, 3.8], [.95, .6], [1, 0]];
+      const tone = u => { let i = 0; while (i < stp.length - 2 && stp[i + 1][0] < u) i++; const f = (u - stp[i][0]) / (stp[i + 1][0] - stp[i][0]); return teinte(stp[i][1] + (stp[i + 1][1] - stp[i][1]) * f * f * (3 - 2 * f)); };
+      g.lineWidth = BW; for (let i = 0; i < K; i++) { const a = i / K * 6.28318 + 2; g.beginPath(); g.arc(0, 0, rr, a, a + 6.28318 / K + .006); g.strokeStyle = tone(i / K); g.stroke(); }
+      const ring = (r, w, c) => { g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.lineWidth = w; g.strokeStyle = c; g.stroke(); };
+      g.lineWidth = .7; g.strokeStyle = 'rgba(70,40,12,.42)'; for (let i = 0; i < 96; i++) { const a = i / 96 * 6.28318, l = i % 8 ? 2.2 : 4.4, x = Math.cos(a), y = Math.sin(a); g.beginPath(); g.moveTo(x * (R + .8), y * (R + .8)); g.lineTo(x * (R + .8 + l), y * (R + .8 + l)); g.stroke(); }
+      ring(R + .4, .9, 'rgba(60,34,10,.55)'); ring(R + BW - 1, 1, 'rgba(255,246,222,.75)'); ring(R + BW - .35, .6, 'rgba(90,55,18,.5)'); };
+    /* le nom et le rôle de l'actif, gravés lettre à lettre dans l'or ; la bague tourne lentement */
+    let engK = -2; const engrave = k => { if (k === engK || k < 0) return; engK = k; const T = R + BW, D = Math.min(3, Math.max(2, dpr * 1.25)), g = ENG.getContext('2d'), fs = BW * .46, rr = R + BW / 2 - fs * .36, Cf = 6.283185 * rr; ENG.width = ENG.height = Math.round(2 * T * D); g.setTransform(D, 0, 0, D, T * D, T * D);
+      g.font = `700 ${fs}px "DM Sans",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      const one = `${A[k].s.name}  •  ${A[k].s.tag || ''}  •  `.toUpperCase(), wd = s => [...s].reduce((a, c) => a + g.measureText(c).width + fs * .2, 0), n = Math.max(1, Math.round(Cf / wd(one))), tx = [...one.repeat(n)], ex = (Cf - tx.reduce((a, c) => a + g.measureText(c).width, 0)) / tx.length;
+      let a = -Math.PI / 2; for (const ch of tx) { const w = (g.measureText(ch).width + ex) / rr; g.save(); g.rotate(a + w / 2 + Math.PI / 2); g.fillStyle = 'rgba(255,246,222,.6)'; g.fillText(ch, 0, -rr + .7); g.fillStyle = ch === '•' ? '#8a5d27' : 'rgba(74,42,12,.85)'; g.fillText(ch, 0, -rr); g.restore(); a += w; } };
     /* ── l'actif à l'écran : sa fiche, son onglet, son or ── */
-    const card = k => { CA.forEach((c, i) => { const on = i === k; c.classList.toggle('on', on); c.setAttribute('aria-hidden', on ? 'false' : 'true'); });
+    const prog = (i, v) => { if (TBi[i]._v !== v) { TBi[i]._v = v; TBi[i].style.transform = `scaleX(${v})`; } };
+    const compte = (k, t) => { if (cnt) cnt.el.textContent = String(cnt.n); const el = CA[k].querySelector('.fx-fg>b'), n = /^\d+$/.test(A[k].c.fig) ? +A[k].c.fig : 0; cnt = n && !still ? { el, n, t: t + .5, v: -1 } : null; if (cnt) el.textContent = '0'; };
+    const card = (k, t) => { if (!CA[k].classList.contains('on')) compte(k, t); CA.forEach((c, i) => { const on = i === k; c.classList.toggle('on', on); c.setAttribute('aria-hidden', on ? 'false' : 'true'); });
       TB.forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-selected', i === k ? 'true' : 'false'); }); };
-    const focus = (k, t) => { G.forEach((g, i) => { g.classList.toggle('ac', i === k); g.classList.toggle('dm', k >= 0 && i !== k); }); MK.forEach((m, i) => { m.classList.toggle('ac', i === k); m.classList.toggle('dm', k >= 0 && i !== k); });
-      if (k >= 0) { PL.firstChild.textContent = two(k); PL.lastChild.textContent = A[k].s.name; waves.push([t + .8, k]);
-        const tg = ENG.querySelector('.tx'); if (tg && engK >= 0 && engK !== k) { tg.classList.add('x'); setTimeout(() => engrave(k), 420); } else engrave(k);
-        /* le chiffre clé se compte, s'il est un nombre */
-        const f = CA[k].querySelector('.fx-fg>b'), n = /^\d+$/.test(A[k].c.fig) ? +A[k].c.fig : 0; cnt = n && !still ? { el: f, n, t: t + .45 } : null; if (cnt) f.textContent = '0'; } };
-    /* ── le film : la goutte du flacon (une fois), plongée dans la goutte, la texture se pose, l'anatomie se dessine, puis un plan par actif ── */
-    const D = { pro: 2.9, land: 2.5, plan: 2.2, a: 7.2, all: 3 };
+    let plw = 0, engT = 0; const mes = () => { plw = mobile() ? PL.offsetWidth || 150 : 0; };
+    const focus = (k, t) => {
+      FIL.forEach(f => { const ac = f.k === k; f.cv.classList.toggle('dm', k >= 0 && !ac); f.cv.classList.toggle('of', ac && !!f.u); f.on = k < 0 ? !!f.cnt || !!f.r && f.r[2] > .08 : ac && !f.u; });
+      LDk.forEach((q, i) => { LD[i].classList.toggle('of', q === k); LD[i].classList.toggle('dm', k >= 0 && q !== k); if (k >= 0) LD[i].style.transitionDelay = '0s'; });
+      MK.forEach((m, i) => { m.classList.toggle('ac', i === k); m.classList.toggle('dm', k >= 0 && i !== k); if (or0) m.style.transitionDelay = '0s'; });
+      if (k >= 0) { PL.firstChild.textContent = two(k); PL.lastChild.textContent = A[k].s.name; mes(); if (!still) waves.push(t + .85);
+        clearTimeout(engT); if (engK !== k) { const f = () => { engrave(k); ENG.classList.add('on'); }; if (ENG.classList.contains('on') && !still) { ENG.classList.remove('on'); engT = setTimeout(f, 430); } else f(); } } };
+    /* ── le film : macro sur les bulles, recul jusqu'à la texture entière, l'or se dessine, puis un plan par actif ── */
+    const D = { open: 4.2, draw: 2.3, a: 7.2, all: 3.2 };
+    const gold = t => { if (or0) return; or0 = t; root.classList.add('pl'); LD.forEach(e => { e.style.opacity = ''; }); FIL.forEach(f => { f.on = !!f.cnt || !!f.r && f.r[2] > .08; }); };
     const go = (p, t, k) => { ph = p; tp = t;
-      if (p === 'a') { cur = k; card(k); focus(k, t); TB.forEach((b, i) => b.style.setProperty('--p', i < k ? 1 : 0)); }
-      else { cur = -1; focus(-1, t); if (p !== 'pro' && p !== 'land') card(0); if (p === 'all') TB.forEach(b => b.style.setProperty('--p', 0)); }
-      if (p === 'plan' || p === 'a' || p === 'all') root.classList.add('pl'); };
-    const next = t => { if (ph === 'pro') go('land', t); else if (ph === 'land') go('plan', t); else if (ph === 'plan' || ph === 'all') go('a', t, 0); else if (cur < N - 1) go('a', t, cur + 1); else go('all', t); };
-    const landed = [0, 0, 0];
-    const landAt = t => { /* chaque goutte de la photo se pose à son tour (la grande arrive avec la goutte du flacon) */
-      const a = t - tp; for (let k = 0; k < 3; k++) { if (ph !== 'land' || (k === 0 && prol)) { ld[k] = [1, 0, 1]; continue; }
-        const u = a - [0, 1.0, 1.3][k]; if (u < 0) { ld[k] = [.6, 0, 0]; continue; }
-        const g = 1 - Math.exp(-6 * u) * (Math.cos(10 * u) * .4 + .6); ld[k] = [.6 + .4 * g, .07 * Math.exp(-4.2 * u) * Math.sin(12 * u), cl(u / .22)];
-        if (!landed[k]) { landed[k] = 1; wave(C.blobs[k][0], C.blobs[k][1], 1.1, t); } } };
+      if (p === 'a') { cur = k; card(k, t); focus(k, t); TB.forEach((b, i) => prog(i, i < k ? 1 : 0)); }
+      else { cur = -1; focus(-1, t); if (p !== 'open') card(0, t); if (p === 'all') TB.forEach((b, i) => prog(i, 0)); if (p !== 'open') gold(t); } };
+    const next = t => { if (ph === 'open') { calme(); go('draw', t); } else if (ph === 'draw' || ph === 'all') go('a', t, 0); else if (cur < N - 1) go('a', t, cur + 1); else go('all', t); };
+    /* le recul de la caméra : une seule transformation, confiée au compositeur du navigateur (fluide même si la page charge) */
+    const zoom = u => { const q = cl((u - .16) / .84), s = q * q * q * (q * (q * 6 - 15) + 10); return Math.pow(z0, 1 - (.07 * (2 * u - u * u) + .93 * s)); };
+    const cale = z => { const a = (z - 1) / (z0 - 1); return `translate(${((W / 2 - X0 - z0 * S * C.macro[0]) * a).toFixed(3)}px,${((H / 2 - Y0 - z0 * S * C.macro[1]) * a).toFixed(3)}px) scale(${z.toFixed(5)})`; };
+    const ouvre = () => { const K = 84, ks = [], ko = []; for (let i = 0; i <= K; i++) { const u = i / K, z = zoom(u); ks.push({ offset: u, transform: cale(z) }); ko.push({ offset: u, opacity: ss(1.16, 1.42, z) }); }
+      const o = { duration: D.open * 1000, fill: 'both', easing: 'linear' }; big.className = 'fx-mac'; big.alt = ''; big.style.width = big.style.height = z0 * S + 'px'; big.style.transform = `scale(${1 / z0})`; CAM.insertBefore(big, OC[0]); anim = [CAM.animate(ks, o), big.animate(ko, o)]; };
+    const calme = () => { if (anim) { anim.forEach(a => a.cancel()); anim = null; } if (big && big.parentNode === CAM) big.remove(); CAM.classList.remove('mv'); };
     const pulse = () => { PU.classList.remove('go'); void PU.offsetWidth; PU.classList.add('go'); };
     const step = (t, dt) => {
-      const u = (t - tp) / (ph === 'a' ? D.a : D[ph]);
-      if (ph === 'a' && !hov) TB[cur].style.setProperty('--p', hold ? 1 : Math.min(1, u));
+      const u = (t - tp) / D[ph];
+      if (ph === 'open' && u > .84) gold(t);
+      if (ph === 'a' && !hov) prog(cur, hold ? 1 : Math.round(Math.min(1, u) * 1000) / 1000);
       if (u >= 1 && !(hold && ph === 'a') && !hov) next(t);
-      if (hold && t > hold) hold = 0;
-      const [hx, hy] = home(); let gx = hx, gy = hy, gs = fit, k = 2.1;
-      if (ph === 'pro') { /* la caméra s'approche de la goutte, la mise au point se fait, puis on plonge dedans */
-        const a = t - tp, e = eio(a / 2.05), dive = a > 1.85 ? Math.exp((a - 1.85) * 2.7) - 1 : 0;
-        cqs[0] = .44 + (C.drop[0] - .44) * e; cqs[1] = .46 + (C.drop[1] - .46) * e; cqs[2] = Math.min(W, H) * 1.02 * (1 + e * 4.4) * (1 + dive);
-        qb = 2.4 * (1 - ss(0, 1, a)); zt = ss(1.85, 2.55, a); qa = 1 - ss(2.35, 2.85, a); zp = ss(2.25, 2.6, a); bl = 1.4 * ss(2.2, 2.7, a);
-        cam.x = .635; cam.y = .3; cam.s = fit * 3.7; cam.vx = cam.vy = cam.vs = 0; }
-      else { qa = 0; zt = 0; bl = Math.max(0, bl - dt * 1.7); zp = Math.max(0, zp - dt * 1.5);
-        if (ph === 'land') k = 1.45;
-        if (ph === 'a' && cur >= 0) { const c = A[cur].c, z = mobile() ? .06 : .14; gx += (c.lens[0] - hx) * z; gy += (c.lens[1] - hy) * z * .85; gs = fit * (mobile() ? 1.015 : 1.05); }
-        spr(cam, k, [['x', gx], ['y', gy], ['s', gs]], dt); }
-      landAt(t);
-      /* la loupe : elle se soulève quand elle voyage, se repose en arrivant */
+      if (hold && t > hold) { hold = 0; tp = Math.max(tp, t - D.a); }
+      /* l'or se dessine, une fois */
+      if (or0) for (const f of FIL) if (f.w.done < 1) f.w.to(still ? 1 : eio((t - or0 - f.dl) / (f.cnt ? 2 : 1.3)));
+      /* la loupe : elle se soulève quand elle voyage, se repose en arrivant ; toujours entière dans le cadre */
       const la = ph === 'a' && cur >= 0; let tg = hov || (la ? A[cur].c.lens : null);
-      if (tg && !hov) { const T = (R() + BW()) * 1.05 + (mobile() ? 18 : 12), z = SC(), zx = (W / 2 / z - T) / cam.s, zy = (H / 2 / z - T) / cam.s; tg = [Math.max(cam.x - zx, Math.min(cam.x + zx, tg[0])), Math.max(cam.y - zy, Math.min(cam.y + zy, tg[1])), tg[2]]; }
-      if (tg) spr(lens, hov ? 4.2 : 2.3, [['x', tg[0]], ['y', tg[1]], ['g', tg[2] || 2.2]], dt);
-      spr(lens, 3.2, [['w', tg ? 1 : 0]], dt); lens.w = cl(lens.w);
-      lift += (cl(Math.hypot(lens.vx, lens.vy) * cam.s / 620) - lift) * Math.min(1, dt * 7);
-      spr(dim, 2, [['x', la || hov ? 1 : 0]], dt); spr(dof, 1.8, [['x', (la || hov) && !still ? (mobile() ? .7 : 1) : 0]], dt);
-      for (let i = waves.length - 1; i >= 0; i--) if (t >= waves[i][0]) { const c = A[waves[i][1]].c; if (M) wave(c.lens[0], c.lens[1], .75, t); if (!hov) pulse(); waves.splice(i, 1); }
-      /* la scène s'incline doucement, vers la loupe, ou vers la souris */
-      const a2 = t - t0, tx = hov ? pt[0] * 1.8 : (lens.w > .1 ? (lens.x - .5) * 1.3 * lens.w : 0) + Math.sin(a2 * .19) * .14, ty = hov ? pt[1] * 1.8 : (lens.w > .1 ? (lens.y - .5) * 1.3 * lens.w : 0) + Math.cos(a2 * .15) * .12;
-      tilt.x += (tx - tilt.x) * Math.min(1, dt * 2.2); tilt.y += (ty - tilt.y) * Math.min(1, dt * 2.2); };
-    /* ── ce que l'on voit : la photo filmée, l'or et les numéros posés exactement dessus ── */
+      if (tg) { const T = R + BW + 6, b = mobile() && !hov ? 24 : 0; tg = [Math.max((T - X0) / S, Math.min((W - T - X0) / S, tg[0])), Math.max((T - Y0) / S, Math.min((H - T - b - Y0) / S, tg[1])), tg[2]];
+        if (lens.w < .02) { lens.x = tg[0]; lens.y = tg[1] + (hov ? 0 : .03); lens.g = 1.5; lens.vx = lens.vy = lens.vg = 0; } const k = hov ? 9 : 3.1; spr(lens, 'x', tg[0], k, dt); spr(lens, 'y', tg[1], k, dt); spr(lens, 'g', tg[2] || 2.2, 3.1, dt); }
+      spr(lens, 'w', tg ? 1 : 0, tg ? 4.2 : 6, dt); lens.w = cl(lens.w);
+      lift += (cl(Math.hypot(lens.vx, lens.vy) * S / 700) - lift) * (1 - Math.exp(-dt * 6));
+      if (waves.length && t >= waves[0]) { waves.length = 0; if (!hov) pulse(); } };
+    /* ── affichage : uniquement des transform et des opacity ── */
     const paint = t => {
-      const a = t - t0, Rr = R(), bw = BW(), par = [Math.sin(a * .41) * 2.4, Math.cos(a * .33) * 2];
-      const sh = ((a * .085) % 1.7) * 1.7 - 1.25, k = (.55 + .45 * lens.w) * (1 + .05 * lift), K = px * q;
-      const am = still ? 0 : mobile() ? 2.2 : 4.2;
-      SCN.style.transform = `perspective(1800px) rotateY(${(tilt.x * am).toFixed(3)}deg) rotateX(${(-tilt.y * am * .8).toFixed(3)}deg) scale(${SC()})`;
-      const lp = scr(lens.x, lens.y), lx = lp[0] + par[0], ly = lp[1] + par[1];
-      if (M) M.draw({ t: a, par: [par[0] * K, par[1] * K], cam: [cam.x, cam.y, cam.s * K], cq: [cqs[0], cqs[1], cqs[2] * K], qa, qb, zt, zp, zc: [cv.width / 2, cv.height / 2], bl, sh, ok: Math.min(1, a * 3),
-        L: [lx * K, ly * K, Rr * k * K, lens.w], bw: bw * k * K, lift, LS: [lens.x, lens.y, lens.g], dim: dim.x, dof: dof.x, bb: BUB,
-        ld, bc: C.blobs, rp: rp.map(r => [r[0], r[1], r[2] < 0 ? -1 : t - r[2], r[3]]) });
-      else { const s = cam.s; img.style.transform = `translate(${W / 2 - cam.x * s + par[0]}px,${H / 2 - cam.y * s + par[1]}px)`; img.style.width = img.style.height = s + 'px'; }
-      /* l'anatomie */
-      W0.setAttribute('transform', `translate(${W / 2 - cam.x * cam.s + par[0]} ${H / 2 - cam.y * cam.s + par[1]}) scale(${cam.s})`); W0.style.setProperty('--sw', (1 / cam.s).toFixed(6));
-      A.forEach(({ c }, i) => { const p = scr(c.mk[0], c.mk[1]); MK[i].style.transform = `translate3d(${p[0] + par[0]}px,${p[1] + par[1]}px,0)`; });
-      /* la loupe et sa monture */
-      const T = Rr + bw; LN.style.width = LN.style.height = 2 * T + 'px'; LN.style.margin = `${-T}px 0 0 ${-T}px`; LN.style.transform = `translate3d(${lx}px,${ly}px,0) scale(${k.toFixed(4)})`; LN.style.opacity = ss(0, 1, lens.w);
-      PU.style.width = PU.style.height = 2 * T + 'px'; PU.style.margin = `${-T}px 0 0 ${-T}px`; PU.style.transform = `translate3d(${lx}px,${ly}px,0)`;
-      if (!M) { const g = 1 + (lens.g - 1) * lens.w, s = cam.s * g; GLS.style.backgroundImage = `url(/${C.tex}-m.webp)`; GLS.style.backgroundSize = `${s}px ${s}px`; GLS.style.backgroundPosition = `${Rr - lens.x * s}px ${Rr - lens.y * s}px`; GLS.style.backgroundColor = '#fff'; GLS.style.backgroundBlendMode = 'multiply'; }
-      const up = ly + T + 74 > H - 30, pw = PL.offsetWidth || 160, plx = Math.max(12, Math.min(W - pw - 12, lx - pw / 2));
-      PL.style.transform = `translate3d(${plx}px,${up ? ly - T - 44 : ly + T + 14}px,0)`; PL.style.opacity = hov ? 0 : ss(.55, 1, lens.w);
-      if (cnt) { const p = cl((t - cnt.t) / 1.05); if (p > 0) cnt.el.textContent = String(Math.round(eio(p) * cnt.n)); if (p >= 1) cnt = null; } };
-    const pt = [0, 0], pg = [0, 0];
-    let slow = 0, n = 0, lt = 0;
-    const fr = () => { if (!vis || !t0) return; const t = clk(), dt = Math.min(.05, last ? t - last : .016); last = t; pt[0] += (pg[0] - pt[0]) * .06; pt[1] += (pg[1] - pt[1]) * .06; step(t, dt); paint(t);
-      if (window.__clk !== undefined) return; requestAnimationFrame(fr);
-      /* définition maximale tant que l'appareil suit ; sinon on descend d'un cran, puis on passe aux photos en CSS */
-      const p = performance.now(); if (lt && M && ++n > 10) { slow = slow * .9 + Math.min(90, p - lt) * .1; if (slow > 26 && n > 40) { if (q > .55) { q *= .84; n = 0; slow = 18; size(); } else if (slow > 48) { M = null; st.classList.remove('gl'); cv.remove(); } } } lt = p; };
+      const a = t - t0, k = (.62 + .38 * ss(0, 1, lens.w)) * (1 + .045 * lift), lx = lens.x * S, ly = lens.y * S, T = R + BW, op = ss(0, .8, lens.w);
+      LN.style.transform = `translate3d(${lx.toFixed(2)}px,${ly.toFixed(2)}px,0) scale(${k.toFixed(4)})`; LN.style.opacity = op.toFixed(3);
+      SD.style.transform = `translate3d(${(lx + T * .05).toFixed(2)}px,${(ly + T * (.13 + .16 * lift)).toFixed(2)}px,0) scale(${(k * (.92 + .1 * lift)).toFixed(4)})`; SD.style.opacity = (op * (.8 - .3 * lift)).toFixed(3);
+      if (op > 0) { PU.style.transform = `translate3d(${lx.toFixed(2)}px,${ly.toFixed(2)}px,0)`;
+        if (glass) glass.draw(lens.x, lens.y, R / S / lens.g, a); else if (gim) { const s = lens.g; gim.style.transform = `translate3d(${(R - lens.x * S * s).toFixed(2)}px,${(R - lens.y * S * s).toFixed(2)}px,0) scale(${s.toFixed(4)})`; } }
+      if (plw) { const up = Y0 + ly + T + 46 > H - 38, px = Math.max(12 - X0, Math.min(W - plw - 12 - X0, lx - plw / 2)); PL.style.transform = `translate3d(${px.toFixed(1)}px,${(up ? ly - T - 44 : ly + T + 12).toFixed(1)}px,0)`; PL.style.opacity = hov ? 0 : ss(.55, 1, lens.w).toFixed(3); }
+      /* une étincelle parcourt l'or */
+      for (const f of FIL) { const on = !still && f.w.done >= 1 && f.on; if (on !== f._on) { f._on = on; f.gt.classList.toggle('on', on); } if (on || f._w > t) { if (on) f._w = t + .8; const p = f.w.at(a / f.lap + f.k * .3 + (f.j || 0) * .45); f.gt.style.transform = `translate3d(${p[0].toFixed(2)}px,${p[1].toFixed(2)}px,0)`; } }
+      if (cnt) { const p = cl((t - cnt.t) / 1.05), v = Math.round(eio(p) * cnt.n); if (p > 0 && v !== cnt.v) { cnt.v = v; cnt.el.textContent = String(v); } if (p >= 1) cnt = null; } };
+    const fr = () => { busy = 0; if (!vis || !t0) return; const t = clk(), dt = Math.min(.05, last ? t - last : .016); last = t; step(t, dt); paint(t); if (window.__clk === undefined) { busy = 1; requestAnimationFrame(fr); } };
+    const run = () => { if (!busy) { busy = 1; last = 0; requestAnimationFrame(fr); } };
     window.__frameFX = fr;
-    const start = () => { if (t0 || !vis) return; t0 = clk(); last = 0; root.classList.add('in'); size(); cam.s = fit; [cam.x, cam.y] = home(); engrave(-1);
-      if (still) { prol = 0; go('a', t0, 0); hold = 1e9; lens.w = 1; [lens.x, lens.y, lens.g] = A[0].c.lens; }
-      else if (!M) { prol = 0; go('plan', t0); }
-      else { go('pro', t0); wave(.64, .31, 1.2, t0 + 2.45); }
-      requestAnimationFrame(fr); };
+    /* la photo est prête : on n'attend sa version 4K qu'un instant ; si la connexion est lente, la texture s'affiche sans l'ouverture en macro */
+    const start = () => { if (t0 || !vis) return; if (!vu) vu = performance.now(); root.classList.add('in'); if (!ready) return; if (!still && !(big && big._ok)) { const r = 1300 - (performance.now() - vu); if (r > 0) { clearTimeout(att); att = setTimeout(start, r + 20); return; } }
+      t0 = clk(); size(); root.classList.add('im');
+      if (still) { calme(); gold(t0); lens.w = 1;[lens.x, lens.y, lens.g] = A[0].c.lens; go('a', t0, 0); hold = 1e9; }
+      else if (big && big._ok && CAM.animate) { go('open', t0); card(0, t0); ouvre(); } else { calme(); go('draw', t0); }
+      mes(); run(); };
     /* clics, survol, numéros */
-    const jump = k => { const t = clk(); if (!t0 || ph === 'pro' || ph === 'land') return; if (k !== cur || ph !== 'a') go('a', t, k); hold = still ? 1e9 : t + 14; TB.forEach((b, i) => b.style.setProperty('--p', i <= k ? 1 : 0)); };
-    TB.forEach((b, k) => b.onclick = () => jump(k)); MK.forEach((m, k) => { m.onclick = () => jump(k); if (fine) m.onmouseenter = () => { if (cur !== k) jump(k); }; });
-    const uvOf = e => { const r = st.getBoundingClientRect(), z = SC(); return [cam.x + (e.clientX - r.left - W / 2) / z / cam.s, cam.y + (e.clientY - r.top - H / 2) / z / cam.s]; };
-    let lw = 0;
-    st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); pg[0] = (e.clientX - r.left) / W - .5; pg[1] = (e.clientY - r.top) / H - .5;
-      if (!fine || still || !t0 || ph === 'pro' || ph === 'land' || e.target.closest('.fx-m')) { if (hov && e.target.closest('.fx-m')) hov = null; return; }
-      const u = uvOf(e); hov = [u[0], u[1], 2.3]; const t = clk(); if (M && t - lw > .5) { lw = t; wave(u[0], u[1], .32, t); } }, { passive: true });
-    st.addEventListener('pointerleave', () => { pg[0] = pg[1] = 0; if (hov) { hov = null; tp = clk() - (ph === 'a' ? D.a * .35 : 0); } });
-    /* ── chargement : la photo d'abord en CSS, puis la carte graphique si l'appareil suit ── */
-    let asked = 0;
-    const test = f => ({ t: 9, par: [0, 0], cam: [.5, .5, fit * px], cq: [.5, .5, 1], qa: 0, qb: 0, zt: 0, zp: 0, zc: [0, 0], bl: 0, sh: 0, ok: 1, L: [W * px / 2, H * px / 2, R() * px, 1], bw: BW() * px, lift: 0, LS: [.5, .5, 2.4], dim: 1, dof: 1, bb: BUB, ld, bc: C.blobs, rp: rp.map(r => [r[0], r[1], 1, 1]) });
-    const load = () => { if (asked) return; asked = 1; size(); if (still) { cv.remove(); return; }
-      let f = null; try { f = Film(cv); } catch (e) { f = null; }
-      if (!f) { cv.remove(); return; }
-      const big = Math.min(W, H) * px * 2.4 > 2100, base = `/${C.tex}${big ? '' : '-m'}.webp`;
-      Promise.all([f.load(0, base, 1), f.load(1, `/${C.tex}-z.webp`, 0), f.load(2, `/${C.drip}${big ? '' : '-m'}.webp`, 1)]).then(() => {
-        if (t0) return; /* déjà lancé en CSS : on reste en CSS */
-        if (!window.__force) { const b = new Uint8Array(4), x = performance.now(); f.draw(test()); f.gl.readPixels(0, 0, 1, 1, f.gl.RGBA, f.gl.UNSIGNED_BYTE, b); const ms = performance.now() - x; if (ms > 220) { cv.remove(); return; } if (ms > 32) { q = Math.max(.55, Math.sqrt(26 / ms)); size(); } }
-        M = f; st.classList.add('gl'); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); M = null; st.classList.remove('gl'); }); if (vis) start(); }, () => cv.remove()); };
-    /* la scène change de taille (polices, fenêtre, téléphone tourné) : la photo garde son cadrage */
-    const rs = () => { const f = fit; size(); if (t0 && ph !== 'pro' && f > 0) cam.s *= fit / f; if (t0) engrave(engK); };
-    addEventListener('resize', rs); if (window.ResizeObserver) new ResizeObserver(rs).observe(st);
-    if (window.__dbg) window.__fxS = () => ({ W, H, fit, px, q, cam: { ...cam }, cv: [cv.width, cv.height], ph, cur, lift, tilt: { ...tilt } });
-    new IntersectionObserver((E, o) => { if (E[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '1100px 0px' }).observe(root);
-    new IntersectionObserver(E => { const e = E[0], y = e.intersectionRatio > .22 || e.isIntersecting && e.intersectionRect.height > innerHeight * .45;
-      if (y && !vis) { vis = 1; last = 0; lt = 0; if (t0) requestAnimationFrame(fr); else if (M || !asked || !cv.isConnected || still) start(); else setTimeout(() => { if (!t0) start(); }, 1600); }
-      else if (!e.isIntersecting && vis) vis = 0; }, { threshold: [0, .1, .25, .5] }).observe(root);
+    const jump = k => { const t = clk(); if (!t0 || ph === 'open') return; hov = null; if (k !== cur || ph !== 'a') go('a', t, k); mes(); hold = still ? 1e9 : t + 14; TB.forEach((b, i) => prog(i, i <= k ? 1 : 0)); };
+    TB.forEach((b, k) => b.onclick = () => jump(k)); MK.forEach((m, k) => { m.onclick = () => jump(k); });
+    if (fine && !still) { let rc = null; const rect = () => rc = st.getBoundingClientRect(); st.addEventListener('pointerenter', rect); addEventListener('scroll', () => { rc = null; }, { passive: true });
+      st.addEventListener('pointermove', e => { if (!t0 || ph === 'open') return; const m = e.target.closest && e.target.closest('.fx-m'); if (m) { hov = null; const k = +m.dataset.k; if (cur !== k || ph !== 'a') jump(k); return; } const r = rc || rect(); hov = [(e.clientX - r.left - X0) / S, (e.clientY - r.top - Y0) / S, 2.3]; }, { passive: true });
+      st.addEventListener('pointerleave', () => { if (hov) { hov = null; tp = clk() - (ph === 'a' ? D.a * .35 : 0); } }); }
+    /* ── chargement : la photo, puis sa version 4K (ouverture et loupe), décodées avant d'apparaître ── */
+    let asked = 0; const dec = i => i.decode ? i.decode().catch(() => { }) : Promise.resolve();
+    const load = () => { if (asked) return; asked = 1; size();
+      const f = document.fonts && document.fonts.load ? document.fonts.load('700 12px "DM Sans"').catch(() => { }) : 0;
+      const p1 = (img.complete && img.naturalWidth ? Promise.resolve() : new Promise(o => { img.onload = img.onerror = o; })).then(() => dec(img));
+      p1.then(() => { ready = 1; const x = /\.avif/.test(img.currentSrc) ? 'avif' : 'webp', need = S * dpr * Math.max(z0, 2.4), sv = (navigator.connection || {}).saveData, b = new Image(); start(); b.decoding = 'async';
+        b.onload = () => dec(b).then(() => { b._ok = 1; big = b; verre(b); start(); }); b.onerror = () => verre(img); b.src = `/${C.tex}-${need > 2950 && innerWidth > 700 && !sv ? 4096 : 2880}.${x}`; });
+      setTimeout(() => { ready = 1; start(); }, 7000); if (f) f.then(() => { const k = engK; engK = -2; engrave(k); }); };
+    const verre = im => { let cv = document.createElement('canvas'), g = null; try { g = Glass(cv); if (g && (im.naturalWidth > g.max || !g.set(im))) g = null; } catch (e) { g = null; }
+      const plat = () => { glass = null; if (gcv) gcv.remove(); gcv = null; gim = new Image(); gim.src = im.currentSrc || im.src; gim.alt = ''; gim.style.width = gim.style.height = S + 'px'; GLS.appendChild(gim); LN.classList.add('im'); };
+      if (!g) { plat(); return; } gcv = cv; cv.width = cv.height = Math.round(2 * R * Math.min(3, dpr * 1.05)); GLS.appendChild(cv); glass = g; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); plat(); }); };
+    /* fenêtre redimensionnée, téléphone tourné : tout se recale sur la photo, d'un coup */
+    let pa = 0, rw = 0, rh = 0, rt = 0; const rs = () => { const r = st.getBoundingClientRect(); if (Math.abs(r.width - rw) < 1 && Math.abs(r.height - rh) < 1) return; rw = r.width; rh = r.height; if (!asked) return; if (t0 && ph === 'open' && anim) { calme(); go('draw', clk()); } const k = engK; size(); if (gim) gim.style.width = gim.style.height = S + 'px'; if (k >= 0) engrave(k); mes(); };
+    const rq = () => { cancelAnimationFrame(rt); rt = requestAnimationFrame(rs); }; addEventListener('resize', rq); if (window.ResizeObserver) new ResizeObserver(rq).observe(st);
+    if (window.__dbg) window.__fxS = () => ({ W, H, S, X0, Y0, R, dpr, z0, ph, cur, lens: { ...lens }, glass: !!glass, big: big && big.naturalWidth, src: img.currentSrc, fil: FIL.map(f => f.w.done) });
+    new IntersectionObserver((E, o) => { if (E[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '1400px 0px' }).observe(root);
+    new IntersectionObserver(E => { const e = E[E.length - 1], y = e.isIntersecting && (t0 || e.intersectionRatio > .58 || e.intersectionRect.height > innerHeight * .58);
+      if (y && !vis) { vis = 1; if (t0) { const q = clk() - pa; if (pa) { tp += q; if (or0) or0 += FIL.every(f => f.w.done >= 1) ? 0 : q; if (hold && hold < 1e9) hold += q; } if (anim) anim.forEach(x => x.play()); run(); } else start(); }
+      else if (!e.isIntersecting && vis) { vis = 0; pa = clk(); if (anim) anim.forEach(x => x.pause()); } }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }).observe(root);
     return true;
   }
-  window.OnaeFormule = mount; if (window.__dbg) window.__fxFilm = Film;
+  window.OnaeFormule = mount;
 })();

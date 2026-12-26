@@ -1,0 +1,12 @@
+// mesure du travail par image (fil principal, peinture, carte graphique logicielle) : node perf.js url pc|mob
+const {chromium}=require('playwright');const fs=require('fs');const V={pc:[1440,900,2],mob:[390,844,3]};
+(async()=>{const [,,url,dev]=process.argv,[w,h,d]=V[dev],m=dev==='mob';
+const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--enable-gpu-rasterization']});
+const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:d,isMobile:m,hasTouch:m});await c.addInitScript(()=>{window.__force=1});const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+await p.route(/(paypal|googletagmanager|google-analytics|stripe|tiktok|facebook|google)/,r=>r.abort());
+await p.goto(url,{waitUntil:'load'});await p.addStyleTag({content:'#oc,.oc,.ox,.sk,#sticky,.header,header{display:none!important}'});await p.waitForTimeout(1500);
+await p.evaluate(async()=>{for(let y=0;y<14000;y+=500){const e=document.querySelector('#lq');if(e&&e.getBoundingClientRect().top<innerHeight)break;scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,80))}scrollTo({top:document.querySelector('#lq').getBoundingClientRect().top+scrollY,behavior:'instant'})});
+const s=await c.newCDPSession(p);const run=async(n,ms)=>{const ev=[];const on=e=>ev.push(...e.value);s.on('Tracing.dataCollected',on);await s.send('Tracing.start',{transferMode:'ReportEvents',categories:'devtools.timeline,disabled-by-default-devtools.timeline,toplevel,gpu'});await p.waitForTimeout(ms);const f=new Promise(r=>s.once('Tracing.tracingComplete',r));await s.send('Tracing.end');await f;s.off('Tracing.dataCollected',on);
+ const S={};for(const e of ev)if(e.ph==='X'&&e.dur){(S[e.name]=S[e.name]||[0,0,0]);S[e.name][0]++;S[e.name][1]+=e.dur/1000;S[e.name][2]=Math.max(S[e.name][2],e.dur/1000)}
+ const fr=(S['FireAnimationFrame']||[1])[0];const g=k=>S[k]?`${k}: ${S[k][0]}× ${(S[k][1]/fr).toFixed(2)} ms/img max ${S[k][2].toFixed(1)}`:'';console.log(`== ${n} · ${fr} images en ${ms} ms`);for(const k of['FireAnimationFrame','UpdateLayoutTree','Layout','PrePaint','Paint','Layerize','Commit','RasterTask','GPUTask'])if(S[k])console.log('  ',g(k))};
+await run('ouverture',4500);await p.waitForTimeout(2500);await run('loupe',6000);await run('changement d’actif',4000);await b.close()})();

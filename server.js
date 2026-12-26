@@ -27,6 +27,7 @@ const MIME = {
   '.jpg':  'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.avif': 'image/avif',
   '.svg':  'image/svg+xml',
   '.mp4':  'video/mp4',
   '.webm': 'video/webm',
