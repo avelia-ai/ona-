@@ -10,7 +10,7 @@
 
   /* ── quel geste pour quel actif (ce qu'il fait vraiment, traduit en mouvement) ── */
   const G = [[/hexapeptide/i, 'chaine'], [/k[ée]ratin/i, 'fibre'], [/prot[ée]ines? de bl[ée]|prot[ée]ine de riz|wheat|rice protein/i, 'maillons'], [/hyaluroni/i, 'eponge'], [/aloe/i, 'onde'], [/glyc[ée]rin/i, 'rosee'],
-    [/f[ée]rul/i, 'bouclier'], [/vitamine?s? c|rooibos|citron|lemon/i, 'soleil'], [/lactobacillus/i, 'vivant'], [/niacinamide|arbutin|pr[ée]biotique|prebiotic sugar/i, 'unifie'], [/caf[ée]ine/i, 'pulse'], [/lacti/i, 'voile'],
+    [/f[ée]rul/i, 'bouclier'], [/vitamine?s? c|rooibos|citron|lemon/i, 'soleil'], [/lactobacillus/i, 'vivant'], [/niacinamide|arbutin|pr[ée]biotique|prebiotic sugar/i, 'unifie'], [/caff?[ée]ine/i, 'pulse'], [/lacti/i, 'voile'],
     [/menth|mint|th[ée] blanc|white tea|algue|furcellaria/i, 'souffle'], [/panth[ée]nol|bisabolol|karit[ée]|shea|chanvre|hemp|coco/i, 'cocon'], [/tournesol|sunflower|argan/i, 'or'], [/lin &|flax/i, 'boucle'], [/amidon|starch/i, 'poudre'], [/noyau|cherry/i, 'grain'], [/romarin|rosemary/i, 'seve:0'], [/marron|chestnut/i, 'seve:1'], [/ginkgo/i, 'seve:2'], [/ortie|nettle/i, 'seve:3'], [/bidens/i, 'seve:4'], [/rose|rhodiola/i, 'seve:5'], [/./, 'seve:6']];
 
   /* ── boîte à dessin : tout est exprimé dans le cadre (0,0 au centre, 1 = petit côté), z = hauteur au-dessus de la matière ── */

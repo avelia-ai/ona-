@@ -932,9 +932,11 @@ new IntersectionObserver(E=>{const y=E[0].isIntersecting;if(y&&!t0&&E[0].interse
 
 /* les résultats : la matière du soin à 3 semaines, 1 mois, 2 mois (la même que « Face au burn-out cutané ») */
 /* les résultats : cadrans de verre et d'or (onae-jauges.js), ou anneau SVG si l'appareil n'a pas WebGL */
-function MT(){const b=[...document.querySelectorAll('.jg')];if(!b.length)return;const L=b.map(e=>({cv:e.querySelector('canvas'),v:+e.dataset.v,n:e.querySelector('i')}));L.forEach(j=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)j.n.textContent='0'});
+function MT(){const b=[...document.querySelectorAll('.jg')],rg=document.querySelector('#rg');if(!b.length)return;const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* préparés seulement quand on s'en approche */
+new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const L=b.map(e=>({cv:e.querySelector('canvas'),v:+e.dataset.v,n:e.querySelector('i')}));if(!calme)L.forEach(j=>j.n.textContent='0');
 if(window.OnaeJauges&&OnaeJauges(L,{teinte:(X.sc&&X.sc.u||[])[2],solo:L.length<2}))return;
-document.querySelector('#rg').classList.add('nogl');const io=new IntersectionObserver((E,o)=>E.forEach(x=>{if(!x.isIntersecting)return;o.unobserve(x.target);const j=L.find(l=>l.cv.parentNode===x.target),t0=performance.now();x.target.classList.add('on');const f=n=>{const u=Math.min(1,(n-t0)/2200);j.n.textContent=Math.round(j.v*(1-Math.pow(1-u,3)));u<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.35});b.forEach(e=>io.observe(e))}
+rg.classList.add('nogl');const io=new IntersectionObserver((E,o)=>E.forEach(x=>{if(!x.isIntersecting)return;o.unobserve(x.target);const j=L.find(l=>l.cv.parentNode===x.target),t0=performance.now();x.target.classList.add('on');if(calme)return;const f=n=>{const u=Math.min(1,(n-t0)/2200);j.n.textContent=Math.round(j.v*(1-Math.pow(1-u,3)));u<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.35});b.forEach(e=>io.observe(e))},{rootMargin:'900px 0px'}).observe(rg)}
 
 /* la formule : les photos fournies par la maison, filmées en direct (onae-film.js) : la goutte tombe, puis un plan par actif */
 function LQ(sc){const root=$('#lq'),go=$('#go'),cv=$('#mtc'),i0=$('#mtp'),cap=$('#mtk'),C=window.__MT,N=C.p.length,still=matchMedia('(prefers-reduced-motion:reduce)').matches,clk=()=>(window.__clk??performance.now())/1000;
