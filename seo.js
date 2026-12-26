@@ -275,7 +275,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       hlq: `${{ creme: 'Une noisette.', patch: 'Une pose.', brume: 'Un voile.' }[g] || 'Une goutte.'} <em>${NB} actifs ${acts.every(a => a.ref) ? 'étudiés' : 'choisis'}.</em>`,
       nt2: (X.pep ? '<span>Études publiées sur les ingrédients, et non sur le sérum Onaé.</span>' : acts.some(a => a.ref) ? '<span>Les études citées portent sur les ingrédients, et non sur le soin Onaé.</span>' : ''),
       hfi: `${esc(X.f[0])} <em>${esc(X.f[1])}</em>`, pfi: esc(X.f[2]), ifi: `<img src="/${pic.b}" alt="" loading="lazy"${ar > .8 ? ' class="lg"' : ''}>`, isk: `<img src="/${pic.m}" alt="">`,
-      cfg: `<script>window.__SIG=${JSON.stringify({ id: p.id, cat, pep: X.pep ? 1 : 0, n: X.n, r: X.r, a: X.a, g: X.g, sc: X.sc, ba: X.ba, sn: sig().sn }).replace(/</g, '\\u003c')}</script>\n<script>window.__MT=${JSON.stringify(MT)}</script>\n<script src="/onae-film.js?v=1"></script>${X.pep ? '' : '\n<script src="/onae-scenes.js?v=1"></script>\n<script src="/onae-jauges.js?v=1"></script>'}`,
+      cfg: `<script>window.__SIG=${JSON.stringify({ id: p.id, cat, pep: X.pep ? 1 : 0, n: X.n, r: X.r, a: X.a, g: X.g, sc: X.sc, ba: X.ba, sn: sig().sn }).replace(/</g, '\\u003c')}</script>\n<script>window.__MT=${JSON.stringify(MT)}</script>\n<script src="/onae-film.js?v=1"></script>${X.pep ? '\n<script src="/onae-formule.js?v=1"></script>' : '\n<script src="/onae-scenes.js?v=1"></script>\n<script src="/onae-jauges.js?v=1"></script>'}`,
       gal,
       bf: L(p.benefits, b => `<li><b>${esc(X.pep && b === p.benefits[0] ? 'Des rides qui se font discrètes' : b.title)}</b><span>${esc(b.desc)}</span></li>`),
       ops: L(p.bundles, b => `<p><span>${esc(b.name)}</span> : <span>${esc(b.price)}</span></p>`),

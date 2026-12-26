@@ -827,7 +827,7 @@ fetch('/products.json?v=313').then(r=>r.json()).then(({products:P})=>{
  else if(X.r)$('#rg').innerHTML=E.stats.map((s,i)=>`<article>${JG(s.pct,s.when)}<h3>${X.r[i*2]}</h3><p>${X.r[i*2+1]}</p></article>`).join('');
  else{$('#rg').classList.add('solo');$('#rg').innerHTML=`<article>${JG(E.stats[0].pct,E.stats[0].when)}</article><div class="so"><h3>${E.stats[0].desc}</h3><p>${E.story}</p><ul>${(E.points||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
  $('#sm').innerHTML='<span>* Part des volontaires qui ont constaté '+({yeux:'une amélioration de leur regard',cheveux:'une amélioration de leurs cheveux'}[X.cat]||'une amélioration de leur peau')+'.</span> <span>'+esc(src)+'</span> <span>'+(p.projection?'Photos : mises en situation.':'')+'</span>';
- LQ(X.a||p.science);VL();AP();MT();
+ (PEP&&window.OnaeFormule&&OnaeFormule($('#lq'),X.a||p.science,{id:ID,en:EN}))||LQ(X.a||p.science);VL();AP();MT();
  $('#fq').innerHTML=p.faq.slice(0,5).map(f=>`<details><summary>${f.q.replace(/ ([?!:;])/g,'\u00a0$1')}</summary><div>${f.a}</div></details>`).join('');
 });
 /* avant / après */
