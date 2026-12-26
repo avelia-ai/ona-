@@ -43,6 +43,13 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
+# ⚑ REPRENDRE ICI — 26/12/2026, 12 h 25 : PAGES PRODUITS (nouvelle conversation demandée par Guillaume)
+**En ligne** : fiche signature sur les 36 soins, jauges des résultats (35 fiches), texte 4X PayPal réparé (fiches + panier).
+1. **Décision attendue : « La formule » v4** (une animation par actif, sur ses vraies photos), branche `fiches-v11`, vidéos déjà montrées, « pour le reste je réfléchis ». S'il dit oui : fusionner dans main, pousser, contrôler. S'il veut des retouches : les faire sur la branche et remontrer avant toute mise en ligne.
+2. **À voir par Guillaume sur son téléphone** : bloc 4X sur une fiche ET dans le panier (panier jamais contrôlé avec le vrai PayPal ; `?pp4x=test` ne marche que sur les fiches). Au contrôle du 26/12, le message propre à PayPal ne s'est pas affiché, notre ligne a pris le relais. Fluidité des animations jamais testée sur un vrai téléphone.
+3. **Signalé, sans réponse** : avec 50 volontaires, un pourcentage ne peut être que pair, or 48 des 102 chiffres sont impairs (30 soins), à vérifier avec le labo ; économie du rituel 37,98 € au panier contre 17,98 € sur la fiche ; adresse de produit inconnue = bannière d'accueil en boucle (index.html, mettre `/banniere-noel-peptides.html` en chemin absolu).
+**Ses règles** : ses photos uniquement, jamais de matière recréée ; premium, désirable, effet waouh ; montrer ordinateur + mobile et attendre son accord avant toute mise en ligne ; pas d'allers-retours inutiles.
+
 # ⚑ POINT DE REPRISE — 25/12/2026 : LES 36 SOINS SUR LA FICHE SIGNATURE (Guillaume : « mettre en place la page produit pour tous les produits, et adapter la section face au burn-out cutané pour chaque produit »)
 Toutes les fiches /produits/<id> et /en/produits/<id> utilisent `product-signature.html`. **Retour arrière** (seo.js) : `TOUTES = false` pour tout remettre sur product.html (le Sérum Peptides aussi), ou ajouter l'id d'un soin dans `CLASSIQUE`.
 - **EN LIGNE le 25/12 à 14 h 30** (Guillaume : « Mets les en ligne ! »), commit 3aba79d6, puis correctif de l'affichage sans WebGL (texture déformée sous le flacon ; arches des résultats remplies par la texture du soin). Pour revoir ce repli : neutraliser `getContext('webgl')` dans Playwright. ⚠️ Le navigateur cloud n'a pas WebGL : il montre toujours le repli, jamais les scènes animées.
