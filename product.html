@@ -1220,7 +1220,7 @@ html body .pd-trust{display:none}
 @media (max-width:420px){.x4{padding:10px 12px 8px}.x4-h{font-size:15.5px}}
 /* 18/12 : en attente du message PayPal, l'écrin reste dans la page (invisible) pour que PayPal puisse mesurer et afficher son message */
 .x4-n{margin:0;text-wrap:balance;font:400 11px/1.45 'DM Sans',sans-serif;color:rgba(255,255,255,.86);text-align:center}
-.x4.has-msg .x4-o{display:none}.x4:not(.has-msg) .x4-msg{height:0;min-height:0!important;padding:7px 0 0}
+.x4-m{position:absolute;left:18px;right:18px;top:calc(100% + 40px)}.x4-m.on{position:static}.x4 .x4-o{display:block}.x4:not(.has-msg) .x4-msg{height:0;min-height:0!important;padding:7px 0 0}
 .x4.has-msg .x4-n{margin-top:6px}
 html .x4[data-wait]{visibility:hidden;height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}
 .pd-day{margin:-4px 0 10px;font-size:12.5px;color:var(--ink-mid)}.pd-day b{color:#7a2443;font-weight:600}
@@ -3425,7 +3425,7 @@ init();
 })();
 </script>
 <!-- /ACCORD -->
-<script src="/onae-4x.js?v=1"></script>
+<script src="/onae-4x.js?v=2"></script>
 <script>
 /* 4X PayPal : voir onae-4x.js. window.__pp4x() est rappelé à chaque changement de formule */
 Onae4X.product({ color: 'white', amount: function(){ try { var b = product && product.bundles.find(function(x){ return x.id === currentBundle; }); return b ? Number(b.price_raw) || 0 : 0; } catch(_) { return 0; } } });

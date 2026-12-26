@@ -1,7 +1,9 @@
-/* Paiement en 4X PayPal (25/12/2026), commun aux fiches et au panier.
+/* Paiement en 4X PayPal (25/12/2026, v2 du 26/12), commun aux fiches et au panier.
    L'écrin s'ouvre quand PayPal confirme que le paiement en plusieurs fois est proposé (FUNDING.PAYLATER).
-   Avant, il attendait le petit message texte de PayPal (Messages), qui peut revenir vide.
-   Si ce message arrive quand même, il remplace la ligne « Proposé par PayPal ». Aucun montant écrit par nous. */
+   Notre ligne « Proposé par PayPal, sous réserve d'acceptation. » est toujours affichée : elle ne dépend plus de PayPal.
+   Le message officiel de PayPal (Messages) s'ajoute au-dessus quand il existe vraiment. PayPal le rend transparent
+   (opacity:0) s'il est en partie coupé au moment où il arrive : on le prépare donc hors cadre, puis on le montre.
+   Aucun montant écrit par nous. Contrôle en ligne : ?pp4x=test (compte de test public PayPal, réglé sur la France). */
 (function(){
   var MIN = 20, MAX = 3000;
   function usd(){ return window.ONAE_CUR === 'usd'; }
@@ -25,16 +27,22 @@
         if (!window.IntersectionObserver) { W.classList.add('in'); return; }
         new IntersectionObserver(function(es, ob){ es.forEach(function(e){ if (e.isIntersecting) { W.classList.add('in'); ob.disconnect(); } }); }, { threshold: .3 }).observe(W);
       }
+      var cur = null;
+      function seen(f){ return !!f && f.offsetHeight > 10 && getComputedStyle(f).opacity !== '0'; }
       function message(v){
-        if (!o.P.Messages) return; var me = ++turn, n = 0;
+        if (!o.P.Messages) return; var me = ++turn, n = 0, old = cur, s = document.createElement('div');
+        s.className = 'x4-m'; el.appendChild(s); cur = s;
+        if (old) { old.remove(); W.classList.remove('has-msg'); }
         try {
-          o.P.Messages({ amount: v, placement: o.placement || 'product', currency: usd() ? 'USD' : 'EUR',
+          var r = o.P.Messages({ amount: v, placement: o.placement || 'product', currency: usd() ? 'USD' : 'EUR',
             style: { layout: 'text', logo: { type: 'primary', position: 'left' }, text: { color: o.color || 'white', size: 12 } }
-          }).render(el).catch(function(){});
+          }).render(s); if (r && r.catch) r.catch(function(){});
         } catch(_) { return; }
-        var t = setInterval(function(){ if (me !== turn) return clearInterval(t);
-          var f = el.querySelector('iframe'), h = !!(f && f.offsetHeight > 10); W.classList.toggle('has-msg', h);
-          if (h || ++n > 40) clearInterval(t); }, 250);
+        var ok2 = 0, t = setInterval(function(){ if (me !== turn) return clearInterval(t);
+          /* présent, visible et stable deux fois de suite : on le montre ; il peut encore être retiré s'il s'efface */
+          ok2 = seen(s.querySelector('iframe')) ? ok2 + 1 : 0;
+          var h = ok2 > 1; s.classList.toggle('on', h); W.classList.toggle('has-msg', h);
+          if (++n > 60) clearInterval(t); }, 250);
       }
       return function(){
         var v = Number(o.amount()) || 0;
@@ -50,7 +58,7 @@
         if (!W || !el) { if (++tries < 40) setTimeout(go, 250); return; }
         fetch('/api/paypal/config', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(c){
           if (!c || !c.enabled || !c.clientId) return;
-          var T = window.ONAE_4X_TEST, s = document.createElement('script');
+          var T = window.ONAE_4X_TEST || /[?&]pp4x=test\b/.test(location.search), s = document.createElement('script');
           s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(T ? 'sb' : c.clientId) + '&currency=' + (usd() ? 'USD' : 'EUR') +
             '&locale=' + (document.documentElement.lang === 'en' ? 'en_US' : 'fr_FR') + Onae4X.params + (T ? '&buyer-country=FR' : '');
           s.setAttribute('data-namespace', 'paypalMsg');
