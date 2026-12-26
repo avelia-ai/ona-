@@ -43,8 +43,8 @@ Accueil (carrousel de bannières auto), soins-visage/yeux/cheveux, nos-gammes + 
 ## Reprise
 Nouvelle conversation : lire ce fichier en entier, il contient tout l'historique.
 
-# ⚑ EN ATTENTE DE SON ACCORD — 26/12/2026, nuit : « LA FORMULE » SUR TOUS LES SOINS (branche `formule-tous`, rien en ligne)
-Guillaume : « Il faut faire les autres produits également ». S'il dit oui : fusionner `formule-tous` dans main, pousser, contrôler. S'il veut des retouches : sur la branche, puis remontrer.
+# ⚑ EN LIGNE — 26/12/2026, 22 h 36 : « LA FORMULE » SUR LES 36 SOINS (Guillaume : « Go »)
+Guillaume : « Il faut faire les autres produits également ». Commit 50aad73, 36 fiches contrôlées avant l'envoi puis 4 fiches vues en ligne (navigateur sans WebGL). Reste à voir par Guillaume : la fluidité sur son téléphone. Retour arrière : `git revert -m 1 50aad73`. Toute modification de `onae-formule.js` = incrémenter `?v=` ; image modifiée = nouveau nom de fichier.
 - **12 soins avec sa vraie photo de texture** (Sérum Peptides + 11 nouveaux) : loupe, contour doré, numéros, photo 4096 px. **Les 24 autres** (cheveux, yeux, patchs, 3 visage) gardent leur film sur ses photos (`onae-film.js`) mais avec le même panneau de droite (nom, chiffre clé, onglets). **Photos de texture à lui demander pour ces 24 soins.**
 - `onae-formule.js?v=4` : ne contient plus aucun repère. Tout vient de **`formule.json`** (posé dans la page par seo.js, `window.__FX`) : `f` = chiffres clés des actifs, `c` = photo, contour, anneaux, loupe, lumière de scène. Fichier écrit par **`scratchpad/fiche-signature/formule-4k/reperes.py`** : ne pas le modifier à la main. `OnaeFormule.fiches()` = panneau seul, appelé par `LQ()`.
 - **Nouvelle photo de texture reçue** : `texture-<id>.jpg` → l'ajouter à `M` de base.py, `T` + `OM` de fin2.py, `M` + `TH` de reperes.py → `base.py <id>` (6 min si la photo est molle ou petite), `fin2.py <id> 1024` + `sheet.py` pour voir, `fin2.py <id> 4096`, `grille.py` pour poser les repères, `reperes.py`, `anglais.py` (traductions). Contrôle : `tous.js` (images), `montage.js` (vidéo), `test-36.js fr|en mob`.
