@@ -226,7 +226,7 @@ ${note ? `<p class="fx-nt">${note}</p>` : ''}</div></div>`;
     FIL.forEach((f, i) => { f.cv = OC[i]; f.gt = GT[i]; f.w = Fil(OC[i]); }); const LDk = A.map((a, k) => k).filter(k => A[k].c.rings);
     const mobile = () => innerWidth < 981;
     /* ── état ── */
-    let W = 1, H = 1, S = 1, X0 = 0, Y0 = 0, R = 100, BW = 19, dpr = 1, z0 = 2, t0 = 0, last = 0, vis = 0, cur = -1, ph = 'open', tp = 0, hold = 0, hov = null, lift = 0, cnt = null, or0 = 0, glass = null, big = null, gcv = null, gim = null, anim = null, busy = 0, ready = 0, vu = 0, att = 0;
+    let W = 1, H = 1, S = 1, X0 = 0, Y0 = 0, R = 100, BW = 19, dpr = 1, z0 = 2, t0 = 0, last = 0, vis = 0, cur = -1, ph = 'open', tp = 0, hold = 0, hov = null, lift = 0, cnt = null, or0 = 0, glass = null, big = null, gcv = null, gim = null, anim = null, busy = 0, ready = 0, vu = 0, att = 0, want = -1;
     const lens = { x: .5, y: .5, w: 0, g: 2, vx: 0, vy: 0, vw: 0, vg: 0 }, waves = [];
     /* ressort exact (même trajectoire quelle que soit la cadence d'affichage) */
     const spr = (o, a, g, k, dt) => { const d = o[a] - g, b = o['v' + a] + k * d, e = Math.exp(-k * dt); o[a] = g + (d + b * dt) * e; o['v' + a] = (b - k * (d + b * dt)) * e; };
@@ -275,7 +275,8 @@ ${note ? `<p class="fx-nt">${note}</p>` : ''}</div></div>`;
     const go = (p, t, k) => { ph = p; tp = t;
       if (p === 'a') { cur = k; card(k, t); focus(k, t); TB.forEach((b, i) => prog(i, i < k ? 1 : 0)); }
       else { cur = -1; focus(-1, t); if (p !== 'open') card(0, t); if (p === 'all') TB.forEach((b, i) => prog(i, 0)); if (p !== 'open') gold(t); } };
-    const next = t => { if (ph === 'open') { calme(); go('draw', t); } else if (ph === 'draw' || ph === 'all') go('a', t, 0); else if (cur < N - 1) go('a', t, cur + 1); else go('all', t); };
+    /* un actif demandé pendant l'ouverture s'affiche aussitôt ; la loupe le rejoint dès que la caméra est posée */
+    const next = t => { const w = want; if (ph === 'open') { calme(); if (w < 0) { go('draw', t); return; } } if (ph !== 'a') { want = -1; go('a', t, Math.max(0, w)); if (w >= 0) hold = t + 14; } else if (cur < N - 1) go('a', t, cur + 1); else go('all', t); };
     /* le recul de la caméra : une seule transformation, confiée au compositeur du navigateur (fluide même si la page charge) */
     const zoom = u => { const q = cl((u - .16) / .84), s = q * q * q * (q * (q * 6 - 15) + 10); return Math.pow(z0, 1 - (.07 * (2 * u - u * u) + .93 * s)); };
     const cale = z => { const a = (z - 1) / (z0 - 1); return `translate(${((W / 2 - X0 - z0 * S * C.macro[0]) * a).toFixed(3)}px,${((H / 2 - Y0 - z0 * S * C.macro[1]) * a).toFixed(3)}px) scale(${z.toFixed(5)})`; };
@@ -319,7 +320,7 @@ ${note ? `<p class="fx-nt">${note}</p>` : ''}</div></div>`;
       else if (big && big._ok && CAM.animate) { go('open', t0); card(0, t0); ouvre(); } else { calme(); go('draw', t0); }
       mes(); run(); };
     /* clics, survol, numéros */
-    const jump = k => { const t = clk(); if (!t0 || ph === 'open') return; hov = null; if (k !== cur || ph !== 'a') go('a', t, k); mes(); hold = still ? 1e9 : t + 14; TB.forEach((b, i) => prog(i, i <= k ? 1 : 0)); };
+    const jump = k => { const t = clk(); if (!t0) { want = k; return; } if (ph === 'open') { want = k; card(k, t); return; } hov = null; if (k !== cur || ph !== 'a') go('a', t, k); mes(); hold = still ? 1e9 : t + 14; TB.forEach((b, i) => prog(i, i <= k ? 1 : 0)); };
     TB.forEach((b, k) => b.onclick = () => jump(k)); MK.forEach((m, k) => { m.onclick = () => jump(k); });
     if (fine && !still) { let rc = null; const rect = () => rc = st.getBoundingClientRect(); st.addEventListener('pointerenter', rect); addEventListener('scroll', () => { rc = null; }, { passive: true });
       st.addEventListener('pointermove', e => { if (!t0 || ph === 'open') return; const m = e.target.closest && e.target.closest('.fx-m'); if (m) { hov = null; const k = +m.dataset.k; if (cur !== k || ph !== 'a') jump(k); return; } const r = rc || rect(); hov = [(e.clientX - r.left - X0) / S, (e.clientY - r.top - Y0) / S, 2.3]; }, { passive: true });
