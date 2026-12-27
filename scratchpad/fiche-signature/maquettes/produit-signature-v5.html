@@ -715,7 +715,7 @@ html body::before{content:none!important}
 let product=null,currentBundle='solo';const EN=document.documentElement.lang==='en',ID='serum-anti-age-peptides',$=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),eur=n=>n.toFixed(2).replace('.',',')+' €';
 const IMG={'serum-anti-age-peptides':'rituel-serum-peptides-m.webp','creme-anti-age-peptides':'rituel-creme-peptides-m.webp','creme-contour-yeux-peptides':'rituel-contour-peptides-m.webp'};
 (()=>{const a=n=>{const d=new Date();let k=0;while(k<n){d.setDate(d.getDate()+1);const w=d.getDay(),h=d.getMonth()===11&&d.getDate()===25||d.getMonth()===0&&d.getDate()===1;if(w&&w<6&&!h)k++}return d.toLocaleDateString(EN?'en-US':'fr-FR',EN?{weekday:'long',month:'long',day:'numeric'}:{weekday:'long',day:'numeric',month:'long'})};if(window.ONAE_CUR==='usd')$('#dlw').remove();else $('#dl').textContent=(EN?'':'le ')+a(4)})();
-fetch('/products.json?v=314').then(r=>r.json()).then(({products:P})=>{
+fetch('/products.json?v=315').then(r=>r.json()).then(({products:P})=>{
  const by=i=>P.find(x=>x.id===i),p=by(ID);product=p;let cur='solo';
  const L={solo:['Le sérum','30 ml · 2 mois de soin',''],duo:['Le duo','Sérum + crème raffermissante','Notre conseil'],routine:['Le rituel complet','Sérum + crème + contour des yeux','Meilleure offre']};
  $('#ops').innerHTML=p.bundles.map(b=>{const it=b.product_images.map(x=>by(x.replace(/^cart-|\.jpg$/g,''))),sum=it.reduce((a,q)=>a+q.bundles[0].price_raw,0);

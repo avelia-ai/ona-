@@ -382,7 +382,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   var bar=document.getElementById('kdBar'),hero=document.querySelector('.kd-hero .kd-btn');
   function chk(){if(!bar||!hero)return;var r=hero.getBoundingClientRect();bar.classList.toggle('on',r.bottom<0)}
   addEventListener('scroll',chk,{passive:true});chk();
-  fetch('/products.json?v=314').then(function(r){return r.json()}).then(function(d){
+  fetch('/products.json?v=315').then(function(r){return r.json()}).then(function(d){
     var P={};(d.products||d).forEach(function(p){P[p.id]=p});
     document.querySelectorAll('[data-p]').forEach(function(el){var p=P[el.dataset.p];if(p&&p.bundles)el.textContent=p.bundles[0].price});
     var s=P['serum-anti-age-peptides'];if(s){var b=s.bundles.filter(function(x){return x.id==='routine'})[0];if(b){var v=b.price_raw||parseFloat(String(b.price).replace(',','.'));document.getElementById('kdRs').textContent=b.price;document.getElementById('kdR').textContent=(v-10).toFixed(2).replace('.',',')+' €'}}
