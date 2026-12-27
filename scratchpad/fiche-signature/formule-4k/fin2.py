@@ -10,10 +10,10 @@ R='/home/claude/ona-/';H='/home/claude/tx/hd/'
 # g : gel (corps = voile minimal, hl = écart de lumière qui devient un reflet) ; expo/g/nb/wb : même développement que les photos déjà en ligne
 T={'creme-anti-age-peptides':dict(expo=.80),'serum-hydratant-reparateur':dict(expo=.92),'serum-alternatif-retinol':dict(expo=.88),
  'serum-correcteur-pigmentation':dict(expo=.9,wb=[.99,.985,1.]),
- 'creme-onctueuse-nourrissante':dict(expo=.33,nb=.30,clar=1.25),'creme-alternative-retinol':dict(expo=.42,nb=.24,clar=.4),
+ 'creme-onctueuse-nourrissante':dict(expo=.33,nb=.30,clar=1.25),'creme-alternative-retinol':dict(expo=.42,nb=.24,clar=.4),'creme-anti-rides-acide-hyaluronique':dict(expo=.42,nb=.12,clar=.8),
  'serum-gelee-prebiotiques':dict(gel=.2,hl=19),'serum-booster-cafeine':dict(gel=.16,hl=19),'serum-vitamine-c-boost':dict(gel=.3,hl=20,expo=.85),
  'peeling-visage-aha':dict(gel=.16,hl=24,expo=.9,net=26,q=72),'serum-niacinamide':dict(gel=.14,hl=26,expo=.62,net=24,q=72)}
-OM={'creme-anti-age-peptides':'6b2a36','serum-hydratant-reparateur':'6b2a36','serum-alternatif-retinol':'5d4423','serum-correcteur-pigmentation':'6b4029','creme-onctueuse-nourrissante':'6a2c3a','creme-alternative-retinol':'63431c','serum-gelee-prebiotiques':'3b2d63','serum-booster-cafeine':'1f3f63','serum-vitamine-c-boost':'6b4a14','peeling-visage-aha':'6b2a3a','serum-niacinamide':'5a2a4c'}
+OM={'creme-anti-age-peptides':'6b2a36','serum-hydratant-reparateur':'6b2a36','serum-alternatif-retinol':'5d4423','serum-correcteur-pigmentation':'6b4029','creme-onctueuse-nourrissante':'6a2c3a','creme-alternative-retinol':'63431c','creme-anti-rides-acide-hyaluronique':'3b2d63','serum-gelee-prebiotiques':'3b2d63','serum-booster-cafeine':'1f3f63','serum-vitamine-c-boost':'6b4a14','peeling-visage-aha':'6b2a3a','serum-niacinamide':'5a2a4c'}
 def dev(a,c):
     if c.get('nb'):
         g=cv2.cvtColor(np.asarray(a,np.float32),cv2.COLOR_BGR2GRAY);d=(255-g)*c['nb'];a=cv2.merge([np.clip(g-d,0,255),np.clip(g-d*.28,0,255),g])   # balance des blancs : le gris verdâtre du cliché redevient un blanc chaud
@@ -73,8 +73,10 @@ def sil(i,s,c):
     m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(13,13)));m=binary_fill_holes(m).astype(np.uint8);m=cv2.morphologyEx(m,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5)))
     n,l,st,_=cv2.connectedComponentsWithStats(m);m=(l==1+int(np.argmax(st[1:,4]))).astype(np.uint8);m=m.astype(np.float32)
     if i=='creme-alternative-retinol':return meme(s,m)
+    if i=='creme-anti-rides-acide-hyaluronique':   # pointe très fine : serre() la rogne, son bord est relevé à la main sur la photo
+        q=serre(s,m,*BD[i]);t=np.zeros((1024,1024),np.uint8);cv2.fillPoly(t,[np.round(np.float32([[880,270],[900,271.5],[915,275],[926,274.5],[935,273],[941,273.5],[942,276.5],[939,281],[929,290],[917,299],[899,310],[880,320]])*16).astype(np.int32)],255,cv2.LINE_AA,4);return lisse(np.maximum(q,t/np.float32(255)),200)
     return lisse(serre(s,m,*BD[i]) if i in BD else m,60 if i in BD else 170)
-BD={'creme-onctueuse-nourrissante':(60,1.),'creme-alternative-retinol':(60,1.),'peeling-visage-aha':(70,1.),'serum-niacinamide':(80,1.),'serum-vitamine-c-boost':(46,1.)}
+BD={'creme-anti-rides-acide-hyaluronique':(60,1.),'creme-onctueuse-nourrissante':(60,1.),'creme-alternative-retinol':(60,1.),'peeling-visage-aha':(70,1.),'serum-niacinamide':(80,1.),'serum-vitamine-c-boost':(46,1.)}
 def lisse(m,f):
     M=np.zeros((1024,1024),np.uint8);cv2.fillPoly(M,[np.round(np.array(contour(m,0,f,2048))*1024*16).astype(np.int32)],255,cv2.LINE_AA,4);return M.astype(np.float32)/255
 def meme(s,m):

@@ -5,6 +5,8 @@
 
 ---
 
+**27/12/2026 (20 h 07) — « La formule », Crème Visage Anti-rides & Anti-âge à l'Acide Hyaluronique : sa photo de texture (Guillaume : « ok »)** : photo 6030×8000 → `texture-creme-anti-rides-acide-hyaluronique.jpg`, base.py (type 'n', Real-ESRGAN), fin2.py (`expo=.42, nb=.12, clar=.8` : grise sur le cliché, ramenée à un blanc naturel ; pointe droite tracée à la main dans `sil()` car `serre()` la rognait), lumière lavande o·care, 3 repères (acide hyaluronique = contour, aloe vera, karité & jojoba). 13 soins sur 36 ont maintenant leur texture.
+
 # Onaé — boutique en ligne (contexte de reprise)
 
 Fondateur : Guillaume (Avelia AI). Travaille en français. Attente constante : rendu **haut de gamme, premium, « effet waouh »**, montrer visuellement (captures ordinateur + mobile) après chaque livraison.

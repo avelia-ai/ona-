@@ -4,11 +4,11 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 **Ce fichier = l'état actuel, à lire en entier. `HISTORIQUE.md` = tout le détail daté** (chaque chantier, ses raisons, ses mots exacts) : avant de toucher à une section, `grep -n "nom de la section" HISTORIQUE.md`. En cas de contradiction, ce fichier fait foi. Tenir les deux à jour : l'état ici (court), le récit daté en haut de HISTORIQUE.md.
 
 # ⚑ REPRENDRE ICI — 27/12/2026
-Tout est en ligne sur `main`, rien en cours. Dernier chantier terminé : **« La formule » sur les 36 fiches produits** (26/12, 22 h 36, Guillaume : « Go »), 12 soins avec sa photo de texture en 4K + loupe dorée, 24 avec le film de ses photos + le même panneau d'actifs.
+Tout est en ligne sur `main`, rien en cours. Dernier chantier terminé : **« La formule » sur les 36 fiches produits** (26/12, 22 h 36, Guillaume : « Go »), 13 soins avec sa photo de texture en 4K + loupe dorée (dernière : Crème Hyaluronique, 27/12), 23 avec le film de ses photos + le même panneau d'actifs.
 
 **Guillaume doit encore**
 1. Regarder la fluidité de « La formule » sur son téléphone (`/produits/serum-vitamine-c-boost`, `/produits/creme-anti-age-peptides`). Jamais vérifiée sur un vrai appareil.
-2. Envoyer les **photos de texture** (taille d'origine) des 24 soins restants, en commençant par la Crème Contour des Yeux aux Peptides : creme-contour-yeux-peptides, creme-contour-yeux-lissante, gel-contour-yeux-hydratation-booster, serum-contour-yeux-retinol, creme-contour-cannabidiol, les 3 patchs, creme-anti-rides-acide-hyaluronique, brume-visage-prebiotiques-acide-hyaluronique, creme-jour-hydratante-anti-age, et les 13 soins cheveux.
+2. Envoyer les **photos de texture** (taille d'origine) des 23 soins restants, en commençant par la Crème Contour des Yeux aux Peptides : creme-contour-yeux-peptides, creme-contour-yeux-lissante, gel-contour-yeux-hydratation-booster, serum-contour-yeux-retinol, creme-contour-cannabidiol, les 3 patchs, brume-visage-prebiotiques-acide-hyaluronique, creme-jour-hydratante-anti-age, et les 13 soins cheveux.
 3. Envoyer une autre photo de texture pour la Crème Peptides **ou** la Crème alternative au Rétinol (même cliché, l'un rose, l'autre blanc) et, s'il l'a, l'original pleine taille de la texture du Sérum Peptides (le dépôt n'a que 1200 px).
 4. Dire si le bloc « Votre rituel, en 4 fois » (PayPal) s'affiche bien sur une fiche et dans le panier depuis la France.
 
@@ -17,6 +17,7 @@ Tout est en ligne sur `main`, rien en cours. Dernier chantier terminé : **« La
 - Économie du rituel : 37,98 € au panier (prix barrés) contre 17,98 € sur la fiche (soins achetés séparément). Proposé d'aligner le panier sur 17,98 €.
 - Adresse de produit inconnue = bannière d'accueil en boucle (mettre `/banniere-noel-peptides.html` en chemin absolu dans index.html).
 - Durée d'un flacon (`days`) inconnue pour tout ce qui n'est pas un sérum.
+- « La formule », ordinateur : bas des lettres « y » et « q » légèrement coupé dans le grand nom de l'actif (`.fx-nm span`, onae-formule.js, les 36 fiches). Signalé le 27/12, non corrigé.
 - Royaume-Uni ouvert à la vente : notification SCPN + TVA HMRC à faire par lui.
 
 **Bientôt**
