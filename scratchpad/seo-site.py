@@ -16,7 +16,7 @@ def pname(p): return (p['name'] + (' ' + p['name_line2'] if p.get('name_line2') 
 
 # ───────────────── titres et descriptions ─────────────────
 META = {
- 'index.html': ("Onaé Paris | Soins peaux en burn-out, visage & cheveux",
+ 'index.html': ("Onaé : cosmétiques pour peaux en burn-out | Onaé Paris",
    "Stress, pollution, nuits courtes : votre peau est en burn-out ? Soins ciblés aux peptides et rituels en 3 gestes, visage, yeux, cheveux. Livraison offerte."),
  'soins-visage.html': ("Soins visage : sérums et crèmes aux peptides | Onaé",
    "Peau en burn-out : teint terne, traits tirés, tiraillements ? Sérums et crèmes aux peptides, prébiotiques, vitamine C et niacinamide pour l’accompagner."),

@@ -118,7 +118,7 @@ module.exports = function (ROOT) {
     desc: 'Quatre soins signatures en format découverte : le Sérum Visage Anti-âge aux Peptides, la Crème Anti-âge Raffermissante aux Peptides, le Sérum Vitamine C Boost et le Sérum Correcteur de Pigmentation. Avec 2 bons de 10 € offerts, utilisables sur une routine complète (le 1er valable 30 jours, le 2e 60 jours). Un coffret par personne.',
     images: ['checkout-coffret-decouverte.jpg', 'pack-decouverte-serum-peptides.jpg', 'pack-decouverte-creme-peptides.jpg', 'pack-decouverte-vitamine-c.jpg', 'pack-decouverte-pigmentation.jpg'] };
   const orgLd = () => Object.assign({}, ORG, social().length ? { sameAs: social() } : {}, { hasMerchantReturnPolicy: RETURN_POLICY });
-  const WEBSITE = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: BRAND, alternateName: ['Onaé', 'Onaé Cosmetics'], url: SITE + '/', inLanguage: 'fr-FR', publisher: { '@id': SITE + '/#organization' } };
+  const WEBSITE = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: BRAND, alternateName: ['Onaé', 'Onaé Cosmetics', 'onaeparis.fr'], url: SITE + '/', inLanguage: 'fr-FR', publisher: { '@id': SITE + '/#organization' } };
 
   // ---------- Fiche produit rendue côté serveur ----------
   function productLd(p) {
