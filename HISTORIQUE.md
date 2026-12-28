@@ -5,6 +5,8 @@
 
 ---
 
+**28/12/2026 (16 h 25) — « Nos routines » retirée de Google (Guillaume : « Oui »)** : /routine.html sans `?r=` renvoie vers l'accueil (#routines) par script, donc page vide pour Google ; ajoutée à NOINDEX de seo.js (sort aussi du sitemap, fr et en). Rien ne change pour les visiteurs.
+
 **28/12/2026 (14 h 21) — Titre et nom du site pour Google (Guillaume : « Ok »)** : titre de l'accueil « Onaé Paris | Soins peaux en burn-out, visage & cheveux » → « Onaé : cosmétiques pour peaux en burn-out | Onaé Paris » (index.html, seo-site.py, i18n/en.json) ; « onaeparis.fr » ajouté aux alternateName du WebSite ; routine.html n'a plus qu'un h1.
 
 **28/12/2026 (13 h 45) — Logo dans Google (Guillaume : « occupe-toi du logo, ajoute-le »)** : le site n'avait aucune icône (/favicon.ico = 404), oubli de l'audit du 19/12. Ajout des icônes à partir de logo-onae.svg. Constat le même jour : Google n'affichait que 3 pages (site:onaeparis.fr), les autres regroupées comme similaires ; domaine âgé de 10 jours ; 161 pages du sitemap contrôlées (canonical, noindex, titres : rien à signaler).
