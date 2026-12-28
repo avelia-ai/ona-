@@ -5,7 +5,7 @@
 
 ---
 
-**28/12/2026 (18 h 20) — Texture de la Crème Contour des Yeux aux Peptides reçue** (6030x8000, crème rose, photo molle) : base.py 'n' (Real-ESRGAN, 4 min), fin2.py sans développement (couleurs d'origine), silhouette par la saturation comme la Crème Peptides ; repères sur les plis, glycérine sur le contour. Branche `texture-contour-peptides`, captures montrées.
+**28/12/2026 (18 h 20) — Texture de la Crème Contour des Yeux aux Peptides reçue** (6030x8000, crème rose, photo molle) : base.py 'n' (Real-ESRGAN, 4 min), fin2.py sans développement (couleurs d'origine), silhouette par la saturation comme la Crème Peptides ; repères sur les plis, glycérine sur le contour. Captures montrées, « ok » à 18 h 32, mis en ligne (17 soins sur 36).
 
 **28/12/2026 (18 h) — Texture du Sérum Contour des Yeux Hydratation Booster reçue** (6030x8000, gel limpide à bulles) : base.py 'v', fin2.py gel .14, expo .70, bord resserré par serre() (l'ombre portée était prise dans la silhouette) et lissé à 13 ; repères sur de vraies bulles, thé blanc & sauge sur le contour. Captures montrées, « ok » à 18 h 16, mis en ligne (16 soins sur 36).
 
