@@ -3,12 +3,18 @@
 Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.fr**
 **Ce fichier = l'état actuel, à lire en entier. `HISTORIQUE.md` = tout le détail daté** (chaque chantier, ses raisons, ses mots exacts) : avant de toucher à une section, `grep -n "nom de la section" HISTORIQUE.md`. En cas de contradiction, ce fichier fait foi. Tenir les deux à jour : l'état ici (court), le récit daté en haut de HISTORIQUE.md.
 
-# ⚑ REPRENDRE ICI — 27/12/2026
-Tout est en ligne sur `main`, rien en cours. Dernier chantier terminé : **« La formule » sur les 36 fiches produits** (26/12, 22 h 36, Guillaume : « Go »), 13 soins avec sa photo de texture en 4K + loupe dorée (dernière : Crème Hyaluronique, 27/12), 23 avec le film de ses photos + le même panneau d'actifs.
+# ⚑ REPRENDRE ICI — 28/12/2026
+**En cours, sur la branche `en-attente-28-12` (PAS en ligne, captures montrées le 27/12, Guillaume n'a pas encore dit « ok »)**
+1. **Deux textures prêtes pour « La formule »** : Crème Visage de Jour (`creme-jour-hydratante-anti-age`, lumière jaune o·hydraline) et Crème Contour des Yeux Lissante (`creme-contour-yeux-lissante`, rose o·répare). Contrôles passés (fr mob/pc, en, us). À son « ok » : fusionner cette branche dans `main` (→ 15 soins sur 36), attendre le déploiement, vérifier les deux fiches.
+2. **« ok + corrections »** ajoute : les lettres « y »/« q » coupées dans le nom de l'actif (`.fx-nm span`, 36 fiches, ordinateur et un peu téléphone) + la phrase « L'acide hyaluronique multi-moléculaire hydrate en profondeur. » de la Crème Anti-rides → proposé : « L'acide hyaluronique multi-moléculaire hydrate et repulpe la surface de la peau. » (et sa clé dans i18n/en.json).
+3. **Liste d'ingrédients à vérifier par Guillaume** : Crème de Jour et Crème Anti-rides à l'Acide Hyaluronique ont exactement la même INCI sur le site ; comparer aux étiquettes.
+4. **Nouveau logo** : recherche en cours, rien de validé → `scratchpad/logo/LISEZMOI.md` (dernières propositions : L'onde, La goutte liquide ; attend son avis).
+
+Le reste est en ligne sur `main`. Dernier chantier terminé : **« La formule » sur les 36 fiches produits** (26/12, 22 h 36, Guillaume : « Go »), 13 soins avec sa photo de texture en 4K + loupe dorée (dernière : Crème Hyaluronique, 27/12), 23 avec le film de ses photos + le même panneau d'actifs.
 
 **Guillaume doit encore**
 1. Regarder la fluidité de « La formule » sur son téléphone (`/produits/serum-vitamine-c-boost`, `/produits/creme-anti-age-peptides`). Jamais vérifiée sur un vrai appareil.
-2. Envoyer les **photos de texture** (taille d'origine) des 23 soins restants, en commençant par la Crème Contour des Yeux aux Peptides : creme-contour-yeux-peptides, creme-contour-yeux-lissante, gel-contour-yeux-hydratation-booster, serum-contour-yeux-retinol, creme-contour-cannabidiol, les 3 patchs, brume-visage-prebiotiques-acide-hyaluronique, creme-jour-hydratante-anti-age, et les 13 soins cheveux.
+2. Envoyer les **photos de texture** (taille d'origine) des 21 soins restants (hors les deux textures en attente ci-dessus), en commençant par la Crème Contour des Yeux aux Peptides : creme-contour-yeux-peptides, gel-contour-yeux-hydratation-booster, serum-contour-yeux-retinol, creme-contour-cannabidiol, les 3 patchs, brume-visage-prebiotiques-acide-hyaluronique, et les 13 soins cheveux.
 3. Envoyer une autre photo de texture pour la Crème Peptides **ou** la Crème alternative au Rétinol (même cliché, l'un rose, l'autre blanc) et, s'il l'a, l'original pleine taille de la texture du Sérum Peptides (le dépôt n'a que 1200 px).
 4. Dire si le bloc « Votre rituel, en 4 fois » (PayPal) s'affiche bien sur une fiche et dans le panier depuis la France.
 

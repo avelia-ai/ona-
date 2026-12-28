@@ -9,6 +9,8 @@ peeling-visage-aha fff7f7,fbe3e6,f1c6ce
 serum-niacinamide fdf5fa,f5dfeb,e6bfd4
 serum-hydratant-reparateur fffaf8,fdeee9,f7dad2
 creme-onctueuse-nourrissante fbeeed,f4dcdb,e8c0c2
+creme-contour-yeux-lissante fff7f8,fae6ea,efccd4
+creme-jour-hydratante-anti-age fffbef,fbf0cd,f2dda3
 creme-anti-rides-acide-hyaluronique f8f4fe,e9e0f8,d3c3ed
 creme-alternative-retinol fcf2e2,f5e3c8,e9cda4""".splitlines())
 hx=lambda s:np.float32([int(s[j:j+2],16) for j in(4,2,0)])
