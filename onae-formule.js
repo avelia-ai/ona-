@@ -37,8 +37,8 @@
 .sig .fx-c.on .r{opacity:1;transform:none}
 .sig .fx-hd{display:flex;align-items:center;gap:14px;margin:0;font:600 10.5px/1.45 var(--s,'DM Sans');letter-spacing:.2em;text-transform:uppercase;color:#9c6b32}
 .sig .fx-hd b{font:italic 400 17px/1 var(--d);letter-spacing:0;color:#a8763a}.sig .fx-hd i{flex:0 0 38px;height:1px;background:linear-gradient(90deg,#c9a063,rgba(201,160,99,.2))}
-.sig .fx-nm{display:block;overflow:hidden;margin:12px 0 0;padding:0 0 .1em;font:400 clamp(34px,3.3vw,52px)/1.04 var(--d);color:#2c0e1a;letter-spacing:-.005em}
-.sig .fx-nm span{display:inline-block;transform:translateY(110%);background:linear-gradient(100deg,#2c0e1a 0 40%,#a8763a 46%,#d9b87a 50%,#a8763a 54%,#2c0e1a 60% 100%);background-size:280% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform 1.15s cubic-bezier(.16,.84,.2,1) .18s,background-position 2.6s cubic-bezier(.4,.1,.2,1) .85s}
+.sig .fx-nm{display:block;overflow:hidden;margin:12px 0 -.14em;padding:0;font:400 clamp(34px,3.3vw,52px)/1.04 var(--d);color:#2c0e1a;letter-spacing:-.005em}
+.sig .fx-nm span{display:inline-block;padding:0 .04em .24em 0;transform:translateY(110%);background:linear-gradient(100deg,#2c0e1a 0 40%,#a8763a 46%,#d9b87a 50%,#a8763a 54%,#2c0e1a 60% 100%);background-size:280% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform 1.15s cubic-bezier(.16,.84,.2,1) .18s,background-position 2.6s cubic-bezier(.4,.1,.2,1) .85s}
 .sig .fx-c.on .fx-nm span{transform:none;background-position:0 0}
 .sig .fx-fg{display:flex;align-items:center;gap:20px;margin:16px 0 0;padding:15px 0;border-top:1px solid rgba(201,160,99,.38);border-bottom:1px solid rgba(201,160,99,.38)}
 .sig .fx-fg>b{flex:none;font:400 clamp(52px,4.6vw,76px)/.9 var(--d);white-space:nowrap;background:linear-gradient(105deg,#a8763a 0%,#e9cd93 38%,#b8873f 56%,#d9b87a 80%,#9c6b32 100%);background-size:220% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 2.6s cubic-bezier(.3,.1,.2,1) .5s}

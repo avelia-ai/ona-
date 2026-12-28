@@ -4,17 +4,13 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 **Ce fichier = l'état actuel, à lire en entier. `HISTORIQUE.md` = tout le détail daté** (chaque chantier, ses raisons, ses mots exacts) : avant de toucher à une section, `grep -n "nom de la section" HISTORIQUE.md`. En cas de contradiction, ce fichier fait foi. Tenir les deux à jour : l'état ici (court), le récit daté en haut de HISTORIQUE.md.
 
 # ⚑ REPRENDRE ICI — 28/12/2026
-**En cours, sur la branche `en-attente-28-12` (PAS en ligne, captures montrées le 27/12, Guillaume n'a pas encore dit « ok »)**
-1. **Deux textures prêtes pour « La formule »** : Crème Visage de Jour (`creme-jour-hydratante-anti-age`, lumière jaune o·hydraline) et Crème Contour des Yeux Lissante (`creme-contour-yeux-lissante`, rose o·répare). Contrôles passés (fr mob/pc, en, us). À son « ok » : fusionner cette branche dans `main` (→ 15 soins sur 36), attendre le déploiement, vérifier les deux fiches.
-2. **« ok + corrections »** ajoute : les lettres « y »/« q » coupées dans le nom de l'actif (`.fx-nm span`, 36 fiches, ordinateur et un peu téléphone) + la phrase « L'acide hyaluronique multi-moléculaire hydrate en profondeur. » de la Crème Anti-rides → proposé : « L'acide hyaluronique multi-moléculaire hydrate et repulpe la surface de la peau. » (et sa clé dans i18n/en.json).
-3. **Liste d'ingrédients à vérifier par Guillaume** : Crème de Jour et Crème Anti-rides à l'Acide Hyaluronique ont exactement la même INCI sur le site ; comparer aux étiquettes.
-4. **Nouveau logo** : recherche en cours, rien de validé → `scratchpad/logo/LISEZMOI.md` (dernières propositions : L'onde, La goutte liquide ; attend son avis).
-
-Le reste est en ligne sur `main`. Dernier chantier terminé : **« La formule » sur les 36 fiches produits** (26/12, 22 h 36, Guillaume : « Go »), 13 soins avec sa photo de texture en 4K + loupe dorée (dernière : Crème Hyaluronique, 27/12), 23 avec le film de ses photos + le même panneau d'actifs.
+**En ligne sur `main` (28/12, Guillaume : « ok + corrections »)** : « La formule » sur les 36 fiches, **15 soins avec leur photo de texture** (derniers : Crème Visage de Jour, Crème Contour des Yeux Lissante), 21 avec le film de leurs photos ; lettres « y »/« q » du nom de l'actif entières ; phrase de la Crème Anti-rides corrigée. Branche `en-attente-28-12` fusionnée, plus rien n'y attend.
+1. **Liste d'ingrédients à vérifier par Guillaume** : Crème de Jour et Crème Anti-rides à l'Acide Hyaluronique ont exactement la même INCI sur le site ; comparer aux étiquettes.
+2. **Nouveau logo** : recherche en cours, rien de validé → `scratchpad/logo/LISEZMOI.md` (dernières propositions : L'onde, La goutte liquide ; attend son avis).
 
 **Guillaume doit encore**
 1. Regarder la fluidité de « La formule » sur son téléphone (`/produits/serum-vitamine-c-boost`, `/produits/creme-anti-age-peptides`). Jamais vérifiée sur un vrai appareil.
-2. Envoyer les **photos de texture** (taille d'origine) des 21 soins restants (hors les deux textures en attente ci-dessus), en commençant par la Crème Contour des Yeux aux Peptides : creme-contour-yeux-peptides, gel-contour-yeux-hydratation-booster, serum-contour-yeux-retinol, creme-contour-cannabidiol, les 3 patchs, brume-visage-prebiotiques-acide-hyaluronique, et les 13 soins cheveux.
+2. Envoyer les **photos de texture** (taille d'origine) des 21 soins restants, en commençant par la Crème Contour des Yeux aux Peptides : creme-contour-yeux-peptides, gel-contour-yeux-hydratation-booster, serum-contour-yeux-retinol, creme-contour-cannabidiol, les 3 patchs, brume-visage-prebiotiques-acide-hyaluronique, et les 13 soins cheveux.
 3. Envoyer une autre photo de texture pour la Crème Peptides **ou** la Crème alternative au Rétinol (même cliché, l'un rose, l'autre blanc) et, s'il l'a, l'original pleine taille de la texture du Sérum Peptides (le dépôt n'a que 1200 px).
 4. Dire si le bloc « Votre rituel, en 4 fois » (PayPal) s'affiche bien sur une fiche et dans le panier depuis la France.
 
@@ -23,7 +19,6 @@ Le reste est en ligne sur `main`. Dernier chantier terminé : **« La formule »
 - Économie du rituel : 37,98 € au panier (prix barrés) contre 17,98 € sur la fiche (soins achetés séparément). Proposé d'aligner le panier sur 17,98 €.
 - Adresse de produit inconnue = bannière d'accueil en boucle (mettre `/banniere-noel-peptides.html` en chemin absolu dans index.html).
 - Durée d'un flacon (`days`) inconnue pour tout ce qui n'est pas un sérum.
-- « La formule », ordinateur : bas des lettres « y » et « q » légèrement coupé dans le grand nom de l'actif (`.fx-nm span`, onae-formule.js, les 36 fiches). Signalé le 27/12, non corrigé.
 - Royaume-Uni ouvert à la vente : notification SCPN + TVA HMRC à faire par lui.
 
 **Bientôt**
@@ -55,7 +50,7 @@ Le reste est en ligne sur `main`. Dernier chantier terminé : **« La formule »
 - Railway : projet `e14a04c1-c9ab-4da1-91f9-00ef2610867c`, service `efedf70a-8f1a-4e05-9235-87c3f13d5504`, volume `/data` (`DATA_DIR`).
 - Domaine onaeparis.fr acheté chez OVH, **DNS chez Cloudflare** (`www` = CNAME Railway en « DNS only », ne pas le passer en « Proxied »). onaecosmetics.fr est perdu (IONOS, 18/12), ne pas chercher à le récupérer. Ne jamais toucher aux enregistrements mail (MX, SPF, DKIM, DMARC, autodiscover). E-mail : contact@onaeparis.fr, envois par Brevo.
 - **Cache 24 h sur les images** → image remplacée = nouveau nom de fichier. Script du navigateur modifié = `?v=` +1 partout où il est appelé.
-- Versions au 27/12 : products.json?v=315 · onae-menu 62 · cart 16 · bar 9 · onae-exit 15 · onae-cookies 6 · onae-stats 4 · onae-noel 12 · onae-formule 4 · onae-film 1 · onae-scenes 1 · onae-jauges 1 · onae-4x 2 · `OG_V` 11 · cart-<id>.jpg 8 (10/11 dans le Journal) · card 7/9 · bar-hd 9.
+- Versions au 28/12 : products.json?v=316 · onae-menu 62 · cart 16 · bar 9 · onae-exit 15 · onae-cookies 6 · onae-stats 4 · onae-noel 12 · onae-formule 5 · onae-film 1 · onae-scenes 1 · onae-jauges 1 · onae-4x 2 · `OG_V` 11 · cart-<id>.jpg 8 (10/11 dans le Journal) · card 7/9 · bar-hd 9.
 
 ## Architecture
 - Site statique + `server.js` (Node, sans dépendance). `products.json` = catalogue (prix, formules, textes, galerie, INCI). Nouveau script du navigateur → l'ajouter à `PUBLIC_JS` (server.js), sinon 404. JSON publics : products.json, journal.json. `.md`, `scratchpad/`, `private/` ne sont jamais servis.

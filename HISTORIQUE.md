@@ -5,6 +5,8 @@
 
 ---
 
+**28/12/2026 (midi) — Mis en ligne (Guillaume : « ok + corrections »)** : textures de la Crème de Jour et de la Crème Contour des Yeux Lissante (15 soins sur 36). Lettres « y »/« q » coupées : `.fx-nm span` reçoit `padding-bottom:.24em` (le fond découpé au texte s'arrêtait à la ligne), compensé par `margin-bottom:-.14em` sur `.fx-nm` : hauteur du bloc inchangée ; onae-formule.js?v=5. Crème Anti-rides : « hydrate en profondeur » → « hydrate et repulpe la surface de la peau » (products.json?v=316, i18n/en.json, scratchpad/short.py). Contrôles : 36/36 fr mob et pc, 3/3 en et us.
+
 **27/12/2026 (soir) → 28/12 — En attente, branche `en-attente-28-12`** : textures de la Crème de Jour (`fin2.py: neutre()`, l'ombre est d'un gris strictement neutre, la crème très légèrement teintée ; expo .72) et de la Crème Contour des Yeux Lissante (`fin2.py: bord()`, crème et ombre du même gris → ligne de partage des eaux + bout droit relevé à la main dans `bord-yeux-lissante.json` ; expo .46, nb .12, clar 1.5). Captures montrées, pas d'« ok » reçu. Même soir : recherche d'un nouveau logo inspiré de OneSkin (`scratchpad/logo/LISEZMOI.md`), rien de validé.
 
 **27/12/2026 (20 h 07) — « La formule », Crème Visage Anti-rides & Anti-âge à l'Acide Hyaluronique : sa photo de texture (Guillaume : « ok »)** : photo 6030×8000 → `texture-creme-anti-rides-acide-hyaluronique.jpg`, base.py (type 'n', Real-ESRGAN), fin2.py (`expo=.42, nb=.12, clar=.8` : grise sur le cliché, ramenée à un blanc naturel ; pointe droite tracée à la main dans `sil()` car `serre()` la rognait), lumière lavande o·care, 3 repères (acide hyaluronique = contour, aloe vera, karité & jojoba). 13 soins sur 36 ont maintenant leur texture.
