@@ -5,6 +5,8 @@
 
 ---
 
+**28/12/2026 (18 h) — Texture du Sérum Contour des Yeux Hydratation Booster reçue** (6030x8000, gel limpide à bulles) : base.py 'v', fin2.py gel .14, expo .70, bord resserré par serre() (l'ombre portée était prise dans la silhouette) et lissé à 13 ; repères sur de vraies bulles, thé blanc & sauge sur le contour. Branche `texture-booster`, captures montrées.
+
 **28/12/2026 (16 h 25) — « Nos routines » retirée de Google (Guillaume : « Oui »)** : /routine.html sans `?r=` renvoie vers l'accueil (#routines) par script, donc page vide pour Google ; ajoutée à NOINDEX de seo.js (sort aussi du sitemap, fr et en). Rien ne change pour les visiteurs.
 
 **28/12/2026 (14 h 21) — Titre et nom du site pour Google (Guillaume : « Ok »)** : titre de l'accueil « Onaé Paris | Soins peaux en burn-out, visage & cheveux » → « Onaé : cosmétiques pour peaux en burn-out | Onaé Paris » (index.html, seo-site.py, i18n/en.json) ; « onaeparis.fr » ajouté aux alternateName du WebSite ; routine.html n'a plus qu'un h1.

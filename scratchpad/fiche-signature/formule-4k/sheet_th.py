@@ -2,6 +2,7 @@ import sys,json,cv2,numpy as np
 TH=dict(l.split() for l in """creme-anti-age-peptides fffaf7,fdf0ea,f7dfd6
 serum-gelee-prebiotiques fbf8ff,ece4fa,d8c9f0
 serum-booster-cafeine f6fbff,e1edfa,c2daf2
+gel-contour-yeux-hydratation-booster f6fbff,e1edfa,c2daf2
 serum-vitamine-c-boost fffaf0,fbebcc,f1d6a2
 serum-correcteur-pigmentation fdf3ea,f6e2d2,eccbb4
 serum-alternatif-retinol fdf8ef,f8ecd8,eed9b6

@@ -64,6 +64,7 @@ X={ # exceptions, vérifiées dans la liste d'ingrédients de chaque soin
 TH={ # lumière de la scène : centre, milieu, bords · ombre · bords du verre
  'serum-anti-age-peptides':['#fffaf7','#fdf0ea','#f7dfd6','#60162a'],'creme-anti-age-peptides':['#fffaf7','#fdefe9','#f6dcd3','#6b2a36'],
  'serum-gelee-prebiotiques':['#fbf8ff','#ece4fa','#d8c9f0','#3b2d63'],'serum-booster-cafeine':['#f6fbff','#e1edfa','#c2daf2','#1f3f63'],
+ 'gel-contour-yeux-hydratation-booster':['#f6fbff','#e1edfa','#c2daf2','#1f3f63'],
  'serum-vitamine-c-boost':['#fffaf0','#fbebcc','#f1d6a2','#6b4a14'],'serum-correcteur-pigmentation':['#fdf3ea','#f6e2d2','#eccbb4','#6b4029'],
  'serum-alternatif-retinol':['#fdf8ef','#f8ecd8','#eed9b6','#5d4423'],'peeling-visage-aha':['#fff7f7','#fbe3e6','#f1c6ce','#6b2a3a'],
  'serum-niacinamide':['#fdf5fa','#f5dfeb','#e6bfd4','#5a2a4c'],'serum-hydratant-reparateur':['#fffaf8','#fdeee9','#f7dad2','#6b2a36'],
@@ -73,6 +74,8 @@ M={
    dict(r=[[.697,.290,.047]],l=[.697,.290,2.0],m=[.585,.205]),dict(r=[[.781,.461,.044],[.740,.581,.024]],l=[.775,.478,2.0],m=[.885,.575]),dict(p=1,l=[.275,.772,2.1],m=[.13,.70])]),
  'serum-booster-cafeine':dict(macro=[.72,.45,.44],alt="un gel limpide, piqué de bulles d'air",A=[
    dict(r=[[.763,.430,.051],[.699,.508,.026]],l=[.755,.435,1.95],m=[.625,.335]),dict(p=1,l=[.240,.652,1.9],m=[.13,.43])]),
+ 'gel-contour-yeux-hydratation-booster':dict(macro=[.44,.40,.42],alt="un gel cristallin, piqué de fines bulles",A=[
+   dict(r=[[.438,.357,.056],[.328,.345,.028]],l=[.425,.357,1.9],m=[.525,.255]),dict(r=[[.430,.648,.031]],l=[.430,.648,2.3],m=[.335,.72]),dict(r=[[.594,.414,.024],[.609,.388,.017]],l=[.598,.405,2.5],m=[.70,.355]),dict(p=1,l=[.785,.690,2.0],m=[.86,.72])]),
  'serum-vitamine-c-boost':dict(macro=[.36,.41,.36],alt="un fluide transparent aux reflets satinés",A=[
    dict(r=[[.416,.359,.027],[.331,.437,.024]],l=[.378,.395,2.6],m=[.505,.425]),dict(r=[[.551,.516,.025]],l=[.551,.516,2.7],m=[.655,.60]),dict(r=[[.404,.669,.025],[.338,.718,.019]],l=[.375,.690,2.6],m=[.495,.735])]),
  'serum-correcteur-pigmentation':dict(macro=[.50,.66,.44],alt="un sérum nacré, ivoire et satiné",A=[
