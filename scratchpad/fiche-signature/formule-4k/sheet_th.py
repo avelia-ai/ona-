@@ -7,6 +7,7 @@ gel-contour-yeux-hydratation-booster f6fbff,e1edfa,c2daf2
 serum-vitamine-c-boost fffaf0,fbebcc,f1d6a2
 serum-correcteur-pigmentation fdf3ea,f6e2d2,eccbb4
 serum-alternatif-retinol fdf8ef,f8ecd8,eed9b6
+serum-contour-yeux-retinol fdf8ef,f8ecd8,eed9b6
 peeling-visage-aha fff7f7,fbe3e6,f1c6ce
 serum-niacinamide fdf5fa,f5dfeb,e6bfd4
 serum-hydratant-reparateur fffaf8,fdeee9,f7dad2

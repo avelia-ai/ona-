@@ -10,6 +10,9 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 
 3. **Google (28/12)** : icône du site en ligne (`favicon.ico`, `favicon-96.png`, `icon-192/512.png`, `apple-touch-icon.png`, `site.webmanifest`, balises dans `headTags` de seo.js ; adresses à ne jamais renommer ; sources `scratchpad/icones/`, A = logo ONAĒ retenu ; à refaire si le logo change). En ligne aussi (« Ok », 14 h 21) : titre de l'accueil « Onaé : cosmétiques pour peaux en burn-out | Onaé Paris », alternateName « onaeparis.fr », un seul h1 sur routine.html. `/routine.html` retirée du sitemap et en noindex (28/12) : ouverte sans `?r=`, elle renvoie vers `/#routines`. À faire par lui : lien du site en bio TikTok/YouTube, Search Console (www.onaeparis.fr, sitemap, indexation), marque « Onaé » à l'INPI classe 3 (onaecare.com vend sous le même nom), liens exacts de ses comptes.
 
+4. **En attente de son « ok »** (28/12, branche `texture-contour-retinol`, PAS en ligne) : texture du Sérum Contour des Yeux alternatif au Rétinol (`serum-contour-yeux-retinol`, lumière miel o·hydraline) dans « La formule » → 18 soins sur 36. À son accord : fusionner dans `main`, vérifier la fiche, retirer ce soin de la liste des photos à envoyer.
+5. **Nouveaux flacons** (branche `flacons-nouveau-logo`) : refonte avec son logo goutte, pas de noir (« je préfère clairs, voire blancs »), 3 versions claires montrées, attend son choix → `scratchpad/flacons/LISEZMOI.md` sur cette branche.
+
 **Guillaume doit encore**
 1. Regarder la fluidité de « La formule » sur son téléphone (`/produits/serum-vitamine-c-boost`, `/produits/creme-anti-age-peptides`). Jamais vérifiée sur un vrai appareil.
 2. Envoyer les **photos de texture** (taille d'origine) des 19 soins restants, en commençant par le Sérum Contour des Yeux alternatif au Rétinol : serum-contour-yeux-retinol, creme-contour-cannabidiol, les 3 patchs, brume-visage-prebiotiques-acide-hyaluronique, et les 13 soins cheveux.
