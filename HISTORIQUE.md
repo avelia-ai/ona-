@@ -5,6 +5,8 @@
 
 ---
 
+**28/12/2026 (13 h 45) — Logo dans Google (Guillaume : « occupe-toi du logo, ajoute-le »)** : le site n'avait aucune icône (/favicon.ico = 404), oubli de l'audit du 19/12. Ajout des icônes à partir de logo-onae.svg. Constat le même jour : Google n'affichait que 3 pages (site:onaeparis.fr), les autres regroupées comme similaires ; domaine âgé de 10 jours ; 161 pages du sitemap contrôlées (canonical, noindex, titres : rien à signaler).
+
 **28/12/2026 (midi) — Mis en ligne (Guillaume : « ok + corrections »)** : textures de la Crème de Jour et de la Crème Contour des Yeux Lissante (15 soins sur 36). Lettres « y »/« q » coupées : `.fx-nm span` reçoit `padding-bottom:.24em` (le fond découpé au texte s'arrêtait à la ligne), compensé par `margin-bottom:-.14em` sur `.fx-nm` : hauteur du bloc inchangée ; onae-formule.js?v=5. Crème Anti-rides : « hydrate en profondeur » → « hydrate et repulpe la surface de la peau » (products.json?v=316, i18n/en.json, scratchpad/short.py). Contrôles : 36/36 fr mob et pc, 3/3 en et us.
 
 **27/12/2026 (soir) → 28/12 — En attente, branche `en-attente-28-12`** : textures de la Crème de Jour (`fin2.py: neutre()`, l'ombre est d'un gris strictement neutre, la crème très légèrement teintée ; expo .72) et de la Crème Contour des Yeux Lissante (`fin2.py: bord()`, crème et ombre du même gris → ligne de partage des eaux + bout droit relevé à la main dans `bord-yeux-lissante.json` ; expo .46, nb .12, clar 1.5). Captures montrées, pas d'« ok » reçu. Même soir : recherche d'un nouveau logo inspiré de OneSkin (`scratchpad/logo/LISEZMOI.md`), rien de validé.
