@@ -94,7 +94,7 @@ module.exports = function (ROOT) {
   const ORG = {
     '@context': 'https://schema.org', '@type': 'OnlineStore', '@id': SITE + '/#organization',
     name: BRAND, alternateName: ['Onaé', 'Onae', 'ONAĒ', 'Onaé Cosmetics', 'Onae Cosmetics'], url: SITE + '/',
-    logo: { '@type': 'ImageObject', url: SITE + '/logo_onae_homepage.png', width: 200, height: 200 }, image: SITE + '/og/onae.jpg', email: 'contact@onaeparis.fr',
+    logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png', width: 512, height: 512 }, image: SITE + '/og/onae.jpg', email: 'contact@onaeparis.fr',
     description: 'Marque française de soins pour les peaux en burn-out cutané (épuisées par le stress, la pollution et les nuits courtes) et les cheveux mis à rude épreuve : des rituels courts, en trois gestes.',
     disambiguatingDescription: 'Boutique en ligne de soins visage, contour des yeux et cheveux, fondée par Geeyom. À ne pas confondre avec ONAE CARE (onaecare.com) ni avec l’institut de beauté Onaé de Rennes (onae.fr).',
     founder: { '@type': 'Person', name: 'Geeyom' },
@@ -118,7 +118,7 @@ module.exports = function (ROOT) {
     desc: 'Quatre soins signatures en format découverte : le Sérum Visage Anti-âge aux Peptides, la Crème Anti-âge Raffermissante aux Peptides, le Sérum Vitamine C Boost et le Sérum Correcteur de Pigmentation. Avec 2 bons de 10 € offerts, utilisables sur une routine complète (le 1er valable 30 jours, le 2e 60 jours). Un coffret par personne.',
     images: ['checkout-coffret-decouverte.jpg', 'pack-decouverte-serum-peptides.jpg', 'pack-decouverte-creme-peptides.jpg', 'pack-decouverte-vitamine-c.jpg', 'pack-decouverte-pigmentation.jpg'] };
   const orgLd = () => Object.assign({}, ORG, social().length ? { sameAs: social() } : {}, { hasMerchantReturnPolicy: RETURN_POLICY });
-  const WEBSITE = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: BRAND, alternateName: ['Onaé', 'Onaé Cosmetics'], url: SITE + '/', inLanguage: 'fr-FR', publisher: { '@id': SITE + '/#organization' } };
+  const WEBSITE = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: BRAND, alternateName: ['Onaé', 'Onaé Cosmetics', 'onaeparis.fr'], url: SITE + '/', inLanguage: 'fr-FR', publisher: { '@id': SITE + '/#organization' } };
 
   // ---------- Fiche produit rendue côté serveur ----------
   function productLd(p) {
@@ -206,6 +206,8 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       description ? `<meta name="twitter:description" content="${esc(description)}">` : '',
       `<meta name="twitter:image" content="${esc(im)}">`,
       `<meta name="theme-color" content="#fbf6f3">`,
+      /* icône du site (Google, onglets, téléphone) : adresses stables, ne pas les renommer */
+      `<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">\n<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">`,
       extra,
     ].filter(Boolean).join('\n');
   }
