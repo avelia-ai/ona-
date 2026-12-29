@@ -5,6 +5,8 @@
 
 ---
 
+**29/12/2026 (18 h) — Texture de la Crème Contour des Yeux au Cannabidiol reçue** (6030x8000, crème blanche en goutte) : base.py 'n' (4 min 30), fin2.py expo .62, nb .10, silhouette par neutre() (serre() se trompait en bas et rognait la pointe) puis lissée sauf la pointe ; repères sur les plis, aloe vera sur le contour. Branche `texture-contour-cannabidiol`, captures montrées.
+
 **29/12/2026 (17 h 20) — « La formule » : visuel à coins droits (Guillaume : « les coins des photos ne doivent pas être arrondis », « ok »)** : `.go` (product-signature.html) et `.fx-st` (onae-formule.js, v=6) à `border-radius:0`, ordinateur et téléphone, 36 fiches. Le reste du site garde ses coins arrondis (consigne du 26/11).
 
 **29/12/2026 (16 h 55) — Liens « N avis » et « Voir les résultats » des fiches (signalé par Guillaume, « ok »)** : ils ouvraient l'accueil, car les fiches ont `<base href="/">` (seo.js) et `href="#reviews"` devenait `/#reviews`. Corrigé dans product-signature.html : un écouteur de clic fait défiler jusqu'à la section, sous le menu. Tout nouveau lien `#…` d'une fiche est couvert. Contrôles : fr/en, mob/pc, 36/36.

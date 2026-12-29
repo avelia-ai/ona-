@@ -8,13 +8,13 @@ from scipy.ndimage import binary_fill_holes
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 R='/home/claude/ona-/';H='/home/claude/tx/hd/'
 # g : gel (corps = voile minimal, hl = écart de lumière qui devient un reflet) ; expo/g/nb/wb : même développement que les photos déjà en ligne
-T={'creme-anti-age-peptides':dict(expo=.80),'serum-contour-yeux-retinol':dict(expo=.46,nb=.22,clar=.9),'creme-contour-yeux-peptides':dict(),'serum-hydratant-reparateur':dict(expo=.92),'serum-alternatif-retinol':dict(expo=.88),
+T={'creme-anti-age-peptides':dict(expo=.80),'creme-contour-cannabidiol':dict(expo=.62,nb=.10),'serum-contour-yeux-retinol':dict(expo=.46,nb=.22,clar=.9),'creme-contour-yeux-peptides':dict(),'serum-hydratant-reparateur':dict(expo=.92),'serum-alternatif-retinol':dict(expo=.88),
  'serum-correcteur-pigmentation':dict(expo=.9,wb=[.99,.985,1.]),
  'creme-onctueuse-nourrissante':dict(expo=.33,nb=.30,clar=1.25),'creme-alternative-retinol':dict(expo=.42,nb=.24,clar=.4),'creme-contour-yeux-lissante':dict(expo=.46,nb=.12,clar=1.5),'creme-jour-hydratante-anti-age':dict(expo=.72),'creme-anti-rides-acide-hyaluronique':dict(expo=.42,nb=.12,clar=.8),
  'serum-gelee-prebiotiques':dict(gel=.2,hl=19),'serum-booster-cafeine':dict(gel=.16,hl=19),'serum-vitamine-c-boost':dict(gel=.3,hl=20,expo=.85),
  'peeling-visage-aha':dict(gel=.16,hl=24,expo=.9,net=26,q=72),'serum-niacinamide':dict(gel=.14,hl=26,expo=.62,net=24,q=72),
  'gel-contour-yeux-hydratation-booster':dict(gel=.14,hl=22,expo=.70)}
-OM={'creme-anti-age-peptides':'6b2a36','serum-contour-yeux-retinol':'5d4423','creme-contour-yeux-peptides':'6b2a36','serum-hydratant-reparateur':'6b2a36','serum-alternatif-retinol':'5d4423','serum-correcteur-pigmentation':'6b4029','creme-onctueuse-nourrissante':'6a2c3a','creme-alternative-retinol':'63431c','creme-anti-rides-acide-hyaluronique':'3b2d63','creme-jour-hydratante-anti-age':'6b4a14','creme-contour-yeux-lissante':'6b2a3a','serum-gelee-prebiotiques':'3b2d63','serum-booster-cafeine':'1f3f63','serum-vitamine-c-boost':'6b4a14','peeling-visage-aha':'6b2a3a','serum-niacinamide':'5a2a4c','gel-contour-yeux-hydratation-booster':'1f3f63'}
+OM={'creme-anti-age-peptides':'6b2a36','creme-contour-cannabidiol':'6a2c3a','serum-contour-yeux-retinol':'5d4423','creme-contour-yeux-peptides':'6b2a36','serum-hydratant-reparateur':'6b2a36','serum-alternatif-retinol':'5d4423','serum-correcteur-pigmentation':'6b4029','creme-onctueuse-nourrissante':'6a2c3a','creme-alternative-retinol':'63431c','creme-anti-rides-acide-hyaluronique':'3b2d63','creme-jour-hydratante-anti-age':'6b4a14','creme-contour-yeux-lissante':'6b2a3a','serum-gelee-prebiotiques':'3b2d63','serum-booster-cafeine':'1f3f63','serum-vitamine-c-boost':'6b4a14','peeling-visage-aha':'6b2a3a','serum-niacinamide':'5a2a4c','gel-contour-yeux-hydratation-booster':'1f3f63'}
 def dev(a,c):
     if c.get('nb'):
         g=cv2.cvtColor(np.asarray(a,np.float32),cv2.COLOR_BGR2GRAY);d=(255-g)*c['nb'];a=cv2.merge([np.clip(g-d,0,255),np.clip(g-d*.28,0,255),g])   # balance des blancs : le gris verdâtre du cliché redevient un blanc chaud
@@ -69,6 +69,7 @@ def fait(i,N,ex=1):
 def sil(i,s,c):
     if i=='creme-contour-yeux-lissante':return bord(i,'bord-yeux-lissante.json')
     if i=='creme-jour-hydratante-anti-age':return neutre(i)
+    if i=='creme-contour-cannabidiol':m=neutre(i);w=np.clip((np.arange(1024,dtype=np.float32)-740)/60,0,1);return lisse(m,48)*(1-w)+lisse(m,120)*w   # même ombre grise neutre ; bord lissé, sauf la pointe (à droite), gardée nette
     f=s.astype(np.float32);d=255-cv2.GaussianBlur(f,(0,0),.8).min(2);sat=cv2.GaussianBlur(f,(0,0),1.5);sat=sat.max(2)-sat.min(2)
     if i in('creme-anti-age-peptides','creme-contour-yeux-peptides','serum-hydratant-reparateur','serum-alternatif-retinol'):m=(sat>np.maximum(2.2,.3*d))&(d>2.2)        # l'ombre est grise, la crème est colorée
     elif c.get('gel') is not None:m=d>4
