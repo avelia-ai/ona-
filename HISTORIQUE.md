@@ -5,6 +5,8 @@
 
 ---
 
+**29/12/2026 (17 h 20) — « La formule » : visuel à coins droits (Guillaume : « les coins des photos ne doivent pas être arrondis », « ok »)** : `.go` (product-signature.html) et `.fx-st` (onae-formule.js, v=6) à `border-radius:0`, ordinateur et téléphone, 36 fiches. Le reste du site garde ses coins arrondis (consigne du 26/11).
+
 **29/12/2026 (16 h 55) — Liens « N avis » et « Voir les résultats » des fiches (signalé par Guillaume, « ok »)** : ils ouvraient l'accueil, car les fiches ont `<base href="/">` (seo.js) et `href="#reviews"` devenait `/#reviews`. Corrigé dans product-signature.html : un écouteur de clic fait défiler jusqu'à la section, sous le menu. Tout nouveau lien `#…` d'une fiche est couvert. Contrôles : fr/en, mob/pc, 36/36.
 
 **29/12/2026 (15 h 55) — Vidéos dans le carrousel de la Crème de Jour (Guillaume : « le flacon est bon, mets en ligne »)** : ses 3 vidéos (2160x3840, sans voix) recadrées en 3:4, 1080x1440, sans son, couleurs d'origine : texture (2e place, 9 s, coupée), flacon (6e, 3,6 premières secondes ralenties à 6 s, la suite montre des serviettes dans le miroir), étui (9e, 9 s). Champ `gallery_videos` (products.json), rendu dans seo.js, lecture dans product-signature.html : chargée à l'affichage seulement, pause hors écran, le carrousel attend la fin. Signalé : photo principale = pompe noire et autre étiquette, vidéos = pompe blanche et capuchon ; il a répondu que le flacon est bon. Conseillé : refilmer l'étui sur fond uni. Contrôles : 36/36 fr mob et pc.
