@@ -59,7 +59,7 @@
 @media(min-width:1500px){.sig .fx-sh{font-size:16px}.sig .fx-fe{font-size:23px}.sig .fx-fg span{font-size:23px}.sig .fx-tabs button{font-size:17px}}
 @media(max-width:980px){
  .sig .fx .fx-w{display:block;min-height:0}
- .sig .fx-st{aspect-ratio:1/1.1;border-radius:0 0 36px 36px}
+ .sig .fx-st{aspect-ratio:1/1.1;border-radius:0}
  .sig .fx-tx{display:flex;max-width:none;padding:34px 20px 54px}
  .sig .fx-tabs{order:3;margin:26px 0 0;gap:8px}.sig .fx-cs{order:4;margin-top:26px}.sig .fx-nt{order:5;margin-top:24px}
  .sig .fx-tabs button{font-size:13.5px;padding-top:11px}.sig .fx-tabs button small{font-size:9.5px;margin-bottom:4px}
@@ -67,7 +67,7 @@
  .sig .fx-fe{font-size:20px;margin-top:16px}.sig .fx-sh{font-size:14.5px}.sig .fx-ev{font-size:12px}
 }
 /* la scène : une photo, des fils d'or et une loupe, dans le même cadre (.fx-cam) : rien ne peut se décaler */
-.sig .fx-st{position:relative;overflow:hidden;border-radius:0 46px 46px 0;background:radial-gradient(110% 90% at 48% 44%,var(--f0,#fffaf7) 0%,var(--f1,#fdf0ea) 46%,var(--f2,#f7dfd6) 100%);touch-action:pan-y;isolation:isolate;contain:layout paint}
+.sig .fx-st{position:relative;overflow:hidden;border-radius:0;background:radial-gradient(110% 90% at 48% 44%,var(--f0,#fffaf7) 0%,var(--f1,#fdf0ea) 46%,var(--f2,#f7dfd6) 100%);touch-action:pan-y;isolation:isolate;contain:layout paint}
 .sig .fx-cam{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;transition:opacity .7s}
 .sig .fx.im .fx-cam{opacity:1}
 .sig .fx-cam.mv,.sig .fx-cam.mv>.fx-ph,.sig .fx-cam.mv>.fx-mac{will-change:transform}
@@ -103,7 +103,7 @@
 .sig .fx.pl .fx-hi{opacity:1}
 @media(min-width:981px) and (max-width:1240px){.sig .fx-tabs{gap:10px}.sig .fx-tabs button{font-size:13.5px}}
 @media(max-width:980px){
- .sig .fx-st{aspect-ratio:1/1.1;border-radius:0 0 36px 36px}
+ .sig .fx-st{aspect-ratio:1/1.1;border-radius:0}
  .sig .fx-m{width:28px;height:28px;margin:-14px 0 0 -14px;font-size:12px;line-height:28px}
  .sig .fx-hi{left:50%;transform:translateX(-50%);bottom:12px;font-size:9px}
 }

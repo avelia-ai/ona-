@@ -37,7 +37,7 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 - Toujours en français, réponses courtes : il lit sur son téléphone. Attend un rendu **haut de gamme, premium, désirable, « effet waouh »**.
 - **Montrer avant de mettre en ligne** (captures ou vidéo, ordinateur + téléphone) et attendre son « ok », puis pousser. Pas d'allers-retours inutiles.
 - **Uniquement ses photos** : jamais de matière redessinée, recréée, recolorée ou empruntée à un autre soin. Agrandissement par IA : oui pour les textures et les flacons, **jamais** pour les visages ni les avant/après.
-- Peu de texte et en grand sur les visuels de carrousel. Pas d'encadrés ni d'arches dorées autour des photos ; fonds blancs, jonctions entre sections sans limite de couleur visible. Coins arrondis partout.
+- Peu de texte et en grand sur les visuels de carrousel. Pas d'encadrés ni d'arches dorées autour des photos ; fonds blancs, jonctions entre sections sans limite de couleur visible. Coins arrondis partout, sauf le visuel de « La formule » sur les fiches : coins droits (29/12).
 - **Refusé, ne pas reproposer** : hero « Geeyom + offre », bloc « Créé par Geeyom » sur la fiche, « Pensés aussi pour vous », page Nouveautés, Box, 3D/motion dans « Vos bénéfices », promesse à délai (« en 3 semaines ») en axe de marque, prix dans le hero, coffret offert dès 60 €, livraison en Afrique, axe « stress » ou « besoin de mieux ».
 
 ## Règles de contenu
@@ -55,7 +55,7 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 - Railway : projet `e14a04c1-c9ab-4da1-91f9-00ef2610867c`, service `efedf70a-8f1a-4e05-9235-87c3f13d5504`, volume `/data` (`DATA_DIR`).
 - Domaine onaeparis.fr acheté chez OVH, **DNS chez Cloudflare** (`www` = CNAME Railway en « DNS only », ne pas le passer en « Proxied »). onaecosmetics.fr est perdu (IONOS, 18/12), ne pas chercher à le récupérer. Ne jamais toucher aux enregistrements mail (MX, SPF, DKIM, DMARC, autodiscover). E-mail : contact@onaeparis.fr, envois par Brevo.
 - **Cache 24 h sur les images** → image remplacée = nouveau nom de fichier. Script du navigateur modifié = `?v=` +1 partout où il est appelé.
-- Versions au 28/12 : products.json?v=316 · onae-menu 62 · cart 16 · bar 9 · onae-exit 15 · onae-cookies 6 · onae-stats 4 · onae-noel 12 · onae-formule 5 · onae-film 1 · onae-scenes 1 · onae-jauges 1 · onae-4x 2 · `OG_V` 11 · cart-<id>.jpg 8 (10/11 dans le Journal) · card 7/9 · bar-hd 9.
+- Versions au 28/12 : products.json?v=316 · onae-menu 62 · cart 16 · bar 9 · onae-exit 15 · onae-cookies 6 · onae-stats 4 · onae-noel 12 · onae-formule 6 · onae-film 1 · onae-scenes 1 · onae-jauges 1 · onae-4x 2 · `OG_V` 11 · cart-<id>.jpg 8 (10/11 dans le Journal) · card 7/9 · bar-hd 9.
 
 ## Architecture
 - Site statique + `server.js` (Node, sans dépendance). `products.json` = catalogue (prix, formules, textes, galerie, INCI). Nouveau script du navigateur → l'ajouter à `PUBLIC_JS` (server.js), sinon 404. JSON publics : products.json, journal.json. `.md`, `scratchpad/`, `private/` ne sont jamais servis.

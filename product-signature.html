@@ -509,7 +509,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 /* ── « La formule » (26/12) : uniquement nos photos, animées en direct (onae-film.js), un plan par actif ── */
 .sig .lq{position:relative;overflow:hidden;color:#4a2030;background:linear-gradient(180deg,#fffdfb,var(--mL))}
 .sig .lq .w{max-width:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:0;align-items:stretch;min-height:clamp(720px,94vh,1000px)}
-.sig .go{position:relative;overflow:hidden;background:var(--mT);border-radius:0 44px 44px 0;touch-action:pan-y;cursor:default}
+.sig .go{position:relative;overflow:hidden;background:var(--mT);border-radius:0;touch-action:pan-y;cursor:default}
 .sig .go .mtp{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;max-width:none;transform-origin:0 0}
 .sig .go .mtp.m{height:auto;object-fit:fill;transition:transform 2.6s cubic-bezier(.35,.05,.15,1),opacity .9s,width 2.6s cubic-bezier(.35,.05,.15,1);will-change:transform}
 .sig .go canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
@@ -529,7 +529,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .sig .al .br{background:linear-gradient(90deg,#c9a063,#8a2a4b)}
 .sig .nt2{color:#8a6673}
 @media(min-width:1500px){.sig .al b{font-size:31px}.sig .al .q small{font-size:14px}.sig .al .d em{font-size:22px}.sig .al .d p{font-size:16px}.sig .al .d small,.sig .nt2{font-size:13px}.sig .mtk{font-size:22px;padding:13px 24px 14px 19px}}
-@media(max-width:980px){.sig .lq .w{display:block;min-height:0;padding:0}.sig .go{aspect-ratio:1/1.06;border-radius:0 0 34px 34px;margin:0}.sig .lt{display:block;max-width:none;padding:34px 20px 58px}.sig .mtk{left:14px;bottom:14px;max-width:calc(100% - 28px);font-size:15px;padding:8px 15px 9px 12px;gap:9px}}
+@media(max-width:980px){.sig .lq .w{display:block;min-height:0;padding:0}.sig .go{aspect-ratio:1/1.06;border-radius:0;margin:0}.sig .lt{display:block;max-width:none;padding:34px 20px 58px}.sig .mtk{left:14px;bottom:14px;max-width:calc(100% - 28px);font-size:15px;padding:8px 15px 9px 12px;gap:9px}}
 @media(prefers-reduced-motion:reduce){.sig .go .mtp.m{transition:none}}
 
 /* carrousel photo : identique aux autres fiches (product.html) */
