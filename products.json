@@ -10350,6 +10350,11 @@
     "creme-jour-hydratante-anti-age-9.jpg",
     "creme-jour-hydratante-anti-age-10.jpg"
    ],
+   "gallery_videos": [
+    {"src": "video-creme-jour-hydratante-anti-age-texture.mp4", "at": 1, "sec": 9, "alt": "La texture en vidéo"},
+    {"src": "video-creme-jour-hydratante-anti-age-flacon.mp4", "at": 5, "sec": 6, "alt": "Le flacon en vidéo"},
+    {"src": "video-creme-jour-hydratante-anti-age-etui.mp4", "at": 8, "sec": 9.1, "alt": "Le flacon et son étui en vidéo"}
+   ],
    "volume": "50 ml",
    "origin": "Paris",
    "rating": 0,

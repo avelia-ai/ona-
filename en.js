@@ -76,7 +76,7 @@ module.exports = function (ROOT, seo) {
   const hasPage = p => { const pg = pageOf(p); return PAGESET.has(pg) || /^\/produits\/[a-z0-9-]+$/.test(pg); };
 
   /* ---------- Catalogue anglais : chaque texte du catalogue passe par le dictionnaire ---------- */
-  const SKIP = new Set(['id', 'slug', 'image', 'images', 'gallery', 'gallery_lead', 'img', 'url', 'href', 'category', 'gamme', 'add_id', 'product_images', 'items', 'c', 'drop', 'page_bg', 'gallery_gradient', 'ingredients_full', 'box_items', 'popular', 'tag_color', 'color', 'bg', 'x', 'y', 'icon']);
+  const SKIP = new Set(['id', 'slug', 'image', 'images', 'gallery', 'gallery_lead', 'src', 'img', 'url', 'href', 'category', 'gamme', 'add_id', 'product_images', 'items', 'c', 'drop', 'page_bg', 'gallery_gradient', 'ingredients_full', 'box_items', 'popular', 'tag_color', 'color', 'bg', 'x', 'y', 'icon']);
   function deep(v, k) {
     if (typeof v === 'string') return SKIP.has(k) || /^(https?:|\/|[\w-]+\.(jpe?g|png|webp|svg|mp4))/.test(v) ? v : tr(v);
     if (Array.isArray(v)) return SKIP.has(k) ? v : v.map(x => deep(x, k));

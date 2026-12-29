@@ -538,6 +538,8 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .sig .gallery-slide.active{opacity:1;pointer-events:auto;z-index:1}
 .sig .gallery-slide img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0;transform:scale(1.05);transition:transform 7s cubic-bezier(.25,.1,.25,1)}
 .sig .gallery-slide.active img{transform:scale(1)}
+.sig .gallery-slide video{width:100%;height:100%;object-fit:cover;display:block;border-radius:0;background:transparent}
+.sig .pd-thumbs button{position:relative}.sig .pd-thumbs .vp{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(255,255,255,.88)}.sig .pd-thumbs .vp::after{content:"";position:absolute;left:12px;top:9px;border:solid transparent;border-width:6px 0 6px 9px;border-left-color:#141414}
 .sig .gallery-dots{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:3;transition:bottom .4s}
 .sig .gallery-dots span{position:relative;width:28px;height:2px;background:rgba(20,20,20,.15);cursor:pointer;overflow:hidden;border-radius:1px}
 .sig .gallery-dots span::after{content:"";position:absolute;inset:0;background:#c9556e;transform:scaleX(0);transform-origin:left}
@@ -1002,14 +1004,18 @@ new IntersectionObserver(E=>{const e=E[0],y=e.intersectionRatio>.22||e.isInterse
 
 /* carrousel photo de la fiche (le même que sur les autres soins : photos, fondu, points, miniatures) */
 {const g=$('#gallery'),sl=g?[...g.querySelectorAll('.gallery-slide')]:[],dt=g?[...g.querySelectorAll('.gallery-dots span')]:[],th=[...document.querySelectorAll('.pd-thumbs button')],MS=5500,N=sl.length;
-const load=i=>{const m=sl[(i+N)%N].querySelector('img');if(m.dataset.src){m.src=m.dataset.src;delete m.dataset.src}};
+const vid=i=>sl[i].querySelector('video');let seen=1;
+const play=i=>{const v=vid(i);if(!v||!seen||matchMedia('(prefers-reduced-motion:reduce)').matches)return;if(!v.src)v.src=v.dataset.src;v.muted=true;const q=v.play();if(q)q.catch(()=>{})};
+const load=i=>{const m=sl[(i+N)%N].querySelector('img,video');if(m.tagName==='VIDEO'){if(!m.poster)m.poster=m.dataset.poster;return}if(m.dataset.src){m.src=m.dataset.src;delete m.dataset.src}};
 if(N>1){let c=0,tm=0,tx=0,ty=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;g.style.setProperty('--slide-ms',MS+'ms');
-const go=n=>{sl[c].classList.remove('active');c=(n+N)%N;load(c);load(c+1);load(c-1);sl[c].classList.add('active');dt.forEach((d,i)=>{d.classList.remove('active','done');void d.offsetWidth;if(i<c)d.classList.add('done');if(i===c)d.classList.add('active')});th.forEach((t,i)=>t.classList.toggle('on',i===c));
+const len=i=>vid(i)?vid(i).dataset.sec*1e3:MS;
+const go=n=>{const o=c;sl[c].classList.remove('active');c=(n+N)%N;if(vid(o)&&o!==c)vid(o).pause();load(c);load(c+1);load(c-1);sl[c].classList.add('active');g.style.setProperty('--slide-ms',len(c)+'ms');if(vid(c)){if(o!==c)try{vid(c).currentTime=0}catch(e){}if(calm)vid(c).controls=true,vid(c).src||(vid(c).src=vid(c).dataset.src);play(c)}dt.forEach((d,i)=>{d.classList.remove('active','done');void d.offsetWidth;if(i<c)d.classList.add('done');if(i===c)d.classList.add('active')});th.forEach((t,i)=>t.classList.toggle('on',i===c));
 const b=document.querySelector('.pd-thumbs'),on=b&&b.children[c];if(on&&b.scrollWidth>b.clientWidth){const l=on.offsetLeft-b.offsetLeft,r=l+on.offsetWidth;if(l<b.scrollLeft||r>b.scrollLeft+b.clientWidth)b.scrollTo({left:Math.max(0,l-(b.clientWidth-on.offsetWidth)/2)})}};
-const auto=()=>{clearInterval(tm);if(!calm)tm=setInterval(()=>{if(!document.hidden)go(c+1)},MS)},to=n=>{go(n);auto()};
+const auto=()=>{clearTimeout(tm);if(!calm)tm=setTimeout(()=>{if(!document.hidden)go(c+1);auto()},len(c))},to=n=>{go(n);auto()};
 th.forEach((t,i)=>t.onclick=()=>to(i));dt.forEach((d,i)=>d.onclick=()=>to(i));g.querySelector('.gallery-prev').onclick=()=>to(c-1);g.querySelector('.gallery-next').onclick=()=>to(c+1);
 g.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});g.addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-tx,y=e.changedTouches[0].clientY-ty;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y))to(c+(x<0?1:-1))},{passive:true});
-if(matchMedia('(hover:hover)').matches){g.onmouseenter=()=>{clearInterval(tm);g.classList.add('paused')};g.onmouseleave=()=>{g.classList.remove('paused');to(c)}}
+if(matchMedia('(hover:hover)').matches){g.onmouseenter=()=>{clearTimeout(tm);g.classList.add('paused')};g.onmouseleave=()=>{g.classList.remove('paused');to(c)}}
+if(sl.some((_,i)=>vid(i)))new IntersectionObserver(E=>{seen=E[0].isIntersecting;if(vid(c))seen?play(c):vid(c).pause()},{threshold:.1}).observe(g);
 to(0)}}
 const S=()=>{const r=$('#buy').getBoundingClientRect();{const o=r.bottom<0;$('#sk').classList.toggle('on',o);$('#sk').classList.toggle('visible',o)}};addEventListener('scroll',S,{passive:true});S();
 
