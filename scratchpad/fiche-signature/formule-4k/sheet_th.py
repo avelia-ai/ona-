@@ -16,6 +16,7 @@ creme-contour-cannabidiol fbeeed,f4dcdb,e8c0c2
 creme-contour-yeux-lissante fff7f8,fae6ea,efccd4
 creme-jour-hydratante-anti-age fffbef,fbf0cd,f2dda3
 soin-hydratant-cheveux-boucles fffbef,fbf0cd,f2dda3
+serum-cuir-chevelu-revitalisant fffbef,fbf0cd,f2dda3
 creme-anti-rides-acide-hyaluronique f8f4fe,e9e0f8,d3c3ed
 creme-alternative-retinol fcf2e2,f5e3c8,e9cda4""".splitlines())
 hx=lambda s:np.float32([int(s[j:j+2],16) for j in(4,2,0)])

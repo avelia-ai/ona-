@@ -70,6 +70,7 @@ TH={ # lumière de la scène : centre, milieu, bords · ombre · bords du verre
  'serum-alternatif-retinol':['#fdf8ef','#f8ecd8','#eed9b6','#5d4423'],'peeling-visage-aha':['#fff7f7','#fbe3e6','#f1c6ce','#6b2a3a'],
  'serum-niacinamide':['#fdf5fa','#f5dfeb','#e6bfd4','#5a2a4c'],'serum-hydratant-reparateur':['#fffaf8','#fdeee9','#f7dad2','#6b2a36'],
  'creme-contour-cannabidiol':['#fbeeed','#f4dcdb','#e8c0c2','#6a2c3a'],
+ 'serum-cuir-chevelu-revitalisant':['#fffbef','#fbf0cd','#f2dda3','#6b4a14'],
  'soin-hydratant-cheveux-boucles':['#fffbef','#fbf0cd','#f2dda3','#6b4a14'],
  'creme-onctueuse-nourrissante':['#fbeeed','#f4dcdb','#e8c0c2','#6a2c3a'],'creme-contour-yeux-lissante':['#fff7f8','#fae6ea','#efccd4','#6b2a3a'],'creme-jour-hydratante-anti-age':['#fffbef','#fbf0cd','#f2dda3','#6b4a14'],'creme-anti-rides-acide-hyaluronique':['#f8f4fe','#e9e0f8','#d3c3ed','#3b2d63'],'creme-alternative-retinol':['#fcf2e2','#f5e3c8','#e9cda4','#63431c']}
 M={
@@ -97,6 +98,8 @@ M={
    dict(r=[[.225,.430,.040],[.322,.362,.028]],l=[.270,.400,2.0],m=[.365,.470]),dict(r=[[.335,.610,.036],[.425,.637,.024]],l=[.375,.615,2.1],m=[.475,.555]),dict(p=1,l=[.560,.290,1.9],m=[.520,.180]),dict(r=[[.610,.425,.034],[.700,.365,.024]],l=[.655,.395,2.1],m=[.600,.525])]),
  'soin-hydratant-cheveux-boucles':dict(macro=[.44,.55,.46],alt="un soin crème blanc, dense et brillant",A=[
    dict(r=[[.195,.505,.040],[.275,.435,.026]],l=[.230,.475,2.0],m=[.345,.525]),dict(p=1,l=[.640,.325,1.9],m=[.550,.270]),dict(r=[[.560,.665,.036],[.690,.607,.026]],l=[.620,.640,2.1],m=[.600,.540])]),
+ 'serum-cuir-chevelu-revitalisant':dict(macro=[.47,.44,.42],alt="un gel limpide, animé de bulles rondes",A=[
+   dict(r=[[.540,.455,.078]],l=[.535,.450,1.75],m=[.700,.385]),dict(r=[[.217,.541,.038]],l=[.225,.548,2.1],m=[.175,.665]),dict(r=[[.506,.330,.038],[.555,.362,.021]],l=[.518,.338,2.1],m=[.640,.175]),dict(p=1,l=[.800,.740,1.9],m=[.860,.760])]),
  'creme-contour-yeux-lissante':dict(macro=[.38,.50,.46],alt="une crème blanche, soyeuse et satinée",A=[
    dict(p=1,l=[.235,.410,2.0],m=[.115,.45]),dict(r=[[.440,.350,.036],[.550,.300,.026]],l=[.480,.330,2.1],m=[.42,.455]),dict(r=[[.505,.535,.036],[.580,.520,.024]],l=[.530,.530,2.1],m=[.63,.44]),dict(r=[[.300,.720,.042],[.405,.690,.028]],l=[.345,.700,2.0],m=[.40,.595])]),
  'creme-jour-hydratante-anti-age':dict(macro=[.42,.50,.46],alt="une crème blanche, dense et finement striée",A=[
