@@ -8,7 +8,7 @@ sys.path.insert(0,'/home/claude/tx')
 from PIL import Image,ImageCms
 Image.MAX_IMAGE_PIXELS=None
 R='/home/claude/ona-/';H='/home/claude/tx/hd/'
-M={'creme-anti-age-peptides':'n','creme-contour-yeux-peptides':'n','serum-vitamine-c-boost':'n','serum-alternatif-retinol':'n','serum-hydratant-reparateur':'n','creme-onctueuse-nourrissante':'n','creme-alternative-retinol':'n','creme-anti-rides-acide-hyaluronique':'n','creme-jour-hydratante-anti-age':'n','creme-contour-yeux-lissante':'n',
+M={'creme-anti-age-peptides':'n','serum-contour-yeux-retinol':'n','creme-contour-yeux-peptides':'n','serum-vitamine-c-boost':'n','serum-alternatif-retinol':'n','serum-hydratant-reparateur':'n','creme-onctueuse-nourrissante':'n','creme-alternative-retinol':'n','creme-anti-rides-acide-hyaluronique':'n','creme-jour-hydratante-anti-age':'n','creme-contour-yeux-lissante':'n',
    'peeling-visage-aha':'v','serum-niacinamide':'v','gel-contour-yeux-hydratation-booster':'v','serum-gelee-prebiotiques':'p','serum-booster-cafeine':'p','serum-correcteur-pigmentation':'p'}
 def ouvre(p):
     im=Image.open(p);ic=im.info.get('icc_profile')

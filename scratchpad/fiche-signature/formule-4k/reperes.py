@@ -66,6 +66,7 @@ TH={ # lumière de la scène : centre, milieu, bords · ombre · bords du verre
  'serum-gelee-prebiotiques':['#fbf8ff','#ece4fa','#d8c9f0','#3b2d63'],'serum-booster-cafeine':['#f6fbff','#e1edfa','#c2daf2','#1f3f63'],
  'gel-contour-yeux-hydratation-booster':['#f6fbff','#e1edfa','#c2daf2','#1f3f63'],
  'serum-vitamine-c-boost':['#fffaf0','#fbebcc','#f1d6a2','#6b4a14'],'serum-correcteur-pigmentation':['#fdf3ea','#f6e2d2','#eccbb4','#6b4029'],
+ 'serum-contour-yeux-retinol':['#fdf8ef','#f8ecd8','#eed9b6','#5d4423'],
  'serum-alternatif-retinol':['#fdf8ef','#f8ecd8','#eed9b6','#5d4423'],'peeling-visage-aha':['#fff7f7','#fbe3e6','#f1c6ce','#6b2a3a'],
  'serum-niacinamide':['#fdf5fa','#f5dfeb','#e6bfd4','#5a2a4c'],'serum-hydratant-reparateur':['#fffaf8','#fdeee9','#f7dad2','#6b2a36'],
  'creme-onctueuse-nourrissante':['#fbeeed','#f4dcdb','#e8c0c2','#6a2c3a'],'creme-contour-yeux-lissante':['#fff7f8','#fae6ea','#efccd4','#6b2a3a'],'creme-jour-hydratante-anti-age':['#fffbef','#fbf0cd','#f2dda3','#6b4a14'],'creme-anti-rides-acide-hyaluronique':['#f8f4fe','#e9e0f8','#d3c3ed','#3b2d63'],'creme-alternative-retinol':['#fcf2e2','#f5e3c8','#e9cda4','#63431c']}
@@ -88,6 +89,8 @@ M={
    dict(r=[[.895,.247,.032]],l=[.845,.262,2.1],m=[.93,.36]),dict(r=[[.268,.733,.042],[.388,.722,.030]],l=[.325,.722,2.0],m=[.445,.665]),dict(r=[[.455,.200,.040],[.300,.262,.032]],l=[.385,.232,2.0],m=[.445,.33]),dict(p=1,l=[.430,.570,1.9],m=[.62,.60])]),
  'creme-contour-yeux-peptides':dict(macro=[.36,.46,.44],alt="une crème rose tendre, lisse et soyeuse",A=[
    dict(r=[[.262,.362,.040],[.372,.335,.028]],l=[.305,.360,2.0],m=[.375,.435]),dict(r=[[.470,.500,.036],[.572,.485,.026]],l=[.515,.490,2.1],m=[.625,.565]),dict(p=1,l=[.270,.670,1.9],m=[.19,.70])]),
+ 'serum-contour-yeux-retinol':dict(macro=[.42,.56,.46],alt="une émulsion blanche, fluide et satinée",A=[
+   dict(r=[[.165,.565,.040],[.262,.528,.028]],l=[.205,.555,2.0],m=[.300,.630]),dict(r=[[.615,.355,.034],[.525,.430,.026]],l=[.575,.385,2.0],m=[.690,.420]),dict(r=[[.600,.695,.030],[.512,.752,.024]],l=[.560,.720,2.0],m=[.480,.655]),dict(p=1,l=[.850,.400,1.9],m=[.800,.240])]),
  'creme-contour-yeux-lissante':dict(macro=[.38,.50,.46],alt="une crème blanche, soyeuse et satinée",A=[
    dict(p=1,l=[.235,.410,2.0],m=[.115,.45]),dict(r=[[.440,.350,.036],[.550,.300,.026]],l=[.480,.330,2.1],m=[.42,.455]),dict(r=[[.505,.535,.036],[.580,.520,.024]],l=[.530,.530,2.1],m=[.63,.44]),dict(r=[[.300,.720,.042],[.405,.690,.028]],l=[.345,.700,2.0],m=[.40,.595])]),
  'creme-jour-hydratante-anti-age':dict(macro=[.42,.50,.46],alt="une crème blanche, dense et finement striée",A=[
