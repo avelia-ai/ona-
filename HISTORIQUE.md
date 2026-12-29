@@ -5,6 +5,8 @@
 
 ---
 
+**29/12/2026 (15 h 55) — Vidéos dans le carrousel de la Crème de Jour (Guillaume : « le flacon est bon, mets en ligne »)** : ses 3 vidéos (2160x3840, sans voix) recadrées en 3:4, 1080x1440, sans son, couleurs d'origine : texture (2e place, 9 s, coupée), flacon (6e, 3,6 premières secondes ralenties à 6 s, la suite montre des serviettes dans le miroir), étui (9e, 9 s). Champ `gallery_videos` (products.json), rendu dans seo.js, lecture dans product-signature.html : chargée à l'affichage seulement, pause hors écran, le carrousel attend la fin. Signalé : photo principale = pompe noire et autre étiquette, vidéos = pompe blanche et capuchon ; il a répondu que le flacon est bon. Conseillé : refilmer l'étui sur fond uni. Contrôles : 36/36 fr mob et pc.
+
 **28/12/2026 (18 h 20) — Texture de la Crème Contour des Yeux aux Peptides reçue** (6030x8000, crème rose, photo molle) : base.py 'n' (Real-ESRGAN, 4 min), fin2.py sans développement (couleurs d'origine), silhouette par la saturation comme la Crème Peptides ; repères sur les plis, glycérine sur le contour. Captures montrées, « ok » à 18 h 32, mis en ligne (17 soins sur 36).
 
 **28/12/2026 (18 h) — Texture du Sérum Contour des Yeux Hydratation Booster reçue** (6030x8000, gel limpide à bulles) : base.py 'v', fin2.py gel .14, expo .70, bord resserré par serre() (l'ombre portée était prise dans la silhouette) et lissé à 13 ; repères sur de vraies bulles, thé blanc & sauge sur le contour. Captures montrées, « ok » à 18 h 16, mis en ligne (16 soins sur 36).
