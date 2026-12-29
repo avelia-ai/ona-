@@ -1017,6 +1017,8 @@ g.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clie
 if(matchMedia('(hover:hover)').matches){g.onmouseenter=()=>{clearTimeout(tm);g.classList.add('paused')};g.onmouseleave=()=>{g.classList.remove('paused');to(c)}}
 if(sl.some((_,i)=>vid(i)))new IntersectionObserver(E=>{seen=E[0].isIntersecting;if(vid(c))seen?play(c):vid(c).pause()},{threshold:.1}).observe(g);
 to(0)}}
+/* liens internes (#reviews, #res) : la page a <base href="/">, sans ceci ils ouvrent l'accueil */
+addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('a[href^="#"]');if(!l||e.defaultPrevented)return;const id=l.getAttribute('href').slice(1),t=id&&document.getElementById(id);if(!t)return;e.preventDefault();const h=document.querySelector('header'),o=h&&/sticky|fixed/.test(getComputedStyle(h).position)?h.offsetHeight:0;scrollTo({top:t.getBoundingClientRect().top+scrollY-o,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 const S=()=>{const r=$('#buy').getBoundingClientRect();{const o=r.bottom<0;$('#sk').classList.toggle('on',o);$('#sk').classList.toggle('visible',o)}};addEventListener('scroll',S,{passive:true});S();
 
 /* avis publiés */
