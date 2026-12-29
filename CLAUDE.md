@@ -11,6 +11,7 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 3. **Google (28/12)** : icône du site en ligne (`favicon.ico`, `favicon-96.png`, `icon-192/512.png`, `apple-touch-icon.png`, `site.webmanifest`, balises dans `headTags` de seo.js ; adresses à ne jamais renommer ; sources `scratchpad/icones/`, A = logo ONAĒ retenu ; à refaire si le logo change). En ligne aussi (« Ok », 14 h 21) : titre de l'accueil « Onaé : cosmétiques pour peaux en burn-out | Onaé Paris », alternateName « onaeparis.fr », un seul h1 sur routine.html. `/routine.html` retirée du sitemap et en noindex (28/12) : ouverte sans `?r=`, elle renvoie vers `/#routines`. À faire par lui : lien du site en bio TikTok/YouTube, Search Console (www.onaeparis.fr, sitemap, indexation), marque « Onaé » à l'INPI classe 3 (onaecare.com vend sous le même nom), liens exacts de ses comptes.
 
 4 bis. **Vidéos sur les fiches** (en ligne le 29/12, Guillaume : « le flacon est bon, mets en ligne ») : 3 vidéos muettes de la Crème de Jour dans le carrousel photo (texture en 2e, flacon en 6e, étui en 9e). Autre soin : champ `gallery_videos` de products.json (`src`, `at`, `sec`, `alt`) + `<src>.jpg` et `<src>-mini.jpg`, 3:4, 1080x1440, sans son, traduction de `alt` dans i18n/en.json.
+4. **En attente de son « ok »** (29/12, branche `texture-soin-3-en-1`, PAS en ligne) : texture du Soin Hydratant 3 en 1 Cheveux Bouclés (`soin-hydratant-cheveux-boucles`), lumière jaune o·hydraline → 20 soins sur 36, premier soin cheveux. À son accord : fusionner, passer à 12 soins cheveux restants.
 5. **Nouveaux flacons** (branche `flacons-nouveau-logo`) : refonte avec son logo goutte, pas de noir (« je préfère clairs, voire blancs »), 3 versions claires montrées, attend son choix → `scratchpad/flacons/LISEZMOI.md` sur cette branche.
 
 **Guillaume doit encore**
@@ -24,6 +25,7 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 - Économie du rituel : 37,98 € au panier (prix barrés) contre 17,98 € sur la fiche (soins achetés séparément). Proposé d'aligner le panier sur 17,98 €.
 - Adresse de produit inconnue = bannière d'accueil en boucle (mettre `/banniere-noel-peptides.html` en chemin absolu dans index.html).
 - Durée d'un flacon (`days`) inconnue pour tout ce qui n'est pas un sérum.
+- Crème au Cannabidiol, « moins de rougeurs dès l'application » : effet immédiat sans preuve, correction proposée le 29/12, il a répondu « non » : ne pas reproposer.
 - Royaume-Uni ouvert à la vente : notification SCPN + TVA HMRC à faire par lui.
 
 **Bientôt**
