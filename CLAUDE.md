@@ -4,19 +4,18 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 **Ce fichier = l'état actuel, à lire en entier. `HISTORIQUE.md` = tout le détail daté** (chaque chantier, ses raisons, ses mots exacts) : avant de toucher à une section, `grep -n "nom de la section" HISTORIQUE.md`. En cas de contradiction, ce fichier fait foi. Tenir les deux à jour : l'état ici (court), le récit daté en haut de HISTORIQUE.md.
 
 # ⚑ REPRENDRE ICI — 29/12/2026
-**En ligne sur `main` (28/12, Guillaume : « ok + corrections »)** : « La formule » sur les 36 fiches, **18 soins avec leur photo de texture** (dernier : Sérum Contour des Yeux alternatif au Rétinol, 29/12, 17 h), 18 avec le film de leurs photos ; lettres « y »/« q » du nom de l'actif entières ; phrase de la Crème Anti-rides corrigée. Branche `en-attente-28-12` fusionnée, plus rien n'y attend.
+**En ligne sur `main` (28/12, Guillaume : « ok + corrections »)** : « La formule » sur les 36 fiches, **19 soins avec leur photo de texture** (dernier : Crème Contour des Yeux au Cannabidiol, 29/12, 17 h 46), 17 avec le film de leurs photos ; lettres « y »/« q » du nom de l'actif entières ; phrase de la Crème Anti-rides corrigée. Branche `en-attente-28-12` fusionnée, plus rien n'y attend.
 1. **Liste d'ingrédients à vérifier par Guillaume** : Crème de Jour et Crème Anti-rides à l'Acide Hyaluronique ont exactement la même INCI sur le site ; comparer aux étiquettes.
 2. **Nouveau logo** : recherche en cours, rien de validé → `scratchpad/logo/LISEZMOI.md` (dernières propositions : L'onde, La goutte liquide ; attend son avis).
 
 3. **Google (28/12)** : icône du site en ligne (`favicon.ico`, `favicon-96.png`, `icon-192/512.png`, `apple-touch-icon.png`, `site.webmanifest`, balises dans `headTags` de seo.js ; adresses à ne jamais renommer ; sources `scratchpad/icones/`, A = logo ONAĒ retenu ; à refaire si le logo change). En ligne aussi (« Ok », 14 h 21) : titre de l'accueil « Onaé : cosmétiques pour peaux en burn-out | Onaé Paris », alternateName « onaeparis.fr », un seul h1 sur routine.html. `/routine.html` retirée du sitemap et en noindex (28/12) : ouverte sans `?r=`, elle renvoie vers `/#routines`. À faire par lui : lien du site en bio TikTok/YouTube, Search Console (www.onaeparis.fr, sitemap, indexation), marque « Onaé » à l'INPI classe 3 (onaecare.com vend sous le même nom), liens exacts de ses comptes.
 
 4 bis. **Vidéos sur les fiches** (en ligne le 29/12, Guillaume : « le flacon est bon, mets en ligne ») : 3 vidéos muettes de la Crème de Jour dans le carrousel photo (texture en 2e, flacon en 6e, étui en 9e). Autre soin : champ `gallery_videos` de products.json (`src`, `at`, `sec`, `alt`) + `<src>.jpg` et `<src>-mini.jpg`, 3:4, 1080x1440, sans son, traduction de `alt` dans i18n/en.json.
-4. **En attente de son « ok »** (29/12, branche `texture-contour-cannabidiol`, PAS en ligne) : texture de la Crème Contour des Yeux au Cannabidiol, lumière rose o·répare → 19 soins sur 36. À son accord : fusionner, retirer ce soin de la liste des photos à envoyer.
 5. **Nouveaux flacons** (branche `flacons-nouveau-logo`) : refonte avec son logo goutte, pas de noir (« je préfère clairs, voire blancs »), 3 versions claires montrées, attend son choix → `scratchpad/flacons/LISEZMOI.md` sur cette branche.
 
 **Guillaume doit encore**
 1. Regarder la fluidité de « La formule » sur son téléphone (`/produits/serum-vitamine-c-boost`, `/produits/creme-anti-age-peptides`). Jamais vérifiée sur un vrai appareil.
-2. Envoyer les **photos de texture** (taille d'origine) des 18 soins restants, en commençant par la Crème Contour des Yeux au Cannabidiol : creme-contour-cannabidiol, les 3 patchs, brume-visage-prebiotiques-acide-hyaluronique, et les 13 soins cheveux.
+2. Envoyer les **photos de texture** (taille d'origine) des 17 soins restants : les 3 patchs, brume-visage-prebiotiques-acide-hyaluronique, et les 13 soins cheveux.
 3. Envoyer une autre photo de texture pour la Crème Peptides **ou** la Crème alternative au Rétinol (même cliché, l'un rose, l'autre blanc) et, s'il l'a, l'original pleine taille de la texture du Sérum Peptides (le dépôt n'a que 1200 px).
 4. Dire si le bloc « Votre rituel, en 4 fois » (PayPal) s'affiche bien sur une fiche et dans le panier depuis la France.
 

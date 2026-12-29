@@ -5,7 +5,7 @@
 
 ---
 
-**29/12/2026 (18 h) — Texture de la Crème Contour des Yeux au Cannabidiol reçue** (6030x8000, crème blanche en goutte) : base.py 'n' (4 min 30), fin2.py expo .62, nb .10, silhouette par neutre() (serre() se trompait en bas et rognait la pointe) puis lissée sauf la pointe ; repères sur les plis, aloe vera sur le contour. Branche `texture-contour-cannabidiol`, captures montrées.
+**29/12/2026 (17 h 46) — Texture de la Crème Contour des Yeux au Cannabidiol reçue** (6030x8000, crème blanche en goutte) : base.py 'n' (4 min 30), fin2.py expo .62, nb .10, silhouette par neutre() (serre() se trompait en bas et rognait la pointe) puis lissée sauf la pointe ; repères sur les plis, aloe vera sur le contour. Captures montrées, « ok », mis en ligne (19 soins sur 36).
 
 **29/12/2026 (17 h 20) — « La formule » : visuel à coins droits (Guillaume : « les coins des photos ne doivent pas être arrondis », « ok »)** : `.go` (product-signature.html) et `.fx-st` (onae-formule.js, v=6) à `border-radius:0`, ordinateur et téléphone, 36 fiches. Le reste du site garde ses coins arrondis (consigne du 26/11).
 
