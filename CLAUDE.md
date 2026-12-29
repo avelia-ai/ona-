@@ -3,7 +3,8 @@
 Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.fr**
 **Ce fichier = l'état actuel, à lire en entier. `HISTORIQUE.md` = tout le détail daté** (chaque chantier, ses raisons, ses mots exacts) : avant de toucher à une section, `grep -n "nom de la section" HISTORIQUE.md`. En cas de contradiction, ce fichier fait foi. Tenir les deux à jour : l'état ici (court), le récit daté en haut de HISTORIQUE.md.
 
-# ⚑ REPRENDRE ICI — 28/12/2026
+# ⚑ REPRENDRE ICI — 29/12/2026
+**29/12 : reprise dans une nouvelle conversation.** Rien de nouveau en ligne depuis le 28/12, 18 h 32. Deux accords attendus de Guillaume : la texture du point 4 (captures déjà montrées : `scratchpad/captures-contour-retinol/`) et le flacon du point 5.
 **En ligne sur `main` (28/12, Guillaume : « ok + corrections »)** : « La formule » sur les 36 fiches, **17 soins avec leur photo de texture** (dernier : Crème Contour des Yeux aux Peptides, 28/12, 18 h 32), 19 avec le film de leurs photos ; lettres « y »/« q » du nom de l'actif entières ; phrase de la Crème Anti-rides corrigée. Branche `en-attente-28-12` fusionnée, plus rien n'y attend.
 1. **Liste d'ingrédients à vérifier par Guillaume** : Crème de Jour et Crème Anti-rides à l'Acide Hyaluronique ont exactement la même INCI sur le site ; comparer aux étiquettes.
 2. **Nouveau logo** : recherche en cours, rien de validé → `scratchpad/logo/LISEZMOI.md` (dernières propositions : L'onde, La goutte liquide ; attend son avis).
