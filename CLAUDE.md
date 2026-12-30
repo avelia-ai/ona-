@@ -4,9 +4,8 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 **Ce fichier = l'état actuel, à lire en entier. `HISTORIQUE.md` = tout le détail daté** (chaque chantier, ses raisons, ses mots exacts) : avant de toucher à une section, `grep -n "nom de la section" HISTORIQUE.md`. En cas de contradiction, ce fichier fait foi. Tenir les deux à jour : l'état ici (court), le récit daté en haut de HISTORIQUE.md.
 
 # ⚑ REPRENDRE ICI — 30/12/2026
-**30/12 : reprise dans une nouvelle conversation.** Tout ce qui a été validé le 29/12 est en ligne ; rien n'attend son « ok » côté site. En cours : les photos de texture, une par une (il envoie la photo et le nom du soin → préparer, montrer, « ok », mettre en ligne). Branche `reprise-30-12` = main + ces notes et des fichiers de travail (rien de visible sur le site) : partir d'elle, elle rejoindra `main` à la prochaine mise en ligne validée.
-**En attente de son « ok » (30/12, 10 h 55)** : texture de l'Huile Fortifiante au Romarin (commit sur `reprise-30-12`, pas sur main). Huile jaune sur liseré blanc : silhouette par la couleur seule (fin2.py), gel .3, hl 20, expo .85.
-**En ligne sur `main` (28/12, Guillaume : « ok + corrections »)** : « La formule » sur les 36 fiches, **21 soins avec leur photo de texture** (dernier : Sérum Revitalisant pour Cuir Chevelu, 29/12, 18 h 35), 15 avec le film de leurs photos ; lettres « y »/« q » du nom de l'actif entières ; phrase de la Crème Anti-rides corrigée. Branche `en-attente-28-12` fusionnée, plus rien n'y attend.
+**30/12 : reprise dans une nouvelle conversation.** Tout ce qui a été validé est en ligne ; rien n'attend son « ok » côté site. En cours : les photos de texture, une par une (il envoie la photo et le nom du soin → préparer, montrer, « ok », mettre en ligne). Branche `reprise-30-12` fusionnée dans `main` (30/12) : travailler sur `main`.
+**En ligne sur `main` (28/12, Guillaume : « ok + corrections »)** : « La formule » sur les 36 fiches, **22 soins avec leur photo de texture** (dernier : Huile Fortifiante au Romarin, 30/12, 11 h 13 ; huile jaune à liseré blanc = silhouette par la couleur seule dans fin2.py), 14 avec le film de leurs photos ; lettres « y »/« q » du nom de l'actif entières ; phrase de la Crème Anti-rides corrigée. Branche `en-attente-28-12` fusionnée, plus rien n'y attend.
 1. **Liste d'ingrédients à vérifier par Guillaume** : Crème de Jour et Crème Anti-rides à l'Acide Hyaluronique ont exactement la même INCI sur le site ; comparer aux étiquettes.
 2. **Nouveau logo** : recherche en cours, rien de validé → `scratchpad/logo/LISEZMOI.md` (dernières propositions : L'onde, La goutte liquide ; attend son avis).
 
@@ -18,7 +17,7 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 
 **Guillaume doit encore**
 1. Regarder la fluidité de « La formule » sur son téléphone (`/produits/serum-vitamine-c-boost`, `/produits/creme-anti-age-peptides`). Jamais vérifiée sur un vrai appareil.
-2. Envoyer les **photos de texture** (taille d'origine) des 15 soins restants : les 3 patchs, brume-visage-prebiotiques-acide-hyaluronique, et 11 soins cheveux (tous sauf soin-hydratant-cheveux-boucles et serum-cuir-chevelu-revitalisant).
+2. Envoyer les **photos de texture** (taille d'origine) des 14 soins restants : les 3 patchs, brume-visage-prebiotiques-acide-hyaluronique, et 10 soins cheveux (tous sauf soin-hydratant-cheveux-boucles, serum-cuir-chevelu-revitalisant et huile-fortifiante-romarin).
 3. Envoyer une autre photo de texture pour la Crème Peptides **ou** la Crème alternative au Rétinol (même cliché, l'un rose, l'autre blanc) et, s'il l'a, l'original pleine taille de la texture du Sérum Peptides (le dépôt n'a que 1200 px).
 4. Envoyer une photo nette du flacon actuel de la Crème de Jour (pompe blanche, capuchon transparent, comme dans ses vidéos) : la photo principale et les vignettes montrent encore la pompe noire. « Le flacon est bon » (29/12).
 5. Vérifier sur son téléphone que la vidéo de texture de la Crème de Jour démarre seule ; dire si l'avis de Paula (8/12, Crème Contour des Yeux aux Peptides), qui parle d'un « sérum », est sur le bon produit.
