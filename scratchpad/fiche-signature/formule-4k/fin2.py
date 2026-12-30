@@ -15,10 +15,11 @@ T={'creme-anti-age-peptides':dict(expo=.80),'soin-hydratant-cheveux-boucles':dic
  'peeling-visage-aha':dict(gel=.16,hl=24,expo=.9,net=26,q=72),'serum-niacinamide':dict(gel=.14,hl=26,expo=.62,net=24,q=72),
  'serum-cuir-chevelu-revitalisant':dict(gel=.10,hl=25,expo=.48,nb=.55),
  'huile-fortifiante-romarin':dict(gel=.3,hl=20,expo=.85),
+ 'apres-shampoing-hydratant':dict(expo=.5,nb=.1,clar=1.3),
  'apres-shampoing-agrumes':dict(expo=.42,nb=.12,clar=.8),
  'shampoing-doux-hydratant':dict(gel=.14,hl=22,expo=.6,nb=.3,sat=3,mousse=(.75,1.3,.9)),
  'gel-contour-yeux-hydratation-booster':dict(gel=.14,hl=22,expo=.70)}
-OM={'creme-anti-age-peptides':'6b2a36','apres-shampoing-agrumes':'3b2d63','shampoing-doux-hydratant':'6b4a14','huile-fortifiante-romarin':'6b4a14','serum-cuir-chevelu-revitalisant':'6b4a14','soin-hydratant-cheveux-boucles':'6b4a14','creme-contour-cannabidiol':'6a2c3a','serum-contour-yeux-retinol':'5d4423','creme-contour-yeux-peptides':'6b2a36','serum-hydratant-reparateur':'6b2a36','serum-alternatif-retinol':'5d4423','serum-correcteur-pigmentation':'6b4029','creme-onctueuse-nourrissante':'6a2c3a','creme-alternative-retinol':'63431c','creme-anti-rides-acide-hyaluronique':'3b2d63','creme-jour-hydratante-anti-age':'6b4a14','creme-contour-yeux-lissante':'6b2a3a','serum-gelee-prebiotiques':'3b2d63','serum-booster-cafeine':'1f3f63','serum-vitamine-c-boost':'6b4a14','peeling-visage-aha':'6b2a3a','serum-niacinamide':'5a2a4c','gel-contour-yeux-hydratation-booster':'1f3f63'}
+OM={'creme-anti-age-peptides':'6b2a36','apres-shampoing-hydratant':'6b4a14','apres-shampoing-agrumes':'3b2d63','shampoing-doux-hydratant':'6b4a14','huile-fortifiante-romarin':'6b4a14','serum-cuir-chevelu-revitalisant':'6b4a14','soin-hydratant-cheveux-boucles':'6b4a14','creme-contour-cannabidiol':'6a2c3a','serum-contour-yeux-retinol':'5d4423','creme-contour-yeux-peptides':'6b2a36','serum-hydratant-reparateur':'6b2a36','serum-alternatif-retinol':'5d4423','serum-correcteur-pigmentation':'6b4029','creme-onctueuse-nourrissante':'6a2c3a','creme-alternative-retinol':'63431c','creme-anti-rides-acide-hyaluronique':'3b2d63','creme-jour-hydratante-anti-age':'6b4a14','creme-contour-yeux-lissante':'6b2a3a','serum-gelee-prebiotiques':'3b2d63','serum-booster-cafeine':'1f3f63','serum-vitamine-c-boost':'6b4a14','peeling-visage-aha':'6b2a3a','serum-niacinamide':'5a2a4c','gel-contour-yeux-hydratation-booster':'1f3f63'}
 def dev(a,c):
     if c.get('nb'):
         g=cv2.cvtColor(np.asarray(a,np.float32),cv2.COLOR_BGR2GRAY);d=(255-g)*c['nb'];a=cv2.merge([np.clip(g-d,0,255),np.clip(g-d*.28,0,255),g])   # balance des blancs : le gris verdâtre du cliché redevient un blanc chaud
@@ -91,7 +92,7 @@ def sil(i,s,c):
     if i=='creme-anti-rides-acide-hyaluronique':   # pointe très fine : serre() la rogne, son bord est relevé à la main sur la photo
         q=serre(s,m,*BD[i]);t=np.zeros((1024,1024),np.uint8);cv2.fillPoly(t,[np.round(np.float32([[880,270],[900,271.5],[915,275],[926,274.5],[935,273],[941,273.5],[942,276.5],[939,281],[929,290],[917,299],[899,310],[880,320]])*16).astype(np.int32)],255,cv2.LINE_AA,4);return lisse(np.maximum(q,t/np.float32(255)),200)
     return lisse(serre(s,m,*BD[i]) if i in BD else m,{'gel-contour-yeux-hydratation-booster':13}.get(i,60 if i in BD else 170))
-BD={'serum-contour-yeux-retinol':(64,1.6),'gel-contour-yeux-hydratation-booster':(64,1.6),'creme-anti-rides-acide-hyaluronique':(60,1.),'creme-onctueuse-nourrissante':(60,1.),'creme-alternative-retinol':(60,1.),'peeling-visage-aha':(70,1.),'serum-niacinamide':(80,1.),'serum-vitamine-c-boost':(46,1.)}
+BD={'apres-shampoing-hydratant':(60,1.),'serum-contour-yeux-retinol':(64,1.6),'gel-contour-yeux-hydratation-booster':(64,1.6),'creme-anti-rides-acide-hyaluronique':(60,1.),'creme-onctueuse-nourrissante':(60,1.),'creme-alternative-retinol':(60,1.),'peeling-visage-aha':(70,1.),'serum-niacinamide':(80,1.),'serum-vitamine-c-boost':(46,1.)}
 def neutre(i):
     # crème très blanche à fines pointes : l'ombre portée est d'un gris strictement neutre, la crème est très légèrement teintée (ou plus claire que le fond) -> relevé sur l'original, à 2048 px
     import base as B;q=B.ouvre(f'{R}texture-{i}.jpg');q=B.decoupe(q,*B.cadre(q));g=cv2.GaussianBlur(cv2.resize(q,(2048,2048),interpolation=cv2.INTER_AREA).astype(np.float32),(0,0),1.2)
