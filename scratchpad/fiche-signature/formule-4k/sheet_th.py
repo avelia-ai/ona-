@@ -18,6 +18,7 @@ creme-jour-hydratante-anti-age fffbef,fbf0cd,f2dda3
 soin-hydratant-cheveux-boucles fffbef,fbf0cd,f2dda3
 serum-cuir-chevelu-revitalisant fffbef,fbf0cd,f2dda3
 huile-fortifiante-romarin fffaf0,fbebcc,f1d6a2
+shampoing-boucles fffbef,fbf0cd,f2dda3
 apres-shampoing-hydratant fffbef,fbf0cd,f2dda3
 apres-shampoing-agrumes f8f4fe,e9e0f8,d3c3ed
 shampoing-doux-hydratant fffbef,fbf0cd,f2dda3
