@@ -5,6 +5,7 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 
 # ⚑ REPRENDRE ICI — 30/12/2026
 **30/12 : reprise dans une nouvelle conversation.** Tout ce qui a été validé est en ligne ; rien n'attend son « ok » côté site. En cours : les photos de texture, une par une (il envoie la photo et le nom du soin → préparer, montrer, « ok », mettre en ligne). Branche `reprise-30-12` fusionnée dans `main` (30/12) : travailler sur `main`.
+**En attente de son « ok » (30/12, 11 h 50), branche `en-attente-30-12`** : texture du Shampoing Doux Hydratant (gel limpide + mousse : silhouette par la couleur, `mousse` dans fin2.py rend la mousse opaque). Ne pas pousser sur main avant son « ok ».
 **En ligne sur `main` (28/12, Guillaume : « ok + corrections »)** : « La formule » sur les 36 fiches, **22 soins avec leur photo de texture** (dernier : Huile Fortifiante au Romarin, 30/12, 11 h 13 ; huile jaune à liseré blanc = silhouette par la couleur seule dans fin2.py), 14 avec le film de leurs photos ; lettres « y »/« q » du nom de l'actif entières ; phrase de la Crème Anti-rides corrigée. Branche `en-attente-28-12` fusionnée, plus rien n'y attend.
 1. **Liste d'ingrédients à vérifier par Guillaume** : Crème de Jour et Crème Anti-rides à l'Acide Hyaluronique ont exactement la même INCI sur le site ; comparer aux étiquettes.
 2. **Nouveau logo** : recherche en cours, rien de validé → `scratchpad/logo/LISEZMOI.md` (dernières propositions : L'onde, La goutte liquide ; attend son avis).

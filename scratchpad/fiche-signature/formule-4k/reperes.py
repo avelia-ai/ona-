@@ -71,6 +71,7 @@ TH={ # lumière de la scène : centre, milieu, bords · ombre · bords du verre
  'serum-niacinamide':['#fdf5fa','#f5dfeb','#e6bfd4','#5a2a4c'],'serum-hydratant-reparateur':['#fffaf8','#fdeee9','#f7dad2','#6b2a36'],
  'creme-contour-cannabidiol':['#fbeeed','#f4dcdb','#e8c0c2','#6a2c3a'],
  'serum-cuir-chevelu-revitalisant':['#fffbef','#fbf0cd','#f2dda3','#6b4a14'],
+ 'shampoing-doux-hydratant':['#fffbef','#fbf0cd','#f2dda3','#6b4a14'],
  'huile-fortifiante-romarin':['#fffaf0','#fbebcc','#f1d6a2','#6b4a14'],
  'soin-hydratant-cheveux-boucles':['#fffbef','#fbf0cd','#f2dda3','#6b4a14'],
  'creme-onctueuse-nourrissante':['#fbeeed','#f4dcdb','#e8c0c2','#6a2c3a'],'creme-contour-yeux-lissante':['#fff7f8','#fae6ea','#efccd4','#6b2a3a'],'creme-jour-hydratante-anti-age':['#fffbef','#fbf0cd','#f2dda3','#6b4a14'],'creme-anti-rides-acide-hyaluronique':['#f8f4fe','#e9e0f8','#d3c3ed','#3b2d63'],'creme-alternative-retinol':['#fcf2e2','#f5e3c8','#e9cda4','#63431c']}
@@ -101,6 +102,8 @@ M={
    dict(r=[[.195,.505,.040],[.275,.435,.026]],l=[.230,.475,2.0],m=[.345,.525]),dict(p=1,l=[.640,.325,1.9],m=[.550,.270]),dict(r=[[.560,.665,.036],[.690,.607,.026]],l=[.620,.640,2.1],m=[.600,.540])]),
  'serum-cuir-chevelu-revitalisant':dict(macro=[.47,.44,.42],alt="un gel limpide, animé de bulles rondes",A=[
    dict(r=[[.540,.455,.078]],l=[.535,.450,1.75],m=[.700,.385]),dict(r=[[.217,.541,.038]],l=[.225,.548,2.1],m=[.175,.665]),dict(r=[[.506,.330,.038],[.555,.362,.021]],l=[.518,.338,2.1],m=[.640,.175]),dict(p=1,l=[.800,.740,1.9],m=[.860,.760])]),
+ 'shampoing-doux-hydratant':dict(macro=[.45,.56,.44],alt="un gel limpide, coiffé d'une mousse blanche",A=[
+   dict(r=[[.605,.635,.024],[.572,.575,.018]],l=[.590,.610,2.0],m=[.720,.690]),dict(r=[[.740,.452,.018],[.686,.432,.012]],l=[.718,.445,2.2],m=[.800,.330]),dict(p=1,l=[.205,.300,1.9],m=[.130,.280])]),
  'huile-fortifiante-romarin':dict(macro=[.50,.52,.44],alt="une huile blonde, limpide et lumineuse",A=[
    dict(r=[[.492,.565,.030],[.441,.582,.022]],l=[.470,.572,2.0],m=[.355,.660]),dict(r=[[.577,.497,.026],[.591,.482,.016]],l=[.583,.490,2.1],m=[.700,.440]),dict(p=1,l=[.215,.740,1.9],m=[.150,.760])]),
  'creme-contour-yeux-lissante':dict(macro=[.38,.50,.46],alt="une crème blanche, soyeuse et satinée",A=[
