@@ -11,7 +11,7 @@
   const TABS = [
     { k: 'produits', label: 'Produits', rows: [
       { t: 'Bestsellers', img: 'cart-serum-gelee-prebiotiques.jpg', bg: G.care, href: 'index.html#products', badge: 'Coups de cœur' },
-      { t: 'Diagnostic', s: 'Votre rituel en 2 minutes', img: 'creme-anti-age-peptides-6.jpg', bg: G.rose, href: 'diagnostic.html', badge: 'Nouveau', hot: 1 },
+      { t: 'Diagnostic', s: 'Votre rituel en 2 minutes', img: 'creme-anti-age-peptides-6-640.webp', bg: G.rose, href: 'diagnostic.html', badge: 'Nouveau', hot: 1 },
       { t: 'Nos soins', img: 'rituel-visage-poster.jpg', bg: G.rose, sub: [
         { t: 'Soins visage', s: 'Sérums & crèmes', img: 'cart-serum-anti-age-peptides.jpg', bg: G.boost, href: 'soins-visage.html' },
         { t: 'Soins yeux', s: 'Contour des yeux', img: 'cart-creme-contour-yeux-lissante.jpg', bg: G.repare, href: 'soins-yeux.html' },
@@ -45,7 +45,7 @@
       { t: 'Lire une liste INCI', s: 'Clean beauty', img: 'drop3d-front.jpg', bg: G.ivory, href: 'blog-lire-une-liste-inci.html' },
       { t: 'Tous les articles', href: 'blog.html', more: 1 } ] },
     { k: 'marque', label: 'La Marque', rows: [
-      { t: 'Notre histoire', s: 'La maison Onaé', img: 'creme-anti-age-peptides-6.jpg', bg: G.rose, href: 'notre-histoire.html' },
+      { t: 'Notre histoire', s: 'La maison Onaé', img: 'creme-anti-age-peptides-6-640.webp', bg: G.rose, href: 'notre-histoire.html' },
       { t: 'Nos engagements', s: 'Naturel, vegan, transparent', img: 'serum-correcteur-pigmentation-5.jpg', bg: G.ivory, href: 'nos-engagements.html' },
       { t: 'L’univers Onaé', s: 'Nos 4 gammes', img: 'gamme-boost.jpg', bg: G.boost, href: 'nos-gammes.html' },
       { t: 'Nos ingrédients', s: 'Les peptides & l’herbier', img: 'drop3d-front.jpg', bg: G.ivory, href: 'nos-ingredients.html' },
@@ -386,10 +386,10 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
     /* ---------- contenus ---------- */
     const r8 = (i, html, tag = 'div', cls = '') => `<${tag} class="dk-r8 ${cls}" style="--i:${i}">${html}</${tag}>`;
     const VIS = {
-      visage: ['creme-anti-age-peptides-6.jpg', 'Soins visage', 'Sérums & crèmes pour une peau éclatante'],
+      visage: ['creme-anti-age-peptides-6-640.webp', 'Soins visage', 'Sérums & crèmes pour une peau éclatante'],
       yeux: ['patchs-yeux-hydrogel-2.jpg', 'Soins yeux', 'Un regard reposé, défatigué'],
       cheveux: ['apres-shampoing-agrumes-4.jpg', 'Soins cheveux', 'Force, brillance & cuir chevelu sain'],
-      coffrets: ['serum-anti-age-peptides-4.jpg', 'Coffrets & duos', 'Des rituels pensés pour se répondre'],
+      coffrets: ['serum-anti-age-peptides-4-640.webp', 'Coffrets & duos', 'Des rituels pensés pour se répondre'],
       decouverte: ['checkout-coffret-decouverte.jpg', 'Coffret découverte', '4 soins signatures en mini, 20 € de bons offerts'],
       homme: ['homme-contour-yeux-1.jpg', 'Onaé Homme', 'Reposé, même quand vous ne l’êtes pas']
     };
@@ -663,7 +663,7 @@ html.om-lock,html.om-lock body{overflow:hidden!important}
   /* pop-up de sortie « Un cadeau avant de partir » (code de bienvenue) */
   /* Léa, assistante beauté WhatsApp */
   (function () { if (document.querySelector('script[data-onae-lea]')) return; const sc = document.createElement('script'); sc.src = '/onae-lea.js?v=6'; sc.defer = true; sc.setAttribute('data-onae-lea', ''); document.body.appendChild(sc); })();
-  (function () { if (document.querySelector('script[data-onae-exit]')) return; const sc = document.createElement('script'); sc.src = '/onae-exit.js?v=15'; sc.defer = true; sc.setAttribute('data-onae-exit', ''); document.body.appendChild(sc); })();
+  (function () { if (document.querySelector('script[data-onae-exit]')) return; const sc = document.createElement('script'); sc.src = '/onae-exit.js?v=16'; sc.defer = true; sc.setAttribute('data-onae-exit', ''); document.body.appendChild(sc); })();
 
   window.OnaeMenu = { open, close, tab: setTab };
 })();

@@ -551,7 +551,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .sig .gallery:hover .gallery-prev,.sig .gallery:hover .gallery-next,.sig .gallery-prev:focus-visible,.sig .gallery-next:focus-visible{opacity:1}
 .sig .gallery-prev{left:14px}.sig .gallery-next{right:14px}
 .sig .gallery .badge-pill{position:absolute;top:16px;left:16px;z-index:3;background:#c9556e;color:#fff;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;transition:opacity .4s}
-.sig .gallery:has(.gallery-slide.active img[src*="-science."]) .badge-pill,.sig .gallery:has(.gallery-slide.active img[src*="-benefices"]) .badge-pill,.sig .gallery:has(.gallery-slide.active img[src*="avant-apres"]) .badge-pill{opacity:0}
+.sig .gallery:has(.gallery-slide.active img[src*="-science"]) .badge-pill,.sig .gallery:has(.gallery-slide.active img[src*="-benefices"]) .badge-pill,.sig .gallery:has(.gallery-slide.active img[src*="avant-apres"]) .badge-pill{opacity:0}
 .sig .gallery:has(.gallery-slide.active img[src*="-benefices"]) .gallery-dots{bottom:6px}
 .sig .gallery-slide img[src*="-benefices"]{object-fit:contain;object-position:right bottom}
 .sig .pd-thumbs{display:none}
@@ -1121,6 +1121,6 @@ $('#rvNew').onclick=()=>window.openReview&&openReview();if(location.hash==='#avi
 Onae4X.product({ color: 'black', amount: function(){ try { var b = product && product.bundles.find(function(x){ return x.id === currentBundle; }); return b ? Number(b.price_raw) || 0 : 0; } catch(_) { return 0; } } });
 </script>
 <script src="/perf.js?v=1" defer></script>
-<script src="/onae-menu.js?v=62" defer></script>
+<script src="/onae-menu.js?v=63" defer></script>
 </body>
 </html>

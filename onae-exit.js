@@ -274,7 +274,7 @@
     },
     welcome: {
       cls: 'ox--w', source: 'welcome-popup', loyalty: true,
-      img: '/creme-anti-age-peptides-6.jpg', alt: 'Femme appliquant la Crème Anti-âge aux Peptides Onaé',
+      img: '/creme-anti-age-peptides-6-640.webp', alt: 'Femme appliquant la Crème Anti-âge aux Peptides Onaé',
       cap: '<small>Onaé Privilège</small><p>« Votre peau mérite<br>ce qu\'il y a de plus beau. »</p>',
       body: `<p class="ox-eb">Bienvenue chez Onaé</p>
         <h2 class="ox-h" id="ID">Entrez dans le cercle <em>Onaé Privilège</em>.</h2>
@@ -317,7 +317,7 @@
   <div class="ox-veil" data-ox-close></div>
   <div class="ox-box">
     <button class="ox-x" type="button" aria-label="Fermer" data-ox-close><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    <div class="ox-vis"><img class="ox-ph" src="${v.img}" alt="${v.alt}" decoding="async" loading="lazy"><div class="ox-hero" aria-hidden="true"><i class="ox-arch"></i><img src="/bar-noel-modele.webp" alt="" decoding="async"></div>${sparks}<div class="ox-vcap">${v.cap}</div></div>
+    <div class="ox-vis"><img class="ox-ph" src="${v.img}" alt="${v.alt}" decoding="async" loading="lazy"><div class="ox-hero" aria-hidden="true"><i class="ox-arch"></i><img src="/bar-noel-modele-640.webp" alt="" decoding="async"></div>${sparks}<div class="ox-vcap">${v.cap}</div></div>
     <div class="ox-main">
       <div class="ox-s1">${v.body.replace('id="ID"', `id="${id}"`)}</div>
       <div class="ox-s2">

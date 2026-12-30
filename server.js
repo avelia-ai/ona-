@@ -604,6 +604,18 @@ http.createServer((req, res) => {
       });
       return;
     }
+    /* vitesse (30/12) : un navigateur qui lit le WebP reçoit la version légère <nom>-w.webp quand elle existe (scratchpad/gen-webp.py, pages-webp.py) */
+    if ((ext === '.jpg' || ext === '.jpeg' || ext === '.png') && req.method === 'GET') {
+      const w = staticFile.replace(/\.(jpe?g|png)$/i, '-w.webp');
+      if (/image\/webp/.test(String(req.headers.accept || '')) && fs.existsSync(w)) {
+        res.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': cc, 'Vary': 'Accept', 'Content-Length': fs.statSync(w).size });
+        fs.createReadStream(w).pipe(res);
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': MIME[ext], 'Cache-Control': cc, 'Vary': 'Accept', 'Accept-Ranges': 'bytes', 'Content-Length': size });
+      fs.createReadStream(staticFile).pipe(res);
+      return;
+    }
     res.writeHead(200, { 'Content-Type': MIME[ext], 'Cache-Control': cc, 'Accept-Ranges': 'bytes', 'Content-Length': size });
     fs.createReadStream(staticFile).pipe(res);
     return;

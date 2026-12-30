@@ -160,7 +160,7 @@ out=f'''<!DOCTYPE html>
 {pp}
 </script>
 <script src="/perf.js?v=1" defer></script>
-<script src="/onae-menu.js?v=62" defer></script>
+<script src="/onae-menu.js?v=63" defer></script>
 </body>
 </html>
 '''
