@@ -9,7 +9,7 @@ from PIL import Image,ImageCms
 Image.MAX_IMAGE_PIXELS=None
 R='/home/claude/ona-/';H='/home/claude/tx/hd/'
 M={'creme-anti-age-peptides':'n','soin-hydratant-cheveux-boucles':'n','creme-contour-cannabidiol':'n','serum-contour-yeux-retinol':'n','creme-contour-yeux-peptides':'n','serum-vitamine-c-boost':'n','serum-alternatif-retinol':'n','serum-hydratant-reparateur':'n','creme-onctueuse-nourrissante':'n','creme-alternative-retinol':'n','creme-anti-rides-acide-hyaluronique':'n','creme-jour-hydratante-anti-age':'n','creme-contour-yeux-lissante':'n',
-   'serum-cuir-chevelu-revitalisant':'n','huile-fortifiante-romarin':'n','shampoing-doux-hydratant':'n','peeling-visage-aha':'v','serum-niacinamide':'v','gel-contour-yeux-hydratation-booster':'v','serum-gelee-prebiotiques':'p','serum-booster-cafeine':'p','serum-correcteur-pigmentation':'p'}
+   'serum-cuir-chevelu-revitalisant':'n','huile-fortifiante-romarin':'n','shampoing-doux-hydratant':'n','apres-shampoing-agrumes':'n','peeling-visage-aha':'v','serum-niacinamide':'v','gel-contour-yeux-hydratation-booster':'v','serum-gelee-prebiotiques':'p','serum-booster-cafeine':'p','serum-correcteur-pigmentation':'p'}
 def ouvre(p):
     im=Image.open(p);ic=im.info.get('icc_profile')
     if ic and im.mode=='RGB':im=ImageCms.profileToProfile(im,ImageCms.ImageCmsProfile(io.BytesIO(ic)),ImageCms.createProfile('sRGB'),outputMode='RGB')
