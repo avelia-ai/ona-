@@ -5,6 +5,7 @@
 
 ---
 
+**30/12/2026 (10 h 55) — Texture de l'Huile Fortifiante au Romarin reçue** (6030x8000, huile jaune limpide, liseré blanc et ombre grise autour) : base.py 'n' (5 min 20), silhouette par la saturation seule (le liseré blanc et l'ombre restent dehors), lissée à 60 ; fin2.py gel .3, hl 20, expo .85 (comme le Sérum Vitamine C, même gamme o·boost) ; romarin et menthe sur de vraies bulles, argan sur le contour. Captures montrées, attend l'accord.
 **30/12/2026 (10 h 35) — Reprise dans une nouvelle conversation (Guillaume)** : CLAUDE.md remis à jour, raccourci des textures ajouté au LISEZMOI de formule-4k, scripts sil.py, apv.py, capture.js et fichiers du logo goutte rangés dans le dépôt. Branche `reprise-30-12`, rien en ligne.
 **29/12/2026 (10 h 38 à 10 h 55) — Logo goutte seul pour Canva** : redessiné en vectoriel d'après logo-goutte.png, sans « onaé » ; avec rond, goutte seule, goutte blanche (PNG, puis SVG d'une seule couleur, car Canva ne recolore pas un PNG). `scratchpad/logo/goutte/`.
 

@@ -14,8 +14,9 @@ T={'creme-anti-age-peptides':dict(expo=.80),'soin-hydratant-cheveux-boucles':dic
  'serum-gelee-prebiotiques':dict(gel=.2,hl=19),'serum-booster-cafeine':dict(gel=.16,hl=19),'serum-vitamine-c-boost':dict(gel=.3,hl=20,expo=.85),
  'peeling-visage-aha':dict(gel=.16,hl=24,expo=.9,net=26,q=72),'serum-niacinamide':dict(gel=.14,hl=26,expo=.62,net=24,q=72),
  'serum-cuir-chevelu-revitalisant':dict(gel=.10,hl=25,expo=.48,nb=.55),
+ 'huile-fortifiante-romarin':dict(gel=.3,hl=20,expo=.85),
  'gel-contour-yeux-hydratation-booster':dict(gel=.14,hl=22,expo=.70)}
-OM={'creme-anti-age-peptides':'6b2a36','serum-cuir-chevelu-revitalisant':'6b4a14','soin-hydratant-cheveux-boucles':'6b4a14','creme-contour-cannabidiol':'6a2c3a','serum-contour-yeux-retinol':'5d4423','creme-contour-yeux-peptides':'6b2a36','serum-hydratant-reparateur':'6b2a36','serum-alternatif-retinol':'5d4423','serum-correcteur-pigmentation':'6b4029','creme-onctueuse-nourrissante':'6a2c3a','creme-alternative-retinol':'63431c','creme-anti-rides-acide-hyaluronique':'3b2d63','creme-jour-hydratante-anti-age':'6b4a14','creme-contour-yeux-lissante':'6b2a3a','serum-gelee-prebiotiques':'3b2d63','serum-booster-cafeine':'1f3f63','serum-vitamine-c-boost':'6b4a14','peeling-visage-aha':'6b2a3a','serum-niacinamide':'5a2a4c','gel-contour-yeux-hydratation-booster':'1f3f63'}
+OM={'creme-anti-age-peptides':'6b2a36','huile-fortifiante-romarin':'6b4a14','serum-cuir-chevelu-revitalisant':'6b4a14','soin-hydratant-cheveux-boucles':'6b4a14','creme-contour-cannabidiol':'6a2c3a','serum-contour-yeux-retinol':'5d4423','creme-contour-yeux-peptides':'6b2a36','serum-hydratant-reparateur':'6b2a36','serum-alternatif-retinol':'5d4423','serum-correcteur-pigmentation':'6b4029','creme-onctueuse-nourrissante':'6a2c3a','creme-alternative-retinol':'63431c','creme-anti-rides-acide-hyaluronique':'3b2d63','creme-jour-hydratante-anti-age':'6b4a14','creme-contour-yeux-lissante':'6b2a3a','serum-gelee-prebiotiques':'3b2d63','serum-booster-cafeine':'1f3f63','serum-vitamine-c-boost':'6b4a14','peeling-visage-aha':'6b2a3a','serum-niacinamide':'5a2a4c','gel-contour-yeux-hydratation-booster':'1f3f63'}
 def dev(a,c):
     if c.get('nb'):
         g=cv2.cvtColor(np.asarray(a,np.float32),cv2.COLOR_BGR2GRAY);d=(255-g)*c['nb'];a=cv2.merge([np.clip(g-d,0,255),np.clip(g-d*.28,0,255),g])   # balance des blancs : le gris verdâtre du cliché redevient un blanc chaud
@@ -70,6 +71,8 @@ def fait(i,N,ex=1):
 def sil(i,s,c):
     if i=='creme-contour-yeux-lissante':return bord(i,'bord-yeux-lissante.json')
     if i=='creme-jour-hydratante-anti-age':return neutre(i)
+    if i=='huile-fortifiante-romarin':   # huile jaune détourée sur un cliché à liseré blanc et ombre grise : seule la couleur de l'huile compte
+        q=cv2.GaussianBlur(s.astype(np.float32),(0,0),1.2);m=binary_fill_holes(((q.max(2)-q.min(2))>26).astype(np.uint8)).astype(np.uint8);n,l,st,_=cv2.connectedComponentsWithStats(m);return lisse((l==1+int(np.argmax(st[1:,4]))).astype(np.float32),60)
     if i=='soin-hydratant-cheveux-boucles':m=neutre(i);w=np.clip((np.arange(1024,dtype=np.float32)-830)/40,0,1);return lisse(m,64)*(1-w)+m*w   # bord lissé, sauf à droite (filet de crème et petite languette, gardés tels quels)
     if i=='creme-contour-cannabidiol':m=neutre(i);w=np.clip((np.arange(1024,dtype=np.float32)-740)/60,0,1);return lisse(m,48)*(1-w)+lisse(m,120)*w   # même ombre grise neutre ; bord lissé, sauf la pointe (à droite), gardée nette
     f=s.astype(np.float32);d=255-cv2.GaussianBlur(f,(0,0),.8).min(2);sat=cv2.GaussianBlur(f,(0,0),1.5);sat=sat.max(2)-sat.min(2)
