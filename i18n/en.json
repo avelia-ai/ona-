@@ -8689,6 +8689,7 @@
 "Sa texture : une crème blanche, fondante et ondulée": "Its texture: a white cream, melting and wavy",
 "Sa texture : une crème blanche, généreuse et soyeuse": "Its texture: a white cream, generous and silky",
 "Sa texture : un gel limpide et sa mousse aux bulles fines": "Its texture: a clear gel and its fine-bubbled foam",
+<<<<<<< HEAD
 "Soins visage : quel sérum, quelle crème choisir ? | Onaé Paris": "Face care: which serum, which cream to choose? | Onaé Paris",
 "Teint terne, rides, taches, peau qui tiraille : trouvez votre soin visage Onaé Paris en partant de ce que vous voyez. Sérums et crèmes, livraison offerte.": "Dull skin, wrinkles, dark spots, tightness: find your Onaé Paris face care by starting with what you see. Serums and creams.",
 "Karité bio, huile d'argan et mûre arctique nourrissent la peau et l'aident à garder son confort pendant la nuit.": "Organic shea, argan oil and arctic blackberry nourish skin and help it stay comfortable overnight.",
@@ -8729,3 +8730,10 @@
 "Et si je ne sais toujours pas ?": "What if I'm still not sure?",
 "Faites notre diagnostic en ligne : quelques questions sur votre peau et vos habitudes, et vous recevez une sélection de soins.": "Take our online skin quiz: a few questions about your skin and habits, and you'll get a selection of products."
 }
+=======
+"Les fêtes sont finies.": "The holidays are over.",
+"Votre peau, elle, s'en souvient.": "Your skin still remembers.",
+"Place à la récupération.": "Time to recover.",
+"Le Sérum Visage Anti-âge aux Peptides Onaé posé sur une table en bois, près d'une bougie et d'un plaid": "The Onaé Anti-Aging Peptide Face Serum on a wooden table, next to a candle and a cozy throw"
+}
+>>>>>>> 66719b00 (Bannière d'après Noël : Sérum Peptides, DA ivoire et terracotta (en attente d'accord))
