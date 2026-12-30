@@ -5,8 +5,7 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 
 # ⚑ REPRENDRE ICI — 30/12/2026
 **30/12 : reprise dans une nouvelle conversation.** Tout ce qui a été validé est en ligne ; rien n'attend son « ok » côté site. En cours : les photos de texture, une par une (il envoie la photo et le nom du soin → préparer, montrer, « ok », mettre en ligne). Branche `reprise-30-12` fusionnée dans `main` (30/12) : travailler sur `main`.
-**En attente de son « ok » (30/12, 11 h 50), branche `en-attente-30-12`** : texture du Shampoing Doux Hydratant (gel limpide + mousse : silhouette par la couleur, `mousse` dans fin2.py rend la mousse opaque). Ne pas pousser sur main avant son « ok ».
-**En ligne sur `main` (28/12, Guillaume : « ok + corrections »)** : « La formule » sur les 36 fiches, **22 soins avec leur photo de texture** (dernier : Huile Fortifiante au Romarin, 30/12, 11 h 13 ; huile jaune à liseré blanc = silhouette par la couleur seule dans fin2.py), 14 avec le film de leurs photos ; lettres « y »/« q » du nom de l'actif entières ; phrase de la Crème Anti-rides corrigée. Branche `en-attente-28-12` fusionnée, plus rien n'y attend.
+**En ligne sur `main` (28/12, Guillaume : « ok + corrections »)** : « La formule » sur les 36 fiches, **23 soins avec leur photo de texture** (dernier : Shampoing Doux Hydratant, 30/12, 11 h 52 ; gel + mousse = silhouette par la couleur et option `mousse` de fin2.py ; avant : Huile Romarin, liseré blanc = silhouette par la couleur), 13 avec le film de leurs photos ; lettres « y »/« q » du nom de l'actif entières ; phrase de la Crème Anti-rides corrigée. Branche `en-attente-28-12` fusionnée, plus rien n'y attend.
 1. **Liste d'ingrédients à vérifier par Guillaume** : Crème de Jour et Crème Anti-rides à l'Acide Hyaluronique ont exactement la même INCI sur le site ; comparer aux étiquettes.
 2. **Nouveau logo** : recherche en cours, rien de validé → `scratchpad/logo/LISEZMOI.md` (dernières propositions : L'onde, La goutte liquide ; attend son avis).
 
@@ -18,7 +17,7 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 
 **Guillaume doit encore**
 1. Regarder la fluidité de « La formule » sur son téléphone (`/produits/serum-vitamine-c-boost`, `/produits/creme-anti-age-peptides`). Jamais vérifiée sur un vrai appareil.
-2. Envoyer les **photos de texture** (taille d'origine) des 14 soins restants : les 3 patchs, brume-visage-prebiotiques-acide-hyaluronique, et 10 soins cheveux (tous sauf soin-hydratant-cheveux-boucles, serum-cuir-chevelu-revitalisant et huile-fortifiante-romarin).
+2. Envoyer les **photos de texture** (taille d'origine) des 13 soins restants : les 3 patchs, brume-visage-prebiotiques-acide-hyaluronique, et 9 soins cheveux (tous sauf soin-hydratant-cheveux-boucles, serum-cuir-chevelu-revitalisant, huile-fortifiante-romarin et shampoing-doux-hydratant).
 3. Envoyer une autre photo de texture pour la Crème Peptides **ou** la Crème alternative au Rétinol (même cliché, l'un rose, l'autre blanc) et, s'il l'a, l'original pleine taille de la texture du Sérum Peptides (le dépôt n'a que 1200 px).
 4. Envoyer une photo nette du flacon actuel de la Crème de Jour (pompe blanche, capuchon transparent, comme dans ses vidéos) : la photo principale et les vignettes montrent encore la pompe noire. « Le flacon est bon » (29/12).
 5. Vérifier sur son téléphone que la vidéo de texture de la Crème de Jour démarre seule ; dire si l'avis de Paula (8/12, Crème Contour des Yeux aux Peptides), qui parle d'un « sérum », est sur le bon produit.
