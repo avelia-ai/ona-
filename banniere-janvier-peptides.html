@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Onaé — Le burn-out de la peau · Soins ciblés</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap">
+<link rel="preload" as="image" href="hero-janvier-peptides.jpg" media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="hero-janvier-peptides-m.jpg" media="(max-aspect-ratio:1/1)">
+<style>
+:root{
+  --ink:#2b1424;--berry:#a4492f;--wine:#22101c;--gold:#e2c493;--gold-hi:#f6e7c9;--rose:#b4583c;--cream:#fbf6ef;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --font-d:'DM Serif Display',Georgia,serif;--font-b:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font-b);-webkit-font-smoothing:antialiased;overflow:hidden;color:var(--ink);background:#efe3d3}
+
+.sc{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+/* fond : le décor de la photo, flouté, prolongé sur toute la largeur */
+.bg{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#f8f0e5 0%,#efe2d1 55%,#e6d4bf 100%)}
+/* voile ivoire côté texte */
+.satin{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(60% 80% at 14% 46%,rgba(252,247,240,.95),rgba(246,236,223,.8) 45%,transparent 78%),
+    linear-gradient(90deg,rgba(250,243,233,.94) 0%,rgba(245,233,218,.6) 38%,transparent 62%)}
+
+/* ── LA SCÈNE (le visuel) ── */
+.ph{position:absolute;left:var(--imL,40%);top:var(--imT,0);width:var(--imW,60%);height:var(--imH,100%);z-index:2;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 80%,transparent 100%)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+  transform-origin:52% 60%;animation:zoom 26s ease-in-out infinite alternate;opacity:0;animation:zin 1.8s var(--ease) forwards,zoom 26s 1.8s ease-in-out infinite alternate}
+@keyframes zin{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes zoom{to{transform:scale(1.05)}}
+/* lumière sur le sérum */
+.glow{position:absolute;z-index:3;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,250,240,.55),rgba(255,236,214,.18) 42%,transparent 70%);
+  mix-blend-mode:screen;animation:breath 5.5s ease-in-out infinite alternate}
+@keyframes breath{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.05)}}
+/* balayage de lumière sur toute la scène */
+.sweep{position:absolute;top:-20%;left:-40%;width:28%;height:140%;z-index:4;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.32) 50%,transparent);
+  transform:skewX(-16deg);filter:blur(10px);animation:sweep 9s 2.2s ease-in-out infinite}
+@keyframes sweep{0%{left:-40%}42%,100%{left:130%}}
+canvas#sp{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+
+/* ── TEXTE ── */
+.copy{position:absolute;left:5.5%;top:50%;transform:translateY(-50%);width:44%;max-width:600px;z-index:7}
+.kick{display:flex;align-items:center;gap:12px;font-size:10px;font-weight:600;letter-spacing:.36em;text-transform:uppercase;
+  color:var(--berry);margin-bottom:20px;opacity:0;animation:fade 1s .4s var(--ease) forwards}
+.kick::before,.kick::after{content:"✦";font-size:9px;color:#c79a5c}
+h1{font-family:var(--font-d);font-weight:400;font-size:clamp(32px,4.1vw,62px);line-height:1.02;letter-spacing:-.022em;color:var(--ink);
+  opacity:0;animation:fade 1.3s .55s var(--ease) forwards}
+h1 em{display:block;font-style:italic;
+  background:linear-gradient(100deg,#8e3b26,#b4583c 30%,#d6a565 46%,#f3dcb0 50%,#d6a565 54%,#b4583c 70%,#8e3b26);
+  background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sheen 7s linear infinite;padding-bottom:.06em}
+@keyframes sheen{from{background-position:130% 0}to{background-position:-130% 0}}
+h1 .l1{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+.sub{margin-top:16px;font-size:clamp(13.5px,1.06vw,16px);line-height:1.6;color:rgba(43,20,36,.78);max-width:27em;
+  opacity:0;animation:fade 1.2s .75s var(--ease) forwards}
+
+/* ── ÉCRIN VELOURS ── */
+.card{position:relative;margin-top:22px;max-width:450px;padding:19px 21px 18px;border-radius:22px;color:var(--cream);
+  background:
+    radial-gradient(120% 90% at 0% 0%,rgba(226,196,147,.18),transparent 55%),
+    linear-gradient(150deg,#4a2a3c 0%,#2e1726 58%,#1e0e19 100%);
+  box-shadow:0 30px 70px rgba(60,30,40,.32),0 0 0 1px rgba(226,196,147,.55),inset 0 1px 0 rgba(255,235,210,.22);
+  opacity:0;animation:fade 1.2s .9s var(--ease) forwards}
+.card::before{content:"";position:absolute;inset:6px;border-radius:17px;border:1px solid rgba(232,203,160,.2);pointer-events:none}
+.card .tg{font-size:9.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.card .nm{font-family:var(--font-d);font-size:21px;line-height:1.15;margin:6px 0 14px}
+.bn{list-style:none;display:grid;gap:9px;margin-bottom:15px}
+.bn li{display:flex;gap:11px;align-items:flex-start}
+.bn i{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fbe6c4,#d9b27c 70%);box-shadow:0 0 0 3px rgba(232,203,160,.14);position:relative}
+.bn i::after{content:"";position:absolute;left:6px;top:3.5px;width:4px;height:8px;border:solid #2b1424;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.bn span{font-size:12.5px;line-height:1.42;color:rgba(251,246,243,.72)}
+.bn em{font-style:normal}.bn .sh{display:none}
+.bn b{display:block;font-weight:600;font-size:14px;color:#fff;margin-bottom:1px}
+.cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:17px 22px;border-radius:999px;
+  background:linear-gradient(100deg,#f3dcb5,#e8cba0 50%,#d9b27c);color:#22101c;font:700 12.5px/1 var(--font-b);letter-spacing:.15em;text-transform:uppercase;
+  text-decoration:none;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(232,203,160,.25);transition:transform .35s var(--ease),filter .35s}
+.cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.cta::after{content:"";position:absolute;top:0;left:-55%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:gl 3.8s ease-in-out infinite}
+@keyframes gl{0%{left:-55%}55%,100%{left:130%}}
+.cta svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none}
+
+.band{position:absolute;left:0;right:0;bottom:0;z-index:8;padding:11px 0;overflow:hidden;line-height:1;
+  background:rgba(58,10,29,.82);border-top:1px solid rgba(232,203,160,.35)}
+.run{display:flex;width:max-content;align-items:center;gap:22px;animation:run 30s linear infinite}
+.run span{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,246,243,.9);white-space:nowrap}
+.run i{font-style:normal;font-size:8.5px;color:var(--gold)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* ── MOBILE ── */
+@media (max-aspect-ratio:1/1){
+  .satin{z-index:3;background:
+    linear-gradient(180deg,rgba(251,245,237,.98) 0%,rgba(248,240,229,.94) 24%,rgba(247,238,226,.6) 31%,transparent 40%),
+    linear-gradient(0deg,rgba(226,206,182,.45) 0%,transparent 40%)}
+  .ph{left:var(--imL,0);top:var(--imT,120px);width:var(--imW,390px);height:var(--imH,517px);transform:none;
+    -webkit-mask-image:linear-gradient(180deg,transparent 12%,#000 22%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(180deg,transparent 12%,#000 22%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+    mask-composite:intersect}
+  .ph img{object-fit:cover;object-position:50% 50%;scale:1.12}
+  .copy{position:absolute;inset:0;transform:none;width:100%;max-width:none;padding:3.2% 16px 0;text-align:center;pointer-events:none}
+  .kick{justify-content:center;font-size:9px;letter-spacing:.26em;margin-bottom:11px}
+  h1{font-size:clamp(25px,6.7vw,32px);line-height:1.04;color:#2b1424;text-shadow:0 1px 3px rgba(255,255,255,.8)}
+  h1 em{background:linear-gradient(100deg,#8a3a17 0%,#a8501f 55%,#8a3a17 100%);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:none;font-style:italic}
+  .sub{display:inline-block;max-width:30em;margin:12px auto 0;padding:7px 16px;border-radius:10px;background:rgba(252,247,240,.92);font-size:15px;line-height:1.35;letter-spacing:0;color:#2b1424;font-weight:600;text-shadow:none;box-shadow:0 2px 12px rgba(60,30,20,.07)}
+  .card{display:none!important}
+  .card::before{inset:5px;border-radius:14px}
+  .card .tg{font-size:8px}
+  .card .nm{font-size:16.5px;margin:3px 0 9px}
+  .bn{gap:6px;margin-bottom:11px}
+  .bn i{width:15px;height:15px}
+  .bn i::after{left:5px;top:2.6px;width:3.5px;height:7px}
+  .card{text-align:left}
+  .card .tg,.card .nm{text-align:center}
+  .bn{width:max-content;max-width:100%;margin:0 auto 11px}
+  .bn li{align-items:center;gap:9px}
+  .bn .lg{display:none}.bn .sh{display:inline}
+  .bn span{font-size:11px;line-height:1.3}
+  .bn b{font-size:12.5px;display:inline;margin-right:6px}
+  .cta{padding:15px 16px;font-size:11.5px;letter-spacing:.11em}
+  .mobile-cta{display:flex;position:absolute;z-index:9;left:50%;bottom:26px;transform:translateX(-50%);align-items:center;justify-content:center;gap:14px;width:min(78%,360px);padding:15px 22px;border:1px solid rgba(246,231,201,.55);border-radius:999px;background:linear-gradient(100deg,#b4583c 0%,#9a4630 55%,#7e3624 100%);color:#fffaf3;text-decoration:none;font:700 12px/1 var(--font-b);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 22px rgba(110,50,30,.24);pointer-events:auto}
+  .mobile-cta span{font-size:18px;line-height:10px}
+  .band{padding:9px 0}.run span{font-size:9px}
+  /* écrin compact : titres des bénéfices seuls, bouton plus fin */
+  .card{bottom:18px;left:12px;right:12px;padding:14px 16px 14px;border-radius:17px}
+  .card::before{inset:4px;border-radius:13px}
+  .card .tg{font-size:8.5px;letter-spacing:.25em}
+  .card .nm{font-size:18px;margin:4px 0 10px}
+  .bn{gap:7px;margin:0 auto 12px}
+  .bn .sh{display:none}
+  .bn b{font-size:13.5px;font-weight:500;margin:0;color:#fff}
+  .bn i{width:16px;height:16px;box-shadow:0 0 0 2px rgba(232,203,160,.14)}
+  .bn i::after{left:5px;top:2.8px;width:4px;height:7px;border-width:0 1.6px 1.6px 0}
+  .bn li{gap:10px}
+  .cta{padding:15px 14px;font-size:12px;letter-spacing:.1em;gap:10px}
+  .cta svg{width:14px;height:14px}
+}
+@media (max-aspect-ratio:1/1) and (max-height:580px){
+  h1{font-size:clamp(23px,6.8vw,30px)}
+  .card{bottom:14px;padding:9px 13px 10px}
+  .bn .sh{display:none}
+  .bn{gap:6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+  .ph img,.kick,h1,.sub,.card,.mobile-cta{opacity:1!important}}
+</style>
+</head>
+<body>
+<div class="sc" id="sc">
+  <i class="bg"></i>
+  <div class="ph" id="ph">
+    <picture>
+      <source media="(max-aspect-ratio:1/1)" srcset="hero-janvier-peptides-m.jpg">
+      <img id="im" src="hero-janvier-peptides.jpg" alt="Le Sérum Visage Anti-âge aux Peptides Onaé posé sur une table en bois, près d'une bougie et d'un plaid" decoding="async" fetchpriority="high">
+    </picture>
+  </div>
+  <i class="satin"></i>
+  
+  <i class="sweep"></i>
+  <canvas id="sp"></canvas>
+
+  <div class="copy">
+    <p class="kick">Le burn-out de la peau</p>
+    <h1><span class="l1">Les fêtes sont finies.</span><em>Votre peau, elle, s'en souvient.</em></h1>
+    <p class="sub">Place à la récupération.</p>
+
+    <div class="card">
+      <p class="tg">Le sérum signature</p>
+      <p class="nm">Sérum Visage aux Peptides</p>
+      <ul class="bn">
+        <li><i></i><span><b>Des traits visiblement reposés</b><em class="lg">l'air d'avoir bien dormi, même quand ce n'est pas le cas</em><em class="sh">l'air d'avoir bien dormi</em></span></li>
+        <li><i></i><span><b>Rides lissées, peau repulpée</b><em class="lg">un reflet qui vous sourit de nouveau</em><em class="sh">un reflet qui vous sourit</em></span></li>
+        <li><i></i><span><b>Un éclat retrouvé</b><em class="lg">et cette question : « c'est quoi ton secret ? »</em><em class="sh">« c'est quoi ton secret ? »</em></span></li>
+      </ul>
+      <a class="cta" href="/produits/serum-anti-age-peptides" target="_top">
+        Je découvre le sérum
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <a class="mobile-cta" href="/produits/serum-anti-age-peptides" target="_top">Je découvre le sérum <span aria-hidden="true">→</span></a>
+
+</div>
+
+<script>
+(function(){
+  const items = ['Livraison offerte en France et en Europe','Guide Beauté offert','Bombe de bain offerte','Marque élaborée en France','Paiement sécurisé'];
+  const one = items.map(t => '<span>'+t+'</span><i>✦</i>').join('');
+  const r = document.getElementById('run'); if (r) r.innerHTML = one + one;
+})();
+
+/* Placement : le sérum est à (50 %, 58 %) du visuel */
+(function(){
+  const sc = document.getElementById('sc'), ph = document.getElementById('ph'), im = document.getElementById('im');
+  const glow = {style:{}};
+  const R = 2100/2800;               // largeur / hauteur du visuel
+  function box(){                    // rectangle réellement affiché de l'image (object-fit:cover)
+    const b = ph.getBoundingClientRect();
+    const mob = innerWidth <= innerHeight;
+    return {x:b.left, y:b.top, w:b.width, h:b.height};
+  }
+  function fit(){
+    const mob = innerWidth <= innerHeight;
+    if (mob){
+      const h1 = document.querySelector('h1').getBoundingClientRect();
+      const cta = document.querySelector('.mobile-cta').getBoundingClientRect();
+      const sub = document.querySelector('.sub').getBoundingClientRect();
+      const top = Math.max(h1.bottom, sub.bottom) + 8, bot = cta.top - 10;
+      // Le visuel occupe l'espace libre entre le texte et le bouton, sans être recouvert.
+      // la photo couvre toute la largeur, le sérum au centre de l'espace libre
+      let W = innerWidth * 1.3, H = W / R;
+      sc.style.setProperty('--imH', Math.round(H) + 'px');
+      sc.style.setProperty('--imW', Math.round(W) + 'px');
+      sc.style.setProperty('--imT', Math.round((top + bot) / 2 - .58 * H) + 'px');
+      sc.style.setProperty('--imL', Math.round(innerWidth * .5 - W * .5) + 'px');
+    }
+    else {
+      // bande 14 % → 88 % du visuel sur la hauteur (au-dessus du bandeau)
+      const avail = innerHeight;
+      let H = avail / .74, W = H * R;
+      const cx = innerWidth * .7;
+      sc.style.setProperty('--imH', Math.round(H) + 'px');
+      sc.style.setProperty('--imW', Math.round(W) + 'px');
+      sc.style.setProperty('--imT', Math.round(-.14 * H) + 'px');
+      sc.style.setProperty('--imL', Math.round(cx - W * .5) + 'px');
+    }
+    requestAnimationFrame(() => {
+      const r = box();
+      const gx = r.x + r.w * .5, gy = r.y + r.h * .58, gs = r.w * .3;
+      Object.assign(glow.style, {left:(gx - gs/2)+'px', top:(gy - gs/2)+'px', width:gs+'px', height:gs+'px'});
+
+    });
+  }
+  addEventListener('resize', fit); addEventListener('load', fit); im.addEventListener('load', fit); fit();
+  setTimeout(fit, 400); setTimeout(fit, 1400);
+})();
+
+/* Poussière de lumière : quelques éclats dorés, lents */
+(function(){
+  const c = document.getElementById('sp'), x = c.getContext('2d');
+  let W, H, P = [], run = true, dpr;
+  function size(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr;
+    const n = Math.round(Math.min(45, innerWidth * innerHeight / 22000));
+    P = Array.from({length:n}, () => mk(true));
+  }
+  function mk(any){
+    const gold = Math.random() < .8;
+    return {x:Math.random()*W, y:any ? Math.random()*H : -10*dpr, r:(Math.random()*1.8+.5)*dpr,
+      v:(Math.random()*.12+.04)*dpr, d:Math.random()*Math.PI*2, gold, t:Math.random()*6, tw:Math.random()*.05+.02};
+  }
+  function draw(){
+    if (run){
+      x.clearRect(0,0,W,H);
+      for (const p of P){
+        p.y += p.v; p.d += .01; p.x += Math.sin(p.d) * .25 * dpr; p.t += p.tw;
+        if (p.y > H + 10) Object.assign(p, mk(false));
+        const a = .35 + .65 * Math.abs(Math.sin(p.t));
+        x.globalAlpha = a;
+        x.fillStyle = p.gold ? '#f1d39c' : '#fff7ea';
+        x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
+        if (p.gold && p.r > 1.6*dpr && a > .85){       // petite étoile
+          x.globalAlpha = a * .7; x.fillRect(p.x - p.r*3, p.y - .4*dpr, p.r*6, .8*dpr); x.fillRect(p.x - .4*dpr, p.y - p.r*3, .8*dpr, p.r*6);
+        }
+      }
+      x.globalAlpha = 1;
+    }
+    requestAnimationFrame(draw);
+  }
+  addEventListener('resize', size); size();
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) draw();
+  addEventListener('message', e => {
+    const m = e.data && e.data.onaeBanner; if (!m) return;
+    run = m === 'play';
+    const st = run ? 'running' : 'paused';
+    document.querySelectorAll('.run,.ring,h1 em,.cta,.ph img,.glow,.sweep').forEach(el => el.style.animationPlayState = st);
+  });
+})();
+</script>
+</body>
+</html>
