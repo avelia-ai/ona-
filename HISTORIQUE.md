@@ -5,6 +5,9 @@
 
 ---
 
+**30/12/2026 (10 h 35) — Reprise dans une nouvelle conversation (Guillaume)** : CLAUDE.md remis à jour, raccourci des textures ajouté au LISEZMOI de formule-4k, scripts sil.py, apv.py, capture.js et fichiers du logo goutte rangés dans le dépôt. Branche `reprise-30-12`, rien en ligne.
+**29/12/2026 (10 h 38 à 10 h 55) — Logo goutte seul pour Canva** : redessiné en vectoriel d'après logo-goutte.png, sans « onaé » ; avec rond, goutte seule, goutte blanche (PNG, puis SVG d'une seule couleur, car Canva ne recolore pas un PNG). `scratchpad/logo/goutte/`.
+
 **29/12/2026 (18 h 35) — Texture du Sérum Revitalisant pour Cuir Chevelu reçue** (6030x8000, gel limpide à bulles, photo molle) : base.py 'n' (5 min), fin2.py gel .10, hl 25, expo .48, nb .55 (bords gris-vert → dorés, comme éclairés par la scène) ; repères sur de vraies bulles, ortie sur le contour. Captures montrées, « ok », mis en ligne (21 soins sur 36).
 
 **29/12/2026 (18 h 05) — Texture du Soin Hydratant 3 en 1 Cheveux Bouclés reçue** (6030x8000, crème blanche dense, filet en haut à droite) : base.py 'n' (4 min 40), fin2.py expo .6, nb .10, silhouette par neutre(), lissée sauf à droite ; riz sur le reflet, argan sur le contour, lin & raisin sur le pli. Captures montrées, « ok » à 18 h 08, mis en ligne (20 soins sur 36).

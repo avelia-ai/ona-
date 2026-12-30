@@ -3,7 +3,8 @@
 Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.fr**
 **Ce fichier = l'état actuel, à lire en entier. `HISTORIQUE.md` = tout le détail daté** (chaque chantier, ses raisons, ses mots exacts) : avant de toucher à une section, `grep -n "nom de la section" HISTORIQUE.md`. En cas de contradiction, ce fichier fait foi. Tenir les deux à jour : l'état ici (court), le récit daté en haut de HISTORIQUE.md.
 
-# ⚑ REPRENDRE ICI — 29/12/2026
+# ⚑ REPRENDRE ICI — 30/12/2026
+**30/12 : reprise dans une nouvelle conversation.** Tout ce qui a été validé le 29/12 est en ligne ; rien n'attend son « ok » côté site. En cours : les photos de texture, une par une (il envoie la photo et le nom du soin → préparer, montrer, « ok », mettre en ligne). Branche `reprise-30-12` = main + ces notes et des fichiers de travail (rien de visible sur le site) : partir d'elle, elle rejoindra `main` à la prochaine mise en ligne validée.
 **En ligne sur `main` (28/12, Guillaume : « ok + corrections »)** : « La formule » sur les 36 fiches, **21 soins avec leur photo de texture** (dernier : Sérum Revitalisant pour Cuir Chevelu, 29/12, 18 h 35), 15 avec le film de leurs photos ; lettres « y »/« q » du nom de l'actif entières ; phrase de la Crème Anti-rides corrigée. Branche `en-attente-28-12` fusionnée, plus rien n'y attend.
 1. **Liste d'ingrédients à vérifier par Guillaume** : Crème de Jour et Crème Anti-rides à l'Acide Hyaluronique ont exactement la même INCI sur le site ; comparer aux étiquettes.
 2. **Nouveau logo** : recherche en cours, rien de validé → `scratchpad/logo/LISEZMOI.md` (dernières propositions : L'onde, La goutte liquide ; attend son avis).
@@ -11,13 +12,16 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 3. **Google (28/12)** : icône du site en ligne (`favicon.ico`, `favicon-96.png`, `icon-192/512.png`, `apple-touch-icon.png`, `site.webmanifest`, balises dans `headTags` de seo.js ; adresses à ne jamais renommer ; sources `scratchpad/icones/`, A = logo ONAĒ retenu ; à refaire si le logo change). En ligne aussi (« Ok », 14 h 21) : titre de l'accueil « Onaé : cosmétiques pour peaux en burn-out | Onaé Paris », alternateName « onaeparis.fr », un seul h1 sur routine.html. `/routine.html` retirée du sitemap et en noindex (28/12) : ouverte sans `?r=`, elle renvoie vers `/#routines`. À faire par lui : lien du site en bio TikTok/YouTube, Search Console (www.onaeparis.fr, sitemap, indexation), marque « Onaé » à l'INPI classe 3 (onaecare.com vend sous le même nom), liens exacts de ses comptes.
 
 4 bis. **Vidéos sur les fiches** (en ligne le 29/12, Guillaume : « le flacon est bon, mets en ligne ») : 3 vidéos muettes de la Crème de Jour dans le carrousel photo (texture en 2e, flacon en 6e, étui en 9e). Autre soin : champ `gallery_videos` de products.json (`src`, `at`, `sec`, `alt`) + `<src>.jpg` et `<src>-mini.jpg`, 3:4, 1080x1440, sans son, traduction de `alt` dans i18n/en.json.
+4 ter. **Logo goutte seul, pour Canva** (29/12) : `scratchpad/logo/goutte/` (SVG et PNG, avec rond, goutte seule, goutte blanche d'une seule couleur à feuille découpée). Canva ne recolore que les SVG.
 5. **Nouveaux flacons** (branche `flacons-nouveau-logo`) : refonte avec son logo goutte, pas de noir (« je préfère clairs, voire blancs »), 3 versions claires montrées, attend son choix → `scratchpad/flacons/LISEZMOI.md` sur cette branche.
 
 **Guillaume doit encore**
 1. Regarder la fluidité de « La formule » sur son téléphone (`/produits/serum-vitamine-c-boost`, `/produits/creme-anti-age-peptides`). Jamais vérifiée sur un vrai appareil.
 2. Envoyer les **photos de texture** (taille d'origine) des 15 soins restants : les 3 patchs, brume-visage-prebiotiques-acide-hyaluronique, et 11 soins cheveux (tous sauf soin-hydratant-cheveux-boucles et serum-cuir-chevelu-revitalisant).
 3. Envoyer une autre photo de texture pour la Crème Peptides **ou** la Crème alternative au Rétinol (même cliché, l'un rose, l'autre blanc) et, s'il l'a, l'original pleine taille de la texture du Sérum Peptides (le dépôt n'a que 1200 px).
-4. Dire si le bloc « Votre rituel, en 4 fois » (PayPal) s'affiche bien sur une fiche et dans le panier depuis la France.
+4. Envoyer une photo nette du flacon actuel de la Crème de Jour (pompe blanche, capuchon transparent, comme dans ses vidéos) : la photo principale et les vignettes montrent encore la pompe noire. « Le flacon est bon » (29/12).
+5. Vérifier sur son téléphone que la vidéo de texture de la Crème de Jour démarre seule ; dire si l'avis de Paula (8/12, Crème Contour des Yeux aux Peptides), qui parle d'un « sérum », est sur le bon produit.
+6. Dire si le bloc « Votre rituel, en 4 fois » (PayPal) s'affiche bien sur une fiche et dans le panier depuis la France.
 
 **Signalé, sans réponse (ne pas insister à chaque message)**
 - 50 volontaires → un pourcentage ne peut être que pair, or 48 des 102 chiffres sont impairs (30 soins) : à vérifier avec le labo.
@@ -72,7 +76,7 @@ Fondateur : Guillaume (« Geeyom », Avelia AI). Site : **https://www.onaeparis.
 - Textes propres à chaque soin : `scratchpad/fiche-signature/fiches.py` → écrit `signature.json` (ne pas l'éditer à la main).
 - Sections : photos · titre, note, bienfaits, formules, bouton, 4X, cadeaux · avis · « Face au burn-out cutané » (`onae-scenes.js`) · avant/après · résultats (`onae-jauges.js` ; Sérum Peptides = ses photos) · **« La formule »** · questions · final.
 - **« La formule »** : `onae-formule.js` + `formule.json` (écrit par `scratchpad/fiche-signature/formule-4k/reperes.py`). Avec photo de texture : images `formule4k-<id>-1440|2048|2880|4096.avif|webp`, loupe et fils d'or. Sans : film `onae-film.js` + `film.json` (`v10-sources/`). Gels transparents, crèmes opaques, couleurs de la photo inchangées. Chiffre clé = INCI, étude ou chimie de la molécule, sinon ✦.
-- **Nouvelle photo de texture reçue** : la poser en `texture-<id>.jpg`, puis suivre `scratchpad/fiche-signature/formule-4k/LISEZMOI.md` (base.py → fin2.py → grille.py → reperes.py → anglais.py), montrer, attendre l'accord.
+- **Nouvelle photo de texture reçue** : la poser en `texture-<id>.jpg`, puis suivre `scratchpad/fiche-signature/formule-4k/LISEZMOI.md` (base.py → fin2.py → grille.py → reperes.py → anglais.py ; encadré « 29/12 » de ce fichier = raccourci éprouvé), montrer, attendre l'accord.
 - **Nouvelle photo principale** : nouveau nom, `image` + `gallery[0]`, puis dans `scratchpad/` : `gen-page-bg.py --write`, `gen-card.py --card --cart --mf --bar --barhd <id>`, `gen-checkout.py`, `gen-og.py <id>` (+ `OG_V`), et les `?v=`.
 - **Changement de prix** : products.json (formule sur **toutes** les fiches qui la portent, prix barrés recalculés), `gen-og.py`, `OG_V`, `?v=` de products.json, prix écrits en dur (alternatives-retinol.html, articles du Journal, routine-peptides.html, serum-peptides.html).
 
