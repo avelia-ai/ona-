@@ -1,3 +1,4 @@
 /* Version anglaise (/en/) : retouches propres à l'anglais. */
 html[lang="en"] .rsr li:nth-child(3) span::after { content: 'Card, Apple Pay'; }
-@media (max-width: 860px) { }
+html[lang="en"] body::before { content: "✦  Holiday Edition  ·  −20% on any 3-product routine  ✦"; }
+@media (max-width: 860px) { html[lang="en"] body::before { content: "✦  Holiday Edition  ✦"; } }

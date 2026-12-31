@@ -39,55 +39,55 @@
     const st = document.createElement('style');
     st.textContent = `
 .lea,.lea *{box-sizing:border-box}
-.lea{--ink:#1a0c16;--mid:#6b5a60;--cream:#fff8f2;--rose:#f4ab86;--gold:#c9a46a;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink)}
-.lea-av{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff8f2,#fef0e6 70%);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(201,164,106,.55)}
+.lea{--ink:#160f13;--mid:#6b5a60;--cream:#fbf6f3;--rose:#c9556e;--gold:#c9a46a;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink)}
+.lea-av{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff4ef,#f3d9dd 70%);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(201,164,106,.55)}
 .lea-av b{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:24px;line-height:1;background:linear-gradient(135deg,#8a6a3a,#d9b77c 45%,#a8834f);-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(1px)}
 .lea-av i{position:absolute;right:1px;bottom:2px;width:11px;height:11px;border-radius:50%;background:#3fbf73;box-shadow:0 0 0 2px #fff}
-.lea-fab{position:fixed;right:22px;bottom:22px;z-index:9980;border:0;padding:0;background:var(--ink);width:62px;height:62px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px -12px rgba(26,12,22,.55),0 0 0 1px rgba(201,164,106,.4);transform:scale(.4);opacity:0;transition:transform .7s cubic-bezier(.34,1.56,.64,1),opacity .4s}
+.lea-fab{position:fixed;right:22px;bottom:22px;z-index:9980;border:0;padding:0;background:var(--ink);width:62px;height:62px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px -12px rgba(22,15,19,.55),0 0 0 1px rgba(201,164,106,.4);transform:scale(.4);opacity:0;transition:transform .7s cubic-bezier(.34,1.56,.64,1),opacity .4s}
 .lea-fab.on{transform:none;opacity:1}
 .lea-fab .lea-av{width:50px;height:50px}
 .lea-fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(201,164,106,.5);animation:leaRing 3.2s ease-out infinite}
 @keyframes leaRing{0%{transform:scale(.92);opacity:.9}70%,100%{transform:scale(1.25);opacity:0}}
-.lea-tip{position:fixed;right:96px;bottom:28px;z-index:9980;max-width:270px;background:#1a0c16;padding:0;box-shadow:0 20px 50px -12px rgba(26,12,22,.55),0 0 0 1px rgba(201,164,106,.4);opacity:0;transform:translateX(16px) scale(.96);transition:opacity .55s,transform .65s cubic-bezier(.16,1,.3,1);pointer-events:none;overflow:hidden}
+.lea-tip{position:fixed;right:96px;bottom:28px;z-index:9980;max-width:270px;background:#160f13;padding:0;box-shadow:0 20px 50px -12px rgba(22,15,19,.55),0 0 0 1px rgba(201,164,106,.4);opacity:0;transform:translateX(16px) scale(.96);transition:opacity .55s,transform .65s cubic-bezier(.16,1,.3,1);pointer-events:none;overflow:hidden}
 .lea-tip.on{opacity:1;transform:none;pointer-events:auto;cursor:pointer}
-.lea-tip-hd{display:flex;align-items:center;gap:9px;padding:11px 14px 10px;background:linear-gradient(135deg,#1f0e1a,#1a0c16);border-bottom:1px solid rgba(201,164,106,.18)}
+.lea-tip-hd{display:flex;align-items:center;gap:9px;padding:11px 14px 10px;background:linear-gradient(135deg,#1e1118,#160f13);border-bottom:1px solid rgba(201,164,106,.18)}
 .lea-tip-hd .lea-av{width:34px;height:34px}.lea-tip-hd .lea-av b{font-size:17px}
 .lea-tip-hd .lea-av i{width:9px;height:9px;right:0;bottom:1px}
-.lea-tip-nm{font:500 12px 'DM Sans',system-ui,sans-serif;color:#fff8f2;letter-spacing:.02em}
+.lea-tip-nm{font:500 12px 'DM Sans',system-ui,sans-serif;color:#fbf6f3;letter-spacing:.02em}
 .lea-tip-st{font-size:10px;color:#7fd8a2;letter-spacing:.03em;margin-top:1px}
-.lea-tip-close{margin-left:auto;border:0;background:none;color:rgba(255,248,242,.4);cursor:pointer;font-size:17px;line-height:1;padding:2px 0 2px 6px;transition:color .3s}
-.lea-tip-close:hover{color:#fff8f2}
+.lea-tip-close{margin-left:auto;border:0;background:none;color:rgba(251,246,243,.4);cursor:pointer;font-size:17px;line-height:1;padding:2px 0 2px 6px;transition:color .3s}
+.lea-tip-close:hover{color:#fbf6f3}
 .lea-tip-bd{padding:13px 15px 14px}
-.lea-tip-txt{font-size:13px;line-height:1.5;color:#feeee3;margin:0 0 11px}
+.lea-tip-txt{font-size:13px;line-height:1.5;color:#e8ddd8;margin:0 0 11px}
 .lea-tip-txt em{color:#d9b77c;font-style:normal;font-weight:500}
 .lea-tip-cta{display:flex;align-items:center;gap:8px;background:rgba(201,164,106,.12);border:1px solid rgba(201,164,106,.35);padding:9px 12px;font:500 11.5px 'DM Sans',system-ui,sans-serif;color:#d9b77c;letter-spacing:.05em;text-transform:uppercase;transition:background .3s}
 .lea-tip-cta:hover{background:rgba(201,164,106,.22)}
 .lea-tip-cta svg{flex:none;width:15px;height:15px;fill:#7fd8a2}
-.lea-tip::after{content:"";position:absolute;right:-6px;bottom:20px;width:11px;height:11px;background:#1a0c16;transform:rotate(45deg);box-shadow:1px -1px 0 rgba(201,164,106,.35)}
-.lea-pan{position:fixed;right:22px;bottom:98px;z-index:9985;width:380px;max-width:calc(100vw - 24px);max-height:calc(100vh - 130px);display:flex;flex-direction:column;background:var(--cream);box-shadow:0 40px 90px -20px rgba(26,12,22,.5),0 0 0 1px rgba(201,164,106,.35);opacity:0;transform:translateY(18px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:opacity .45s,transform .6s cubic-bezier(.16,1,.3,1)}
+.lea-tip::after{content:"";position:absolute;right:-6px;bottom:20px;width:11px;height:11px;background:#160f13;transform:rotate(45deg);box-shadow:1px -1px 0 rgba(201,164,106,.35)}
+.lea-pan{position:fixed;right:22px;bottom:98px;z-index:9985;width:380px;max-width:calc(100vw - 24px);max-height:calc(100vh - 130px);display:flex;flex-direction:column;background:var(--cream);box-shadow:0 40px 90px -20px rgba(22,15,19,.5),0 0 0 1px rgba(201,164,106,.35);opacity:0;transform:translateY(18px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:opacity .45s,transform .6s cubic-bezier(.16,1,.3,1)}
 .lea-pan.on{opacity:1;transform:none;pointer-events:auto}
-.lea-hd{display:flex;align-items:center;gap:13px;padding:18px 18px 16px;background:var(--ink);color:#fff8f2;position:relative;overflow:hidden}
+.lea-hd{display:flex;align-items:center;gap:13px;padding:18px 18px 16px;background:var(--ink);color:#fbf6f3;position:relative;overflow:hidden}
 .lea-hd::before{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,106,.28),transparent 65%)}
 .lea-hd h3{margin:0;font:400 21px/1.1 'DM Serif Display',Georgia,serif;letter-spacing:.01em}
 .lea-hd p{margin:3px 0 0;font-size:11.5px;color:#cbb9a8;letter-spacing:.03em}
 .lea-hd p span{color:#7fd8a2}
 .lea-x{margin-left:auto;position:relative;width:34px;height:34px;border:0;background:transparent;color:#cbb9a8;cursor:pointer;font-size:20px;line-height:1;transition:color .3s,transform .4s}
 .lea-x:hover{color:#fff;transform:rotate(90deg)}
-.lea-bd{padding:20px 18px 6px;overflow-y:auto;background:linear-gradient(180deg,#fff5ed,#fff8f2 120px)}
+.lea-bd{padding:20px 18px 6px;overflow-y:auto;background:linear-gradient(180deg,#f7efe9,#fbf6f3 120px)}
 .lea-msg{max-width:88%;background:#fff;padding:11px 14px;margin:0 0 9px;font-size:14px;line-height:1.5;box-shadow:0 1px 0 rgba(201,164,106,.25);opacity:0;transform:translateY(8px);transition:opacity .45s,transform .55s cubic-bezier(.16,1,.3,1)}
 .lea-msg.on{opacity:1;transform:none}
-.lea-msg.me{margin-left:auto;background:#1a0c16;color:#fff8f2}
+.lea-msg.me{margin-left:auto;background:#160f13;color:#fbf6f3}
 .lea-typing{display:inline-flex;gap:4px;background:#fff;padding:13px 15px;margin:0 0 9px}
 .lea-typing i{width:6px;height:6px;border-radius:50%;background:#c9a46a;animation:leaDot 1.1s infinite}.lea-typing i:nth-child(2){animation-delay:.15s}.lea-typing i:nth-child(3){animation-delay:.3s}
 @keyframes leaDot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
 .lea-chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 14px;opacity:0;transition:opacity .5s .2s}
 .lea-chips.on{opacity:1}
 .lea-chip{border:1px solid rgba(201,164,106,.6);background:transparent;color:var(--ink);padding:8px 12px;font:13px 'DM Sans',system-ui,sans-serif;cursor:pointer;text-decoration:none;transition:background .3s,color .3s}
-.lea-chip:hover{background:var(--ink);color:#fff8f2}
+.lea-chip:hover{background:var(--ink);color:#fbf6f3}
 .lea-ft{padding:12px 18px 16px;border-top:1px solid rgba(201,164,106,.25);background:var(--cream)}
 .lea-go[hidden]{display:none}
-.lea-go{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:11px;width:100%;height:52px;border:0;background:var(--ink);color:#fff8f2;font:500 12.5px 'DM Sans',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .3s}
-.lea-go:hover{background:#281322}
+.lea-go{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:11px;width:100%;height:52px;border:0;background:var(--ink);color:#fbf6f3;font:500 12.5px 'DM Sans',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .3s}
+.lea-go:hover{background:#2c1d23}
 .lea-go::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(243,223,184,.3),transparent);transform:skewX(-20deg);animation:leaGl 3.4s ease-in-out infinite}
 @keyframes leaGl{0%,55%{left:-60%}100%{left:130%}}
 .lea-go svg{flex:none;width:19px;height:19px;fill:#7fd8a2}
@@ -99,11 +99,11 @@
 /* formulaire d'inscription */
 .lea-f{display:grid;gap:8px}
 .lea-row{display:grid;grid-template-columns:92px 1fr;gap:8px}
-.lea-f select,.lea-f input[type=tel],.lea-f input[type=text]{width:100%;height:46px;border:1px solid #d3cdd0;background:#fff;padding:0 12px;font:15px 'DM Sans',system-ui,sans-serif;color:var(--ink);border-radius:0;outline:none;transition:border-color .3s,box-shadow .3s;-webkit-appearance:none;appearance:none}
+.lea-f select,.lea-f input[type=tel],.lea-f input[type=text]{width:100%;height:46px;border:1px solid #dccdc4;background:#fff;padding:0 12px;font:15px 'DM Sans',system-ui,sans-serif;color:var(--ink);border-radius:0;outline:none;transition:border-color .3s,box-shadow .3s;-webkit-appearance:none;appearance:none}
 .lea-f select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b5a60' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:24px}
 .lea-f input:focus,.lea-f select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,106,.16)}
 .lea-ck{display:flex;gap:10px;align-items:flex-start;font-size:11.5px;line-height:1.45;color:var(--mid);cursor:pointer}
-.lea-ck input{flex:none;width:17px;height:17px;margin:1px 0 0;accent-color:#1a0c16}
+.lea-ck input{flex:none;width:17px;height:17px;margin:1px 0 0;accent-color:#160f13}
 .lea-err{min-height:16px;margin:0;font-size:12px;color:var(--rose)}
 .lea-done{display:flex;gap:12px;align-items:center;font-size:13.5px;line-height:1.45}
 .lea-done svg{flex:none;width:30px;height:30px}
@@ -112,12 +112,12 @@
 .lea-card h4{margin:0 0 4px;font:400 19px/1.2 'DM Serif Display',Georgia,serif}
 .lea-card p.t{margin:0 0 12px;font-size:13px;line-height:1.5;opacity:.85}
 .lea-card .lea-f{grid-column:1/-1}
-.lea-card.dark{color:#fff8f2}
+.lea-card.dark{color:#fbf6f3}
 .lea-card.dark .lea-ck{color:#cbb9a8}.lea-card.dark .lea-legal{color:#9d8f88}
-.lea-card.dark .lea-done{color:#fff8f2}
+.lea-card.dark .lea-done{color:#fbf6f3}
 .lea-card .lea-go{height:48px}
-.lea-card.dark .lea-go{background:#fff8f2;color:#1a0c16}.lea-card.dark .lea-go:hover{background:#fff}.lea-card.dark .lea-go svg{fill:#25a560}
-.lea-card.light{background:#fff;color:var(--ink);box-shadow:0 20px 50px -30px rgba(26,12,22,.4)}
+.lea-card.dark .lea-go{background:#fbf6f3;color:#160f13}.lea-card.dark .lea-go:hover{background:#fff}.lea-card.dark .lea-go svg{fill:#25a560}
+.lea-card.light{background:#fff;color:var(--ink);box-shadow:0 20px 50px -30px rgba(22,15,19,.4)}
 @media(max-width:760px){
  .lea-fab{right:14px;bottom:14px;width:56px;height:56px}.lea-fab .lea-av{width:45px;height:45px}
  .lea-fab.up{bottom:86px}

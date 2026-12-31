@@ -9,7 +9,7 @@
     'o·boost':   { color:'#d3e6ff', deep:'#4f86b3' },
     'o·care':    { color:'#ffefff', deep:'#9b6fb5' },
     'o·hydraline': { color:'#f9db86', deep:'#a07d00' },
-    'o·répare':  { color:'#feede1', deep:'#f4ab86' },
+    'o·répare':  { color:'#f6dbe6', deep:'#c9556e' },
   };
   function gammeColors(g){ return GAMME_COLORS[g] || { color:'#f0ece8', deep:'#9b6fb5' }; }
 
@@ -82,7 +82,7 @@
         });
         /* Coffret découverte (22/12/2026) : hors products.json, prix fixe, 1 par commande */
         CATALOG['coffret-decouverte'] = { name: 'Coffret découverte', sub: '4 soins signatures en mini + 2 bons de 10 €', gamme: 'Édition découverte',
-          color: '#5b3350', deep: '#32182a', price: USD() ? window.OnaeFx.usd(19.99) : 19.99, ref: 0, vol: '4 mini formats', img: 'cart-coffret-decouverte.jpg', virtual: false, max: 1 };
+          color: '#7a2443', deep: '#4b1328', price: USD() ? window.OnaeFx.usd(19.99) : 19.99, ref: 0, vol: '4 mini formats', img: 'cart-coffret-decouverte.jpg', virtual: false, max: 1 };
         catalogReady = true;
         /* Retire du panier les articles qui n'existent plus (formule supprimée…) : sinon ils seraient affichés mais non facturés */
         read().forEach(l => { const e = barEntry(l.id); if(e) CATALOG[l.id] = e; });
@@ -185,12 +185,12 @@
     st.textContent = `
       @keyframes cartBump{0%{transform:scale(1)}35%{transform:scale(1.55)}70%{transform:scale(.9)}100%{transform:scale(1)}}
       .cart-bump{animation:cartBump .6s cubic-bezier(.16,1,.3,1)}
-      .oc-toast{position:fixed;right:24px;bottom:24px;z-index:9999;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 12px;background:#2b1424;color:#fff;font-family:'DM Sans',system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.25);transform:translateY(20px);opacity:0;transition:opacity .4s,transform .6s cubic-bezier(.16,1,.3,1);max-width:calc(100vw - 32px)}
+      .oc-toast{position:fixed;right:24px;bottom:24px;z-index:9999;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 12px;background:#141414;color:#fff;font-family:'DM Sans',system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.25);transform:translateY(20px);opacity:0;transition:opacity .4s,transform .6s cubic-bezier(.16,1,.3,1);max-width:calc(100vw - 32px)}
       .oc-toast.on{opacity:1;transform:none}
       .oc-toast img{width:48px;height:60px;object-fit:cover;flex-shrink:0}
-      .oc-toast small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#fcdecb;margin-bottom:3px}
+      .oc-toast small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#d4a0ab;margin-bottom:3px}
       .oc-toast b{font-weight:400;font-size:14px}
-      .oc-toast a{margin-left:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;background:#fff;color:#2b1424;white-space:nowrap;text-decoration:none}
+      .oc-toast a{margin-left:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;background:#fff;color:#141414;white-space:nowrap;text-decoration:none}
       @media(max-width:600px){.oc-toast{left:16px;right:16px;bottom:16px}}`;
     document.head.appendChild(st);
   }
@@ -222,8 +222,8 @@
   const GAMMES = {
     boost:     { gamme:'Boost',     color:'#d3e6ff', deep:'#4f86b3', img:'gamme-boost.jpg' },
     care:      { gamme:'Care',      color:'#ffefff', deep:'#9b6fb5', img:'gamme-care.jpg?v=2' },
-    o·hydraline: { gamme:'Hydraline', color:'#f9db86', deep:'#a07d00', img:'gamme-hydraline.jpg' },
-    hydracare: { gamme:'Hydraline', color:'#f9db86', deep:'#a07d00', img:'gamme-hydraline.jpg' },
+    o·hydraline: { gamme:'Hydracare', color:'#f9db86', deep:'#a07d00', img:'gamme-hydraline.jpg' },
+    hydracare: { gamme:'Hydracare', color:'#f9db86', deep:'#a07d00', img:'gamme-hydraline.jpg' },
     repare:    { gamme:'Repare',    color:'#ffefff', deep:'#a0659f', img:'gamme-repare.jpg' },
   };
   const norm = t => (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();

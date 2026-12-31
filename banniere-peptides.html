@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap">
 <style>
-:root{--berry:#1d3560;--coral:#f7bf9e;--rose-top:#6b95c8;--rose-mid:#9dc0e6;--rose-bot:#dbe9fb;--pearl:#f4f8ff;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.16,1,.3,1);--font-d:'DM Serif Display',Georgia,serif;--font-b:'DM Sans',system-ui,sans-serif}
+:root{--berry:#1d3560;--coral:#e3826f;--rose-top:#6b95c8;--rose-mid:#9dc0e6;--rose-bot:#dbe9fb;--pearl:#f4f8ff;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.16,1,.3,1);--font-d:'DM Serif Display',Georgia,serif;--font-b:'DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
 body{background:var(--rose-mid);font-family:var(--font-b);-webkit-font-smoothing:antialiased}
@@ -41,7 +41,7 @@ body{background:var(--rose-mid);font-family:var(--font-b);-webkit-font-smoothing
 .hx h1{font-family:var(--font-d);font-weight:400;font-size:clamp(33px,9.8vw,50px);line-height:1.02;margin-top:10px;letter-spacing:-.012em;text-shadow:0 2px 20px rgba(20,40,80,.22)}
 .hx h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em}
 .hx h1 .w>*{display:inline-block;transform:translateY(108%);animation:rise 1.15s var(--ease) forwards}
-.hx h1 em{font-style:italic;text-shadow:none;background:linear-gradient(100deg,#d97a51 0%,#efa480 35%,#fde3d3 50%,#efa480 65%,#d97a51 100%);filter:drop-shadow(0 2px 12px rgba(255,255,255,.45));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hx h1 em{font-style:italic;text-shadow:none;background:linear-gradient(100deg,#b9452f 0%,#e0735c 35%,#ffc9b8 50%,#e0735c 65%,#b9452f 100%);filter:drop-shadow(0 2px 12px rgba(255,255,255,.45));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .hx h1 em.on{animation:rise 1.15s var(--ease) forwards, shine 4.5s linear 3s infinite}
 @keyframes rise{to{transform:none}}
 @keyframes shine{from{background-position:120% 0}to{background-position:-130% 0}}
@@ -69,10 +69,10 @@ body{background:var(--rose-mid);font-family:var(--font-b);-webkit-font-smoothing
 .sun{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;border-radius:50%;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.3) 0deg 3deg,rgba(255,255,255,0) 3deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 0,#000 25%,transparent 66%);mask-image:radial-gradient(circle,#000 0,#000 25%,transparent 66%);animation:fade 2s ease 1.6s forwards, spinS 60s linear infinite}
 @keyframes spinS{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .orbit{position:absolute;left:50%;top:52%;width:118%;aspect-ratio:2.6/1;border-radius:50%;border:1px solid rgba(255,255,255,.8);transform:translate(-50%,-50%) rotate(-16deg);opacity:0;animation:fade 1.4s ease 2.2s forwards;pointer-events:none}
-.orbit.o2{width:96%;transform:translate(-50%,-50%) rotate(20deg);border-color:rgba(253,231,216,.8);animation-delay:2.6s}
+.orbit.o2{width:96%;transform:translate(-50%,-50%) rotate(20deg);border-color:rgba(255,208,194,.8);animation-delay:2.6s}
 .orbit i{position:absolute;inset:0;border-radius:50%;animation:orb 7s linear infinite}
 .orbit.o2 i{animation-duration:9.5s;animation-direction:reverse}
-.orbit i::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,255,255,.95),0 0 22px 6px rgba(253,228,211,.75)}
+.orbit i::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,255,255,.95),0 0 22px 6px rgba(255,200,185,.75)}
 @keyframes orb{to{transform:rotate(360deg)}}
 .stage canvas{width:100%!important;height:100%!important;display:block}
 .hx-fallback{width:100%;height:100%;object-fit:contain}
@@ -101,7 +101,7 @@ body{background:var(--rose-mid);font-family:var(--font-b);-webkit-font-smoothing
 
 /* bénéfices : actif → résultat */
 .ben{position:absolute;z-index:6;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 7px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid #fff;box-shadow:0 12px 28px -12px rgba(20,45,90,.5);color:var(--berry);opacity:0}
-.ben i{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#fad0b5,#f3a883);box-shadow:inset 0 1px 2px rgba(255,255,255,.5)}
+.ben i{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#f0a08f,#c95d49);box-shadow:inset 0 1px 2px rgba(255,255,255,.5)}
 .ben i svg{width:14px;height:14px}
 .ben b{display:block;font-size:12.5px;font-weight:700;letter-spacing:.005em;line-height:1.1}
 .ben small{display:block;font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6b88b3;margin-top:2px}
@@ -113,7 +113,7 @@ body{background:var(--rose-mid);font-family:var(--font-b);-webkit-font-smoothing
 
 /* ── Bas ── */
 .ritual{display:inline-flex;align-items:center;gap:9px;margin-top:12px;padding:7px 15px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:clamp(8.5px,2.5vw,10px);font-weight:700;letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;opacity:0;animation:up 1s var(--ease) 2.4s forwards}
-.ritual i{width:4px;height:4px;border-radius:50%;background:#fde3d3}
+.ritual i{width:4px;height:4px;border-radius:50%;background:#ffc9b8}
 .word{position:absolute;left:50%;z-index:2;transform:translateX(-50%);font-family:var(--font-d);font-style:italic;font-size:min(27vw,140px);line-height:1;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55);white-space:nowrap;opacity:0;animation:wordIn 2.4s var(--ease) 1.4s forwards, wordDrift 14s ease-in-out 4s infinite alternate;pointer-events:none}
 @keyframes wordIn{from{opacity:0;letter-spacing:.2em}to{opacity:.85;letter-spacing:-.02em}}
 @keyframes wordDrift{to{transform:translateX(-46%)}}
@@ -121,17 +121,17 @@ body{background:var(--rose-mid);font-family:var(--font-b);-webkit-font-smoothing
 @keyframes promIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
 .promise div{grid-area:1/1;opacity:0;transform:translateY(8px);filter:blur(4px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
 .promise div.on{opacity:1;transform:none;filter:none}
-.promise b{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8f6173}
+.promise b{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#c95d49}
 .promise b::before{content:"✦";font-size:9px}
 .promise p{margin-top:3px;font-family:var(--font-d);font-style:italic;font-size:clamp(14px,4.1vw,16.5px);line-height:1.18;color:var(--berry)}
 .dots{grid-area:2/1;display:flex;gap:4px;margin-top:8px}
 .dots i{width:12px;height:2px;border-radius:2px;background:rgba(29,53,96,.18);transition:background .4s,width .4s}
-.dots i.on{width:22px;background:#f5b591}
+.dots i.on{width:22px;background:#e0735c}
 .hx-bottom{position:absolute;left:0;right:0;bottom:0;z-index:7;text-align:center}
 .pname{font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 1px 8px rgba(20,40,80,.3);opacity:0;animation:up 1s var(--ease) 3.4s forwards}
 .cta{position:relative;display:inline-flex;align-items:center;gap:12px;margin:0 0 16px;padding:20px 32px;overflow:hidden;background:#fff;color:var(--berry);text-decoration:none;font-size:13.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 18px 40px -12px rgba(20,45,90,.55);opacity:0;animation:up 1s var(--ease) 3.6s forwards, glow 2.8s ease-in-out 4.8s infinite;transition:transform .2s}
-.cta em{font-style:normal;font-weight:600;letter-spacing:.03em;text-transform:none;padding-left:14px;border-left:1px solid rgba(117,70,92,.25)}
-.cta::after{content:"";position:absolute;top:0;bottom:0;width:55%;left:0;will-change:transform;background:linear-gradient(100deg,transparent,rgba(248,198,167,.4),transparent);transform:skewX(-20deg);animation:sweep 3.4s ease-in-out 4.4s infinite}
+.cta em{font-style:normal;font-weight:600;letter-spacing:.03em;text-transform:none;padding-left:14px;border-left:1px solid rgba(142,42,71,.25)}
+.cta::after{content:"";position:absolute;top:0;bottom:0;width:55%;left:0;will-change:transform;background:linear-gradient(100deg,transparent,rgba(212,143,156,.4),transparent);transform:skewX(-20deg);animation:sweep 3.4s ease-in-out 4.4s infinite}
 .cta:active{transform:scale(.97)}
 @keyframes sweep{0%{transform:translateX(-145%) skewX(-20deg)}45%,100%{transform:translateX(236%) skewX(-20deg)}}
 @keyframes glow{50%{box-shadow:0 18px 44px -8px rgba(255,255,255,.75),0 0 0 6px rgba(255,255,255,.18)}}
@@ -309,6 +309,6 @@ body{background:var(--rose-mid);font-family:var(--font-b);-webkit-font-smoothing
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="pump3d.js?v=11" defer></script>
+<script src="pump3d.js?v=10" defer></script>
 </body>
 </html>

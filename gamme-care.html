@@ -2,9 +2,9 @@
 <html lang="fr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/onae-desk.css?v=7">
-<link rel="stylesheet" href="/onae-cards.css?v=6">
-<script src="/onae-cookies.js?v=7" defer></script><!-- cookies -->
+<link rel="stylesheet" href="/onae-desk.css?v=6">
+<link rel="stylesheet" href="/onae-cards.css?v=5">
+<link rel="stylesheet" href="/onae-noel.css?v=2"><script src="/onae-noel.js?v=13" defer></script><!-- noel --><script src="/onae-cookies.js?v=6" defer></script><!-- cookies -->
 <title>Gamme o·care : soins équilibrants aux prébiotiques | Onaé</title>
 <meta name="description" content="La gamme o·care rééquilibre les peaux en burn-out : sérum aux prébiotiques, brume à l’acide hyaluronique, crème anti-rides et soins cheveux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,9 +14,9 @@
 :root {
   --white:#FFFFFF;
   --pale:#ECEDF2;
-  --ink:#2b1424;
+  --ink:#141414;
   --ink-mid:#5A5A6A;
-  --ink-light:#766a78;
+  --ink-light:#A0A0B0;
   --border:rgba(20,20,20,0.08);
   --border-accent:#d4a0ab;
   --accent:#c9556e;
@@ -57,7 +57,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .mnav{display:none;position:fixed;inset:0;background:var(--white);z-index:200;flex-direction:column;padding:80px 32px 40px;gap:4px}
 .mnav.open{display:flex}
 .mnav a{font-family:var(--font-d);font-size:30px;font-weight:400;color:var(--ink);padding:14px 0;border-bottom:1px solid var(--border)}
-.mnav a.active{color:#de784e}
+.mnav a.active{color:var(--accent)}
 .mnav-close{position:absolute;top:20px;right:24px;font-size:26px;color:var(--ink);font-weight:300;font-family:var(--font-b)}
 
 /* ── FOOTER SIMPLE ───────────────────────────────────────── */
@@ -156,12 +156,12 @@ body{background:#fff}
 .cat-name em{font-style:italic;color:var(--deep)}
 .cat-sub{font-size:12px;color:var(--ink-mid);line-height:1.55;margin-bottom:12px;flex:1}
 .cat-stars{display:block;margin:0 0 10px;font-size:11px;letter-spacing:.06em;color:#C8A97E}
-.cat-stars.empty{color:#b9a392}
+.cat-stars.empty{color:#d9cfc4}
 .cat-stars span{color:var(--ink-light);font-size:10px;letter-spacing:.02em;margin-left:4px}
 .cat-prices{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-bottom:12px}
 .cat-price{font-size:16px;font-weight:500;color:var(--ink)}
 .cat-old{font-size:12px;color:var(--ink-light);text-decoration:line-through}
-.cat-off{font-size:9px;font-weight:600;letter-spacing:.06em;color:#2b1424;background:var(--rosev);padding:3px 6px;line-height:1.2}
+.cat-off{font-size:9px;font-weight:600;letter-spacing:.06em;color:#fff;background:var(--rosev);padding:3px 6px;line-height:1.2}
 .cat-add{display:block;width:100%;text-align:center;padding:12px;background:var(--ink);color:#fff;font:500 11px var(--font-b);letter-spacing:.14em;text-transform:uppercase;border:0;cursor:pointer;transition:background .25s}
 .cat-add:hover{background:var(--deep)}
 @media(max-width:700px){.cat-body{padding:12px 12px 14px}.cat-name{font-size:15px}.cat-sub{display:none}}
@@ -307,14 +307,14 @@ body{background:#fff}
 .hnav .sub a:hover,.hnav .sub a.active{color:var(--ink);background:#faf6f4}
 .hnav .sub a.active{box-shadow:inset 2px 0 0 var(--accent)}
 .mnav .m-sub-btn{display:flex;width:100%;align-items:center;justify-content:space-between;font-family:var(--font-d);font-size:30px;font-weight:400;color:var(--ink);padding:14px 0;border:0;border-bottom:1px solid var(--border);background:none;cursor:pointer;text-align:left}
-.mnav .m-sub-btn.active{color:#de784e}
+.mnav .m-sub-btn.active{color:var(--accent)}
 .mnav .m-sub-btn i{font-style:normal;font-family:var(--font-b);font-size:24px;font-weight:300;transition:transform .35s}
 .mnav .m-sub.open .m-sub-btn i{transform:rotate(45deg)}
 .mnav .m-sub-list{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1)}
 .mnav .m-sub.open .m-sub-list{grid-template-rows:1fr}
 .mnav .m-sub-list>div{overflow:hidden;display:flex;flex-direction:column}
 .mnav .m-sub-list a{font-size:21px;padding:11px 0 11px 18px;border-bottom:1px solid var(--border);color:var(--ink-mid)}
-.mnav .m-sub-list a.active{color:#de784e}
+.mnav .m-sub-list a.active{color:var(--accent)}
 .mnav{overflow-y:auto}
 </style>
 <script>
@@ -450,6 +450,6 @@ body{background:#fff}
   }).catch(() => {});
 })();
 </script>
-<script src="cart.js?v=17"></script>
+<script src="cart.js?v=16"></script>
 <script src="perf.js?v=1" defer></script>
-<script src="onae-menu.js?v=64" defer></script>
+<script src="onae-menu.js?v=63" defer></script>

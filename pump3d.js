@@ -209,7 +209,7 @@ function initPump3D(canvas){
   // Nozzle orifice
   const hc = document.createElement('canvas'); hc.width = hc.height = 64;
   const hg = hc.getContext('2d'); const rg = hg.createRadialGradient(32,30,2,32,32,30);
-  rg.addColorStop(0,'rgba(91,82,86,1)'); rg.addColorStop(.55,'rgba(130,118,116,.95)'); rg.addColorStop(.8,'rgba(200,196,196,.5)'); rg.addColorStop(1,'rgba(255,255,255,0)');
+  rg.addColorStop(0,'rgba(95,80,78,1)'); rg.addColorStop(.55,'rgba(130,118,116,.95)'); rg.addColorStop(.8,'rgba(200,196,196,.5)'); rg.addColorStop(1,'rgba(255,255,255,0)');
   hg.fillStyle = rg; hg.fillRect(0,0,64,64);
   const hole = new THREE.Mesh(new THREE.CircleGeometry(0.055, 32),
     new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(hc), transparent:true, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-4}));
@@ -224,7 +224,7 @@ function initPump3D(canvas){
   // Soft contact shadow on the "table"
   const sc = document.createElement('canvas'); sc.width = 256; sc.height = 64;
   const sg = sc.getContext('2d'); const gr = sg.createRadialGradient(128,32,4,128,32,128);
-  gr.addColorStop(0,'rgba(103,60,85,.45)'); gr.addColorStop(.35,'rgba(103,60,85,.18)'); gr.addColorStop(1,'rgba(103,60,85,0)');
+  gr.addColorStop(0,'rgba(110,60,60,.45)'); gr.addColorStop(.35,'rgba(110,60,60,.18)'); gr.addColorStop(1,'rgba(110,60,60,0)');
   sg.setTransform(1,0,0,.25,0,24); sg.fillStyle = gr; sg.fillRect(0,-200,256,600);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.9),
     new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc), transparent:true, depthWrite:false}));

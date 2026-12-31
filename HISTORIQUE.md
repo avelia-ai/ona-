@@ -5,6 +5,8 @@
 
 ---
 
+**31/12/2026 (17 h 25) — Retour à la version précédente** (Guillaume : « OK on revient à la version précédente, ça me convient mais on mettra en ligne après le 1er janvier ») : fichiers du site remis à l'état de 929286cb, nouveau site gardé sur `nouveau-site`.
+
 **31/12/2026 (16 h 40) — NOUVEAU SITE en ligne (Guillaume : « vas y on essaie »)** : palette pêche sans rose, gouttes de gammes, La preuve refaite, bannière « Les fêtes sont finies », Noël retiré partout. Branche `nouveau-site`. Retour arrière : commit 929286cb.
 
 **31/12/2026 (14 h 40) — Langue et Google (branche `langue-google`, en ligne à 15 h 45, « ok ») ; Soins visage réécrite avec un guide de choix** : Search Console = 148 pages indexées, 150 non (66 canonical normal, 19 robots, 13 noindex, 11 redirections, 2 404, 19 en attente, 20 « Duplicate, Google chose different canonical » : 13 fiches /en/ explorées les 23 et 24/12 et le 28/12, 7 pages françaises). Les pages actuelles sont bien distinctes (langue, canonical, hreflang). Défaut trouvé : arriver sur une page /en/ (Google, lien partagé) posait le cookie `onae_lang=en` et tout le site passait en anglais ; désormais seulement si la personne navigue déjà sur le site (en.js), et un robot n'est jamais redirigé par ce cookie.
