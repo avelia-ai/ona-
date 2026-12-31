@@ -6,3 +6,6 @@ src.png = photo envoyée par Guillaume (Sérum Peptides, étiquette goutte). b.p
 ## duo/ : étui + flacon Sérum Peptides (31/12/2026)
 Trois scènes (socle bleu 4:5, bleu avec lumière de fenêtre 1:1, ivoire 1:1) et un détouré transparent, envoyés à Guillaume, pas encore validés, rien sur le site.
 Ordre : agrandir ×4 le recadrage (480,720)-(1500,2000) de src.jpg en b4.png (sr.py), masque.py, prep.py (nettoyage, contours → duo.npz), scene.py. Les ombres au sol sont celles de sa photo. Source ici 1942×2576 ; son original fait 3000×3980.
+
+## bienfaits/ : Sérum Peptides seul + 3 bienfaits (31/12/2026)
+Visuel 4:5 envoyé à Guillaume, pas encore validé, rien sur le site. scene.py (fond.png) puis r.js (v.html → v.png) ; tex.png = texture-serum-anti-age-peptides.jpg du dépôt (sa vraie texture, dans les gouttes). Aucun pourcentage : chiffres du test à vérifier avec le labo.
