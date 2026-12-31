@@ -18,8 +18,8 @@ def pname(p): return (p['name'] + (' ' + p['name_line2'] if p.get('name_line2') 
 META = {
  'index.html': ("Onaé : cosmétiques pour peaux en burn-out | Onaé Paris",
    "Stress, pollution, nuits courtes : votre peau est en burn-out ? Soins ciblés aux peptides et rituels en 3 gestes, visage, yeux, cheveux. Livraison offerte."),
- 'soins-visage.html': ("Soins visage : sérums et crèmes aux peptides | Onaé",
-   "Peau en burn-out : teint terne, traits tirés, tiraillements ? Sérums et crèmes aux peptides, prébiotiques, vitamine C et niacinamide pour l’accompagner."),
+ 'soins-visage.html': ("Soins visage : quel sérum, quelle crème choisir ? | Onaé Paris",
+  "Teint terne, rides, taches, peau qui tiraille : trouvez votre soin visage Onaé Paris en partant de ce que vous voyez. Sérums et crèmes, livraison offerte."),
  'soins-yeux.html': ("Soins contour des yeux : cernes, poches, rides | Onaé",
    "Regard fatigué ? Crèmes, sérums et patchs à la caféine et aux peptides contre l’apparence des cernes et des poches. Livraison offerte en France."),
  'soins-cheveux.html': ("Soins cheveux : romarin, kératine, boucles | Onaé",
