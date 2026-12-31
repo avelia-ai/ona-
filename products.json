@@ -32,7 +32,7 @@
    "origin": "Paris",
    "rating": 0,
    "review_count": 0,
-   "accent_color": "#bc6446",
+   "accent_color": "#c9556e",
    "gallery_gradient": "linear-gradient(135deg,#e8f0f5 0%,#dce8ed 50%,#d5e3ea 100%)",
    "bundles": [
     {
@@ -436,7 +436,7 @@
    "origin": "France",
    "rating": 0,
    "review_count": 0,
-   "accent_color": "#bc6446",
+   "accent_color": "#c9556e",
    "gallery_gradient": "linear-gradient(135deg,#eef3fb 0%,#e2eaf6 50%,#d8e3f3 100%)",
    "bundles": [
     {
@@ -712,8 +712,8 @@
    "category": "cheveux",
    "rating": 0,
    "review_count": 0,
-   "accent_color": "#c4704f",
-   "gallery_gradient": "linear-gradient(135deg,#faf2e8 0%,#f4e6d4 50%,#e8d4ec 100%)",
+   "accent_color": "#A87AAA",
+   "gallery_gradient": "linear-gradient(135deg,#fbeef6 0%,#f3dcec 50%,#e8d4ec 100%)",
    "bundles": [
     {
      "id": "solo",
@@ -899,7 +899,7 @@
     ],
     "source": "Test d'usage sur 50 volontaires, auto-évaluation. Premiers résultats recueillis dès 3 semaines d'utilisation. Les résultats peuvent varier d'une personne à l'autre."
    },
-   "page_bg": "#fde7d8",
+   "page_bg": "#ffefff",
    "fatigue": {
     "signs": [
      "Fibre abîmée",
@@ -2593,8 +2593,8 @@
    "origin": "France",
    "rating": 0,
    "review_count": 0,
-   "accent_color": "#c4704f",
-   "gallery_gradient": "linear-gradient(135deg,#faf2e8 0%,#f4e6d4 50%,#e8d4ec 100%)",
+   "accent_color": "#A87AAA",
+   "gallery_gradient": "linear-gradient(135deg,#fbeef6 0%,#f3dcec 50%,#e8d4ec 100%)",
    "bundles": [
     {
      "id": "solo",
@@ -2778,7 +2778,7 @@
     ],
     "source": "Test d'usage sur 50 volontaires, auto-évaluation. Premiers résultats recueillis dès 3 semaines d'utilisation. Les résultats peuvent varier d'une personne à l'autre."
    },
-   "page_bg": "#fde7d8",
+   "page_bg": "#ffefff",
    "fatigue": {
     "signs": [
      "Cuir chevelu qui gratte",
@@ -5463,8 +5463,8 @@
    "category": "yeux",
    "rating": 0,
    "review_count": 0,
-   "accent_color": "#c4704f",
-   "gallery_gradient": "linear-gradient(135deg,#faf2e8 0%,#f4e6d4 50%,#e8d4ec 100%)",
+   "accent_color": "#A87AAA",
+   "gallery_gradient": "linear-gradient(135deg,#fbeef6 0%,#f3dcec 50%,#e8d4ec 100%)",
    "bundles": [
     {
      "id": "solo",
@@ -5654,7 +5654,7 @@
     ],
     "source": "Test d'usage sur 50 volontaires, auto-évaluation. Premiers résultats recueillis dès 3 semaines d'utilisation. Les résultats peuvent varier d'une personne à l'autre."
    },
-   "page_bg": "#fde7d8",
+   "page_bg": "#ffefff",
    "fatigue": {
     "signs": [
      "Ridules du regard",
@@ -6564,7 +6564,7 @@
    "category": "yeux",
    "rating": 0,
    "review_count": 0,
-   "accent_color": "#c4704f",
+   "accent_color": "#A87AAA",
    "gallery_gradient": "linear-gradient(135deg,#f7eef9 0%,#eddff2 50%,#e3d0ec 100%)",
    "bundles": [
     {
@@ -6750,7 +6750,7 @@
     ],
     "source": "Test d'usage sur 50 volontaires, auto-évaluation. Premiers résultats recueillis dès 3 semaines d'utilisation. Les résultats peuvent varier d'une personne à l'autre."
    },
-   "page_bg": "#fde7d8",
+   "page_bg": "#ffefff",
    "fatigue": {
     "signs": [
      "Contour sensible",
@@ -6834,7 +6834,7 @@
    "category": "yeux",
    "rating": 0,
    "review_count": 0,
-   "accent_color": "#c4704f",
+   "accent_color": "#A87AAA",
    "gallery_gradient": "linear-gradient(135deg,#f7eef9 0%,#eddff2 50%,#e3d0ec 100%)",
    "bundles": [
     {
@@ -6984,7 +6984,7 @@
     ],
     "source": "Test d'usage sur 50 volontaires, auto-évaluation après une seule utilisation. Les résultats peuvent varier d'une personne à l'autre."
    },
-   "page_bg": "#fde7d8",
+   "page_bg": "#ffefff",
    "fatigue": {
     "signs": [
      "Cernes",
@@ -7544,7 +7544,7 @@
    "origin": "Paris",
    "rating": 0,
    "review_count": 0,
-   "accent_color": "#c4704f",
+   "accent_color": "#A87AAA",
    "gallery_gradient": "linear-gradient(135deg,#f7eef9 0%,#eddff2 50%,#e3d0ec 100%)",
    "bundles": [
     {
@@ -7733,7 +7733,7 @@
     ],
     "source": "Test d'usage sur 50 volontaires, auto-évaluation. Premiers résultats recueillis dès 3 semaines d'utilisation. Les résultats peuvent varier d'une personne à l'autre."
    },
-   "page_bg": "#fde7d8",
+   "page_bg": "#ffefff",
    "fatigue": {
     "signs": [
      "Teint terne",
@@ -7879,7 +7879,7 @@
    "origin": "Paris",
    "rating": 0,
    "review_count": 0,
-   "accent_color": "#c4704f",
+   "accent_color": "#A87AAA",
    "gallery_gradient": "linear-gradient(135deg,#f7eef9 0%,#eddff2 50%,#e3d0ec 100%)",
    "bundles": [
     {
@@ -8064,7 +8064,7 @@
     ],
     "source": "Test d'usage sur 50 volontaires, auto-évaluation. Premiers résultats recueillis dès 3 semaines d'utilisation. Les résultats peuvent varier d'une personne à l'autre."
    },
-   "page_bg": "#fde7d8",
+   "page_bg": "#ffefff",
    "fatigue": {
     "signs": [
      "Pores visibles",
@@ -8198,7 +8198,7 @@
    "origin": "Paris",
    "rating": 0,
    "review_count": 0,
-   "accent_color": "#c4704f",
+   "accent_color": "#A87AAA",
    "gallery_gradient": "linear-gradient(135deg,#f7eef9 0%,#eddff2 50%,#e3d0ec 100%)",
    "bundles": [
     {
@@ -8383,7 +8383,7 @@
     ],
     "source": "Test d'usage sur 50 volontaires, auto-évaluation. Premiers résultats recueillis dès 3 semaines d'utilisation. Les résultats peuvent varier d'une personne à l'autre."
    },
-   "page_bg": "#fde7d8",
+   "page_bg": "#ffefff",
    "fatigue": {
     "signs": [
      "Peau qui tiraille",
@@ -8547,7 +8547,7 @@
    "origin": "Paris",
    "rating": 0,
    "review_count": 0,
-   "accent_color": "#c4704f",
+   "accent_color": "#A87AAA",
    "gallery_gradient": "linear-gradient(135deg,#f7eef9 0%,#eddff2 50%,#e3d0ec 100%)",
    "bundles": [
     {
@@ -8736,7 +8736,7 @@
     ],
     "source": "Test d'usage sur 50 volontaires, auto-évaluation. Premiers résultats recueillis dès 3 semaines d'utilisation. Les résultats peuvent varier d'une personne à l'autre."
    },
-   "page_bg": "#fde7d8",
+   "page_bg": "#ffefff",
    "fatigue": {
     "signs": [
      "Peau sèche",

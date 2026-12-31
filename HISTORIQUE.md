@@ -3,6 +3,7 @@
 > Ici : le détail daté de chaque chantier (pourquoi, comment, ce que Guillaume a dit). Ne pas tout lire : chercher le sujet (`grep -n "mot" HISTORIQUE.md`).
 > Les entrées récentes sont en haut ; les parties « Hébergement », « Architecture » et « En attente » de ce fichier datent de novembre et citent l'ancien domaine onaecosmetics.fr.
 
+- 31/12 (11 h) : palette terracotta refusée, version pêche avec gouttes et « La preuve » refaite, montrée (branche `nouvelle-palette`).
 ---
 
 **30/12/2026 (15 h 40) — Bannière d'après Noël, DA sans rose (Guillaume : Sérum Peptides seul, photos du site ; palette rappelée : celle du 3/12, ivoire / terracotta / aubergine / or)** : `banniere-janvier-peptides.html` sur le gabarit de la bannière de Noël (même écrin, mêmes bénéfices, même bouton), décor = sa photo du sérum près d'une bougie et d'un plaid (serum-anti-age-peptides-5.jpg, 1050 px, agrandie x2 par Real-ESRGAN, sérum au centre de la photo) ; fond ivoire uni, voile ivoire au-dessus de la photo sur téléphone, poussière dorée lente à la place de la neige ; titre « Les fêtes sont finies. *Votre peau, elle, s'en souvient.* » + « Place à la récupération. » Branche `da-janvier`, captures montrées, attend l'accord.

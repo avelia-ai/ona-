@@ -2,7 +2,7 @@
 (function(){
   const bar = document.getElementById('bar-routines'); if(!bar) return;
   const MAX = 3, KEY = 'onae_bar';
-  const GC = {'o·boost':['#d3e6ff','#4f86b3'],'o·care':['#fde7d8','#9b6fb5'],'o·hydraline':['#f9db86','#a07d00'],'o·répare':['#f5e7d5','#bc6446']};
+  const GC = {'o·boost':['#d3e6ff','#4f86b3'],'o·care':['#ffefff','#9b6fb5'],'o·hydraline':['#f9db86','#a07d00'],'o·répare':['#feede1','#f4ab86']};
   /* type de soin → rang dans la routine (ordre d'application) et famille pour les « accords parfaits » */
   function kind(id){
     const T = [

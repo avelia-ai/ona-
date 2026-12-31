@@ -158,13 +158,13 @@
       /* 10/12/2026 (Guillaume) : bandeau sur UNE seule ligne, discret, sur ordinateur comme sur téléphone */
       '#oc{position:fixed;left:10px;right:10px;bottom:10px;z-index:9970;display:flex;justify-content:center;pointer-events:none;transform:translateY(160%);transition:transform .5s cubic-bezier(.16,1,.3,1)}' +
       '#oc.on{pointer-events:auto;transform:none}#oc.on.held{transform:translateY(160%)}' +
-      '#oc .oc-in{max-width:640px;width:100%;background:linear-gradient(135deg,#22101c,#1a0c15);color:#f6eada;border:1px solid rgba(239,218,192,.28);box-shadow:0 14px 34px -14px rgba(0,0,0,.55);border-radius:12px;padding:7px 7px 7px 14px;display:flex;flex-wrap:nowrap;align-items:center;gap:10px;font-family:inherit}' +
-      '#oc p{margin:0;flex:1;min-width:0;font-size:12.5px;line-height:1.3;color:#f6eada;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#oc a{color:#eacfae;text-decoration:underline}' +
+      '#oc .oc-in{max-width:640px;width:100%;background:linear-gradient(135deg,#210f1b,#1b0c17);color:#fef3eb;border:1px solid rgba(254,236,224,.28);box-shadow:0 14px 34px -14px rgba(0,0,0,.55);border-radius:12px;padding:7px 7px 7px 14px;display:flex;flex-wrap:nowrap;align-items:center;gap:10px;font-family:inherit}' +
+      '#oc p{margin:0;flex:1;min-width:0;font-size:12.5px;line-height:1.3;color:#fef3eb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#oc a{color:#fde7d9;text-decoration:underline}' +
       '#oc .oc-s{display:none}' +
       '#oc .oc-b{display:flex;gap:6px;flex-shrink:0}' +
       '#oc button{border:0;cursor:pointer;font:600 12px/1 system-ui,sans-serif;letter-spacing:.01em;padding:9px 13px;white-space:nowrap;border-radius:8px}' +
-      '#oc [data-oc="accept"]{background:#f6eada;color:#22101c}#oc [data-oc="accept"]:hover{background:#fff}' +
-      '#oc [data-oc="refuse"]{background:transparent;color:#f6eada;border:1px solid rgba(239,218,192,.4)}#oc [data-oc="refuse"]:hover{border-color:rgba(239,218,192,.75)}' +
+      '#oc [data-oc="accept"]{background:#fef3eb;color:#210f1b}#oc [data-oc="accept"]:hover{background:#fff}' +
+      '#oc [data-oc="refuse"]{background:transparent;color:#fef3eb;border:1px solid rgba(254,236,224,.4)}#oc [data-oc="refuse"]:hover{border-color:rgba(253,227,210,.75)}' +
       '@media(max-width:620px){#oc{left:6px;right:6px;bottom:6px}#oc .oc-in{padding:5px 5px 5px 11px;gap:8px}#oc .oc-l{display:none}#oc .oc-s{display:inline}#oc p{font-size:12px}#oc button{padding:8px 10px;font-size:11.5px}}' +
       '@media(max-width:340px){#oc button{padding:8px 8px}}' +
       '@media(max-width:760px){html:has(.sticky-cta.visible) #oc,html.pay-dock-on #oc{bottom:80px}}' +
