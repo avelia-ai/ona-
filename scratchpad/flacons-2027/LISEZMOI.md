@@ -12,3 +12,8 @@ Visuel 4:5 envoyé à Guillaume, pas encore validé, rien sur le site. scene.py 
 
 ## pouvoirs/ : texture du Sérum Peptides, « Le pouvoir des peptides » (31/12/2026)
 Visuel 4:5 envoyé à Guillaume, pas encore validé, rien sur le site. src.png = sa photo (1254 px), agrandie x4 par sr.py en s4.png, puis scene.py (fond.png) et r.js (v.png). Couleur de la matière inchangée ; seuls les reflets blancs prennent un peu le bleu.
+
+## pouvoirs/anim et pouvoirs/enrichie (31/12/2026)
+Guillaume : « la photo de la texture mérite encore plus d'explication et de bénéfices, on peut même faire en animation ». Envoyés, pas encore validés, rien sur le site.
+- anim : 23 s, muet, 3:4 (fiche, champ gallery_videos) et 9:16 (TikTok, Reels). txt.js (textes) → flacon.py (plan final) → `film.py fiche|story 0 690 sortie.mp4`, puis réencodage léger. `film.py fiche test 2.4,8` = images d'essai. Mouvement = caméra + ondulation très légère de sa photo.
+- enrichie : image 4:5 avec Hexapeptide-11 et 5 bénéfices (3 pour les peptides, 2 pour les autres actifs).
