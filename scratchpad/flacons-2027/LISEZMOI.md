@@ -9,3 +9,6 @@ Ordre : agrandir ×4 le recadrage (480,720)-(1500,2000) de src.jpg en b4.png (sr
 
 ## bienfaits/ : Sérum Peptides seul + 3 bienfaits (31/12/2026)
 Visuel 4:5 envoyé à Guillaume, pas encore validé, rien sur le site. scene.py (fond.png) puis r.js (v.html → v.png) ; tex.png = texture-serum-anti-age-peptides.jpg du dépôt (sa vraie texture, dans les gouttes). Aucun pourcentage : chiffres du test à vérifier avec le labo.
+
+## pouvoirs/ : texture du Sérum Peptides, « Le pouvoir des peptides » (31/12/2026)
+Visuel 4:5 envoyé à Guillaume, pas encore validé, rien sur le site. src.png = sa photo (1254 px), agrandie x4 par sr.py en s4.png, puis scene.py (fond.png) et r.js (v.png). Couleur de la matière inchangée ; seuls les reflets blancs prennent un peu le bleu.
