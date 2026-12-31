@@ -236,7 +236,9 @@ module.exports = function (ROOT, seo) {
 
   function sendHtml(res, status, html, lang) {
     const h = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Language': lang || 'en' };
-    if (lang !== 'fr') h['Set-Cookie'] = 'onae_lang=en; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
+    /* l'anglais n'est retenu que si la personne navigue déjà sur le site (sélecteur EN, lien interne) : arriver sur une page /en/
+       depuis Google ou un lien partagé ne fait plus basculer tout le site en anglais (31/12/2026) */
+    if (lang !== 'fr' && res._onaeInside) h['Set-Cookie'] = 'onae_lang=en; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
     res.writeHead(status, h); res.end(html);
   }
   // capture la réponse d'une route existante (fiche produit rendue par seo.js) pour la traduire
@@ -263,6 +265,7 @@ module.exports = function (ROOT, seo) {
       return true;
     }
     if (!(urlPath === '/en' || urlPath.startsWith('/en/'))) return false;
+    try { res._onaeInside = new URL(req.headers.referer || '').host === String(req.headers.host || ''); } catch (_) { res._onaeInside = false; }
     const q = (req.url.match(/\?.*$/) || [''])[0];
     const src = urlPath === '/en' || urlPath === '/en/' ? '/' : urlPath.slice(3);
     const pg = pageOf(src);
@@ -292,6 +295,7 @@ module.exports = function (ROOT, seo) {
     const q = new URL(req.url, 'http://x').searchParams;
     if (q.get('lang') === 'fr') { res.setHeader('Set-Cookie', 'onae_lang=fr; Path=/; Max-Age=31536000; SameSite=Lax; Secure'); return false; }
     if (!/(?:^|;\s*)onae_lang=en(?:;|$)/.test(String(req.headers.cookie || ''))) return false;
+    if (/bot|crawl|spider|slurp|google|bing|facebookexternalhit/i.test(String(req.headers['user-agent'] || '')) && !/\bGSA\//.test(String(req.headers['user-agent'] || ''))) return false;   // un robot lit toujours l'adresse demandée
     const ext = path.extname(urlPath);
     if (ext && ext !== '.html') return false;
     if (!hasPage(urlPath)) return false;
