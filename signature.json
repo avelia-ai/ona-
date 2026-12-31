@@ -75,19 +75,19 @@
     "av": "froisse",
     "ap": "creme",
     "u": [
-     "#2a0b1a",
-     "#c4637b",
-     "#ffe3d6"
+     "#210f1b",
+     "#c06a4a",
+     "#f6e9d9"
     ],
     "v": [
-     "#231419",
-     "#a88b90"
+     "#21101c",
+     "#a29791"
     ]
    },
    "g": [
     "creme",
-    "#f7d9d3",
-    "#c98a8c"
+    "#f3e4d0",
+    "#d79873"
    ],
    "r": [
     "Elle se tient.",
@@ -126,8 +126,8 @@
      "#f0dcff"
     ],
     "v": [
-     "#0f0808",
-     "#6d5250"
+     "#130a10",
+     "#675c56"
     ]
    },
    "g": [
@@ -169,7 +169,7 @@
     "u": [
      "#101a33",
      "#5d7fb8",
-     "#ffd9cf"
+     "#f4e6d3"
     ],
     "v": [
      "#15161c",
@@ -258,12 +258,12 @@
     "av": "encre",
     "ap": "nacre",
     "u": [
-     "#2a1420",
-     "#c98f86",
+     "#25121e",
+     "#d4946f",
      "#fff1e4"
     ],
     "v": [
-     "#171012",
+     "#1a0d16",
      "#c9b8ae"
     ]
    },
@@ -395,19 +395,19 @@
     "av": "pierre",
     "ap": "marbre",
     "u": [
-     "#240916",
-     "#a83e63",
-     "#ffd9dd"
+     "#1d0e18",
+     "#aa5035",
+     "#f6ebdb"
     ],
     "v": [
-     "#171214",
+     "#1b0d17",
      "#a3969a"
     ]
    },
    "g": [
     "clair",
-    "#ffb9cb",
-    "#c04d76"
+    "#efdbc1",
+    "#b55a3e"
    ],
    "r": [
     "Le grain se polit.",
@@ -440,19 +440,19 @@
     "av": "alveoles",
     "ap": "ruche",
     "u": [
-     "#290a1c",
-     "#b4557f",
-     "#ffe3e6"
+     "#200f1a",
+     "#b4583c",
+     "#f9efe3"
     ],
     "v": [
-     "#140d11",
-     "#a08a92"
+     "#170b14",
+     "#9c938e"
     ]
    },
    "g": [
     "clair",
-    "#ffc9d6",
-    "#c9607f"
+    "#f3e3ce",
+    "#c06b4b"
    ],
    "r": [
     "Elle s'équilibre.",
@@ -485,9 +485,9 @@
     "av": "terre",
     "ap": "eau",
     "u": [
-     "#330d1d",
-     "#c8607a",
-     "#ffe6e2"
+     "#26121f",
+     "#c06a4a",
+     "#f8efe2"
     ],
     "v": [
      "#1c0f0b",
@@ -496,8 +496,8 @@
    },
    "g": [
     "lait",
-    "#ffd3d6",
-    "#d9808e"
+    "#f5e8d6",
+    "#daa07a"
    ],
    "r": [
     "Elle se désaltère.",
@@ -531,12 +531,12 @@
     "av": "cuir",
     "ap": "creme",
     "u": [
-     "#2c0f12",
+     "#23111d",
      "#cf8d72",
      "#fff0e2"
     ],
     "v": [
-     "#190f0c",
+     "#190c15",
      "#8f6a58"
     ]
    },
@@ -660,8 +660,8 @@
      "#eef1ff"
     ],
     "v": [
-     "#0f0808",
-     "#6d5250"
+     "#130a10",
+     "#675c56"
     ]
    },
    "g": [
@@ -805,19 +805,19 @@
     "av": "froisse",
     "ap": "soie",
     "u": [
-     "#240b1c",
-     "#a85a80",
-     "#ffdfe6"
+     "#1e0e19",
+     "#b2563b",
+     "#f8eee0"
     ],
     "v": [
-     "#1d1519",
+     "#1f0f1a",
      "#a5949b"
     ]
    },
    "g": [
     "creme",
-    "#ffeef1",
-    "#d49aa8"
+    "#fbf4eb",
+    "#dfb089"
    ],
    "r": [
     "Il se détend.",
@@ -980,8 +980,8 @@
     "ap": "lune",
     "u": [
      "#1e0b24",
-     "#a85a7d",
-     "#ffeae2"
+     "#b2563b",
+     "#f8efe2"
     ],
     "v": [
      "#0a0a14",
@@ -990,8 +990,8 @@
    },
    "g": [
     "creme",
-    "#fbe3dc",
-    "#cf9790"
+    "#f6eada",
+    "#dca57f"
    ],
    "r": [
     "L'ombre recule.",
@@ -1235,7 +1235,7 @@
     "ap": "aube",
     "u": [
      "#25102a",
-     "#b76a86",
+     "#bd6647",
      "#ffd8b8"
     ],
     "v": [
@@ -1359,7 +1359,7 @@
      "tag": "La douceur florale",
      "feel": "Un moment à soi, avant de sortir.",
      "short": "Deux extraits de fleurs pour envelopper le contour de l'œil de douceur.",
-     "c": "#e08aa0"
+     "c": "#dead86"
     }
    ],
    "ba": [
@@ -1404,7 +1404,7 @@
      "tag": "La vitamine B3",
      "feel": "Un regard plus net, plus lumineux.",
      "short": "À 5 % sur le visage de 50 femmes : moins de ridules, de taches et de rougeurs en 12 semaines, contre placebo.",
-     "c": "#d06b8a",
+     "c": "#c97b59",
      "ref": {
       "label": "Bissett et al., Dermatologic Surgery, 2005",
       "url": "https://pubmed.ncbi.nlm.nih.gov/16029679/"
@@ -1457,7 +1457,7 @@
      "fz": 1.0
     },
     "u": [
-     "#160a07",
+     "#160b12",
      "#6b3a22",
      "#f7cb94"
     ],
@@ -1535,12 +1535,12 @@
      "ca": 1.0
     },
     "u": [
-     "#1a0705",
-     "#84301f",
+     "#170b13",
+     "#8d3e29",
      "#ffbf8f"
     ],
     "v": [
-     "#160c0a",
+     "#170b13",
      "#73574e"
     ]
    },
@@ -1697,12 +1697,12 @@
      "fz": 1.1
     },
     "u": [
-     "#120705",
+     "#130a10",
      "#5e2f1c",
      "#f3bd86"
     ],
     "v": [
-     "#130c0a",
+     "#160b12",
      "#665349"
     ]
    },
@@ -1868,9 +1868,9 @@
      "ca": 0.3
     },
     "u": [
-     "#15100f",
+     "#190c15",
      "#6a5248",
-     "#f0d6c2"
+     "#eed8bc"
     ],
     "v": [
      "#14100e",
@@ -1914,7 +1914,7 @@
      "tag": "Les plantes toniques",
      "feel": "Un cuir chevelu frais, un regain de vitalité.",
      "short": "Deux extraits végétaux choisis pour le confort du cuir chevelu entre deux lavages.",
-     "c": "#c98aa8"
+     "c": "#d79873"
     }
    ],
    "ba": [
@@ -2098,12 +2098,12 @@
      "fz": 0.8
     },
     "u": [
-     "#1a0a0a",
-     "#74362c",
-     "#ffc7a6"
+     "#190c15",
+     "#8b3e28",
+     "#ebd1b2"
     ],
     "v": [
-     "#160e0c",
+     "#180c14",
      "#705950"
     ]
    },
@@ -2126,7 +2126,7 @@
      "tag": "L'exfoliant naturel",
      "feel": "Un cuir chevelu net, enfin libéré.",
      "short": "Finement broyé, il décolle résidus et cellules mortes sous les doigts.",
-     "c": "#c4688a"
+     "c": "#c26c4c"
     },
     {
      "name": "Menthe poivrée",
@@ -2183,12 +2183,12 @@
      "fz": 1.4
     },
     "u": [
-     "#0c0606",
-     "#4a281f",
+     "#11090e",
+     "#3e2031",
      "#f4c7a0"
     ],
     "v": [
-     "#110c0b",
+     "#150a12",
      "#605048"
     ]
    },

@@ -48,7 +48,7 @@
       const c = document.createElement('canvas'); c.width = 512; c.height = 128;
       const x = c.getContext('2d');
       const g = x.createLinearGradient(0, 0, 0, 128);
-      g.addColorStop(0, '#e3a9b6'); g.addColorStop(.5, '#e8b3bf'); g.addColorStop(1, '#dea2b0');
+      g.addColorStop(0, '#e6c49f'); g.addColorStop(.5, '#e9ccaa'); g.addColorStop(1, '#e3bd95');
       x.fillStyle = g; x.fillRect(0, 0, 512, 128);
       const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t;
     })();

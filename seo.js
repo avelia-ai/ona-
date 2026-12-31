@@ -154,7 +154,7 @@ module.exports = function (ROOT) {
   function productBody(p) {
     const o = mainOffer(p), cat = CAT[p.category || 'visage'] || CAT.visage;
     const list = (arr, f) => Array.isArray(arr) && arr.length ? arr.map(f).join('') : '';
-    return `<article class="ssr-prod" style="max-width:760px;margin:0 auto;padding:28px 20px;font-family:'DM Sans',system-ui,sans-serif;color:#141414;line-height:1.6">
+    return `<article class="ssr-prod" style="max-width:760px;margin:0 auto;padding:28px 20px;font-family:'DM Sans',system-ui,sans-serif;color:#2b1424;line-height:1.6">
 <nav style="font-size:12px;color:#888"><a href="/" style="color:inherit">Accueil</a> › <a href="${cat.url}" style="color:inherit">${esc(cat.label)}</a></nav>
 <img src="${esc(p.image)}" alt="${esc(p.image_alt || fullName(p))}" width="560" height="700" style="width:100%;max-width:420px;height:auto;margin:18px 0;border-radius:16px">
 <p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#888"><span>${esc(p.gamme_label || '')}</span>${p.volume ? ' · <span>' + esc(p.volume) + '</span>' : ''}</p>
@@ -205,7 +205,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       title ? `<meta name="twitter:title" content="${esc(title)}">` : '',
       description ? `<meta name="twitter:description" content="${esc(description)}">` : '',
       `<meta name="twitter:image" content="${esc(im)}">`,
-      `<meta name="theme-color" content="#fbf6f3">`,
+      `<meta name="theme-color" content="#fbf5eb">`,
       /* icône du site (Google, onglets, téléphone) : adresses stables, ne pas les renommer */
       `<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">\n<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">`,
       extra,
@@ -254,14 +254,14 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
     const alt = (src, i) => { if (i === 0) return p.image_alt || nm;
       const R = [[/avant-apres-[23]/, 'Avant / après, 2e testeuse'], [/avant-apres/, 'Avant / après d\u2019une testeuse'], [/texture/, 'Texture'], [/avantages/, 'Ses avantages en image'], [/details/, 'Formule et résultats du test d\u2019usage'], [/comparatif/, 'Comparatif avec un soin classique'], [/infographie|science|peptides\.jpg/, 'Ses actifs expliqués'], [/principale|packshot/, 'Flacon et emballage']];
       const f = R.find(([re]) => re.test(src)); return f ? `${f[1]} : ${nm}` : `${nm}, photo ${i + 1}`; };
-    const gal = `<div class="gallery" id="gallery">${ph.map((x, i) => `<div class="gallery-slide${i ? '' : ' active'}" style="background:${esc(p.page_bg || '#fbf3f1')}">${x.src ? `<video muted loop playsinline preload="none" data-sec="${+x.sec}" data-src="/${esc(x.src)}" data-poster="/${esc(x.src.replace(/\.mp4$/, '.jpg'))}" aria-label="${esc(x.alt)}"></video>` : `<img ${i ? `data-src="/${esc(x)}" decoding="async"` : `src="/${esc(x)}" fetchpriority="high"`} alt="${esc(alt(x, i))}">`}</div>`).join('')}`
+    const gal = `<div class="gallery" id="gallery">${ph.map((x, i) => `<div class="gallery-slide${i ? '' : ' active'}" style="background:${esc(p.page_bg || '#faf4ea')}">${x.src ? `<video muted loop playsinline preload="none" data-sec="${+x.sec}" data-src="/${esc(x.src)}" data-poster="/${esc(x.src.replace(/\.mp4$/, '.jpg'))}" aria-label="${esc(x.alt)}"></video>` : `<img ${i ? `data-src="/${esc(x)}" decoding="async"` : `src="/${esc(x)}" fetchpriority="high"`} alt="${esc(alt(x, i))}">`}</div>`).join('')}`
       + (ph.length > 1 ? `<button type="button" class="gallery-prev" aria-label="Précédent">\u2039</button><button type="button" class="gallery-next" aria-label="Suivant">\u203a</button><div class="gallery-dots">${ph.map((_, i) => `<span${i ? '' : ' class="active"'}></span>`).join('')}</div>` : '')
       + (p.badge ? `<span class="badge-pill">${esc(p.badge)}</span>` : '') + '</div>'
       + (ph.length > 1 ? `<div class="pd-thumbs">${ph.map((x, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="${x.src ? esc(x.alt) : `Photo ${i + 1}`}"><img src="/${esc(x.src ? x.src.replace(/\.mp4$/, '-mini.jpg') : x)}" alt="" loading="lazy" decoding="async">${x.src ? '<i class="vp" aria-hidden="true"></i>' : ''}</button>`).join('')}</div>` : '');
     /* ── mise en scène propre au soin ── */
     const X = sig().p[p.id], cat = p.category === 'cheveux' || p.category === 'yeux' ? p.category : 'visage', acts = X.a || p.science || [], st = (p.efficacy || {}).stats || [], last = (st[st.length - 1] || {}).when || '';
     const pic = X.pep ? { b: 'serum-peptides-detoure.webp', m: 'rituel-serum-peptides-m.webp' } : { b: `flacon-${p.id}.webp`, m: `soin-${p.id}-m.webp` };
-    const MT = mats()[p.id] || { T: '#fbe0d8', p: [], m: [[0, .5, .5, 1.5]], o: 0, e: 0 }, mat = MT.D ? `film-${p.id}-d.webp` : '';
+    const MT = mats()[p.id] || { T: '#f5e8d7', p: [], m: [[0, .5, .5, 1.5]], o: 0, e: 0 }, mat = MT.D ? `film-${p.id}-d.webp` : '';
     const g = X.g ? X.g[0] : 'goutte', NB = ['', 'Un', 'Deux', 'Trois', 'Quatre'][acts.length] || acts.length;
     const T = (a, b) => `${esc(a)} <span class="g">${esc(b)}</span>`;
     /* taille du flacon dans la scène, selon sa forme */

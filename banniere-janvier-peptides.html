@@ -11,7 +11,7 @@
 <link rel="preload" as="image" href="hero-janvier-peptides-m.jpg" media="(max-aspect-ratio:1/1)">
 <style>
 :root{
-  --ink:#2b1424;--berry:#a4492f;--wine:#22101c;--gold:#e2c493;--gold-hi:#f6e7c9;--rose:#b4583c;--cream:#fbf6ef;
+  --ink:#25121f;--berry:#a44c31;--wine:#1f0f1a;--gold:#e2c493;--gold-hi:#f6e7c9;--rose:#ad5237;--cream:#fbf6ef;
   --ease:cubic-bezier(.16,1,.3,1);
   --font-d:'DM Serif Display',Georgia,serif;--font-b:'DM Sans',system-ui,sans-serif;
 }
@@ -55,21 +55,21 @@ canvas#sp{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-eve
 h1{font-family:var(--font-d);font-weight:400;font-size:clamp(32px,4.1vw,62px);line-height:1.02;letter-spacing:-.022em;color:var(--ink);
   opacity:0;animation:fade 1.3s .55s var(--ease) forwards}
 h1 em{display:block;font-style:italic;
-  background:linear-gradient(100deg,#8e3b26,#b4583c 30%,#d6a565 46%,#f3dcb0 50%,#d6a565 54%,#b4583c 70%,#8e3b26);
+  background:linear-gradient(100deg,#95432c,#ad5237 30%,#d6a565 46%,#f3dcb0 50%,#d6a565 54%,#ad5237 70%,#95432c);
   background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:sheen 7s linear infinite;padding-bottom:.06em}
 @keyframes sheen{from{background-position:130% 0}to{background-position:-130% 0}}
 h1 .l1{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
-.sub{margin-top:16px;font-size:clamp(13.5px,1.06vw,16px);line-height:1.6;color:rgba(43,20,36,.78);max-width:27em;
+.sub{margin-top:16px;font-size:clamp(13.5px,1.06vw,16px);line-height:1.6;color:rgba(37,18,31,.78);max-width:27em;
   opacity:0;animation:fade 1.2s .75s var(--ease) forwards}
 
 /* ── ÉCRIN VELOURS ── */
 .card{position:relative;margin-top:22px;max-width:450px;padding:19px 21px 18px;border-radius:22px;color:var(--cream);
   background:
     radial-gradient(120% 90% at 0% 0%,rgba(226,196,147,.18),transparent 55%),
-    linear-gradient(150deg,#4a2a3c 0%,#2e1726 58%,#1e0e19 100%);
-  box-shadow:0 30px 70px rgba(60,30,40,.32),0 0 0 1px rgba(226,196,147,.55),inset 0 1px 0 rgba(255,235,210,.22);
+    linear-gradient(150deg,#4b2531 0%,#281421 58%,#1c0e18 100%);
+  box-shadow:0 30px 70px rgba(51,26,43,.32),0 0 0 1px rgba(226,196,147,.55),inset 0 1px 0 rgba(255,235,210,.22);
   opacity:0;animation:fade 1.2s .9s var(--ease) forwards}
 .card::before{content:"";position:absolute;inset:6px;border-radius:17px;border:1px solid rgba(232,203,160,.2);pointer-events:none}
 .card .tg{font-size:9.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
@@ -78,12 +78,12 @@ h1 .l1{display:block}
 .bn li{display:flex;gap:11px;align-items:flex-start}
 .bn i{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#fbe6c4,#d9b27c 70%);box-shadow:0 0 0 3px rgba(232,203,160,.14);position:relative}
-.bn i::after{content:"";position:absolute;left:6px;top:3.5px;width:4px;height:8px;border:solid #2b1424;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
-.bn span{font-size:12.5px;line-height:1.42;color:rgba(251,246,243,.72)}
+.bn i::after{content:"";position:absolute;left:6px;top:3.5px;width:4px;height:8px;border:solid #25121f;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.bn span{font-size:12.5px;line-height:1.42;color:rgba(251,245,235,.72)}
 .bn em{font-style:normal}.bn .sh{display:none}
 .bn b{display:block;font-weight:600;font-size:14px;color:#fff;margin-bottom:1px}
 .cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:17px 22px;border-radius:999px;
-  background:linear-gradient(100deg,#f3dcb5,#e8cba0 50%,#d9b27c);color:#22101c;font:700 12.5px/1 var(--font-b);letter-spacing:.15em;text-transform:uppercase;
+  background:linear-gradient(100deg,#f3dcb5,#e8cba0 50%,#d9b27c);color:#1f0f1a;font:700 12.5px/1 var(--font-b);letter-spacing:.15em;text-transform:uppercase;
   text-decoration:none;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(232,203,160,.25);transition:transform .35s var(--ease),filter .35s}
 .cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
 .cta::after{content:"";position:absolute;top:0;left:-55%;width:40%;height:100%;
@@ -92,9 +92,9 @@ h1 .l1{display:block}
 .cta svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.9;fill:none}
 
 .band{position:absolute;left:0;right:0;bottom:0;z-index:8;padding:11px 0;overflow:hidden;line-height:1;
-  background:rgba(58,10,29,.82);border-top:1px solid rgba(232,203,160,.35)}
+  background:rgba(40,19,33,.82);border-top:1px solid rgba(232,203,160,.35)}
 .run{display:flex;width:max-content;align-items:center;gap:22px;animation:run 30s linear infinite}
-.run span{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,246,243,.9);white-space:nowrap}
+.run span{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,245,235,.9);white-space:nowrap}
 .run i{font-style:normal;font-size:8.5px;color:var(--gold)}
 @keyframes run{to{transform:translateX(-50%)}}
 
@@ -111,9 +111,9 @@ h1 .l1{display:block}
   .ph img{object-fit:cover;object-position:50% 50%;scale:1.12}
   .copy{position:absolute;inset:0;transform:none;width:100%;max-width:none;padding:3.2% 16px 0;text-align:center;pointer-events:none}
   .kick{justify-content:center;font-size:9px;letter-spacing:.26em;margin-bottom:11px}
-  h1{font-size:clamp(25px,6.7vw,32px);line-height:1.04;color:#2b1424;text-shadow:0 1px 3px rgba(255,255,255,.8)}
+  h1{font-size:clamp(25px,6.7vw,32px);line-height:1.04;color:#25121f;text-shadow:0 1px 3px rgba(255,255,255,.8)}
   h1 em{background:linear-gradient(100deg,#8a3a17 0%,#a8501f 55%,#8a3a17 100%);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:none;font-style:italic}
-  .sub{display:inline-block;max-width:30em;margin:12px auto 0;padding:7px 16px;border-radius:10px;background:rgba(252,247,240,.92);font-size:15px;line-height:1.35;letter-spacing:0;color:#2b1424;font-weight:600;text-shadow:none;box-shadow:0 2px 12px rgba(60,30,20,.07)}
+  .sub{display:inline-block;max-width:30em;margin:12px auto 0;padding:7px 16px;border-radius:10px;background:rgba(252,247,240,.92);font-size:15px;line-height:1.35;letter-spacing:0;color:#25121f;font-weight:600;text-shadow:none;box-shadow:0 2px 12px rgba(60,30,20,.07)}
   .card{display:none!important}
   .card::before{inset:5px;border-radius:14px}
   .card .tg{font-size:8px}
@@ -129,7 +129,7 @@ h1 .l1{display:block}
   .bn span{font-size:11px;line-height:1.3}
   .bn b{font-size:12.5px;display:inline;margin-right:6px}
   .cta{padding:15px 16px;font-size:11.5px;letter-spacing:.11em}
-  .mobile-cta{display:flex;position:absolute;z-index:9;left:50%;bottom:26px;transform:translateX(-50%);align-items:center;justify-content:center;gap:14px;width:min(78%,360px);padding:15px 22px;border:1px solid rgba(246,231,201,.55);border-radius:999px;background:linear-gradient(100deg,#b4583c 0%,#9a4630 55%,#7e3624 100%);color:#fffaf3;text-decoration:none;font:700 12px/1 var(--font-b);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 22px rgba(110,50,30,.24);pointer-events:auto}
+  .mobile-cta{display:flex;position:absolute;z-index:9;left:50%;bottom:26px;transform:translateX(-50%);align-items:center;justify-content:center;gap:14px;width:min(78%,360px);padding:15px 22px;border:1px solid rgba(246,231,201,.55);border-radius:999px;background:linear-gradient(100deg,#ad5237 0%,#a14930 55%,#8c3e29 100%);color:#fffaf3;text-decoration:none;font:700 12px/1 var(--font-b);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 22px rgba(110,50,30,.24);pointer-events:auto}
   .mobile-cta span{font-size:18px;line-height:10px}
   .band{padding:9px 0}.run span{font-size:9px}
   /* écrin compact : titres des bénéfices seuls, bouton plus fin */
