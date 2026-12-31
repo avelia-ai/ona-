@@ -17,3 +17,8 @@ Visuel 4:5 envoyé à Guillaume, pas encore validé, rien sur le site. src.png =
 Guillaume : « la photo de la texture mérite encore plus d'explication et de bénéfices, on peut même faire en animation ». Envoyés, pas encore validés, rien sur le site.
 - anim : 23 s, muet, 3:4 (fiche, champ gallery_videos) et 9:16 (TikTok, Reels). txt.js (textes) → flacon.py (plan final) → `film.py fiche|story 0 690 sortie.mp4`, puis réencodage léger. `film.py fiche test 2.4,8` = images d'essai. Mouvement = caméra + ondulation très légère de sa photo.
 - enrichie : image 4:5 avec Hexapeptide-11 et 5 bénéfices (3 pour les peptides, 2 pour les autres actifs).
+
+## visage/ : visage + sérum sur la joue + 92 % (31/12/2026)
+Demandé par Guillaume d'après un visuel d'une autre marque (carré blanc + chiffre) ; ici une goutte à la place du carré. Envoyé, pas encore validé, rien sur le site.
+Visage = ba-sig-creme-jour-hydratante-anti-age-2-apres.jpg (900x1200, « après » de la Crème de Jour : ne pas laisser les deux en ligne en même temps, ou demander une autre photo), simple agrandissement sans IA. Texture = sa photo du Sérum Peptides (mat.npz écrit par pouvoirs/anim/film.py).
+92 % = « Après 1 mois » du champ efficacy ; seul des trois chiffres possible avec 50 volontaires (46/50), 89 et 97 sont impairs.
