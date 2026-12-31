@@ -28,3 +28,5 @@ Quatre visuels par soin : étui + flacon, flacon + bienfaits, texture + pouvoirs
 Ordre proposé : o·boost visage (crème peptides, contour peptides, vitamine C, correcteur, caféine, gel contour), puis o·care, o·hydraline, o·répare, cheveux ensuite. Fond = couleur de la gamme.
 - creme-peptides/ : texture faite (scene.py part de formule4k-<id>-4096.webp, ombre refaite) ; envoyée, attend son avis. Reste : photos étui + flacon.
 Les chiffres : 50 volontaires = pourcentage pair (crème peptides : 92 % à 3 semaines ; 95 et 99 impossibles).
+- **Ordre corrigé par Guillaume (18 h 15) : « dans l'ordre des produits visage, le sérum aux prébiotiques », donc l'ordre des SÉRUMS/soins de la page Soins visage, pas gamme par gamme.** Pour chaque soin, les 5 photos de référence = étui + flacon (ivoire, lumière de fenêtre, socle) et flacon seul (socle, ivoire), fond à la couleur de la gamme.
+- serum-prebiotiques/ : texture lilas faite (gelée transparente), envoyée, attend son avis. Flacon à PIPETTE transparent : impossible de partir des photos des peptides ; photos étui + flacon et flacon seul demandées le 31/12.
