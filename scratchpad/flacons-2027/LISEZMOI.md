@@ -22,3 +22,9 @@ Guillaume : « la photo de la texture mérite encore plus d'explication et de b�
 Demandé par Guillaume d'après un visuel d'une autre marque (carré blanc + chiffre) ; ici une goutte à la place du carré. Envoyé, pas encore validé, rien sur le site.
 Visage = ba-sig-creme-jour-hydratante-anti-age-2-apres.jpg (900x1200, « après » de la Crème de Jour : ne pas laisser les deux en ligne en même temps, ou demander une autre photo), simple agrandissement sans IA. Texture = sa photo du Sérum Peptides (mat.npz écrit par pouvoirs/anim/film.py).
 92 % = « Après 1 mois » du champ efficacy ; seul des trois chiffres possible avec 50 volontaires (46/50), 89 et 97 sont impairs.
+
+## Série pour TOUS les soins (31/12/2026, 18 h, Guillaume : « il faut faire les photos comme tout à l'heure pour tous les autres produits, dans l'ordre »)
+Quatre visuels par soin : étui + flacon, flacon + bienfaits, texture + pouvoirs, visage + satisfaction. Il faut SA photo du nouvel étui + flacon pour les deux premiers ; la texture est déjà dans le dépôt pour 26 soins.
+Ordre proposé : o·boost visage (crème peptides, contour peptides, vitamine C, correcteur, caféine, gel contour), puis o·care, o·hydraline, o·répare, cheveux ensuite. Fond = couleur de la gamme.
+- creme-peptides/ : texture faite (scene.py part de formule4k-<id>-4096.webp, ombre refaite) ; envoyée, attend son avis. Reste : photos étui + flacon.
+Les chiffres : 50 volontaires = pourcentage pair (crème peptides : 92 % à 3 semaines ; 95 et 99 impossibles).
