@@ -37,7 +37,7 @@ for n,(k,q) in enumerate((('boost','boost'),('care','protection'),('hydraline','
 s=s[:i]+G+o+'  </div>\n'+s[j:]
 open('nos-gammes.html','w').write(s)
 s=open('seo.js').read()   # feuille commune : ajoutée par seo.js sur toutes les pages, après onae-round.css
-a="/* arrondis de tout le site (scratchpad/round) */";s=une(s,a,a+"\n    if (!html.includes('onae-desir.css')) tags += '\\n<link rel="+'"stylesheet" href="/onae-desir.css?v=1">'+"';   /* couche premium (scratchpad/refonte) */")
+a="/* arrondis de tout le site (scratchpad/round) */";s=une(s,a,a+"\n    if (!html.includes('onae-desir.css')) tags += '\\n<link rel="+'"stylesheet" href="/onae-desir.css?v=2">'+"';   /* couche premium (scratchpad/refonte) */")
 open('seo.js','w').write(s)
 for f in('en.js','seo.js'):
     s=open(f).read();open(f,'w').write(s.replace("'/banniere-janvier-peptides.html'","'/banniere-janvier-peptides.html', '/banniere-peche.html'",1))

@@ -222,10 +222,10 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
   }
   function inject(html, tags) {
     const px = pixelTag(); if (px && !html.includes('window.ONAE_PX')) tags = px + '\n' + tags;
-    if (!html.includes('onae-cookies.js')) tags += '\n<script src="/onae-cookies.js?v=6" defer></script>';
+    if (!html.includes('onae-cookies.js')) tags += '\n<script src="/onae-cookies.js?v=7" defer></script>';
     if (!html.includes('onae-stats.js')) tags += '\n<script src="/onae-stats.js?v=4" defer></script>';
     if (!html.includes('onae-round.css')) tags += '\n<link rel="stylesheet" href="/onae-round.css?v=1">';   /* arrondis de tout le site (scratchpad/round) */
-    if (!html.includes('onae-desir.css')) tags += '\n<link rel="stylesheet" href="/onae-desir.css?v=1">';   /* couche premium (scratchpad/refonte) */
+    if (!html.includes('onae-desir.css')) tags += '\n<link rel="stylesheet" href="/onae-desir.css?v=2">';   /* couche premium (scratchpad/refonte) */
     html = html.replace('</title>', '</title>\n' + tags);
     if (/<html(?![^>]*\blang=)/i.test(html)) html = html.replace(/<html/i, '<html lang="fr"');
     else if (!/<html/i.test(html)) html = '<html lang="fr">\n' + html;
@@ -285,7 +285,7 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
       hlq: `${{ creme: 'Une noisette.', patch: 'Une pose.', brume: 'Un voile.' }[g] || 'Une goutte.'} <em>${NB} actifs ${acts.every(a => a.ref) ? 'étudiés' : 'choisis'}.</em>`,
       nt2: (X.pep ? '<span>Études publiées sur les ingrédients, et non sur le sérum Onaé.</span>' : acts.some(a => a.ref) ? '<span>Les études citées portent sur les ingrédients, et non sur le soin Onaé.</span>' : ''),
       hfi: `${esc(X.f[0])} <em>${esc(X.f[1])}</em>`, pfi: esc(X.f[2]), ifi: `<img src="/${pic.b}" alt="" loading="lazy"${ar > .8 ? ' class="lg"' : ''}>`, isk: `<img src="/${pic.m}" alt="">`,
-      cfg: `<script>window.__SIG=${JSON.stringify({ id: p.id, cat, pep: X.pep ? 1 : 0, n: X.n, r: X.r, a: X.a, g: X.g, sc: X.sc, ba: X.ba, sn: sig().sn }).replace(/</g, '\\u003c')}</script>\n<script>window.__MT=${JSON.stringify(MT)}</script>\n<script src="/onae-film.js?v=1"></script>${fxs()[p.id] ? `\n<script>window.__FX=${JSON.stringify(fxs()[p.id]).replace(/</g, '\\u003c')}</script>\n<script src="/onae-formule.js?v=6"></script>` : ''}${X.pep ? '' : '\n<script src="/onae-scenes.js?v=1"></script>\n<script src="/onae-jauges.js?v=1"></script>'}`,
+      cfg: `<script>window.__SIG=${JSON.stringify({ id: p.id, cat, pep: X.pep ? 1 : 0, n: X.n, r: X.r, a: X.a, g: X.g, sc: X.sc, ba: X.ba, sn: sig().sn }).replace(/</g, '\\u003c')}</script>\n<script>window.__MT=${JSON.stringify(MT)}</script>\n<script src="/onae-film.js?v=1"></script>${fxs()[p.id] ? `\n<script>window.__FX=${JSON.stringify(fxs()[p.id]).replace(/</g, '\\u003c')}</script>\n<script src="/onae-formule.js?v=7"></script>` : ''}${X.pep ? '' : '\n<script src="/onae-scenes.js?v=1"></script>\n<script src="/onae-jauges.js?v=2"></script>'}`,
       gal,
       bf: L(p.benefits, b => `<li><b>${esc(X.pep && b === p.benefits[0] ? 'Des rides qui se font discrètes' : b.title)}</b><span>${esc(b.desc)}</span></li>`),
       ops: L(p.bundles, b => `<p><span>${esc(b.name)}</span> : <span>${esc(b.price)}</span></p>`),

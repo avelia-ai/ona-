@@ -2,9 +2,9 @@
 <html lang="fr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/onae-desk.css?v=6">
-<link rel="stylesheet" href="/onae-cards.css?v=5">
-<script src="/onae-cookies.js?v=6" defer></script><!-- cookies -->
+<link rel="stylesheet" href="/onae-desk.css?v=7">
+<link rel="stylesheet" href="/onae-cards.css?v=6">
+<script src="/onae-cookies.js?v=7" defer></script><!-- cookies -->
 <title>Diagnostic peau et cheveux gratuit | Onaé</title>
 <meta name="description" content="Votre peau est-elle en burn-out ? Répondez à quelques questions en 2 minutes et recevez votre rituel Onaé sur mesure, pour la peau et les cheveux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -807,8 +807,8 @@ body{background:#fff}
   if(did) Promise.all([catP, fetch('/api/diagnostic/' + encodeURIComponent(did)).then(r => r.ok ? r.json() : null)]).then(([, j]) => { if(j && j.report){ focus = j.report.peau.visible && j.report.cheveux.visible ? 'complet' : j.report.cheveux.visible ? 'cheveux' : 'visage'; render.shared = true; render(j.report, j.id, j.mode); render.shared = false; } }).catch(() => {});
 })();
 </script>
-<script src="cart.js?v=16"></script>
+<script src="cart.js?v=17"></script>
 <script src="perf.js?v=1" defer></script>
-<script src="onae-menu.js?v=63" defer></script>
+<script src="onae-menu.js?v=64" defer></script>
 </body>
 </html>

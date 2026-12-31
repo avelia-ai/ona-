@@ -117,7 +117,7 @@ html body::before{content:none!important}
 @media(max-width:980px){html{scroll-padding-top:66px}.sig .top{display:flex!important;flex-direction:column;align-items:stretch!important;gap:0!important}.sig .by{display:contents!important}.sig .by>*{order:3;margin-left:20px;margin-right:20px}.sig .by>.kr{display:flex!important;order:1;margin-top:14px}.sig .by>h1{display:block!important;order:1;margin:8px 20px 14px;font-size:clamp(30px,9vw,37px)}.sig .by>.btn{width:auto}.sig .by>.pr{display:none}.sig .gw{order:2;width:100%}.sig .by>.bf{margin-top:12px}.sig .by>.ops{margin-top:0}
 .sig .rv.all{flex-wrap:nowrap}.sig .rv .mo{display:flex}.sig #rvAll{display:none}body{padding-bottom:76px}}
 '''
-v='<link rel="stylesheet" href="/onae-desk.css?v=6">\n<link rel="stylesheet" href="/onae-cards.css?v=5">\n<script src="/onae-cookies.js?v=6" defer></script><!-- cookies -->'
+v='<link rel="stylesheet" href="/onae-desk.css?v=7">\n<link rel="stylesheet" href="/onae-cards.css?v=6">\n<script src="/onae-cookies.js?v=7" defer></script><!-- cookies -->'
 sk=sk.replace('class="sk"','class="sk sticky-cta"').replace('<b id="sp">34,99 €</b>','<b id="sp"></b>').replace('<button class="btn" id="sb">J\'ajoute</button>','<button type="button" class="btn" id="sb"><span>J\'ajoute</span></button>')
 out=f'''<!DOCTYPE html>
 <html lang="fr">
@@ -148,7 +148,7 @@ out=f'''<!DOCTYPE html>
 {sk.strip()}
 </div>
 {foot}
-<script src="/cart.js?v=16"></script>
+<script src="/cart.js?v=17"></script>
 <script>
 {js.strip()}
 </script>
@@ -160,7 +160,7 @@ out=f'''<!DOCTYPE html>
 {pp}
 </script>
 <script src="/perf.js?v=1" defer></script>
-<script src="/onae-menu.js?v=63" defer></script>
+<script src="/onae-menu.js?v=64" defer></script>
 </body>
 </html>
 '''
