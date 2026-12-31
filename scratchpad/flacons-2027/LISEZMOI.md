@@ -1,0 +1,2 @@
+# Nouveaux flacons : photos retravaillées (31/12/2026)
+src.png = photo envoyée par Guillaume (Sérum Peptides, étiquette goutte). b.png (cadrage 572,252 → 964,1268) → sr.py (Real-ESRGAN x4, v9-sources) → b4.png → prep.py (contour repris de serum-peptides-detoure.webp, textes rebâtis depuis l'original car l'agrandissement les déforme) → scene.py (lumière, ombres, décors pêche et ivoire, PNG détouré). Montré, attend son avis.
