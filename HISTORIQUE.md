@@ -3,6 +3,11 @@
 > Ici : le détail daté de chaque chantier (pourquoi, comment, ce que Guillaume a dit). Ne pas tout lire : chercher le sujet (`grep -n "mot" HISTORIQUE.md`).
 > Les entrées récentes sont en haut ; les parties « Hébergement », « Architecture » et « En attente » de ce fichier datent de novembre et citent l'ancien domaine onaecosmetics.fr.
 
+## 31/12/2026 — reprise, état des chantiers
+- 30/12 : textures Huile Romarin, Shampoing Doux, Après-shampoing Agrumes et Hydratant, Shampoing Boucles en ligne (« ok » à chaque fois). Photo à mousse du Shampoing Sec écartée.
+- 30/12 : analyse TikTok (voir CLAUDE.md) ; photo macro du Sérum Peptides ; audit complet de la boutique ; « corrige déjà la vitesse en premier » → branche `vitesse` ; bannière de janvier → branche `da-janvier`. Les deux attendent son « ok ».
+- 31/12 : il a montré ses nouveaux flacons (goutte à la couleur de la gamme, logo « onaé » minuscule). Réponse : une seule palette sur le site, la goutte = code de gamme ; trois points à trancher (rose o·répare, logo, fond gris).
+
 ---
 
 **30/12/2026 (13 h 55) — Texture du Shampoing Boucles reçue** (6030x8000, gel limpide + mousse fine, ombre grise neutre) : base.py 'n' (7 min 35), même traitement que le Shampoing Doux, seuils plus bas (gel moins teinté) : sat 2, mousse (.55, 1.0, .95) ; aloe vera et argan sur les deux paires de bulles, lin & raisin sur le contour. Captures montrées, « ok » à 14 h 19, mis en ligne (26 soins sur 36).
