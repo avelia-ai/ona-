@@ -97,7 +97,7 @@ module.exports = function (ROOT) {
     logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png', width: 512, height: 512 }, image: SITE + '/og/onae.jpg', email: 'contact@onaeparis.fr',
     description: 'Marque française de soins pour les peaux en burn-out cutané (épuisées par le stress, la pollution et les nuits courtes) et les cheveux mis à rude épreuve : des rituels courts, en trois gestes.',
     disambiguatingDescription: 'Boutique en ligne de soins visage, contour des yeux et cheveux, fondée par Geeyom. À ne pas confondre avec ONAE CARE (onaecare.com) ni avec l’institut de beauté Onaé de Rennes (onae.fr).',
-    founder: { '@type': 'Person', name: 'Geeyom' },
+    founder: { '@type': 'Person', '@id': SITE + '/notre-histoire.html#geeyom', name: 'Geeyom', alternateName: 'Guillaume', jobTitle: 'Créateur de contenu santé, fondateur d’Onaé', url: SITE + '/notre-histoire.html', sameAs: ['https://www.tiktok.com/@geeyom'] },
     slogan: 'Votre peau est en burn-out ? Rendez-lui son équilibre.',
     knowsAbout: ['burn-out cutané', 'peau épuisée', 'soins visage aux peptides', 'alternative au rétinol', 'soins contour des yeux', 'soins cheveux naturels', 'huile de romarin', 'cosmétiques naturels', 'routine beauté'],
     areaServed: ['FR', ...EU_OTHER, ...INTL],
@@ -411,7 +411,9 @@ ${(() => { const arts = journal().filter(a => (a.products || []).includes(p.id))
 
   function sitemapXml() {
     const day = ms => new Date(ms).toISOString().slice(0, 10);
-    const stat = f => { try { return fs.statSync(path.join(ROOT, f)).mtimeMs; } catch (_) { return Date.now(); } };
+    /* vraies dates (scratchpad/gen-lastmod.py) : sur Railway, la date d'un fichier est celle du déploiement */
+    let LM = {}; try { LM = JSON.parse(fs.readFileSync(path.join(ROOT, 'lastmod.json'), 'utf8')); } catch (_) {}
+    const stat = f => { if (LM[f]) return Date.parse(LM[f]); try { return fs.statSync(path.join(ROOT, f)).mtimeMs; } catch (_) { return Date.now(); } };
     const urls = [];
     if (prelaunch()) {
       urls.push({ loc: SITE + '/concours', lastmod: day(stat('concours.html')), pri: '1.0' });
