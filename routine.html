@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#141414; --ink-mid:#5a5a5a; --ink-light:#9a9a9a;
-  --accent:#c9556e; --rose:#d4a0ab; --cream:#fdf8f6;
+  --ink:#2b1424; --ink-mid:#5a5a5a; --ink-light:#776c76;
+  --accent:#f4ab86; --rose:#f9ccb0; --cream:#fff9f5;
   --deep:#4f86b3; --bg:#d3e6ff;
   --font-d:'DM Serif Display',Georgia,serif;
   --font-b:'DM Sans',system-ui,sans-serif;
@@ -28,7 +28,7 @@ a{color:inherit}
 
 /* ───────── NAV (transparent sur le hero) ───────── */
 .nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 14px max(20px,env(safe-area-inset-left,0px));color:#fff;transition:background .5s,color .5s,border-color .5s;border-bottom:1px solid transparent}
-.nav.solid{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border-bottom-color:rgba(20,20,20,.08)}
+.nav.solid{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border-bottom-color:rgba(43,20,36,.08)}
 .nav a{text-decoration:none}
 .nav-back{display:flex;align-items:center;gap:6px;font-size:13px;opacity:.85}
 .nav-back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
@@ -36,7 +36,7 @@ a{color:inherit}
 .nav-icons{display:flex;gap:20px;align-items:center}
 .nav-icons svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5}
 .cart-badge{position:relative;cursor:pointer}
-.cart-badge span{position:absolute;top:-6px;right:-7px;background:var(--accent);color:#fff;font-size:9px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cart-badge span{position:absolute;top:-6px;right:-7px;background:var(--accent);color:#2b1424;font-size:9px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 
 /* ───────── HERO ───────── */
 .hero{position:relative;min-height:100vh;min-height:100svh;background:var(--deep);color:#fff;overflow:hidden;isolation:isolate;display:grid}
@@ -95,24 +95,24 @@ a{color:inherit}
 /* ───────── MANIFESTE (mots qui s'allument au scroll) ───────── */
 .manifest{background:var(--cream);padding:clamp(80px,14vw,170px) 0;position:relative;overflow:hidden}
 .manifest::before{content:"";position:absolute;width:760px;height:760px;right:-260px;top:-200px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--deep) 18%,transparent),transparent 65%);pointer-events:none}
-.manifest .eyebrow{color:var(--accent);margin-bottom:28px}
+.manifest .eyebrow{color:#de784e;margin-bottom:28px}
 .manifest-text{font-family:var(--font-d);font-weight:400;font-size:clamp(28px,4.4vw,58px);line-height:1.18;max-width:1020px;text-wrap:balance}
 .manifest-text .w{opacity:.14;transition:opacity .5s ease,color .5s}
 .manifest-text .w.on{opacity:1}
 .manifest-text .w.hl.on{color:var(--deep)}
-.manifest-meta{display:flex;flex-wrap:wrap;gap:12px 44px;margin-top:56px;padding-top:28px;border-top:1px solid rgba(20,20,20,.1)}
+.manifest-meta{display:flex;flex-wrap:wrap;gap:12px 44px;margin-top:56px;padding-top:28px;border-top:1px solid rgba(43,20,36,.1)}
 .manifest-meta div small{display:block;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-light);margin-bottom:6px}
 .manifest-meta div b{font-family:var(--font-d);font-weight:400;font-size:22px}
 
 /* ───────── LE RITUEL ───────── */
 .ritual{padding:clamp(80px,12vw,150px) 0 clamp(60px,8vw,110px);position:relative}
 .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:clamp(48px,7vw,96px)}
-.sec-head .eyebrow{color:var(--accent);margin-bottom:16px}
+.sec-head .eyebrow{color:#de784e;margin-bottom:16px}
 .sec-head h2{font-family:var(--font-d);font-weight:400;font-size:clamp(40px,6vw,84px);line-height:1;text-wrap:balance}
 .sec-head h2 em{font-style:italic;color:var(--deep)}
 .sec-head p{max-width:340px;color:var(--ink-mid);font-size:14.5px;line-height:1.75}
 .steps{position:relative;display:grid;gap:clamp(80px,12vw,150px)}
-.rail{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(20,20,20,.08);display:none}
+.rail{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(43,20,36,.08);display:none}
 .rail i{position:absolute;left:0;top:0;width:1px;height:var(--p,0%);background:var(--deep)}
 @media(min-width:900px){.rail{display:block}}
 .step{display:grid;gap:34px;align-items:center;position:relative}
@@ -166,18 +166,18 @@ a{color:inherit}
 @media(min-width:900px){.bundle-grid{grid-template-columns:1.05fr 1fr;gap:90px}}
 .fan{position:relative;height:clamp(340px,48vw,520px);display:flex;align-items:center;justify-content:center}
 .fan::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--bg) 95%,transparent),transparent 70%)}
-.fan figure{position:absolute;width:clamp(150px,22vw,250px);aspect-ratio:4/5;background:var(--bg);overflow:hidden;box-shadow:0 40px 70px -30px rgba(20,20,20,.38);transition:transform 1.4s var(--ease);transform:translate(0,30px) rotate(0)}
+.fan figure{position:absolute;width:clamp(150px,22vw,250px);aspect-ratio:4/5;background:var(--bg);overflow:hidden;box-shadow:0 40px 70px -30px rgba(43,20,36,.38);transition:transform 1.4s var(--ease);transform:translate(0,30px) rotate(0)}
 .fan figure img{width:100%;height:100%;object-fit:cover}
 .fan.in figure:nth-child(1){transform:translate(-62%,10px) rotate(-9deg)}
 .fan.in figure:nth-child(2){transform:translate(0,-18px) rotate(0);z-index:2;transition-delay:.12s}
 .fan.in figure:nth-child(3){transform:translate(62%,10px) rotate(9deg);transition-delay:.24s}
 .fan.in:hover figure:nth-child(1){transform:translate(-70%,4px) rotate(-12deg)}
 .fan.in:hover figure:nth-child(3){transform:translate(70%,4px) rotate(12deg)}
-.bundle-copy .eyebrow{color:var(--accent);margin-bottom:16px}
+.bundle-copy .eyebrow{color:#de784e;margin-bottom:16px}
 .bundle-copy h2{font-family:var(--font-d);font-weight:400;font-size:clamp(38px,5vw,66px);line-height:1.02}
 .bundle-copy h2 em{font-style:italic;color:var(--deep)}
-.blist{list-style:none;margin:34px 0 0;border-top:1px solid rgba(20,20,20,.1)}
-.blist li a{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid rgba(20,20,20,.1);text-decoration:none;transition:padding .4s var(--ease)}
+.blist{list-style:none;margin:34px 0 0;border-top:1px solid rgba(43,20,36,.1)}
+.blist li a{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid rgba(43,20,36,.1);text-decoration:none;transition:padding .4s var(--ease)}
 .blist li a:hover{padding-left:8px}
 .blist small{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-light);width:58px;flex-shrink:0}
 .blist span{flex:1;min-width:0;font-size:15px}
@@ -186,7 +186,7 @@ a{color:inherit}
 .btotal small{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-mid)}
 .btotal b{font-family:var(--font-d);font-weight:400;font-size:42px;line-height:1}
 .rt-was{display:block;font-family:var(--font-b,'DM Sans',sans-serif);font-size:12px;font-weight:400;opacity:.6;text-decoration:line-through}
-.rt-off{display:inline-block;margin-left:8px;padding:3px 7px;font-style:normal;font-family:var(--font-b,'DM Sans',sans-serif);font-size:10.5px;font-weight:700;letter-spacing:.04em;background:#fbe3e8;color:#c9556e;vertical-align:4px}
+.rt-off{display:inline-block;margin-left:8px;padding:3px 7px;font-style:normal;font-family:var(--font-b,'DM Sans',sans-serif);font-size:10.5px;font-weight:700;letter-spacing:.04em;background:#fef1e8;color:#9d717e;vertical-align:4px}
 .hero-price .rt-off{background:#fff;color:var(--deep)}
 .blist .rt-was,.step-link .rt-was{display:inline;margin-right:6px}
 .blist .rt-off,.step-link .rt-off{font-size:9.5px;padding:2px 5px;vertical-align:1px}
@@ -217,7 +217,7 @@ a{color:inherit}
 .foot a{color:rgba(255,255,255,.8);text-decoration:none}
 
 /* ───────── STICKY BAR ───────── */
-.sbar{position:fixed;left:0;right:0;bottom:0;z-index:150;display:flex;align-items:center;gap:16px;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(20,20,20,.08);transform:translateY(110%);transition:transform .6s var(--ease)}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:150;display:flex;align-items:center;gap:16px;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(43,20,36,.08);transform:translateY(110%);transition:transform .6s var(--ease)}
 .sbar.on{transform:none}
 .sbar div small{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-light)}
 .sbar div b{font-family:var(--font-d);font-weight:400;font-size:22px;line-height:1.1}
@@ -288,7 +288,7 @@ const ROUTINES = {
   },
   repare: {
     num:'04', moment:'Soir', name:'Répare', tag:'Régénération nocturne',
-    deep:'#c9556e', bg:'#f6dbe6', before:'routine-repare-avant.jpg', after:'routine-repare-apres.jpg',
+    deep:'#f4ab86', bg:'#feede1', before:'routine-repare-avant.jpg', after:'routine-repare-apres.jpg',
     manifest:'Une peau en burn-out se repose la nuit. Trois soins pour l’accompagner pendant votre sommeil, et retrouver au réveil une peau reposée et lumineuse.',
     highlight:['régénère.','reposée'],
     duration:'4 min', ideal:'Peau mise à rude épreuve',

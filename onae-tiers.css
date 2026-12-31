@@ -4,32 +4,32 @@
 
 /* ---------- variables par palier ---------- */
 html :is(.mc-card,.fcard,.lp-card,.otc)[data-tier="Rose"]{
-  --t-ink:#4a1a28;--t-soft:rgba(74,26,40,.58);--t-acc:#8a3249;--t-line:rgba(138,50,73,.38);
-  --t-num:linear-gradient(100deg,#5a1a2e 0%,#a8445e 42%,#e48ea0 52%,#8e2f48 64%,#5a1a2e 100%);
-  --t-chip:linear-gradient(135deg,#fde6de 0%,#e2a597 38%,#f7d3c8 55%,#c07a6c 80%,#f2c7bb 100%);
-  --t-wm:"Rose";--t-wmc:rgba(255,255,255,.26);--t-wms:0 1px 0 rgba(122,34,58,.16),0 -1px 0 rgba(255,255,255,.35);
+  --t-ink:#361a2d;--t-soft:rgba(54,26,45,.58);--t-acc:#79495e;--t-line:rgba(121,73,94,.38);
+  --t-num:linear-gradient(100deg,#402036 0%,#eb9e79 42%,#f9cbaf 52%,#7b4b5e 64%,#402036 100%);
+  --t-chip:linear-gradient(135deg,#fef0e6 0%,#faceb2 38%,#fde6d7 55%,#f4af8a 80%,#fce0cd 100%);
+  --t-wm:"Rose";--t-wmc:rgba(255,255,255,.26);--t-wms:0 1px 0 rgba(90,50,79,.16),0 -1px 0 rgba(255,255,255,.35);
   --t-frame:rgba(255,255,255,.5);
   background:
     repeating-linear-gradient(100deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),
-    radial-gradient(120% 90% at 12% -10%,#ffeef0 0%,rgba(255,238,240,0) 55%),
-    radial-gradient(90% 80% at 100% 110%,#b9566e 0%,rgba(185,86,110,0) 60%),
-    linear-gradient(135deg,#f8d3d9 0%,#eaa7b4 30%,#d8869a 50%,#f2c2cb 72%,#cf7a8e 100%);
-  box-shadow:0 50px 90px -34px rgba(120,30,58,.75),0 0 0 1px rgba(255,255,255,.55) inset,0 1px 0 rgba(255,255,255,.7) inset,0 -1px 0 rgba(120,34,58,.25) inset;
+    radial-gradient(120% 90% at 12% -10%,#fff7f1 0%,rgba(255,247,241,0) 55%),
+    radial-gradient(90% 80% at 100% 110%,#f3a782 0%,rgba(243,167,130,0) 60%),
+    linear-gradient(135deg,#fdebde 0%,#fbd6be 30%,#f8c4a5 50%,#fde2d1 72%,#f6bb99 100%);
+  box-shadow:0 50px 90px -34px rgba(86,47,75,.75),0 0 0 1px rgba(255,255,255,.55) inset,0 1px 0 rgba(255,255,255,.7) inset,0 -1px 0 rgba(88,49,77,.25) inset;
   color:var(--t-ink);
 }
 html :is(.mc-card,.fcard,.lp-card,.otc)[data-tier="Nacre"]{
   --t-ink:#2c2836;--t-soft:rgba(44,40,54,.55);--t-acc:#6f5f88;--t-line:rgba(111,95,136,.38);
-  --t-num:linear-gradient(100deg,#34303f 0%,#8c78a8 30%,#d48fa6 45%,#6fa7ad 60%,#9b86b8 75%,#34303f 100%);
+  --t-num:linear-gradient(100deg,#34303f 0%,#8c78a8 30%,#f8c6a7 45%,#6fa7ad 60%,#9b86b8 75%,#34303f 100%);
   --t-chip:linear-gradient(135deg,#ffffff 0%,#cfccd8 35%,#f6f4fa 52%,#a9a4b6 78%,#ecebf2 100%);
   --t-wm:"Nacre";--t-wmc:rgba(255,255,255,.55);--t-wms:0 1px 0 rgba(80,70,110,.12),0 -1px 0 rgba(255,255,255,.8);
   --t-frame:rgba(255,255,255,.75);
   background:
     repeating-radial-gradient(ellipse at -10% 120%,rgba(255,255,255,0) 0 13px,rgba(255,255,255,.4) 14px,rgba(255,255,255,0) 17px),
-    radial-gradient(55% 75% at 18% 18%,rgba(255,206,222,.85),rgba(255,206,222,0) 62%),
+    radial-gradient(55% 75% at 18% 18%,rgba(253,235,223,.85),rgba(253,235,223,0) 62%),
     radial-gradient(50% 70% at 88% 26%,rgba(190,232,236,.85),rgba(190,232,236,0) 62%),
     radial-gradient(60% 80% at 62% 100%,rgba(214,200,250,.9),rgba(214,200,250,0) 62%),
     radial-gradient(40% 55% at 42% 55%,rgba(255,238,212,.8),rgba(255,238,212,0) 62%),
-    linear-gradient(135deg,#fdfcfb 0%,#efeaea 40%,#f8f5f4 60%,#e7e2e8 100%);
+    linear-gradient(135deg,#fdfcfb 0%,#fef0e5 40%,#fff7f0 60%,#e7e2e8 100%);
   box-shadow:0 50px 90px -34px rgba(70,58,100,.6),0 0 0 1px rgba(255,255,255,.9) inset,0 1px 0 #fff inset,0 -1px 0 rgba(90,80,120,.18) inset;
   color:var(--t-ink);
 }
@@ -62,11 +62,11 @@ html :is(.mc-card,.fcard,.lp-card,.otc)[data-tier="Écrin"]::before{
 }
 @keyframes otSweep{0%,100%{background-position:0 0,130% 0}50%{background-position:0 0,-30% 0}}
 html :is(.mc-card,.fcard,.lp-card,.otc)[data-tier="Rose"]::after{
-  background:conic-gradient(from 90deg,transparent 0deg,rgba(255,214,200,.55) 60deg,rgba(255,170,190,.45) 120deg,rgba(255,236,214,.5) 180deg,transparent 250deg);
+  background:conic-gradient(from 90deg,transparent 0deg,rgba(253,233,219,.55) 60deg,rgba(252,222,203,.45) 120deg,rgba(255,236,214,.5) 180deg,transparent 250deg);
   mix-blend-mode:soft-light;
 }
 html :is(.mc-card,.fcard,.lp-card,.otc)[data-tier="Nacre"]::after{
-  background:conic-gradient(from 0deg,rgba(255,190,214,.55),rgba(190,236,232,.55),rgba(210,196,255,.6),rgba(255,236,200,.55),rgba(255,190,214,.55));
+  background:conic-gradient(from 0deg,rgba(253,230,214,.55),rgba(190,236,232,.55),rgba(210,196,255,.6),rgba(255,236,200,.55),rgba(253,230,214,.55));
   mix-blend-mode:soft-light;animation-duration:7s;
 }
 html :is(.mc-card,.fcard,.lp-card,.otc)[data-tier="Écrin"]::after{
@@ -121,12 +121,12 @@ html :is(.mc-card,.fcard,.lp-card,.otc)[data-tier] :is(.mc-tier,.fcard-tier,.lp-
 a.otc:hover,.otc-hover:hover .otc{transform:translateY(-4px) rotate(-1deg)}
 
 /* ---------- carte « Privilège » de la fiche produit, teintée selon le palier ---------- */
-html .prv[data-tier="Rose"]{background:radial-gradient(120% 140% at 100% 0%,#8a3a52 0%,#4a1c2b 45%,#2a0f18 100%);box-shadow:0 22px 44px -26px rgba(90,20,40,.85),inset 0 0 0 1px rgba(242,180,196,.35)}
-html .prv[data-tier="Rose"]::before{background:radial-gradient(circle,rgba(248,190,204,.38),transparent 65%)}
-html .prv[data-tier="Rose"] .prv-tier{background:linear-gradient(135deg,#fde6de,#e2a597 45%,#f7d3c8 60%,#c07a6c);color:#4a1a28}
+html .prv[data-tier="Rose"]{background:radial-gradient(120% 140% at 100% 0%,#70435a 0%,#371b2e 45%,#23101d 100%);box-shadow:0 22px 44px -26px rgba(60,30,51,.85),inset 0 0 0 1px rgba(252,221,201,.35)}
+html .prv[data-tier="Rose"]::before{background:radial-gradient(circle,rgba(253,227,210,.38),transparent 65%)}
+html .prv[data-tier="Rose"] .prv-tier{background:linear-gradient(135deg,#fef0e6,#faceb2 45%,#fde6d7 60%,#f4af8a);color:#361a2d}
 html .prv[data-tier="Nacre"]{background:radial-gradient(120% 140% at 100% 0%,#5d566e 0%,#2d2a38 45%,#18161e 100%);box-shadow:0 22px 44px -26px rgba(40,34,60,.85),inset 0 0 0 1px rgba(220,212,240,.35)}
-html .prv[data-tier="Nacre"]::before{background:conic-gradient(from 0deg,rgba(255,190,214,.35),rgba(190,236,232,.35),rgba(210,196,255,.4),rgba(255,190,214,.35));filter:blur(18px)}
-html .prv[data-tier="Nacre"] .prv-tier{background:linear-gradient(135deg,#ffffff,#e6dcef 40%,#cfe9ea 70%,#f3e1ea);color:#2c2836}
+html .prv[data-tier="Nacre"]::before{background:conic-gradient(from 0deg,rgba(253,230,214,.35),rgba(190,236,232,.35),rgba(210,196,255,.4),rgba(253,230,214,.35));filter:blur(18px)}
+html .prv[data-tier="Nacre"] .prv-tier{background:linear-gradient(135deg,#ffffff,#e6dcef 40%,#cfe9ea 70%,#feeee3);color:#2c2836}
 html .prv[data-tier="Écrin"]{background:repeating-radial-gradient(circle at 110% 120%,rgba(214,178,118,.1) 0 1px,transparent 1px 7px),radial-gradient(120% 140% at 100% 0%,#30251a 0%,#14100c 50%,#0b0908 100%);box-shadow:0 22px 44px -26px rgba(0,0,0,.95),inset 0 0 0 1px rgba(217,183,124,.55)}
 html .prv[data-tier="Écrin"] .prv-tier{background:linear-gradient(135deg,#fbe9c4,#c9a05c 45%,#f6e0b0 60%,#9c7334);color:#1a120b}
 
@@ -136,5 +136,5 @@ html .prv[data-tier="Écrin"] .prv-tier{background:linear-gradient(135deg,#fbe9c
 }
 
 /* ombre plus courte pour les mini-cartes */
-html .otc[data-tier]{box-shadow:0 18px 34px -18px rgba(40,20,30,.5),0 0 0 1px rgba(255,255,255,.4) inset}
+html .otc[data-tier]{box-shadow:0 18px 34px -18px rgba(36,17,30,.5),0 0 0 1px rgba(255,255,255,.4) inset}
 html .otc[data-tier="Écrin"]{box-shadow:0 18px 34px -16px rgba(0,0,0,.6),0 0 0 1px rgba(217,183,124,.6) inset}

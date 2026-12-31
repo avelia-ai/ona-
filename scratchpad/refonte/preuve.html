@@ -1,0 +1,71 @@
+<section class="pv" id="preuve" aria-labelledby="pvT">
+<style>
+.pv{position:relative;padding:clamp(72px,9vw,140px) 20px;background:linear-gradient(180deg,#fff 0%,#fff 12%,#fdeadd 46%,#fbd9c3 100%);overflow:hidden}
+.pv-in{width:min(1320px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.pv-vis{position:relative;aspect-ratio:4/4.7;border-radius:36px;overflow:hidden;background:#f6c9ae;box-shadow:0 60px 110px -50px rgba(140,70,45,.55);--p:50%;touch-action:pan-y}
+.pv-s{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.035);transition:opacity .9s ease,transform 1.6s cubic-bezier(.16,1,.3,1),visibility 0s .9s}
+.pv-s.on{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease,transform 1.6s cubic-bezier(.16,1,.3,1),visibility 0s}
+.pv-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.pv-av{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.pv-line{position:absolute;top:0;bottom:0;left:var(--p);width:1.5px;margin-left:-.75px;background:rgba(255,255,255,.95);pointer-events:none;z-index:3;transition:opacity .4s}
+.pv-line svg{position:absolute;left:50%;top:60%;width:58px;height:78px;transform:translate(-50%,-50%);filter:drop-shadow(0 12px 18px rgba(60,20,20,.3))}
+.pv-lab{position:absolute;bottom:26px;z-index:3;font:400 italic 25px/1 var(--font-d);color:#fff;text-shadow:0 1px 16px rgba(43,20,36,.65);pointer-events:none;transition:opacity .4s}
+.pv-lab.l{left:28px}.pv-lab.r{right:28px}
+.pv-vis input{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.pv-vis:focus-within{outline:3px solid #2b1424;outline-offset:4px}
+.pv-vis.solo .pv-line,.pv-vis.solo .pv-lab{opacity:0}.pv-vis.solo input{pointer-events:none}
+.pv-t{font:400 clamp(40px,5vw,76px)/.98 var(--font-d);letter-spacing:-.025em;color:#2b1424;margin:0;text-wrap:balance}
+.pv-t em{display:block;font-style:italic;color:inherit}
+.pv-qs{display:grid;margin-top:clamp(30px,3.6vw,54px)}
+.pv-q{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s,transform .5s,visibility 0s .4s}
+.pv-q.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s .25s,transform .9s .25s cubic-bezier(.16,1,.3,1),visibility 0s}
+.pv-q p{font:400 clamp(20px,1.85vw,27px)/1.42 var(--font-d);color:#2b1424;margin:0;text-wrap:pretty}
+.pv-q b{display:block;margin-top:22px;font:600 16px/1.4 var(--font-b);color:#2b1424}
+.pv-q a,.pv-q span{display:inline-block;margin-top:3px;font:400 14.5px/1.5 var(--font-b);color:#6d4759}
+.pv-q a{border-bottom:1px solid rgba(109,71,89,.45)}
+.pv-q small{display:block;margin-top:8px;font:400 12.5px/1.5 var(--font-b);color:#74505f}
+.pv-nav{display:flex;gap:14px;margin-top:clamp(28px,3vw,44px)}
+.pv-nav button{position:relative;width:78px;height:98px;padding:0;border:0;border-radius:20px;overflow:hidden;background:#f6c9ae;cursor:pointer;opacity:.62;transition:opacity .4s,transform .6s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+.pv-nav button img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block}
+.pv-nav button:hover{opacity:1}.pv-nav button.on{opacity:1;transform:translateY(-6px);box-shadow:0 0 0 2px #fdeadd,0 0 0 4px #2b1424,0 22px 30px -16px rgba(140,70,45,.6)}
+.pv-nav button:focus-visible{outline:3px solid #2b1424;outline-offset:5px}
+@media(max-width:899px){
+.pv{padding:64px 0 72px}.pv-in{display:flex;flex-direction:column;align-items:stretch;gap:0}.pv-tx{display:contents}
+.pv-t{order:0;padding:0 20px;font-size:clamp(38px,11vw,50px)}.pv-vis{order:1;margin:28px 12px 0;border-radius:28px;aspect-ratio:4/4.8}
+.pv-nav{order:2;padding:0 20px;margin-top:22px;gap:10px}.pv-nav button{flex:1;width:auto;height:92px;border-radius:18px}.pv-nav button.on{transform:none}
+.pv-qs{order:3;padding:0 20px;margin-top:28px}.pv-lab{font-size:22px;bottom:20px}.pv-lab.l{left:20px}.pv-lab.r{right:20px}}
+@media(prefers-reduced-motion:reduce){.pv *{transition:none!important}}
+</style>
+<div class="pv-in">
+<div class="pv-vis" id="pvVis">
+<div class="pv-s on"><img src="ba-peptides-1-apres.jpg" alt="Sophie, après utilisation du Sérum aux Peptides" loading="lazy" decoding="async"><div class="pv-av"><img src="ba-peptides-1-avant.jpg" alt="Sophie, avant utilisation" loading="lazy" decoding="async"></div></div>
+<div class="pv-s"><img src="ba-avis-retinol-2-apres-v2.jpg" alt="Après utilisation du Sérum alternatif au Rétinol" loading="lazy" decoding="async"><div class="pv-av"><img src="ba-avis-retinol-2-avant-v2.jpg" alt="Avant utilisation" loading="lazy" decoding="async"></div></div>
+<div class="pv-s"><img src="ba-avis-prebiotiques-apres.jpg" alt="Après utilisation du Sérum Gelée Bioactive &amp; Prébiotiques" loading="lazy" decoding="async"><div class="pv-av"><img src="ba-avis-prebiotiques-avant.jpg" alt="Avant utilisation" loading="lazy" decoding="async"></div></div>
+<div class="pv-s" data-solo><img src="avis-ines-boost.jpg" alt="Colis Onaé ouvert : Crème Anti-âge aux Peptides o·boost et sa carte de remerciement" loading="lazy" decoding="async"></div>
+<span class="pv-lab l">Avant</span><span class="pv-lab r">Après</span>
+<span class="pv-line" aria-hidden="true"><svg viewBox="0 0 200 268"><use href="#gtP" fill="#fff"/><path d="M82 160l-24 24 24 24M118 160l24 24-24 24" fill="none" stroke="#2b1424" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<input type="range" min="2" max="98" value="50" aria-label="Comparer avant et après">
+</div>
+<div class="pv-tx">
+<h2 class="pv-t" id="pvT">Des méthodes. Des résultats <em>visibles.</em></h2>
+<div class="pv-qs" aria-live="polite">
+<blockquote class="pv-q on"><p>"J'utilise le Sérum anti-âge aux peptides quotidiennement, et il a clairement une belle efficacité sur ma peau. Une peau plus lisse, plus souple, et surtout plus belle !"</p><b>Sophie</b><a href="/produits/serum-anti-age-peptides">[o·boost] Sérum Visage Anti-âge aux Peptides</a><small>Photos de cliente · résultat personnel, variable selon les peaux</small></blockquote>
+<blockquote class="pv-q"><p>"J'avais peur d'une alternative au rétinol mais le sérum o·hydraline a dépassé toutes mes attentes — zéro irritation et mon teint est unifié."</p><b>Léa T. — Nantes</b><a href="/produits/serum-alternatif-retinol">[o·hydraline] Sérum Visage Antioxydant alternatif au Rétinol</a><small>Résultat personnel, variable selon les peaux</small></blockquote>
+<blockquote class="pv-q"><p>"J'ai essayé des dizaines de crèmes, rien n'avait tenu ses promesses. La Gelée Bioactive o·care a changé la donne — hydratation intense sans film gras."</p><b>Camille R. — Lyon</b><a href="/produits/serum-gelee-prebiotiques">[o·care] Sérum Visage à la Gelée Bioactive &amp; Prébiotiques</a><small>Résultat personnel, variable selon les peaux</small></blockquote>
+<blockquote class="pv-q"><p>"Je recommande Onaé à toutes mes amies. Les formules sont clean, les résultats sont là et le packaging est sublime."</p><b>Inès D. — Marseille</b><span>Gamme o·boost complète</span></blockquote>
+</div>
+<div class="pv-nav" id="pvNav">
+<button type="button" class="on" aria-label="Avis de Sophie" aria-pressed="true"><img src="ba-peptides-1-mini.jpg" alt=""></button><button type="button" aria-label="Avis de Léa" aria-pressed="false"><img src="ba-avis-retinol-2-apres-v2.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Avis de Camille" aria-pressed="false"><img src="ba-avis-prebiotiques-apres.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Avis d'Inès" aria-pressed="false"><img src="avis-ines-boost.jpg" alt="" loading="lazy"></button>
+</div>
+</div>
+</div>
+<script>
+(function(){const v=document.getElementById('pvVis'),r=v.querySelector('input'),S=[...v.querySelectorAll('.pv-s')],Q=[...document.querySelectorAll('.pv-q')],B=[...document.querySelectorAll('#pvNav button')];
+let raf=0,main=false;const set=x=>v.style.setProperty('--p',x+'%');
+function balaye(){cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;main=false;let t0=null;const e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,K=[50,84,18,50];
+raf=requestAnimationFrame(function f(t){t0=t0||t;const u=(t-t0)/1050,k=Math.floor(u);if(main)return;if(k>=3){set(50);r.value=50;return}set(K[k]+(K[k+1]-K[k])*e(u-k));raf=requestAnimationFrame(f)})}
+r.addEventListener('input',()=>{main=true;set(r.value)});
+B.forEach((b,i)=>b.addEventListener('click',()=>{B.forEach((x,j)=>{x.classList.toggle('on',j===i);x.setAttribute('aria-pressed',j===i);S[j].classList.toggle('on',j===i);Q[j].classList.toggle('on',j===i)});const s='solo' in S[i].dataset;v.classList.toggle('solo',s);r.disabled=s;if(!s)balaye()}));
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){balaye();o.disconnect()}},{threshold:.45}).observe(v)})();
+</script>
+</section>

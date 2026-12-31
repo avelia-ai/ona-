@@ -1,0 +1,112 @@
+/* ═══ Onaé · couche premium commune (31/12/2026) : chargée sur toutes les pages, après leurs styles ═══ */
+/* 1 · Titres : plus grands, plus serrés */
+html body .sec-title,html body .mx-lead,html body .hs-t,html body .cmp-t,html body .kh-h,html body .cc-h{letter-spacing:-.022em}
+@media(min-width:900px){html body #products .sec-title{font-size:clamp(44px,4.6vw,68px);line-height:1}html body .mx-lead{font-size:clamp(44px,5.2vw,78px);line-height:1}html body .hs-t{font-size:clamp(42px,4.6vw,68px);line-height:1}html body .kh-h{font-size:clamp(38px,3.8vw,58px);line-height:1.02}}
+/* 2 · Sur-titres : fini les petites capitales espacées */
+html body .sec-label,html body .rtc-eyebrow,html body .cmp-eye,html body .zn-k,html body .hs-eye,html body .ojr-e,html body .ng-eyebrow,html body .ba-eyebrow{font-size:14.5px!important;letter-spacing:0!important;text-transform:none!important;font-weight:500!important}
+html body #products .sec-label,html body .ojr-e,html body .ng-eyebrow{color:#85566a!important}
+/* 3 · Cartes produits */
+html body .pcard{border:0!important;border-radius:28px!important;background:#fff;box-shadow:0 1px 0 rgba(43,20,36,.05),0 26px 50px -34px rgba(150,80,55,.45)!important;overflow:hidden}
+html body .pcard .pcta{border-radius:30px!important;letter-spacing:.01em!important;text-transform:none!important;font-size:14.5px!important;font-weight:600!important;min-height:46px;background:#2b1424;border-color:#2b1424;color:#fff}
+html body .pcard .pcta:hover{background:#ffc9a8;border-color:#ffc9a8;color:#2b1424}
+/* 4 · Plus de vagues ni d'arcs : des panneaux aux grands coins arrondis */
+html body .ritual3d{padding-bottom:clamp(70px,8vw,120px)!important;background:linear-gradient(180deg,#fff 0%,#fff3ea 40%,#fdd9c2 100%)!important}
+html body .ritual3d::after{display:none}
+html body section.ba{--arc:0px;margin:0 clamp(8px,1.2vw,18px);padding-top:clamp(64px,7vw,110px);background:transparent}
+html body section.ba::before{top:0;border-radius:44px;box-shadow:none;background:radial-gradient(60% 60% at 82% 8%,rgba(244,176,139,.26),transparent 70%),#2b1424}
+.ritual3d+section.ba{margin-top:0}
+html body .ritual3d{margin-bottom:clamp(8px,1.2vw,18px)}
+/* 5 · Accueil : Nos soins, en clair */
+html body #pourquoi.cmp{background:#fff;padding:clamp(80px,8.5vw,130px) 20px clamp(80px,8vw,120px)!important;margin:0}
+html body #pourquoi.cmp::before,html body #pourquoi.cmp::after{display:none}
+html body #pourquoi .cmp-t{color:#2b1424;font-size:clamp(40px,5.2vw,78px);line-height:.98}
+html body #pourquoi .cmp-t em{color:#de784e}html body #pourquoi .cmp-eye{color:#85566a}html body #pourquoi .cmp-sub{color:#6d4759;font-size:17px}
+html body #pourquoi .zn-head{max-width:900px}
+html body #pourquoi .zn-grid{max-width:1320px;gap:clamp(14px,1.8vw,26px);margin-top:clamp(34px,4.4vw,64px)}
+html body #pourquoi .zn-c{color:#2b1424}
+html body #pourquoi .zn-ar{aspect-ratio:4/4.7;border-radius:36px;background:#fdeadd;box-shadow:none}html body #pourquoi .zn-ar::after{display:none}
+html body #pourquoi .zn-tx{padding:24px 6px 0}html body #pourquoi .zn-k{display:none}
+html body #pourquoi .zn-h{color:#2b1424;font-size:clamp(28px,2.9vw,44px);margin:0;letter-spacing:-.02em}html body #pourquoi .zn-c:hover .zn-h{color:#de784e}
+html body #pourquoi .zn-p{color:#6d4759;font-size:16px}html body #pourquoi .zn-f{border-color:rgba(43,20,36,.14)}html body #pourquoi .zn-n{color:#74505f;font-size:14px;letter-spacing:0}
+html body #pourquoi .zn-go{color:#2b1424;font-size:15px;letter-spacing:0;text-transform:none}
+html body #pourquoi .rnav-hint{color:#6d4759}html body #pourquoi .rnav-bar{background:rgba(43,20,36,.12)}html body #pourquoi .rnav-bar i{background:#2b1424}
+html body #pourquoi .rnav-b,html body #pourquoi .rnav-b:disabled{color:#2b1424;border-color:rgba(43,20,36,.24)}
+/* 6 · Le cercle : la goutte remplace l'arche */
+html body .cc-vis{background:linear-gradient(180deg,#fee6d6,#f9bf9d)}html body .cc-vis::before{display:none}
+html body .cc-arch{width:min(82%,430px);aspect-ratio:200/268;bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:0;box-shadow:none;background:#fff3ea;-webkit-mask:var(--gt-m) center/100% 100% no-repeat;mask:var(--gt-m) center/100% 100% no-repeat}
+html body .cc-arch img{width:86%;bottom:-9%}
+/* 7 · Repères de gamme : petites gouttes */
+html{--gt-m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 268' preserveAspectRatio='none'%3E%3Cpath d='M100 2C104 44 124 68 148 100C168 127 182 151 182 183A82 82 0 0 1 18 183C18 151 32 127 52 100C76 68 96 44 100 2Z'/%3E%3C/svg%3E")}
+html body .filter-dot{width:13px;height:18px;border-radius:0;-webkit-mask:var(--gt-m) center/100% 100% no-repeat;mask:var(--gt-m) center/100% 100% no-repeat}
+html body .filter-btn[data-filter="o·boost"] .filter-dot{background:#9cc7f0!important}html body .filter-btn[data-filter="o·care"] .filter-dot{background:#c4a3ea!important}html body .filter-btn[data-filter="o·hydraline"] .filter-dot{background:#f2cd55!important}html body .filter-btn[data-filter="o·répare"] .filter-dot{background:#f3a9bc!important}
+/* 8 · Bandeau « composer ma routine » */
+html body .rtc-bar{border:0;border-radius:32px;background:#fdd9c2;box-shadow:none;margin-top:clamp(50px,6vw,84px);padding:26px 30px}
+html body .rtc-bar-seal{background:#fff8f2;box-shadow:none;color:#2b1424}html body .rtc-bar-go{border-radius:30px;text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;background:#2b1424}html body .rtc-bar:hover .rtc-bar-go{background:#46213b}
+html body .rtc-bar-t small{color:#5c3a4b;font-size:15px}
+/* 9 · Page Nos gammes : les quatre gouttes */
+.gms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.6vw,44px);max-width:1320px;margin:clamp(26px,3vw,46px) auto 0;padding:0 20px clamp(50px,6vw,90px)}
+.gm{display:block;text-align:center;color:#2b1424;text-decoration:none}
+.gm h2{font:400 clamp(27px,2.9vw,44px)/1 var(--font-d);letter-spacing:-.02em;margin:26px 0 0;color:#2b1424}.gm p{margin:10px auto 0;font-size:16px;line-height:1.5;color:#6d4759;max-width:17em}
+.gm b{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;margin-top:18px;border-radius:30px;background:var(--g);font:600 14.5px/1 var(--font-b)}
+.gm:hover b{background:#2b1424;color:#fff}
+@media(max-width:899px){.gms{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 8px;padding:0 14px 60px}.gm h2{margin-top:16px;font-size:27px}.gm p{font-size:14px}.gm b{padding:0 18px;margin-top:14px;min-height:44px}
+html body .rtc-bar{padding:20px}html body section.ba::before{border-radius:32px}html body #pourquoi .zn-ar{border-radius:28px}}
+/* 10 · Accent des titres : pêche soutenue, unie, partout */
+html body .sec-title em,html body .mx-lead em,html body .mx-h em,html body .mxs-h em,html body .hs-t em,html body .kh-h em,html body .cc-h em,html body .rt-h em,html body .ng-title em,html body .ojr-h em,html body .pd-h em,html body #pourquoi .cmp-t em,html body .rtc-head h2 em,html body #sig h1 em,html body #sig h2 em{color:#de784e!important;background:none!important;-webkit-text-fill-color:currentColor;animation:none}
+html body #sig .fin h2 em,html body .ba .ba-title em{color:#fbc6a6!important}
+html body .rtc-head h2 em{display:block}
+/* 11 · Coffret découverte : écrin pêche */
+html body .kh-vis{background:radial-gradient(80% 70% at 50% 42%,#fff1e6 0%,#fdd9c2 48%,#f7b48f 100%)!important}
+html body .kh-vis::before,html body .kh-vis::after{border-color:transparent!important;box-shadow:none!important}
+/* 12 · Rythme */
+html body #pourquoi.cmp{padding-top:clamp(56px,6vw,90px)!important}
+html body .why{background:radial-gradient(60% 50% at 80% 0%,rgba(244,176,139,.22),transparent 70%),#2b1424!important}
+/* 13 · Gouttes en 2 × 2 sur téléphone */
+@media(max-width:899px){html body #routines .rtc-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:40px 6px!important;margin:0!important;padding:0!important;overflow:visible!important}
+html body #routines .rtc-card{flex:none!important;width:auto!important;max-width:none!important}
+.gm b{white-space:nowrap;font-size:13.5px;padding:0 14px}html body .cc-arch{width:min(66%,270px)}html body .rtc-head h2{font-size:46px}}
+/* 14 · Pages Soins : grande ouverture pêche */
+html body .page-hero{position:relative;overflow:hidden;border:0;padding:clamp(54px,6vw,96px) 40px clamp(50px,5.4vw,86px);min-height:clamp(380px,33vw,500px);display:flex;align-items:center;background:radial-gradient(46vw 60vh at 80% 50%,#fff1e6 0%,#fddcc6 46%,#f9bf9d 100%)}
+html body .page-hero-inner{position:relative;z-index:2;width:100%;max-width:1320px}
+html body .page-eyebrow{font-size:15px;letter-spacing:0;text-transform:none;color:#5c3a4b}
+html body .page-title{font-size:clamp(56px,8.4vw,132px);line-height:.92;letter-spacing:-.03em;color:#2b1424;margin:0}html body .page-title em{color:#2b1424!important}
+html body .page-sub{max-width:34em;font-size:16.5px;line-height:1.6;color:#4a2b3b;margin-top:22px}
+.ph-g{position:absolute;z-index:1;right:clamp(10px,6vw,110px);top:50%;width:clamp(260px,27vw,400px);transform:translateY(-50%);--g:#ffd6bd;--gd:#ea8a5c;--i:0}.ph-g .gt{max-width:none}.ph-g .gt>img{height:62%;bottom:11%}
+@media(max-width:899px){html body .page-hero{display:block;padding:30px 20px 0;min-height:0}html body .page-title{font-size:58px}html body .page-sub{font-size:15.5px;margin-top:14px}.ph-g{position:relative;right:auto;top:auto;transform:none;width:210px;margin:10px auto -34px}}
+/* 15 · Fiche produit : final pêche */
+html body .sig .fi{background:radial-gradient(44% 80% at 74% 50%,#fff3ea 0%,#fddac4 50%,#f8ba96 100%);color:#2b1424}
+html body .sig .fi .h,html body .sig .fi .h em{color:#2b1424!important;background:none!important;-webkit-text-fill-color:currentColor}
+html body .sig .fi .h{font-size:clamp(46px,6vw,96px);line-height:.96;letter-spacing:-.025em}html body .sig .fi .k{color:#5c3a4b}html body .sig .fi .p{color:#4a2b3b}
+html body .sig .fi .btn{background:#2b1424!important;color:#fff8f2!important;border:0;border-radius:40px}html body .sig .fi img{filter:drop-shadow(0 36px 34px rgba(150,70,45,.38))}
+html body .sig .k{color:#8a5a3c}
+html body .sig .btn,html body .sig .btn span{letter-spacing:.01em;text-transform:none}
+/* 16 · Pastilles sur les visuels */
+html body .cat-badge,html body .pbadge,html body .badge-pill{letter-spacing:0!important;text-transform:none!important;font-size:12px!important;font-weight:600!important;border-radius:20px!important;padding:6px 12px!important;line-height:1.1!important}
+html body .cat-card{border:0!important;border-radius:28px!important;box-shadow:0 1px 0 rgba(43,20,36,.05),0 26px 50px -34px rgba(150,80,55,.45)!important}
+html body .cat-add,html body .cat-cta{border-radius:30px!important;letter-spacing:.01em!important;text-transform:none!important;font-size:14.5px!important;font-weight:600!important}
+html body .pbadge,html body .cat-badge,html body .badge-pill{color:#2b1424!important;background:#ffc9a8!important}
+html body .pbadge[style*="2b1424"],html body .cat-badge[style*="2b1424"],html body .badge-pill[style*="2b1424"]{color:#fff8f2!important;background:#2b1424!important}
+html body .sig .g,html body .sig .h em,html body .sig h1 em,html body #sig .fx-t em{color:#de784e!important;background:none!important;-webkit-text-fill-color:currentColor;animation:none}
+html body .sig .fi .g{color:#2b1424!important}
+html body .cat-stars{color:#8c7480}
+html body .pgamme{font-size:12px!important;color:#5c3a4b!important;letter-spacing:0!important;text-transform:none!important}
+html body .nh-btn.ink{color:#fff8f2}
+/* 17 · Fiche d'une gamme (au clic sur une goutte) */
+html body .rtc-sheet-card{background:#fffaf6;color:#2b1424;border:0;border-radius:34px 34px 0 0}
+html body .rtc-sheet-body .rtc-panel{background:none;color:#2b1424}
+html body .rtc-sheet-body .rtc-num{display:none}
+html body .rtc-sheet-body .rtc-panel h3{color:#2b1424;font-size:clamp(40px,4.4vw,64px);line-height:1;letter-spacing:-.02em}
+html body .rtc-sheet-body .rtc-tag,html body .rtc-sheet-body .rtc-desc{color:#5c3a4b;font-size:16px;line-height:1.55;letter-spacing:0}
+html body .rtc-sheet-body .rtc-steps a{background:#fff;color:#2b1424;border-radius:20px;padding:10px 16px 10px 10px;box-shadow:0 14px 30px -24px rgba(120,60,45,.6)}
+html body .rtc-sheet-body .rtc-steps img{width:52px;height:60px;border-radius:14px}html body .rtc-sheet-body .rtc-steps span{font-size:15px}html body .rtc-sheet-body .rtc-steps small,html body .rtc-sheet-body .rtc-buy small{font-size:13px;letter-spacing:0;text-transform:none;opacity:1;color:#74505f}
+html body .rtc-sheet-body .rtc-steps b{font-size:15px}html body .rtc-sheet-body .rtc-steps b s,html body .rtc-sheet-body .rtc-buy s{color:#74606b;opacity:1}
+html body .rtc-sheet-body .rtc-buy b{font-size:38px;color:#2b1424}html body .rtc-sheet-body .rtc-buy .rtc-off{background:#ffc9a8;color:#2b1424;border-radius:20px;padding:5px 11px;font-size:13px}html body .rtc-sheet-body .rtc-save{color:#5c3a4b;font-size:14px}
+html body .rtc-sheet-body .rtc-add{background:#2b1424;color:#fff8f2;border-radius:40px;letter-spacing:0;text-transform:none;font-size:16.5px;min-height:58px}
+html body .rtc-sheet-body .rtc-page{border:1px solid rgba(43,20,36,.3);color:#2b1424;border-radius:40px;letter-spacing:0;text-transform:none;font-size:15.5px}
+html body .rtc-sheet-body .rtc-media::after{display:none}
+@media(min-width:900px){html body .rtc-sheet-card{left:50%;right:auto;bottom:auto;top:50%;width:min(1080px,94vw);max-height:min(720px,90vh);border-radius:38px;transform:translate(-50%,-42%);opacity:0;visibility:hidden;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .4s,visibility 0s .4s}
+html body .rtc-sheet.on .rtc-sheet-card{transform:translate(-50%,-50%);opacity:1;visibility:visible;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .4s,visibility 0s}
+html body .rtc-sheet-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch}html body .rtc-sheet-body .rtc-media{aspect-ratio:auto;min-height:640px}html body .rtc-sheet-body .rtc-lab.r{right:20px}
+html body .rtc-sheet-body .rtc-panel{padding:44px 44px 40px;text-align:left}html body .rtc-sheet-body .rtc-buy span{text-align:left}}
+html body .sig section.fi .h .g,html body .sig section.fi .h em,html body .sig section.fi .h i{color:#2b1424!important;-webkit-text-fill-color:#2b1424}
+@media(min-width:900px){html body .rtc-sheet-body .rtc-panel{padding:36px 40px 32px}html body .rtc-sheet-body .rtc-panel h3{font-size:52px}html body .rtc-sheet-body .rtc-desc{margin:12px 0}html body .rtc-sheet-body .rtc-buy{margin-top:16px;gap:14px}html body .rtc-sheet-body .rtc-buy span{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}html body .rtc-sheet-body .rtc-buy span small,html body .rtc-sheet-body .rtc-buy .rtc-save{flex-basis:100%}html body .rtc-sheet-body .rtc-buy s{font-size:16px;margin:0}html body .rtc-sheet-body .rtc-buy .rtc-off{margin:0}}
