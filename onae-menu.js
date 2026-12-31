@@ -35,7 +35,6 @@
       { t: 'Carte cadeau', s: 'Offrir l’éclat, laisser choisir', img: 'cart-carte-cadeau-75.jpg', bg: G.rose, href: 'carte-cadeau.html', badge: 'Idée cadeau', hot: 1 },
       { t: 'Nos ingrédients', img: 'drop3d-front.jpg', bg: G.ivory, href: 'nos-ingredients.html' } ] },
     { k: 'journal', label: 'Le Journal', rows: [
-      { t: 'Le rituel peau des fêtes', s: 'Nouveau · Noël', img: 'journal-peau-fetes-de-fin-d-annee.jpg', bg: G.rose, href: 'blog-peau-fetes-de-fin-d-annee.html' },
       { t: 'Le burn-out de la peau', s: 'Peau', img: 'journal-burn-out-de-la-peau.jpg', bg: G.boost, href: 'blog-burn-out-de-la-peau.html' },
       { t: 'Le microbiome cutané', s: 'Peau', img: 'gamme-care.jpg?v=2', bg: G.care, href: 'blog-microbiome-cutane.html' },
       { t: 'Rétinol ou alternative ?', s: 'Ingrédients', img: 'gamme-hydraline.jpg', bg: G.hydra, href: 'blog-alternative-retinol.html' },

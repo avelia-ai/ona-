@@ -222,8 +222,8 @@
   const GAMMES = {
     boost:     { gamme:'Boost',     color:'#d3e6ff', deep:'#4f86b3', img:'gamme-boost.jpg' },
     care:      { gamme:'Care',      color:'#ffefff', deep:'#9b6fb5', img:'gamme-care.jpg?v=2' },
-    o·hydraline: { gamme:'Hydracare', color:'#f9db86', deep:'#a07d00', img:'gamme-hydraline.jpg' },
-    hydracare: { gamme:'Hydracare', color:'#f9db86', deep:'#a07d00', img:'gamme-hydraline.jpg' },
+    o·hydraline: { gamme:'Hydraline', color:'#f9db86', deep:'#a07d00', img:'gamme-hydraline.jpg' },
+    hydracare: { gamme:'Hydraline', color:'#f9db86', deep:'#a07d00', img:'gamme-hydraline.jpg' },
     repare:    { gamme:'Repare',    color:'#ffefff', deep:'#a0659f', img:'gamme-repare.jpg' },
   };
   const norm = t => (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();

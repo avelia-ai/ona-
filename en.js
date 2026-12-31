@@ -265,7 +265,7 @@ module.exports = function (ROOT, seo) {
       return true;
     }
     if (!(urlPath === '/en' || urlPath.startsWith('/en/'))) return false;
-    try { res._onaeInside = new URL(req.headers.referer || '').host === String(req.headers.host || ''); } catch (_) { res._onaeInside = false; }
+    try { res._onaeInside = new URL(req.headers.referer || '').host === String(req.headers.host || '') && !/banniere-/.test(urlPath) && /^(document)?$/.test(String(req.headers['sec-fetch-dest'] || '')); } catch (_) { res._onaeInside = false; }
     const q = (req.url.match(/\?.*$/) || [''])[0];
     const src = urlPath === '/en' || urlPath === '/en/' ? '/' : urlPath.slice(3);
     const pg = pageOf(src);

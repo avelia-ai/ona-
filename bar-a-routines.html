@@ -299,11 +299,10 @@ body{background:#fff}
 <!-- HERO -->
 <main>
 <section class="bh" aria-labelledby="bhT">
-  <canvas id="bhSnow" aria-hidden="true"></canvas>
   <svg class="bh-grain" aria-hidden="true"><filter id="bgr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .92  0 0 0 0 .94  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#bgr)"/></svg>
   <div class="bh-in">
     <div>
-      <p class="bh-ey">Onaé Paris <b>✦ Édition de Noël</b></p>
+      <p class="bh-ey">Onaé Paris</p>
       <h1 id="bhT"><span><i style="animation-delay:.5s">Le Bar</i></span><span><i style="animation-delay:.65s"><em>à routines.</em></i></span><span class="seo-k"> — composez votre routine de soins sur mesure</span></h1>
       <p class="bh-p">Peau en burn-out, cheveux mis à rude épreuve ? Composez votre routine sur mesure : trois soins choisis parmi toute la collection Onaé. Découvrez les bienfaits, les actifs et les résultats de chacun, nous l'ordonnons pour vous, du plus léger au plus riche. <b>Votre routine complète est à −20&nbsp;%.</b></p>
       <div class="bh-cta"><a class="bp-btn" href="#bar-routines">Composer ma routine <span aria-hidden="true">→</span></a><a class="bp-btn ghost" href="#inspirations">Voir les inspirations</a></div>
@@ -437,17 +436,10 @@ body{background:#fff}
   document.querySelectorAll('.bf-q').forEach(b => b.addEventListener('click', () => b.parentElement.classList.toggle('open')));
   /* défilement doux vers le comptoir */
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); } }));
-  /* neige légère dans le hero */
-  const c = document.getElementById('bhSnow'), x = c.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; let W, H, F = [], run = true;
-  function size(){ const d = Math.min(Math.max(devicePixelRatio||1, 1.5), 3); W = c.clientWidth; H = c.clientHeight; c.width = W*d; c.height = H*d; x.setTransform(d,0,0,d,0,0);
-    F = Array.from({length: Math.round(Math.min(90, W/7))}, () => { const z = Math.random(); return {x:Math.random()*W, y:Math.random()*H, z, r:.6 + z*2.2, v:.15 + z*.6, ph:Math.random()*6.28}; }); }
-  function f(now){ if(!run) return; x.clearRect(0,0,W,H); for(const p of F){ p.y += p.v; p.x += Math.sin(now/2200 + p.ph)*(.15 + p.z*.3); if(p.y > H + 6){ p.y = -6; p.x = Math.random()*W; }
-    x.globalAlpha = .3 + p.z*.55; x.fillStyle = '#fff'; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); } x.globalAlpha = 1; requestAnimationFrame(f); }
-  size(); addEventListener('resize', size); if(!reduce) requestAnimationFrame(f);
-  new IntersectionObserver(e => { const v = e[0].isIntersecting; if(v && !run){ run = true; requestAnimationFrame(f); } run = v; }).observe(c);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* trios inspirations : prix calculés depuis le catalogue (même règle que le Bar) */
   const TRIOS = [
-    {n:'Éclat des fêtes', t:'Teint lumineux', d:'Pour illuminer le teint et réveiller le regard avant les soirées de fêtes.', bg:'#d3e6ff', ids:['serum-vitamine-c-boost','patchs-yeux-cafeine-vitamine-c','creme-jour-hydratante-anti-age']},
+    {n:'Éclat retrouvé', t:'Teint lumineux', d:'Pour illuminer le teint et réveiller le regard après des nuits trop courtes.', bg:'#d3e6ff', ids:['serum-vitamine-c-boost','patchs-yeux-cafeine-vitamine-c','creme-jour-hydratante-anti-age']},
     {n:'Fermeté sublime', t:'Anti-âge', d:'Les peptides et le cannabidiol pour une peau plus ferme et un regard apaisé.', bg:'#feede1', ids:['serum-anti-age-peptides','creme-contour-cannabidiol','creme-anti-age-peptides']},
     {n:'Peau neuve', t:'Imperfections', d:'Exfolier, affiner le grain de peau, puis nourrir : la peau retrouve sa douceur.', bg:'#feede1', ids:['peeling-visage-aha','serum-niacinamide','creme-onctueuse-nourrissante']},
     {n:'Hydratation absolue', t:'Confort 24 h', d:'Sérum, crème puis brume de finition : trois couches d\'hydratation pour les peaux qui tiraillent.', bg:'#f3e2ff', ids:['serum-hydratant-reparateur','creme-anti-rides-acide-hyaluronique','brume-visage-prebiotiques-acide-hyaluronique']},
