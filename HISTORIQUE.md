@@ -1,4 +1,7 @@
 # Onaé — HISTORIQUE COMPLET (jusqu'au 27/12/2026)
+## 01/01/2027 : photos du nouveau flacon, Sérum Vitamine C
+Guillaume : « pareil pour le Sérum Visage Anti-âge Boost à la Vitamine C ». 5 photos + animation 23 s envoyées (scratchpad/flacons-2027/serum-vitamine-c/), rien sur le site. Signalé : la mention « vitamine C 2% ».
+
 ## 01/01/2027 : photos du nouveau flacon, Crème Peptides
 Guillaume : « là on fait pour la Crème Anti-âge Raffermissante aux Peptides ». 5 photos + animation 23 s envoyées (scratchpad/flacons-2027/creme-peptides/), rien sur le site. Signalé : le titre du flacon touche les bords de l'étiquette.
 
