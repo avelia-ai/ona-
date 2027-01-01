@@ -5,6 +5,8 @@
 
 ---
 
+**31/12/2026 (18 h à 20 h) — Photos des nouveaux flacons** : « il faut faire les photos comme tout à l'heure pour tous les autres produits, dans l'ordre », puis « dans l'ordre des produits visage » et « pour la texture il faut la faire en animation ». Livrés : Crème Peptides (texture), Sérum Prébiotiques, Sérum Caféine, Correcteur de Pigmentation (5 photos + animation chacun). Aucun retour négatif, rien sur le site.
+
 **31/12/2026 (17 h 25) — Retour à la version précédente** (Guillaume : « OK on revient à la version précédente, ça me convient mais on mettra en ligne après le 1er janvier ») : fichiers du site remis à l'état de 929286cb, nouveau site gardé sur `nouveau-site`.
 
 **31/12/2026 (16 h 40) — NOUVEAU SITE en ligne (Guillaume : « vas y on essaie »)** : palette pêche sans rose, gouttes de gammes, La preuve refaite, bannière « Les fêtes sont finies », Noël retiré partout. Branche `nouveau-site`. Retour arrière : commit 929286cb.
