@@ -1,4 +1,7 @@
 # Onaé — HISTORIQUE COMPLET (jusqu'au 27/12/2026)
+## 02/01/2027 : photos du nouveau flacon, Crème Anti-rides à l'Acide Hyaluronique
+« ca c'est pour la Crème Visage Anti-rides & Anti-âge à l'Acide Hyaluronique » → 5 photos lilas/ivoire + animation 23 s (fiche et story), dans `scratchpad/flacons-2027/creme-hyaluronique/`. Animation : Le pouvoir de l'acide hyaluronique · Hydrater · Lisser · Reposer · Nourrir · Raviver, actifs vérifiés dans l'INCI du site. Rien sur le site. Signalés : voir « Signalé pour ses étuis » dans CLAUDE.md.
+
 ## 01/01/2027 : photos du nouveau flacon, Crème alternative au Rétinol
 Guillaume : « ça c'est pour la Crème Visage Anti-âge & Hydratante alternative au Rétinol ». 5 photos jaunes/ivoire + animation 23 s envoyées (scratchpad/flacons-2027/creme-retinol/), rien sur le site. Signalé : textes collés au bord de l'étiquette, feuille blanche coupée.
 
