@@ -1,4 +1,7 @@
 # Onaé — HISTORIQUE COMPLET (jusqu'au 27/12/2026)
+## 01/01/2027 : photos du nouveau flacon, Sérum alternatif au Rétinol
+Guillaume : « voilà pour le Sérum Visage Antioxydant alternatif au Rétinol ». 5 photos jaunes/ivoire + animation 23 s envoyées (scratchpad/flacons-2027/serum-retinol/), rien sur le site. Signalé : nom différent entre l'étiquette (« Anti-âge ») et le site (« Antioxydant ») ; vitamine C citée sur la fiche mais absente de l'INCI.
+
 ## 01/01/2027 : photos du nouveau flacon, Sérum Vitamine C
 Guillaume : « pareil pour le Sérum Visage Anti-âge Boost à la Vitamine C ». 5 photos + animation 23 s envoyées (scratchpad/flacons-2027/serum-vitamine-c/), rien sur le site. Signalé : la mention « vitamine C 2% ».
 
