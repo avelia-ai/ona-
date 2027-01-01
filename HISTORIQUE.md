@@ -1,4 +1,7 @@
 # Onaé — HISTORIQUE COMPLET (jusqu'au 27/12/2026)
+## 02/01/2027 : photos du nouveau flacon, Brume Visage Anti-âge aux Prébiotiques
+« pareil pour la Brume Visage Anti-âge aux Prébiotiques & Acide Hyaluronique », une seule image (flacon seul) → 3 photos du flacon + animation 23 s (fiche et story) dans `scratchpad/flacons-2027/brume-prebiotiques/`. Aucune photo de texture de ce soin : l'animation se promène sur le flacon. Textes vérifiés dans l'INCI et la fiche du site. Rien sur le site. Étui + flacon à faire à réception de l'image.
+
 ## 02/01/2027 : photos du nouveau flacon, Crème Anti-rides à l'Acide Hyaluronique
 « ca c'est pour la Crème Visage Anti-rides & Anti-âge à l'Acide Hyaluronique » → 5 photos lilas/ivoire + animation 23 s (fiche et story), dans `scratchpad/flacons-2027/creme-hyaluronique/`. Animation : Le pouvoir de l'acide hyaluronique · Hydrater · Lisser · Reposer · Nourrir · Raviver, actifs vérifiés dans l'INCI du site. Rien sur le site. Signalés : voir « Signalé pour ses étuis » dans CLAUDE.md.
 
