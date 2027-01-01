@@ -1,4 +1,7 @@
 # Onaé — HISTORIQUE COMPLET (jusqu'au 27/12/2026)
+## 01/01/2027 : photos du nouveau flacon, Crème Peptides
+Guillaume : « là on fait pour la Crème Anti-âge Raffermissante aux Peptides ». 5 photos + animation 23 s envoyées (scratchpad/flacons-2027/creme-peptides/), rien sur le site. Signalé : le titre du flacon touche les bords de l'étiquette.
+
 > Ancien CLAUDE.md, conservé mot pour mot. **L'état actuel est dans `CLAUDE.md`, qui fait foi en cas de contradiction.**
 > Ici : le détail daté de chaque chantier (pourquoi, comment, ce que Guillaume a dit). Ne pas tout lire : chercher le sujet (`grep -n "mot" HISTORIQUE.md`).
 > Les entrées récentes sont en haut ; les parties « Hébergement », « Architecture » et « En attente » de ce fichier datent de novembre et citent l'ancien domaine onaecosmetics.fr.
