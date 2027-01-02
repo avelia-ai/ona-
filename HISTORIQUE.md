@@ -1,4 +1,7 @@
 # Onaé — HISTORIQUE COMPLET (jusqu'au 27/12/2026)
+## 02/01/2027 : photos du nouveau flacon, Brume Capillaire Anti-frisottis
+Guillaume : « fais pour la Brume Capillaire Anti-frisottis je n'ai pas de boite non plus ». 3 photos du flacon seul (jaune o·hydraline, lumière de fenêtre, ivoire) + animation 23 s « Des boucles disciplinées » filmée sur la photo du flacon (pas de texture). Rangé dans `scratchpad/flacons-2027/brume-frisottis/`. Rien sur le site. Défauts d'étiquette signalés : voir CLAUDE.md.
+
 ## 02/01/2027 : photos du nouveau pot, Soin Hydratant 3 en 1 Cheveux Bouclés
 Guillaume : « fais pareil pour le Soin Hydratant 3 en 1 Cheveux Bouclés, je n'ai pas la boite en revanche ». 3 photos du pot seul (jaune o·hydraline, lumière de fenêtre, ivoire) + animation 23 s « Le réveil de vos boucles » (fiche et story). Rangé dans `scratchpad/flacons-2027/soin-boucles/`. Rien sur le site. Défauts d'étiquette signalés : voir CLAUDE.md.
 
