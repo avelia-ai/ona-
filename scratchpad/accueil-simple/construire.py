@@ -15,7 +15,7 @@ svg=re.search(r'<svg width="0" height="0" style="position:absolute".*?</defs></s
 s=s[:i]+svg+B['bienfait']+s[j:]
 k=s.index(svg,s.index(B['bienfait'])); s=s[:k]+s[k+len(svg):]
 # 2. les soins, rangés par besoin
-coupe('<!-- PRODUCTS / BESTSELLERS -->','<!-- LA PREUVE (31/12) -->',B['soins'])
+coupe('<!-- PRODUCTS / BESTSELLERS -->','<!-- LA PREUVE (31/12) -->',B['soins']+B['conviction'])
 # 4. une seule offre
 coupe('<section class="kh" id="coffret-decouverte"','<!-- MANIFESTE BURN-OUT',B['offre'])
 # retirés de l'accueil : conviction + rituel, Nos soins, routines par gamme (leurs pages restent)

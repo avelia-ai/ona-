@@ -47,6 +47,15 @@ html body #products.ab{padding:clamp(40px,6vw,96px) 0 0!important;background:#ff
 @media(max-width:899px){.ab-in{width:calc(100% - 32px)}.ab h2{font-size:clamp(38px,11vw,50px)}.ab-g{grid-template-columns:1fr 1fr;gap:28px 12px}
 .ab-t{gap:8px}.ab-t button{min-height:46px;padding:0 19px;font-size:15.5px}
 .nc-i{border-radius:18px}.nc-b{font-size:19px;margin-top:12px}.nc-n{font-size:13px;line-height:1.35}.nc-p{font-size:16px}.nc-p s{font-size:13px}.nc button{min-height:46px;font-size:14px}}
+/* 2 bis. notre conviction : les mots s'allument au défilement */
+html body #manifeste.ac{background:#fff;padding:clamp(84px,10vw,170px) 20px clamp(20px,3vw,50px)!important}.ac{text-align:center;color:#2b1424}
+.ac small{display:block;font:500 15px/1.4 var(--font-b);color:#b4552e;margin:0 0 clamp(16px,1.8vw,26px)}
+.ac h2{font:400 clamp(44px,7.4vw,124px)/1 var(--font-d);letter-spacing:-.03em;margin:0 auto;max-width:11.5em;text-wrap:balance}
+.ac h2 em{display:block;font-style:italic}
+.ac h2 span{transition:opacity .5s}.ac.js h2 span{opacity:.14}.ac.js h2 span.on{opacity:1}
+.ac p{margin:clamp(20px,2.4vw,36px) auto 0;font:400 clamp(17px,1.45vw,22px)/1.5 var(--font-b);max-width:27em;color:#5d4352;text-wrap:balance}
+@media(max-width:899px){html body #manifeste.ac{padding:92px 20px 34px!important}.ac h2{font-size:clamp(42px,12.6vw,60px)}html body #preuve.pv{padding-top:60px}}
+@media(prefers-reduced-motion:reduce){.ac.js h2 span{opacity:1}}
 /* 3. preuve : la suite s'enchaîne sans couture */
 html body #preuve.pv{padding-bottom:clamp(56px,7vw,110px)}
 /* 4. l'offre */
@@ -91,15 +100,33 @@ html body .cc-txt{align-self:center}html body #newsletter-home,html body .cc-car
 <!--@soins-->
 <!-- 2. LES SOINS, PAR BESOIN (accueil simple) : listes dans BESOINS, en bas de page -->
 <section class="ab" id="products" aria-labelledby="abT">
-  <i id="routines"></i><i id="pourquoi"></i><i id="manifeste"></i><!-- anciennes ancres encore citées ailleurs -->
+  <i id="routines"></i><i id="pourquoi"></i><!-- anciennes ancres encore citées ailleurs -->
   <div class="ab-in">
     <h2 id="abT">Par où <em>commencer&nbsp;?</em></h2>
-    <p class="ab-p">Stress, pollution, nuits courtes&nbsp;: la peau aussi fait son burn-out. Choisissez ce qui vous gêne le plus.</p>
+    <p class="ab-p">Choisissez ce qui vous gêne le plus.</p>
     <div class="ab-t" id="abTabs" role="tablist" aria-label="Choisir un besoin"></div>
     <div class="ab-g" id="abGrid" role="tabpanel" aria-live="polite"></div>
     <a class="ab-all" id="abAll" href="/soins-visage.html"><span>Voir tous les soins visage</span></a>
   </div>
 </section>
+
+<!--/@-->
+<!--@conviction-->
+<!-- 2 bis. NOTRE CONVICTION (gardée à la demande de Guillaume, 02/01) -->
+<section class="ac" id="manifeste" aria-labelledby="acT">
+  <small>Notre conviction</small>
+  <h2 id="acT">Stress, pollution, nuits courtes… <em>votre peau est en burn-out.</em></h2>
+  <p>Elle se ternit, elle tiraille, elle se creuse. Nos soins l'aident à retrouver son éclat.</p>
+</section>
+<script>
+(function(){const s=document.getElementById('manifeste'),h=s.querySelector('h2');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+
+(function coupe(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(m=>{if(!m.trim())f.append(m);else{const e=document.createElement('span');e.textContent=m;f.append(e)}});c.replaceWith(f)}else coupe(c)})})(h);
+const W=[...h.querySelectorAll('span')];s.classList.add('js');let raf=0;
+function lis(){raf=0;const r=h.getBoundingClientRect(),v=innerHeight,k=(v*.9-r.top)/(v*.34+r.height*.5);W.forEach((w,i)=>w.classList.toggle('on',k>=(i+.5)/W.length))}
+const q=()=>{raf=raf||requestAnimationFrame(lis)};addEventListener('scroll',q,{passive:true,capture:true});addEventListener('resize',q);lis()})();
+</script>
 
 <!--/@-->
 <!--@offre-->
