@@ -18,7 +18,7 @@
   --pale:         #ECEDF2;
   --ink:          #2b1424;
   --ink-mid:      #5A5A6A;
-  --ink-light:    #766a78;
+  --ink-light:    #A0A0B0;
   --border:       rgba(43,20,36,0.08);
   --border-accent: #f9ccb0;
   /* gammes — tirées des packagings */
@@ -239,17 +239,17 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .pmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-family:var(--font-b);font-size:8.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
 .pgamme{display:inline-flex;align-items:center;gap:6px;color:var(--g,#e58e67)}
 .pgamme::before{content:"";width:12px;height:1px;background:currentColor}
-.pvol{color:#776c76}
+.pvol{color:#9a9a9a}
 .pname{font-family:var(--font-d);font-weight:400;font-size:17px;line-height:1.12;color:#2b1424;margin:0;text-wrap:balance}
 .pname em{display:block;font-style:italic;color:#e58e67;font-size:.84em;margin-top:2px}
 .pdesc{display:none}
 .pstars{display:flex;align-items:center;gap:6px;margin-top:8px;color:#C8A97E;font-size:11px;letter-spacing:.06em;line-height:1}
-.pstars.empty{color:#b9a392}
-.pstars span{color:#776c76;font-size:9.5px;font-family:var(--font-b);letter-spacing:.03em}
+.pstars.empty{color:#d9cfc4}
+.pstars span{color:#9a9a9a;font-size:9.5px;font-family:var(--font-b);letter-spacing:.03em}
 .pfoot{margin-top:auto;padding-top:12px}
 .pprices{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:12px}
 .pprice{font-family:var(--font-d);font-weight:400;font-size:20px;line-height:1;color:#2b1424}
-.pold{font-size:11.5px;color:#776c76;text-decoration:line-through}
+.pold{font-size:11.5px;color:#9a9a9a;text-decoration:line-through}
 .poff{font-size:9px;font-weight:600;letter-spacing:.08em;color:#2b1424;background:#f4ab86;padding:3px 6px;line-height:1.2}
 .pcta{display:flex;align-items:center;justify-content:center;width:100%;margin-top:12px;padding:11px 10px;border:1px solid #2b1424;background:#2b1424;color:#fff;font:600 9.5px var(--font-b);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
 .pcta:hover{background:#fff;color:#2b1424}
@@ -475,9 +475,13 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .testi-section{padding-top:calc(var(--G) + 34px)!important;padding-bottom:var(--G)!important}
 .footer{padding-top:var(--G)!important}
 </style>
-<!-- ANNOUNCE -->
+<!-- ANNOUNCE --><!-- sans onae-desir.css : mêmes sections que la page en ligne, couleurs seules -->
 
 
+<style id="couleurs-plus">/* lisibilité des petits textes pêche sur blanc */
+html body .mx-eye,html body #manifeste [class*="eye"],html body #manifeste [class*="-k"]:not([class*="kh"]){color:#b4552e}
+html body .sec-title em,html body .mx-lead em,html body .rtc-head h2 em,html body .pname em{color:#cb6941;-webkit-text-fill-color:currentColor}
+html body .testi-section .sec-title em{color:#fbc6a6}</style>
 <!-- HEADER -->
 <header class="header">
   <nav><ul class="hnav">
@@ -549,14 +553,14 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .hnav .sub a:hover,.hnav .sub a.active{color:var(--ink);background:#fff8f2}
 .hnav .sub a.active{box-shadow:inset 2px 0 0 var(--accent)}
 .mnav .m-sub-btn{display:flex;width:100%;align-items:center;justify-content:space-between;font-family:var(--font-d);font-size:30px;font-weight:400;color:var(--ink);padding:14px 0;border:0;border-bottom:1px solid var(--border);background:none;cursor:pointer;text-align:left}
-.mnav .m-sub-btn.active{color:#de784e}
+.mnav .m-sub-btn.active{color:var(--accent)}
 .mnav .m-sub-btn i{font-style:normal;font-family:var(--font-b);font-size:24px;font-weight:300;transition:transform .35s}
 .mnav .m-sub.open .m-sub-btn i{transform:rotate(45deg)}
 .mnav .m-sub-list{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1)}
 .mnav .m-sub.open .m-sub-list{grid-template-rows:1fr}
 .mnav .m-sub-list>div{overflow:hidden;display:flex;flex-direction:column}
 .mnav .m-sub-list a{font-size:21px;padding:11px 0 11px 18px;border-bottom:1px solid var(--border);color:var(--ink-mid)}
-.mnav .m-sub-list a.active{color:#de784e}
+.mnav .m-sub-list a.active{color:var(--accent)}
 .mnav{overflow-y:auto}
 </style>
 <script>
@@ -627,7 +631,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 @media(prefers-reduced-motion:reduce){.hb-slide.go,.hb-slide::after{transition:none}.hb-dots button.on i{animation:none;transform:none}}
 </style>
 <div class="hb-track" id="hbTrack">
-<div class="hb-slide hb-mob hb-3d on" role="group" aria-label="1 sur 1" data-dur="13000"><iframe src="banniere-peche.html?v=1" data-state="play" title="Onaé : le burn-out de la peau, des soins ciblés pour préserver son équilibre et son éclat" fetchpriority="high" style="display:block;width:100%;height:212vw;border:0"></iframe></div>
+<div class="hb-slide hb-mob hb-3d on" role="group" aria-label="1 sur 1" data-dur="13000"><iframe src="banniere-accueil.html?v=1" data-state="play" title="Onaé : le burn-out de la peau, des soins ciblés pour préserver son équilibre et son éclat" fetchpriority="high" style="display:block;width:100%;height:212vw;border:0"></iframe></div>
 
 </div>
 <button class="hb-arr p" type="button" aria-label="Bannière précédente">←</button><button class="hb-arr n" type="button" aria-label="Bannière suivante">→</button>
@@ -727,93 +731,137 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   </div>
 </section>
 
-<!-- LA PREUVE (31/12) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<path id="gtP" d="M100 2C104 44 124 68 148 100C168 127 182 151 182 183A82 82 0 0 1 18 183C18 151 32 127 52 100C76 68 96 44 100 2Z"/>
-<clipPath id="gtC"><use href="#gtP"/></clipPath>
-<radialGradient id="gtL" cx=".36" cy=".56" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<radialGradient id="gtB" cx=".62" cy=".94" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<filter id="gtF1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
-<filter id="gtF2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter>
-<symbol id="gt" viewBox="0 0 200 268">
-<use href="#gtP" fill="var(--g)"/>
-<g clip-path="url(#gtC)"><use href="#gtP" fill="none" stroke="var(--gd)" stroke-width="22" opacity=".62" filter="url(#gtF1)"/>
-<rect width="200" height="268" fill="url(#gtL)"/><rect width="200" height="268" fill="url(#gtB)"/>
-<path d="M95 40C88 72 66 94 48 122C37 140 31 158 31 178" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85" filter="url(#gtF2)"/>
-<path d="M150 232C164 220 171 204 172 188" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75" filter="url(#gtF2)"/></g></symbol>
-</defs></svg>
-<section class="pv" id="preuve" aria-labelledby="pvT">
-<style>
-.pv{position:relative;padding:clamp(72px,9vw,140px) 20px;background:linear-gradient(180deg,#fff 0%,#fff 12%,#fdeadd 46%,#fbd9c3 100%);overflow:hidden}
-.pv-in{width:min(1320px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
-.pv-vis{position:relative;aspect-ratio:4/4.7;border-radius:36px;overflow:hidden;background:#f6c9ae;box-shadow:0 60px 110px -50px rgba(140,70,45,.55);--p:50%;touch-action:pan-y}
-.pv-s{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.035);transition:opacity .9s ease,transform 1.6s cubic-bezier(.16,1,.3,1),visibility 0s .9s}
-.pv-s.on{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease,transform 1.6s cubic-bezier(.16,1,.3,1),visibility 0s}
-.pv-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
-.pv-av{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
-.pv-line{position:absolute;top:0;bottom:0;left:var(--p);width:1.5px;margin-left:-.75px;background:rgba(255,255,255,.95);pointer-events:none;z-index:3;transition:opacity .4s}
-.pv-line svg{position:absolute;left:50%;top:60%;width:58px;height:78px;transform:translate(-50%,-50%);filter:drop-shadow(0 12px 18px rgba(60,20,20,.3))}
-.pv-lab{position:absolute;bottom:26px;z-index:3;font:400 italic 25px/1 var(--font-d);color:#fff;text-shadow:0 1px 16px rgba(43,20,36,.65);pointer-events:none;transition:opacity .4s}
-.pv-lab.l{left:28px}.pv-lab.r{right:28px}
-.pv-vis input{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.pv-vis:focus-within{outline:3px solid #2b1424;outline-offset:4px}
-.pv-vis.solo .pv-line,.pv-vis.solo .pv-lab{opacity:0}.pv-vis.solo input{pointer-events:none}
-.pv-t{font:400 clamp(40px,5vw,76px)/.98 var(--font-d);letter-spacing:-.025em;color:#2b1424;margin:0;text-wrap:balance}
-.pv-t em{display:block;font-style:italic;color:inherit}
-.pv-qs{display:grid;margin-top:clamp(30px,3.6vw,54px)}
-.pv-q{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s,transform .5s,visibility 0s .4s}
-.pv-q.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s .25s,transform .9s .25s cubic-bezier(.16,1,.3,1),visibility 0s}
-.pv-q p{font:400 clamp(20px,1.85vw,27px)/1.42 var(--font-d);color:#2b1424;margin:0;text-wrap:pretty}
-.pv-q b{display:block;margin-top:22px;font:600 16px/1.4 var(--font-b);color:#2b1424}
-.pv-q a,.pv-q span{display:inline-block;margin-top:3px;font:400 14.5px/1.5 var(--font-b);color:#6d4759}
-.pv-q a{border-bottom:1px solid rgba(109,71,89,.45)}
-.pv-q small{display:block;margin-top:8px;font:400 12.5px/1.5 var(--font-b);color:#74505f}
-.pv-nav{display:flex;gap:14px;margin-top:clamp(28px,3vw,44px)}
-.pv-nav button{position:relative;width:78px;height:98px;padding:0;border:0;border-radius:20px;overflow:hidden;background:#f6c9ae;cursor:pointer;opacity:.62;transition:opacity .4s,transform .6s cubic-bezier(.16,1,.3,1),box-shadow .4s}
-.pv-nav button img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block}
-.pv-nav button:hover{opacity:1}.pv-nav button.on{opacity:1;transform:translateY(-6px);box-shadow:0 0 0 2px #fdeadd,0 0 0 4px #2b1424,0 22px 30px -16px rgba(140,70,45,.6)}
-.pv-nav button:focus-visible{outline:3px solid #2b1424;outline-offset:5px}
-@media(max-width:899px){
-.pv{padding:64px 0 72px}.pv-in{display:flex;flex-direction:column;align-items:stretch;gap:0}.pv-tx{display:contents}
-.pv-t{order:0;padding:0 20px;font-size:clamp(38px,11vw,50px)}.pv-vis{order:1;margin:28px 12px 0;border-radius:28px;aspect-ratio:4/4.8}
-.pv-nav{order:2;padding:0 20px;margin-top:22px;gap:10px}.pv-nav button{flex:1;width:auto;height:92px;border-radius:18px}.pv-nav button.on{transform:none}
-.pv-qs{order:3;padding:0 20px;margin-top:28px}.pv-lab{font-size:22px;bottom:20px}.pv-lab.l{left:20px}.pv-lab.r{right:20px}}
-@media(prefers-reduced-motion:reduce){.pv *{transition:none!important}}
-</style>
-<div class="pv-in">
-<div class="pv-vis" id="pvVis">
-<div class="pv-s on"><img src="ba-peptides-1-apres.jpg" alt="Sophie, après utilisation du Sérum aux Peptides" loading="lazy" decoding="async"><div class="pv-av"><img src="ba-peptides-1-avant.jpg" alt="Sophie, avant utilisation" loading="lazy" decoding="async"></div></div>
-<div class="pv-s"><img src="ba-avis-retinol-2-apres-v2.jpg" alt="Après utilisation du Sérum alternatif au Rétinol" loading="lazy" decoding="async"><div class="pv-av"><img src="ba-avis-retinol-2-avant-v2.jpg" alt="Avant utilisation" loading="lazy" decoding="async"></div></div>
-<div class="pv-s"><img src="ba-avis-prebiotiques-apres.jpg" alt="Après utilisation du Sérum Gelée Bioactive &amp; Prébiotiques" loading="lazy" decoding="async"><div class="pv-av"><img src="ba-avis-prebiotiques-avant.jpg" alt="Avant utilisation" loading="lazy" decoding="async"></div></div>
-<div class="pv-s" data-solo><img src="avis-ines-boost.jpg" alt="Colis Onaé ouvert : Crème Anti-âge aux Peptides o·boost et sa carte de remerciement" loading="lazy" decoding="async"></div>
-<span class="pv-lab l">Avant</span><span class="pv-lab r">Après</span>
-<span class="pv-line" aria-hidden="true"><svg viewBox="0 0 200 268"><use href="#gtP" fill="#fff"/><path d="M82 160l-24 24 24 24M118 160l24 24-24 24" fill="none" stroke="#2b1424" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-<input type="range" min="2" max="98" value="50" aria-label="Comparer avant et après">
-</div>
-<div class="pv-tx">
-<h2 class="pv-t" id="pvT">Des méthodes. Des résultats <em>visibles.</em></h2>
-<div class="pv-qs" aria-live="polite">
-<blockquote class="pv-q on"><p>"J'utilise le Sérum anti-âge aux peptides quotidiennement, et il a clairement une belle efficacité sur ma peau. Une peau plus lisse, plus souple, et surtout plus belle !"</p><b>Sophie</b><a href="/produits/serum-anti-age-peptides">[o·boost] Sérum Visage Anti-âge aux Peptides</a><small>Photos de cliente · résultat personnel, variable selon les peaux</small></blockquote>
-<blockquote class="pv-q"><p>"J'avais peur d'une alternative au rétinol mais le sérum o·hydraline a dépassé toutes mes attentes — zéro irritation et mon teint est unifié."</p><b>Léa T. — Nantes</b><a href="/produits/serum-alternatif-retinol">[o·hydraline] Sérum Visage Antioxydant alternatif au Rétinol</a><small>Résultat personnel, variable selon les peaux</small></blockquote>
-<blockquote class="pv-q"><p>"J'ai essayé des dizaines de crèmes, rien n'avait tenu ses promesses. La Gelée Bioactive o·care a changé la donne — hydratation intense sans film gras."</p><b>Camille R. — Lyon</b><a href="/produits/serum-gelee-prebiotiques">[o·care] Sérum Visage à la Gelée Bioactive &amp; Prébiotiques</a><small>Résultat personnel, variable selon les peaux</small></blockquote>
-<blockquote class="pv-q"><p>"Je recommande Onaé à toutes mes amies. Les formules sont clean, les résultats sont là et le packaging est sublime."</p><b>Inès D. — Marseille</b><span>Gamme o·boost complète</span></blockquote>
-</div>
-<div class="pv-nav" id="pvNav">
-<button type="button" class="on" aria-label="Avis de Sophie" aria-pressed="true"><img src="ba-peptides-1-mini.jpg" alt=""></button><button type="button" aria-label="Avis de Léa" aria-pressed="false"><img src="ba-avis-retinol-2-apres-v2.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Avis de Camille" aria-pressed="false"><img src="ba-avis-prebiotiques-apres.jpg" alt="" loading="lazy"></button><button type="button" aria-label="Avis d'Inès" aria-pressed="false"><img src="avis-ines-boost.jpg" alt="" loading="lazy"></button>
-</div>
-</div>
-</div>
-<script>
-(function(){const v=document.getElementById('pvVis'),r=v.querySelector('input'),S=[...v.querySelectorAll('.pv-s')],Q=[...document.querySelectorAll('.pv-q')],B=[...document.querySelectorAll('#pvNav button')];
-let raf=0,main=false;const set=x=>v.style.setProperty('--p',x+'%');
-function balaye(){cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;main=false;let t0=null;const e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,K=[50,84,18,50];
-raf=requestAnimationFrame(function f(t){t0=t0||t;const u=(t-t0)/1050,k=Math.floor(u);if(main)return;if(k>=3){set(50);r.value=50;return}set(K[k]+(K[k+1]-K[k])*e(u-k));raf=requestAnimationFrame(f)})}
-r.addEventListener('input',()=>{main=true;set(r.value)});
-B.forEach((b,i)=>b.addEventListener('click',()=>{B.forEach((x,j)=>{x.classList.toggle('on',j===i);x.setAttribute('aria-pressed',j===i);S[j].classList.toggle('on',j===i);Q[j].classList.toggle('on',j===i)});const s='solo' in S[i].dataset;v.classList.toggle('solo',s);r.disabled=s;if(!s)balaye()}));
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){balaye();o.disconnect()}},{threshold:.45}).observe(v)})();
-</script>
+<!-- TESTIMONIALS -->
+<section class="section testi-section">
+  <svg class="ti-wave" viewBox="0 0 1440 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L0,30 C180,54 320,2 500,22 C700,44 820,6 1000,24 C1180,42 1280,10 1440,28 L1440,0 Z"/></svg>
+  <span class="ti-ghost" aria-hidden="true">Preuve</span>
+  <div class="sec-inner">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div>
+        <p class="sec-label">La preuve</p>
+        <h2 class="sec-title">Des méthodes. Des résultats <em>visibles.</em></h2>
+      </div>
+    </div>
+    <div class="ti-rule"><i></i></div>
+    <div class="tcarousel-wrap">
+      <div class="tcarousel" id="tcarousel">
+
+        <!-- Avis 1 — Sophie, avant / après (vraie cliente) -->
+        <div class="tcard">
+          <div class="ba">
+            <img decoding="async" class="ba-img" src="ba-peptides-1-apres-w.webp" alt="Après utilisation" loading="lazy">
+            <div class="ba-before"><img decoding="async" class="ba-img" src="ba-peptides-1-avant-w.webp" alt="Avant utilisation" loading="lazy"></div>
+            <span class="ba-lab l">Avant</span><span class="ba-lab r">Après</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après" oninput="this.parentNode.style.setProperty('--p',this.value+'%')">
+            <span class="ba-handle"></span>
+          </div>
+          <div class="tcard-body">
+            <div class="tstripe" style="background:var(--boost);"></div>
+            <div class="tstars"><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg></div>
+            <p class="tquote">"J'utilise le Sérum anti-âge aux peptides quotidiennement, et il a clairement une belle efficacité sur ma peau. Une peau plus lisse, plus souple, et surtout plus belle !"</p>
+            <p class="tauthor">Sophie</p>
+            <p class="tprod"><a href="/produits/serum-anti-age-peptides" style="color:inherit;border-bottom:1px solid currentColor">[o·boost] Sérum Visage Anti-âge aux Peptides</a></p>
+            <p class="tnote">Photos de cliente · résultat personnel, variable selon les peaux</p>
+          </div>
+        </div>
+
+        <!-- Avis 2 — Léa, avant / après (Sérum alternatif au Rétinol) -->
+        <div class="tcard">
+          <div class="ba">
+            <img decoding="async" class="ba-img" src="ba-avis-retinol-2-apres-v2-w.webp" alt="Après utilisation du Sérum alternatif au Rétinol" loading="lazy">
+            <div class="ba-before"><img decoding="async" class="ba-img" src="ba-avis-retinol-2-avant-v2-w.webp" alt="Avant utilisation" loading="lazy"></div>
+            <span class="ba-lab l">Avant</span><span class="ba-lab r">Après</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après" oninput="this.parentNode.style.setProperty('--p',this.value+'%')">
+            <span class="ba-handle"></span>
+          </div>
+          <div class="tcard-body">
+            <div class="tstripe" style="background:var(--o·hydraline);"></div>
+            <div class="tstars"><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg></div>
+            <p class="tquote">"J'avais peur d'une alternative au rétinol mais le sérum o·hydraline a dépassé toutes mes attentes — zéro irritation et mon teint est unifié."</p>
+            <p class="tauthor">Léa T. — Nantes</p>
+            <p class="tprod"><a href="/produits/serum-alternatif-retinol" style="color:inherit;border-bottom:1px solid currentColor">[o·hydraline] Sérum Visage Antioxydant alternatif au Rétinol</a></p>
+            <p class="tnote">Résultat personnel, variable selon les peaux</p>
+          </div>
+        </div>
+
+        <!-- Avis 4 — Camille, avant / après (Sérum Gelée Bioactive & Prébiotiques) -->
+        <div class="tcard">
+          <div class="ba">
+            <img decoding="async" class="ba-img" src="ba-avis-prebiotiques-apres-w.webp" alt="Après utilisation du Sérum Gelée Bioactive &amp; Prébiotiques" loading="lazy">
+            <div class="ba-before"><img decoding="async" class="ba-img" src="ba-avis-prebiotiques-avant-w.webp" alt="Avant utilisation" loading="lazy"></div>
+            <span class="ba-lab l">Avant</span><span class="ba-lab r">Après</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après" oninput="this.parentNode.style.setProperty('--p',this.value+'%')">
+            <span class="ba-handle"></span>
+          </div>
+          <div class="tcard-body">
+            <div class="tstripe" style="background:var(--care);"></div>
+            <div class="tstars"><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg></div>
+            <p class="tquote">"J'ai essayé des dizaines de crèmes, rien n'avait tenu ses promesses. La Gelée Bioactive o·care a changé la donne — hydratation intense sans film gras."</p>
+            <p class="tauthor">Camille R. — Lyon</p>
+            <p class="tprod"><a href="/produits/serum-gelee-prebiotiques" style="color:inherit;border-bottom:1px solid currentColor">[o·care] Sérum Visage à la Gelée Bioactive &amp; Prébiotiques</a></p>
+            <p class="tnote">Résultat personnel, variable selon les peaux</p>
+          </div>
+        </div>
+
+        <!-- Avis 5 — Inès (photo : unboxing Crème Anti-âge aux Peptides o·boost) -->
+        <div class="tcard">
+          <img decoding="async" class="tcard-photo" src="avis-ines-boost-w.webp" alt="Colis Onaé ouvert : Crème Anti-âge aux Peptides o·boost et sa carte de remerciement" loading="lazy">
+          <div class="tcard-body">
+            <div class="tstripe" style="background:var(--boost);"></div>
+            <div class="tstars"><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg><svg class="tstar" viewBox="0 0 12 12"><path d="M6 0l1.8 3.6L12 4.4l-3 2.9.7 4.1L6 9.4l-3.7 2 .7-4.1L0 4.4l4.2-.8z"/></svg></div>
+            <p class="tquote">"Je recommande Onaé à toutes mes amies. Les formules sont clean, les résultats sont là et le packaging est sublime."</p>
+            <p class="tauthor">Inès D. — Marseille</p>
+            <p class="tprod">Gamme o·boost complète</p>
+          </div>
+        </div>
+
+      </div>
+      <div class="tcarousel-dots" id="tcarousel-dots">
+        <div class="tcarousel-dot active" onclick="tcScrollTo(0)"></div>
+        <div class="tcarousel-dot" onclick="tcScrollTo(1)"></div>
+        <div class="tcarousel-dot" onclick="tcScrollTo(2)"></div>
+        <div class="tcarousel-dot" onclick="tcScrollTo(3)"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
+<style>
+/* Avis compacts, placés sous les bestsellers (10/12) */
+#products+.testi-section .ti-wave path{fill:#fff}
+html body section.testi-section{padding-top:calc(var(--G) + 6px)!important;padding-bottom:28px!important}
+html body section.testi-section .ti-ghost{display:none}
+html body section.testi-section .ti-rule{display:none}
+html body section.testi-section .tcarousel-wrap{margin-top:20px}
+html body section.testi-section .tcarousel{gap:12px;padding-bottom:14px}
+html body section.testi-section .tcard{width:58vw;max-width:236px}
+html body section.testi-section .ba,html body section.testi-section .tcard-photo{aspect-ratio:1/1}
+html body section.testi-section .ba-lab{top:9px;font-size:8px;padding:4px 7px}
+html body section.testi-section .ba-lab.l{left:9px}html body section.testi-section .ba-lab.r{right:9px}
+html body section.testi-section .ba-handle::after{width:30px;height:30px;font-size:12px}
+html body section.testi-section .tcard-body{padding:12px 13px 13px}
+html body section.testi-section .tstripe{margin-bottom:9px}
+html body section.testi-section .tstars{margin-bottom:6px}
+html body section.testi-section .tquote{font-size:13px;line-height:1.45;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:0 0 auto}
+html body section.testi-section .tauthor{font-size:10px}
+html body section.testi-section .tprod{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body section.testi-section .tnote{font-size:9px;margin-top:6px;letter-spacing:.04em}
+html body section.testi-section::after{height:120px}
+@media(max-width:899px){html body section.testi-section .sec-title{font-size:24px}}
+@media(min-width:900px){
+ html body section.testi-section{padding-top:calc(var(--G) + 10px)!important;padding-bottom:36px!important}
+ html body section.testi-section .tcard{width:auto;max-width:none;flex:0 0 calc((100% - 36px)/4)}
+ html body section.testi-section .ba,html body section.testi-section .tcard-photo{aspect-ratio:5/4}
+ html body section.testi-section .tquote{font-size:13.5px}
+ html body section.testi-section .sec-inner{max-width:1180px}
+}
+/* fondu vers le coffret découverte (22/12) */
+html body section.testi-section::after{height:300px;background:linear-gradient(180deg,rgba(66,34,56,0) 0%,rgba(73,38,63,.55) 8%,#5d3451 17%,#b07269 27%,#f1a47f 37%,#f5b591 47%,#facdb1 57%,#fcdfcb 67%,#feece0 77%,#fff6ef 86%,#fffaf6 93%,#fff 100%)}
+html body section.testi-section{padding-bottom:96px!important}
+@media(min-width:900px){html body section.testi-section{padding-bottom:120px!important}html body section.testi-section::after{height:380px}}
+#coffret-decouverte{margin-top:28px}
+@media(min-width:900px){#coffret-decouverte{margin-top:48px}}
+</style>
 <!-- COFFRET DÉCOUVERTE (22/12) -->
 <section class="kh" id="coffret-decouverte" aria-labelledby="khT">
   <div class="kh-txt">
@@ -919,16 +967,16 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){balaye();o.disconnect()
 .mx{--bd:#23101d;--rose:#f4ab86;--gold:#d9b47c;--gold2:#f0d9b0;position:relative;z-index:3;padding:40px 0 0;background:#fff;overflow:hidden}
 .mx-in{width:min(1180px,calc(100% - 40px));margin:0 auto;position:relative}
 .mx-head{text-align:center;max-width:860px;margin:0 auto}
-.mx-eye{display:inline-flex;align-items:center;gap:14px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#b8623e;margin:0 0 14px}
+.mx-eye{display:inline-flex;align-items:center;gap:14px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);margin:0 0 14px}
 .mx-eye::before,.mx-eye::after{content:"";width:28px;height:1px;background:currentColor;opacity:.5}
 .mx-lead{font-family:var(--font-d);font-weight:400;font-size:clamp(27px,3.8vw,48px);line-height:1.1;color:var(--ink,#2b1424);margin:0;text-wrap:balance}
-.mx-lead em{font-style:italic;color:#de784e}
+.mx-lead em{font-style:italic;color:var(--rose)}
 .mx .w{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*55ms)}
 .mx.on .w{opacity:1;transform:none}
-.mx-k{display:inline-flex;align-items:center;gap:12px;font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#b8623e;margin:0 0 12px}
+.mx-k{display:inline-flex;align-items:center;gap:12px;font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);margin:0 0 12px}
 .mx-k::before{content:"";width:26px;height:1px;background:currentColor}
 .mx-h{font-family:var(--font-d);font-weight:400;font-size:clamp(23px,2.4vw,32px);line-height:1.12;color:var(--ink,#2b1424);margin:0 0 12px;text-wrap:balance}
-.mx-h em{font-style:italic;color:#de784e}
+.mx-h em{font-style:italic;color:var(--rose)}
 
 /* 1 · l'intervention Onaé */
 .mx-act{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:center;max-width:980px;margin:36px auto 0}
@@ -996,7 +1044,7 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){balaye();o.disconnect()
 .mx-price{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
 .mx-price b{font-family:var(--font-d);font-weight:400;font-size:32px;color:#fff}
 .mx-price s{font-size:14px;color:rgba(254,243,235,.55)}
-.mx-price i{font-style:normal;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--rose);color:#2b1424}
+.mx-price i{font-style:normal;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--rose);color:#fff}
 .mx-btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:var(--r-btn,14px);background:linear-gradient(135deg,#f6dcae,#d4a464 55%,#b8864a);color:#23101d;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;box-shadow:0 18px 36px -18px rgba(217,180,124,.8)}
 .mx-btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:mxBtn 4.5s ease-in-out infinite}
 @keyframes mxBtn{0%,60%{left:-70%}100%{left:130%}}
@@ -1800,13 +1848,12 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 <section class="rtc" id="routines">
   <div class="rtc-in">
     <div class="rtc-head rtc-head-ph">
-      
-      <h2>Quatre gammes, <em>quatre gouttes</em></h2>
-      <p>Choisissez celle de votre peau : nous avons composé pour vous le trio de soins qui l'accompagne.</p>
+      <p class="rtc-eyebrow">Composées pour vous</p>
+      <h2>Nos routines<br><span class="l2"><em>éclat & équilibre</em> phares</span></h2>
+      <p>Choisissez l'objectif de votre peau : nous avons composé pour vous le trio de soins qui l'atteint.</p>
     </div>
     <div class="rtc-grid">
-    <article class="rtc-card" id="routine-boost" data-slug="boost" style="--g:#bcdcfa;--gd:#5d9bd6;--bg:#d3e6ff;--deep:#4f86b3;--i:0" data-ids="serum-anti-age-peptides,creme-anti-age-peptides,creme-contour-yeux-peptides" data-offer="serum-anti-age-peptides--routine" data-offer-name="Routine Anti-âge" data-before="routine-boost-avant.jpg" data-after="routine-boost-apres.jpg">
-      <span class="gt" aria-hidden="true"><svg viewBox="0 0 200 268"><use href="#gt"/></svg><img src="/serum-peptides-detoure.webp" alt="" loading="lazy" decoding="async"></span>
+    <article class="rtc-card" id="routine-boost" data-slug="boost" style="--bg:#d3e6ff;--deep:#4f86b3;--i:0" data-ids="serum-anti-age-peptides,creme-anti-age-peptides,creme-contour-yeux-peptides" data-offer="serum-anti-age-peptides--routine" data-offer-name="Routine Anti-âge" data-before="routine-boost-avant.jpg" data-after="routine-boost-apres.jpg">
       <div class="rtc-media" data-img="gamme-boost-prod.jpg">
         <img decoding="async" class="rtc-after" src="gamme-boost-prod-w.webp" alt="Routine Boost Onaé — après" loading="lazy">
         <div class="rtc-before"><img decoding="async" src="gamme-boost-prod-w.webp" alt="Routine Boost Onaé — avant" loading="lazy"></div>
@@ -1816,8 +1863,8 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
       </div>
       <div class="rtc-panel">
         <p class="rtc-num">01 <em>·</em> Matin</p>
-        <h3>o·boost</h3>
-        <p class="rtc-tag">Énergie &amp; éclat</p>
+        <h3>Routine<br>Boost</h3>
+        <p class="rtc-tag">Éclat immédiat</p>
         <div class="rtc-more"><div>
           <p class="rtc-desc">Pour réveiller un teint terne : la peau retrouve sa lumière dès le matin.</p>
           <ol class="rtc-steps"><li><a href="/produits/serum-anti-age-peptides"><img decoding="async" src="cart-serum-anti-age-peptides.jpg?v=10" alt="Sérum Visage Anti-âge aux Peptides — Onaé" loading="lazy"><span><small>Étape 1</small>Sérum Anti-âge Peptides</span><b>34,99 €</b></a></li><li><a href="/produits/creme-anti-age-peptides"><img decoding="async" src="cart-creme-anti-age-peptides.jpg?v=10" alt="Crème Anti-âge Raffermissante aux Peptides — Onaé" loading="lazy"><span><small>Étape 2</small>Crème Anti-âge Peptides</span><b>29,99 €</b></a></li><li><a href="/produits/creme-contour-yeux-peptides"><img decoding="async" src="cart-creme-contour-yeux-peptides.jpg?v=10" alt="Crème Contour des Yeux Anti-âge aux Peptides — Onaé" loading="lazy"><span><small>Étape 3</small>Contour des Yeux Peptides</span><b>27,99 €</b></a></li></ol>
@@ -1827,8 +1874,7 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
         <button class="rtc-open" type="button" aria-label="Découvrir la routine Boost"><span>Découvrir</span><i>+</i></button>
       </div>
     </article>
-    <article class="rtc-card" id="routine-hydratation" data-slug="hydratation" style="--g:#fbe08a;--gd:#dda91c;--bg:#f9db86;--deep:#a07d00;--i:1" data-ids="serum-hydratant-reparateur,serum-anti-age-peptides,creme-jour-hydratante-anti-age" data-before="routine-hydratation-avant.jpg" data-after="routine-hydratation-apres.jpg">
-      <span class="gt" aria-hidden="true"><svg viewBox="0 0 200 268"><use href="#gt"/></svg><img src="/flacon-serum-alternatif-retinol.webp" alt="" loading="lazy" decoding="async"></span>
+    <article class="rtc-card" id="routine-hydratation" data-slug="hydratation" style="--bg:#f9db86;--deep:#a07d00;--i:1" data-ids="serum-hydratant-reparateur,serum-anti-age-peptides,creme-jour-hydratante-anti-age" data-before="routine-hydratation-avant.jpg" data-after="routine-hydratation-apres.jpg">
       <div class="rtc-media" data-img="gamme-hydraline-prod.jpg">
         <img decoding="async" class="rtc-after" src="gamme-hydraline-prod-w.webp" alt="Routine Hydratation Onaé — après" loading="lazy">
         <div class="rtc-before"><img decoding="async" src="gamme-hydraline-prod-w.webp" alt="Routine Hydratation Onaé — avant" loading="lazy"></div>
@@ -1838,8 +1884,8 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
       </div>
       <div class="rtc-panel">
         <p class="rtc-num">02 <em>·</em> Matin & soir</p>
-        <h3>o·hydraline</h3>
-        <p class="rtc-tag">Hydratation &amp; douceur</p>
+        <h3>Routine<br>Hydratation</h3>
+        <p class="rtc-tag">Confort 24 h</p>
         <div class="rtc-more"><div>
           <p class="rtc-desc">Une hydratation en couches, du plus léger au plus riche, pour les peaux qui tiraillent.</p>
           <ol class="rtc-steps"><li><a href="/produits/serum-hydratant-reparateur"><img decoding="async" src="cart-serum-hydratant-reparateur.jpg?v=11" alt="Sérum Visage Hydratant &amp; Réparateur — Onaé" loading="lazy"><span><small>Étape 1</small>Sérum Hydratant & Réparateur</span><b>30,99 €</b></a></li><li><a href="/produits/serum-anti-age-peptides"><img decoding="async" src="cart-serum-anti-age-peptides.jpg?v=10" alt="Sérum Visage Anti-âge aux Peptides — Onaé" loading="lazy"><span><small>Étape 2</small>Sérum Anti-âge Peptides</span><b>34,99 €</b></a></li><li><a href="/produits/creme-jour-hydratante-anti-age"><img decoding="async" src="cart-creme-jour-hydratante-anti-age.jpg?v=10" alt="Crème Visage de Jour Anti-âge Hydratante — Onaé" loading="lazy"><span><small>Étape 3</small>Crème de Jour Hydratante</span><b>32,99 €</b></a></li></ol>
@@ -1849,8 +1895,7 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
         <button class="rtc-open" type="button" aria-label="Découvrir la routine Hydratation"><span>Découvrir</span><i>+</i></button>
       </div>
     </article>
-    <article class="rtc-card" id="routine-protection" data-slug="protection" style="--g:#dcc6f7;--gd:#9b72d0;--bg:#ffefff;--deep:#9b6fb5;--i:2" data-ids="serum-gelee-prebiotiques,creme-anti-rides-acide-hyaluronique,brume-visage-prebiotiques-acide-hyaluronique" data-offer="serum-gelee-prebiotiques--routine" data-before="routine-protection-avant.jpg" data-after="routine-protection-apres.jpg">
-      <span class="gt" aria-hidden="true"><svg viewBox="0 0 200 268"><use href="#gt"/></svg><img src="/flacon-serum-gelee-prebiotiques.webp" alt="" loading="lazy" decoding="async"></span>
+    <article class="rtc-card" id="routine-protection" data-slug="protection" style="--bg:#ffefff;--deep:#9b6fb5;--i:2" data-ids="serum-gelee-prebiotiques,creme-anti-rides-acide-hyaluronique,brume-visage-prebiotiques-acide-hyaluronique" data-offer="serum-gelee-prebiotiques--routine" data-before="routine-protection-avant.jpg" data-after="routine-protection-apres.jpg">
       <div class="rtc-media" data-img="gamme-care-prod.jpg">
         <img decoding="async" class="rtc-after" src="gamme-care-prod-w.webp" alt="Routine Protection Onaé — après" loading="lazy">
         <div class="rtc-before"><img decoding="async" src="gamme-care-prod-w.webp" alt="Routine Protection Onaé — avant" loading="lazy"></div>
@@ -1860,8 +1905,8 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
       </div>
       <div class="rtc-panel">
         <p class="rtc-num">03 <em>·</em> Matin</p>
-        <h3>o·care</h3>
-        <p class="rtc-tag">Équilibre &amp; protection</p>
+        <h3>Routine<br>Protection</h3>
+        <p class="rtc-tag">Barrière renforcée</p>
         <div class="rtc-more"><div>
           <p class="rtc-desc">Un bouclier quotidien qui renforce la barrière cutanée face aux agressions.</p>
           <ol class="rtc-steps"><li><a href="/produits/serum-gelee-prebiotiques"><img decoding="async" src="cart-serum-gelee-prebiotiques.jpg?v=10" alt="Sérum Visage à la Gelée Bioactive &amp; Prébiotiques — Onaé" loading="lazy"><span><small>Étape 1</small>Sérum Gelée Prébiotiques</span><b>32,99 €</b></a></li><li><a href="/produits/creme-anti-rides-acide-hyaluronique"><img decoding="async" src="cart-creme-anti-rides-acide-hyaluronique.jpg?v=10" alt="Crème Visage Anti-rides &amp; Anti-âge à l&#x27;Acide Hyaluronique — Onaé" loading="lazy"><span><small>Étape 2</small>Crème Anti-rides Acide Hyaluronique</span><b>32,99 €</b></a></li><li><a href="/produits/brume-visage-prebiotiques-acide-hyaluronique"><img decoding="async" src="cart-brume-visage-prebiotiques-acide-hyaluronique.jpg?v=10" alt="Brume Visage Anti-âge aux Prébiotiques &amp; Acide Hyaluronique — Onaé" loading="lazy"><span><small>Étape 3</small>Brume Visage Prébiotiques</span><b>29,99 €</b></a></li></ol>
@@ -1871,8 +1916,7 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
         <button class="rtc-open" type="button" aria-label="Découvrir la routine Protection"><span>Découvrir</span><i>+</i></button>
       </div>
     </article>
-    <article class="rtc-card" id="routine-repare" data-slug="repare" style="--g:#fbcad6;--gd:#e0819b;--bg:#feede1;--deep:#f4ab86;--i:3" data-ids="serum-hydratant-reparateur,creme-onctueuse-nourrissante,creme-contour-cannabidiol" data-offer="serum-hydratant-reparateur--routine-cocon" data-before="routine-repare-avant.jpg" data-after="routine-repare-apres.jpg">
-      <span class="gt" aria-hidden="true"><svg viewBox="0 0 200 268"><use href="#gt"/></svg><img src="/flacon-serum-hydratant-reparateur.webp" alt="" loading="lazy" decoding="async"></span>
+    <article class="rtc-card" id="routine-repare" data-slug="repare" style="--bg:#f6dbe6;--deep:#c9556e;--i:3" data-ids="serum-hydratant-reparateur,creme-onctueuse-nourrissante,creme-contour-cannabidiol" data-offer="serum-hydratant-reparateur--routine-cocon" data-before="routine-repare-avant.jpg" data-after="routine-repare-apres.jpg">
       <div class="rtc-media" data-img="gamme-repare-prod.jpg">
         <img decoding="async" class="rtc-after" src="gamme-repare-prod.jpg" alt="Routine Répare Onaé — après" loading="lazy">
         <div class="rtc-before"><img decoding="async" src="gamme-repare-prod.jpg" alt="Routine Répare Onaé — avant" loading="lazy"></div>
@@ -1882,8 +1926,8 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
       </div>
       <div class="rtc-panel">
         <p class="rtc-num">04 <em>·</em> Soir</p>
-        <h3>o·répare</h3>
-        <p class="rtc-tag">Réparation &amp; fermeté</p>
+        <h3>Routine<br>Répare</h3>
+        <p class="rtc-tag">Régénération nocturne</p>
         <div class="rtc-more"><div>
           <p class="rtc-desc">La nuit, la peau se régénère : trois soins pour l'accompagner jusqu'au matin.</p>
           <ol class="rtc-steps"><li><a href="/produits/serum-hydratant-reparateur"><img decoding="async" src="cart-serum-hydratant-reparateur.jpg?v=11" alt="Sérum Visage Hydratant &amp; Réparateur — Onaé" loading="lazy"><span><small>Étape 1</small>Sérum Hydratant & Réparateur</span><b>30,99 €</b></a></li><li><a href="/produits/creme-onctueuse-nourrissante"><img decoding="async" src="cart-creme-onctueuse-nourrissante.jpg?v=11" alt="Crème Visage onctueuse &amp; nourrissante — Onaé" loading="lazy"><span><small>Étape 2</small>Crème onctueuse & nourrissante</span><b>32,99 €</b></a></li><li><a href="/produits/creme-contour-cannabidiol"><img decoding="async" src="cart-creme-contour-cannabidiol.jpg?v=10" alt="Crème Contour des yeux apaisante au Cannabidiol — Onaé" loading="lazy"><span><small>Étape 3</small>Crème Contour des yeux Cannabidiol</span><b>31,99 €</b></a></li></ol>
@@ -2038,7 +2082,7 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
 (function(){
   const sec = document.getElementById('routines'); if(!sec) return;
   const cards = [...sec.querySelectorAll('.rtc-card')];
-  const fine = {matches:false};   /* gouttes : la routine s'ouvre toujours dans la fiche */
+  const fine = matchMedia('(hover:hover) and (min-width:1100px)');
   // real client photos plug in here: data-before / data-after on each card
   cards.forEach(c => {
     const m = c.querySelector('.rtc-media');
@@ -2175,7 +2219,7 @@ section#gammes::after{content:"";position:absolute;left:0;right:0;bottom:0;heigh
   addEventListener('pageshow', () => { if(!sheet.classList.contains('on')) setTimeout(restore, 60); });
   cards.forEach(c => {
     c.querySelector('.rtc-add').addEventListener('click', e => addRoutine(e.currentTarget, c));
-    c.addEventListener('click', e => { if(fine.matches || e.target.closest('a,.rtc-add')) return; open(c); });
+    c.querySelector('.rtc-panel').addEventListener('click', e => { if(fine.matches || e.target.closest('a,.rtc-add')) return; open(c); });
   });
 })();
 </script>
@@ -2724,6 +2768,7 @@ html body :is(#products,#nouveautes) .pg-arr{display:none!important}
   function init(){
     railify(document.getElementById('js-bestsellers-grid'));
     railify(document.getElementById('js-nouveautes-grid'));
+    railify(document.querySelector('#routines .rtc-grid'));
     railify(document.querySelector('#gammes .gam-rail'));
     railify(document.getElementById('tcarousel'), {after: document.getElementById('tcarousel')});
     railify(document.querySelector('#pourquoi .zn-grid'));
