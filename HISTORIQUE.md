@@ -1,4 +1,7 @@
 # Onaé — HISTORIQUE COMPLET (jusqu'au 27/12/2026)
+## 02/01/2027, 12 h : passage dans une nouvelle conversation
+« on reprends dans une nouvelle conversation sans perdre l'historique ». Notes remises à jour (section REPRENDRE ICI, recette du 02/01 dans le LISEZMOI des flacons). 11 soins faits, aucun sur le site, aucun avis reçu sur les séries livrées.
+
 ## 02/01/2027 : photos du nouveau flacon, Crème Visage de Jour
 « ca c'est pour la Crème Visage de Jour Anti-âge Hydratante » → 5 photos jaune/ivoire + animation 23 s (fiche et story) dans `scratchpad/flacons-2027/creme-jour/`. Textes de l'animation limités à ce que l'étiquette ET le site confirment (acide hyaluronique, extraits végétaux), car la liste d'ingrédients du site est à vérifier. Rien sur le site. Signalés : voir « Signalé pour ses étuis » dans CLAUDE.md.
 
