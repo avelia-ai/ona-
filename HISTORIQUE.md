@@ -1,4 +1,7 @@
 # Onaé — HISTORIQUE COMPLET (jusqu'au 27/12/2026)
+## 02/01/2027 : photos du nouveau flacon, Crème Contour des Yeux aux Peptides
+Guillaume : « fais pareil pour la crème contour des yeux aux peptides ». 5 photos (bleu o·boost, lumière de fenêtre, ivoire) + animation 23 s « Le pouvoir des peptides » (fiche et story). Premier flacon 15 ml : modèle pour les autres contours. Rangé dans `scratchpad/flacons-2027/creme-contour-peptides/`. Rien sur le site. Défauts d'étiquette signalés : voir CLAUDE.md.
+
 ## 02/01/2027 : photos du nouveau flacon, Sérum Contour des Yeux Hydratation Booster
 Guillaume : « fais pour le sérum contour des yeux hydratation booster ». 5 photos (bleu o·boost, lumière de fenêtre, ivoire) + animation 23 s « Le pouvoir de l'hydratation » (fiche et story), textes tirés de la fiche du site et de l'INCI. Rangé dans `scratchpad/flacons-2027/serum-contour-booster/`. Rien sur le site. Défauts d'étiquette signalés : voir CLAUDE.md.
 
