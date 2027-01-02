@@ -1,0 +1,164 @@
+<!--@style-->
+<style id="accueil-simple">
+/* ACCUEIL SIMPLE : 1 bienfait, 2 soins par besoin, 3 preuve, 4 une offre, 5 histoire, 6 e-mail */
+.ah{--g:#ffc9a8;--gd:#ea8a5c;position:relative;overflow:hidden;height:clamp(560px,47vw,760px);background:radial-gradient(70vw 90vh at 74% 46%,#fff1e6 0%,#fddcc6 38%,#f9bf9d 100%);color:#2b1424}
+.ah-vis{position:absolute;right:5.5vw;top:50%;height:112%;aspect-ratio:200/268;transform:translateY(-53%)}
+.ah-vis .d{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 50px 60px rgba(196,98,58,.34));animation:ahA 9s ease-in-out infinite alternate}
+.ah-vis .tx{position:absolute;left:-23%;bottom:-3%;width:72%;max-width:none;filter:drop-shadow(0 26px 26px rgba(180,80,50,.3));animation:ahB 11s ease-in-out infinite alternate}
+.ah-vis .fl{position:absolute;left:50%;bottom:9.5%;height:66%;width:auto;max-width:none;transform:translateX(-46%) rotate(5deg);filter:drop-shadow(-14px 34px 28px rgba(120,50,35,.36));animation:ahC 1.5s cubic-bezier(.16,1,.3,1) both}
+@keyframes ahA{to{transform:translateY(-1.6%)}}@keyframes ahB{to{transform:translate(1.6%,-2.4%) rotate(2deg)}}@keyframes ahC{from{transform:translateX(-46%) translateY(5%) rotate(9deg)}}
+.ah-tx{position:absolute;left:5vw;top:50%;transform:translateY(-50%);width:50vw;z-index:4}
+.ah h1{font:400 clamp(46px,6.5vw,112px)/.95 var(--font-d);letter-spacing:-.03em;margin:0}
+.ah h1 span,.ah h1 em{display:block}
+.ah p{margin:clamp(18px,2vw,30px) 0 0;font:400 clamp(16px,1.4vw,22px)/1.45 var(--font-b);max-width:25em;text-wrap:balance}
+.ah-go{display:inline-flex;align-items:center;justify-content:center;gap:14px;margin-top:clamp(22px,2.4vw,36px);min-height:60px;padding:0 36px;border-radius:40px;background:#2b1424;color:#fff8f2;font:600 17px/1 var(--font-b);transition:transform .5s cubic-bezier(.16,1,.3,1),background .3s}
+.ah-go:hover{transform:translateY(-3px);background:#46213b}
+.ah-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ah-go:focus-visible,.ab button:focus-visible,.ab a:focus-visible,.ao a:focus-visible,.ao button:focus-visible{outline:3px solid #2b1424;outline-offset:4px}
+@media(max-width:899px){
+.ah{height:clamp(540px,calc(100svh - 190px),150vw);background:radial-gradient(120vw 60vh at 50% 62%,#fff1e6 0%,#fddcc6 42%,#f9bf9d 100%)}
+.ah-tx{left:0;right:0;top:0;bottom:0;width:auto;transform:none;text-align:center;padding:26px 18px 0}
+.ah h1{font-size:clamp(39px,12.2vw,60px);line-height:.96}
+.ah p{margin:12px auto 0;font-size:16px;line-height:1.35;max-width:19em}
+.ah-vis{right:auto;left:50%;top:auto;bottom:40px;height:calc(100% - 196px);transform:translateX(-50%)}
+.ah-vis .fl{height:66%;bottom:14%}.ah-vis .tx{left:-19%;bottom:5%;width:66%}
+.ah-go{position:absolute;left:20px;right:20px;bottom:22px;margin:0;min-height:58px;padding:0 20px}.ah-go:hover{transform:none}}
+/* 2. soins par besoin */
+html body .rsr{border-bottom:0}
+html body #products.ab{padding:clamp(40px,6vw,96px) 0 0!important;background:#fff}
+.ab-in{width:min(1320px,calc(100% - 80px));margin:0 auto}
+.ab h2{font:400 clamp(44px,4.9vw,74px)/1 var(--font-d);letter-spacing:-.025em;color:#2b1424;margin:0}
+.ab-p{margin:14px 0 0;font:400 clamp(16px,1.25vw,19px)/1.5 var(--font-b);color:#5d4352;max-width:34em}
+.ab-t{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(22px,2.6vw,38px) 0 clamp(20px,2.2vw,32px)}
+.ab-t button{min-height:48px;padding:0 24px;border-radius:30px;background:#fdeadd;color:#2b1424;font:500 16px/1 var(--font-b);transition:background .3s,color .3s}
+.ab-t button:hover{background:#fbd6bf}.ab-t button[aria-selected=true]{background:#2b1424;color:#fff8f2}
+.ab-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,26px)}
+.ab-g.ch{animation:abIn .6s cubic-bezier(.16,1,.3,1)}@keyframes abIn{from{opacity:0;transform:translateY(12px)}}
+.nc{display:flex;flex-direction:column;min-width:0;position:relative}
+.nc-i{display:block;border-radius:24px;overflow:hidden;background:#fdeadd;aspect-ratio:1/1.08}
+.nc-i img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.16,1,.3,1)}.nc:hover .nc-i img{transform:scale(1.04)}
+.nc-b{margin:16px 0 0;font:400 clamp(20px,1.65vw,25px)/1.14 var(--font-d);color:#2b1424;text-wrap:balance}
+.nc-n{margin:7px 0 0;font:400 14.5px/1.4 var(--font-b);color:#6d5562}
+.nc-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;margin:auto 0 0;padding-top:12px;font:600 17px/1.3 var(--font-b);color:#2b1424}
+.nc-p s{font-weight:400;font-size:14px;color:#7d6672}
+.nc button{margin-top:12px;min-height:50px;border-radius:30px;background:#2b1424;color:#fff8f2;font:600 15px/1 var(--font-b);transition:background .3s}.nc button:hover{background:#46213b}
+.ab-all{display:inline-flex;align-items:center;min-height:48px;margin-top:clamp(18px,2vw,30px);font:500 16px/1.3 var(--font-b);color:#2b1424;border-bottom:0}
+.ab-all span{border-bottom:1px solid #2b1424;padding-bottom:2px}
+@media(max-width:899px){.ab-in{width:calc(100% - 32px)}.ab h2{font-size:clamp(38px,11vw,50px)}.ab-g{grid-template-columns:1fr 1fr;gap:28px 12px}
+.ab-t{gap:8px}.ab-t button{min-height:46px;padding:0 19px;font-size:15.5px}
+.nc-i{border-radius:18px}.nc-b{font-size:19px;margin-top:12px}.nc-n{font-size:13px;line-height:1.35}.nc-p{font-size:16px}.nc-p s{font-size:13px}.nc button{min-height:46px;font-size:14px}}
+/* 3. preuve : la suite s'enchaîne sans couture */
+html body #preuve.pv{padding-bottom:clamp(56px,7vw,110px)}
+/* 4. l'offre */
+.ao{background:linear-gradient(180deg,#fbd9c3 0%,#fdeadd 48%,#fff 100%);overflow:hidden;color:#2b1424}
+.ao-in{width:min(1320px,calc(100% - 80px));margin:0 auto;padding:clamp(20px,3vw,50px) 0 clamp(64px,7vw,110px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:center}
+.ao-f{position:relative;aspect-ratio:1.22;max-width:640px;width:100%;margin:0 auto}
+.ao-f img{position:absolute;bottom:9%;width:32%;max-width:none;transform-origin:50% 120%;filter:drop-shadow(0 24px 24px rgba(120,55,35,.3));transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.ao-f img:nth-child(1){left:10%}.ao-f img:nth-child(2){left:25%;z-index:2}.ao-f img:nth-child(3){left:41%;z-index:3}.ao-f img:nth-child(4){left:57%;z-index:2}
+.ao.on img:nth-child(1){transform:translateY(5%) rotate(-12deg)}.ao.on img:nth-child(2){transform:rotate(-5deg)}.ao.on img:nth-child(3){transform:rotate(5deg)}.ao.on img:nth-child(4){transform:translateY(5%) rotate(12deg)}
+.ao h2{font:400 clamp(42px,4.9vw,74px)/.98 var(--font-d);letter-spacing:-.025em;margin:0;text-wrap:balance}.ao h2 em{display:block}
+.ao p{margin:20px 0 0;font:400 clamp(16px,1.25vw,19px)/1.55 var(--font-b);max-width:31em;color:#4b2f40}
+.ao button{margin-top:28px;min-height:60px;padding:0 36px;border-radius:40px;background:#2b1424;color:#fff8f2;font:600 17px/1 var(--font-b);transition:background .3s}.ao button:hover{background:#46213b}
+.ao a{display:inline-flex;align-items:center;min-height:48px;margin:8px 0 0 22px;font:500 16px/1.3 var(--font-b)}.ao a span{border-bottom:1px solid #2b1424;padding-bottom:2px}
+.ao small{display:block;margin-top:16px;font:400 13px/1.5 var(--font-b);color:#6d4f5f;max-width:36em}
+@media(max-width:899px){.ao-in{width:calc(100% - 40px);grid-template-columns:1fr;gap:20px;padding:0 0 52px}.ao h2{font-size:clamp(38px,11vw,50px)}.ao p{margin-top:14px}.ao button{width:100%;margin-top:22px}.ao a{display:flex;justify-content:center;margin:4px 0 0}.ao small{text-align:center;margin-top:8px}}
+/* 5 et 6 */
+html body #histoire{background:linear-gradient(180deg,#fff 0%,#fef1e8 26%,#fef1e8 66%,#fff 100%)!important;padding-top:clamp(56px,6vw,90px)!important}
+html body #histoire::before,html body #histoire::after{display:none}
+html body #histoire .hs-p{font-size:17px;line-height:1.6}
+html body #histoire .hs-eye{display:none}
+html body .cc-txt{align-self:center}html body #newsletter-home,html body .cc-card{border-top:0}
+@media(max-width:899px){html body #histoire .hs-p{font-size:16px}html body .cc-vis{height:300px}}
+@media(prefers-reduced-motion:reduce){.ah *,.ab *,.ao *{animation:none!important;transition:none!important}}
+</style>
+<!--/@-->
+<!--@bienfait-->
+<!-- 1. LE BIENFAIT (accueil simple, 02/01/2027) -->
+<section class="ah" aria-labelledby="ahT">
+  <div class="ah-vis">
+    <svg class="d" viewBox="0 0 200 268" aria-hidden="true"><use href="#gt"/></svg>
+    <img class="tx" src="formule4k-serum-anti-age-peptides-1440.webp" alt="">
+    <img class="fl" src="serum-peptides-detoure.webp" alt="Sérum Visage Anti-âge aux Peptides Onaé" fetchpriority="high">
+  </div>
+  <div class="ah-tx">
+    <h1 id="ahT"><span>Des rides lissées.</span><em>Un teint réveillé.</em></h1>
+    <p>Le sérum aux peptides pensé pour les peaux en burn-out.</p>
+    <a class="ah-go" href="/produits/serum-anti-age-peptides">Je découvre le sérum <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<!--/@-->
+<!--@soins-->
+<!-- 2. LES SOINS, PAR BESOIN (accueil simple) : listes dans BESOINS, en bas de page -->
+<section class="ab" id="products" aria-labelledby="abT">
+  <i id="routines"></i><i id="pourquoi"></i><i id="manifeste"></i><!-- anciennes ancres encore citées ailleurs -->
+  <div class="ab-in">
+    <h2 id="abT">Par où <em>commencer&nbsp;?</em></h2>
+    <p class="ab-p">Stress, pollution, nuits courtes&nbsp;: la peau aussi fait son burn-out. Choisissez ce qui vous gêne le plus.</p>
+    <div class="ab-t" id="abTabs" role="tablist" aria-label="Choisir un besoin"></div>
+    <div class="ab-g" id="abGrid" role="tabpanel" aria-live="polite"></div>
+    <a class="ab-all" id="abAll" href="/soins-visage.html"><span>Voir tous les soins visage</span></a>
+  </div>
+</section>
+
+<!--/@-->
+<!--@offre-->
+<!-- 4. UNE SEULE OFFRE : LE COFFRET DÉCOUVERTE (accueil simple) -->
+<section class="ao" id="coffret-decouverte" aria-labelledby="aoT">
+  <div class="ao-in">
+    <div class="ao-f" aria-hidden="true">
+      <img src="/pack-decouverte-pigmentation-m.webp" alt="" loading="lazy">
+      <img src="/pack-decouverte-serum-peptides-m.webp" alt="" loading="lazy">
+      <img src="/pack-decouverte-creme-peptides-m.webp" alt="" loading="lazy">
+      <img src="/pack-decouverte-vitamine-c-m.webp" alt="" loading="lazy">
+    </div>
+    <div>
+      <h2 id="aoT">Un doute&nbsp;? <em>Essayez-en quatre.</em></h2>
+      <p>Sérum et crème aux peptides, vitamine C, correcteur de taches, en mini format. Avec deux bons de 10&nbsp;€ pour la suite.</p>
+      <button type="button" data-add-to-cart="coffret-decouverte">J'essaie pour 19,99&nbsp;€</button><a href="/coffret-decouverte.html"><span>Voir le contenu</span></a>
+      <small>Livraison offerte. Un coffret par personne. Bons valables sur nos routines, 30 et 60 jours.</small>
+    </div>
+  </div>
+</section>
+<script>(function(){var s=document.getElementById('coffret-decouverte');if(!('IntersectionObserver'in window))return s.classList.add('on');var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add('on');o.disconnect()}},{threshold:.25});o.observe(s)})();</script>
+<!--/@-->
+<!--@script-->
+<script>
+/* Soins de l'accueil, rangés par besoin. Pour changer un soin ou sa phrase : modifier BESOINS. Prix et photos viennent de products.json. */
+(function(){
+  const BESOINS = [
+    ['Rides', '/soins-visage.html', 'Voir tous les soins visage', [
+      ['serum-anti-age-peptides', 'Lisse les rides, repulpe la peau'], ['creme-anti-age-peptides', 'Raffermit et assouplit'],
+      ['serum-alternatif-retinol', 'Affine le grain de peau'], ['creme-anti-rides-acide-hyaluronique', 'Repulpe et adoucit les rides']]],
+    ['Taches', '/soins-visage.html', 'Voir tous les soins visage', [
+      ['serum-correcteur-pigmentation', 'Atténue les taches visibles'], ['serum-vitamine-c-boost', 'Ravive un teint terne'],
+      ['serum-niacinamide', 'Unifie le teint'], ['peeling-visage-aha', 'Révèle une peau plus nette']]],
+    ['Regard', '/soins-yeux.html', 'Voir tous les soins des yeux', [
+      ['creme-contour-yeux-lissante', 'Atténue cernes et poches'], ['creme-contour-yeux-peptides', 'Adoucit les pattes d\'oie'],
+      ['patchs-yeux-hydrogel-anti-fatigue', 'Un regard frais en 15 minutes'], ['serum-contour-yeux-retinol', 'Lisse les ridules en douceur']]],
+    ['Tiraillements', '/soins-visage.html', 'Voir tous les soins visage', [
+      ['serum-hydratant-reparateur', 'Réconforte les peaux sèches'], ['creme-jour-hydratante-anti-age', 'Hydrate du matin au soir'],
+      ['serum-gelee-prebiotiques', 'Apaise et rééquilibre'], ['creme-onctueuse-nourrissante', 'Nourrit et adoucit']]],
+    ['Cheveux', '/soins-cheveux.html', 'Voir tous les soins cheveux', [
+      ['huile-fortifiante-romarin', 'Nourrit et fait briller'], ['masque-cheveux-keratine', 'Fortifie les longueurs'],
+      ['soin-hydratant-cheveux-boucles', 'Hydrate et dessine les boucles'], ['serum-cuir-chevelu-revitalisant', 'Purifie le cuir chevelu']]]
+  ];
+  const T = document.getElementById('abTabs'), G = document.getElementById('abGrid'), A = document.getElementById('abAll');
+  const fmt = n => n.toFixed(2).replace('.', ',') + ' €';
+  let P = {};
+  const carte = ([id, bien]) => { const p = P[id]; if(!p) return ''; const prix = p.bundles[0].price_raw, nom = p.name + (p.name_line2 ? ' ' + p.name_line2 : '');
+    return `<article class="nc"><a class="nc-i" href="/produits/${id}" tabindex="-1" aria-hidden="true"><img src="card-${id}.jpg?v=9" alt="" loading="lazy" decoding="async"></a>
+      <h3 class="nc-b"><a href="/produits/${id}">${bien}</a></h3><p class="nc-n">${nom}</p>
+      <p class="nc-p">${fmt(prix)}${p.price_before > prix ? ` <s>${fmt(p.price_before)}</s>` : ''}</p>
+      <button type="button" data-add-to-cart="${id}" aria-label="Ajouter au panier : ${nom}">J'ajoute</button></article>`; };
+  function choisir(k, anime){ [...T.children].forEach((b, i) => { b.setAttribute('aria-selected', i === k); b.tabIndex = i === k ? 0 : -1; });
+    G.innerHTML = BESOINS[k][3].map(carte).join(''); A.href = BESOINS[k][1]; A.firstElementChild.textContent = BESOINS[k][2];
+    if(anime){ G.classList.remove('ch'); void G.offsetWidth; G.classList.add('ch'); } }
+  T.innerHTML = BESOINS.map(b => `<button type="button" role="tab">${b[0]}</button>`).join('');
+  [...T.children].forEach((b, i) => { b.addEventListener('click', () => choisir(i, true));
+    b.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if(!d) return; const n = (i + d + BESOINS.length) % BESOINS.length; choisir(n, true); T.children[n].focus(); }); });
+  fetch('/products.json?v=316').then(r => r.json()).then(d => { (d.products || []).forEach(p => P[p.id] = p); choisir(0); }).catch(e => console.error('[Onaé] products.json', e));
+})();
+</script>
+
+<!--/@-->
